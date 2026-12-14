@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -26,12 +27,14 @@ public partial class Main : Node
     TitleScreen? _title;
     MapNameBox _mapName = null!;
     bool _transferring;
+    bool _menuOpen;
+    ulong _menuClosedFrame;
 
     float _shake;
     int _shakePower, _shakeSpeed, _shakeDuration, _shakeDirection = 1;
 
-    /// <summary>True while the player must not act: event running, message open, transfer or title.</summary>
-    public bool IsBusy => _interpreter.Running || Message.IsOpen || _transferring || _title != null;
+    /// <summary>True while the player must not act: event running, message open, transfer, menu or title.</summary>
+    public bool IsBusy => _interpreter.Running || Message.IsOpen || _transferring || _menuOpen || _title != null;
 
     public SignalAwaiter NextFrame() => ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
@@ -76,33 +79,66 @@ public partial class Main : Node
         return r;
     }
 
-    void ShowTitle()
+    async void ShowTitle()
     {
         _title = new TitleScreen();
-        _title.NewGame += StartNewGame;
         AddChild(_title);
+        _transferFade.Color = new Color(0, 0, 0, 1);
+        await FadeRect(_transferFade, 0f, 24);
+        while (true)
+        {
+            switch (await _title.Commands.Select(this, cancellable: false))
+            {
+                case TitleScreen.NewGame:
+                    await StartNewGame();
+                    return;
+                case TitleScreen.Continue:
+                    var screen = new SaveFileScreen(saveMode: false);
+                    AddChild(screen);
+                    int slot = await screen.Choose(this);
+                    screen.QueueFree();
+                    if (slot >= 0 && SaveSystem.Read(slot) is { } data)
+                    {
+                        AudioManager.I.PlaySystemSe(6);
+                        await LoadGame(data);
+                        return;
+                    }
+                    break;
+                default:
+                    await FadeRect(_transferFade, 1f, 24);
+                    GetTree().Quit();
+                    return;
+            }
+        }
     }
 
-    async void StartNewGame()
+    async Task StartNewGame()
     {
-        if (_title == null) return;
         GameState.I.NewGame();
         _player.RefreshFromParty();
         var sys = Database.I.System;
-        _transferFade.Color = new Color(0, 0, 0, 0);
-        AudioManager.I.FadeBgm(0.5f);
-        await FadeRect(_transferFade, 1f, 24);
-        _title.QueueFree();
-        _title = null;
+        await LeaveTitle();
         LoadMap(sys.Int("start_map_id"), sys.Int("start_x"), sys.Int("start_y"), 2);
         await FadeRect(_transferFade, 0f, 24);
+    }
+
+    async Task LeaveTitle()
+    {
+        _transferFade.Color = new Color(0, 0, 0, 0);
+        AudioManager.I.FadeBgm(0.4f);
+        await FadeRect(_transferFade, 1f, 24);
+        AudioManager.I.StopAll();
+        _title?.QueueFree();
+        _title = null;
     }
 
     // ------------------------------------------------------------------ frame update
 
     public override void _PhysicsProcess(double delta)
     {
-        if (Map == null || _transferring) return;
+        if (Map == null) return;
+        GameState.I.PlaytimeFrames++;
+        if (_transferring || _menuOpen) return;
         if (GameState.I.NeedRefresh)
         {
             GameState.I.NeedRefresh = false;
@@ -113,6 +149,9 @@ public partial class Main : Node
         Map.UpdateFrame();
         UpdateShake();
         UpdateCamera();
+        if (!IsBusy && !_player.IsMoving && !GameState.I.MenuDisabled && Input.IsActionJustPressed(Controls.Cancel)
+            && Engine.GetPhysicsFrames() != _menuClosedFrame) // the press that closed the menu must not reopen it
+            OpenMenu();
     }
 
     void SetupStartingEvent()
@@ -177,15 +216,19 @@ public partial class Main : Node
 
     // ------------------------------------------------------------------ maps
 
+    void UnloadMap()
+    {
+        if (Map == null) return;
+        foreach (var e in Map.Events) e.ParallelInterpreter?.Stop();
+        Map.Characters.RemoveChild(_player);
+        _world.RemoveChild(Map);
+        Map.QueueFree();
+        Map = null;
+    }
+
     void LoadMap(int mapId, int x, int y, int direction)
     {
-        if (Map != null)
-        {
-            foreach (var e in Map.Events) e.ParallelInterpreter?.Stop();
-            Map.Characters.RemoveChild(_player);
-            _world.RemoveChild(Map);
-            Map.QueueFree();
-        }
+        UnloadMap();
         var scene = GD.Load<PackedScene>($"res://scenes/maps/Map{mapId:000}.tscn");
         Map = scene.Instantiate<GameMap>();
         _world.AddChild(Map);
@@ -240,6 +283,169 @@ public partial class Main : Node
             c.A = Mathf.Lerp(start, targetAlpha, i / (float)frames);
             rect.Color = c;
         }
+    }
+
+    // ------------------------------------------------------------------ menu / save / load
+
+    async void OpenMenu()
+    {
+        _menuOpen = true;
+        AudioManager.I.PlaySystemSe(1);
+        var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
+        AddChild(layer);
+        var commands = new CommandWindow(new[] { "Save", "Game End" }, 160, new[] { !GameState.I.SaveDisabled, true });
+        layer.AddChild(commands);
+        var gold = new RmWindow { Size = new Vector2(160, 48), Position = new Vector2(0, 416 - 48) };
+        var goldLabel = RmWindow.MakeLabel($"{GameState.I.Gold} {Database.I.CurrencyUnit}");
+        goldLabel.HorizontalAlignment = HorizontalAlignment.Right;
+        goldLabel.Position = new Vector2(RmWindow.Padding, RmWindow.Padding - 2);
+        goldLabel.Size = new Vector2(160 - RmWindow.Padding * 2 - 4, 24);
+        gold.AddChild(goldLabel);
+        layer.AddChild(gold);
+
+        try
+        {
+            while (true)
+            {
+                int choice = await commands.Select(this);
+                if (choice < 0) return;
+                if (choice == 0)
+                {
+                    await OpenSaveScreen();
+                    continue;
+                }
+                var end = new CommandWindow(new[] { "To Title", "Shutdown", "Cancel" }, 200);
+                end.Position = new Vector2((544 - end.Size.X) / 2f, (416 - end.Size.Y) / 2f);
+                layer.AddChild(end);
+                int e = await end.Select(this);
+                end.QueueFree();
+                if (e == 0)
+                {
+                    layer.Visible = false;
+                    await ReturnToTitle();
+                    return;
+                }
+                if (e == 1)
+                {
+                    await FadeRect(_transferFade, 1f, 24);
+                    GetTree().Quit();
+                    return;
+                }
+            }
+        }
+        finally
+        {
+            layer.QueueFree();
+            _menuOpen = false;
+            _menuClosedFrame = Engine.GetPhysicsFrames();
+        }
+    }
+
+    /// <summary>Shows the save screen and saves to the chosen slot. Returns true if saved.</summary>
+    public async Task<bool> OpenSaveScreen()
+    {
+        bool wasOpen = _menuOpen;
+        _menuOpen = true;
+        var screen = new SaveFileScreen(saveMode: true);
+        AddChild(screen);
+        int slot = await screen.Choose(this);
+        screen.QueueFree();
+        _menuOpen = wasOpen;
+        if (slot < 0) return false;
+        bool ok = SaveSystem.Write(slot, BuildSaveData());
+        AudioManager.I.PlaySystemSe(ok ? 5 : 3);
+        return ok;
+    }
+
+    SaveData BuildSaveData()
+    {
+        var s = GameState.I;
+        s.SaveCount++;
+        var d = new SaveData
+        {
+            SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            MapName = Map!.DisplayName != "" ? Map.DisplayName : Map.Data.Str("name"),
+            PartyGraphics = s.Members.Select(a => new CharacterGraphic { Name = a.CharacterName, Index = a.CharacterIndex }).ToList(),
+            MapId = Map.MapId,
+            Player = _player.Capture(),
+            Events = Map.Events.Select(e => e.Capture()).ToList(),
+            Bgm = AudioSave.From(AudioManager.I.CurrentBgm),
+            Bgs = AudioSave.From(AudioManager.I.CurrentBgs),
+            Brightness = _brightness.Color.A,
+            Tint = new[] { _tint.Color.R, _tint.Color.G, _tint.Color.B },
+            Pictures = Pictures.Capture(),
+        };
+        s.Capture(d);
+        return d;
+    }
+
+    async Task LoadGame(SaveData d)
+    {
+        await LeaveTitle();
+        ResetScreen();
+        GameState.I.Restore(d);
+        _player.RefreshFromParty();
+        LoadMap(d.MapId, d.Player.X, d.Player.Y, d.Player.Direction);
+        _player.Restore(d.Player);
+        _player.RefreshFromParty();
+        foreach (var es in d.Events)
+            Map!.Event(es.Id)?.Restore(es);
+        AudioManager.I.StopAll();
+        AudioManager.I.PlayBgm(d.Bgm?.ToJson());
+        AudioManager.I.PlayBgs(d.Bgs?.ToJson());
+        _brightness.Color = new Color(0, 0, 0, d.Brightness);
+        if (d.Tint.Length == 3) _tint.Color = new Color(d.Tint[0], d.Tint[1], d.Tint[2]);
+        Pictures.Restore(d.Pictures);
+        UpdateCamera();
+        _camera.ResetPhysicsInterpolation();
+        await FadeRect(_transferFade, 0f, 24);
+    }
+
+    void ResetScreen()
+    {
+        _brightness.Color = new Color(0, 0, 0, 0);
+        _flash.Color = new Color(1, 1, 1, 0);
+        _tint.Color = Colors.White;
+        _shake = 0;
+        _shakeDuration = 0;
+        Pictures.Clear();
+    }
+
+    /// <summary>Game End > To Title, or the "Return to Title Screen" event command.</summary>
+    public async Task ReturnToTitle()
+    {
+        _transferring = true;
+        _transferFade.Color = new Color(0, 0, 0, 0);
+        AudioManager.I.FadeBgm(0.4f);
+        await FadeRect(_transferFade, 1f, 24);
+        _interpreter.Stop();
+        foreach (var interp in _commonParallel.Values) interp.Stop();
+        _commonParallel.Clear();
+        Message.Close();
+        _mapName.ShowName("");
+        UnloadMap();
+        ResetScreen();
+        AudioManager.I.StopAll();
+        _transferring = false;
+        ShowTitle();
+    }
+
+    /// <summary>The "Game Over" event command: show Graphics/System/GameOver, then return to title.</summary>
+    public async Task GameOver()
+    {
+        _transferring = true;
+        AudioManager.I.StopAll();
+        var layer = new CanvasLayer { Layer = 25 };
+        var pic = new TextureRect { Texture = Assets.Graphic("System", "GameOver"), Size = new Vector2(544, 416), Modulate = new Color(1, 1, 1, 0) };
+        layer.AddChild(new ColorRect { Color = Colors.Black, Size = new Vector2(544, 416) });
+        layer.AddChild(pic);
+        AddChild(layer);
+        AudioManager.I.PlayMe(Database.I.System["gameover_me"]);
+        for (int i = 1; i <= 60; i++) { await NextFrame(); pic.Modulate = new Color(1, 1, 1, i / 60f); }
+        while (!Input.IsActionJustPressed(Controls.Confirm)) await NextFrame();
+        _transferring = false;
+        await ReturnToTitle();
+        layer.QueueFree();
     }
 
     // ------------------------------------------------------------------ screen commands

@@ -7,6 +7,7 @@ namespace JRPGTour;
 public partial class PictureLayer : CanvasLayer
 {
     readonly Dictionary<int, Sprite2D> _pictures = new();
+    readonly Dictionary<int, PictureSave> _state = new();
 
     public PictureLayer() => Layer = 5;
 
@@ -25,6 +26,7 @@ public partial class PictureLayer : CanvasLayer
             ZIndex = number,
         };
         _pictures[number] = sprite;
+        _state[number] = new PictureSave { Number = number, Name = name, Origin = origin, X = x, Y = y, ZoomX = zoomX, ZoomY = zoomY, Opacity = opacity };
         AddChild(sprite);
     }
 
@@ -32,6 +34,10 @@ public partial class PictureLayer : CanvasLayer
     {
         if (!_pictures.TryGetValue(number, out var sprite)) return;
         sprite.Centered = origin == 1;
+        if (_state.TryGetValue(number, out var st))
+        {
+            st.Origin = origin; st.X = x; st.Y = y; st.ZoomX = zoomX; st.ZoomY = zoomY; st.Opacity = opacity;
+        }
         var tw = CreateTween().SetParallel();
         float t = Mathf.Max(durationFrames, 1) / 60f;
         tw.TweenProperty(sprite, "position", new Vector2(x, y), t);
@@ -42,11 +48,23 @@ public partial class PictureLayer : CanvasLayer
     public void Erase(int number)
     {
         if (_pictures.Remove(number, out var sprite)) sprite.QueueFree();
+        _state.Remove(number);
+    }
+
+    /// <summary>Pictures as they will look once running moves finish.</summary>
+    public List<PictureSave> Capture() => new(_state.Values);
+
+    public void Restore(IEnumerable<PictureSave> pictures)
+    {
+        Clear();
+        foreach (var p in pictures)
+            Show(p.Number, p.Name, p.Origin, p.X, p.Y, p.ZoomX, p.ZoomY, p.Opacity);
     }
 
     public void Clear()
     {
         foreach (var s in _pictures.Values) s.QueueFree();
         _pictures.Clear();
+        _state.Clear();
     }
 }

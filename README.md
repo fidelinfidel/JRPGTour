@@ -13,7 +13,7 @@ Godot 4.6 (C#) port of the RPG Maker VX Ace project in
 | `assets/tilesets/baked/` | A1–A4 autotiles pre-assembled: one row per autotile kind, one column per shape (water has animation frames). |
 | `data/maps/MapNNN.json` | Map settings and events (pages, conditions, command lists). |
 | `data/db/*.json` | Database (actors, classes, items, skills, enemies, system...). |
-| `scripts/core` | Autoloads: `Db` (database), `State` (switches/variables/party), `AudioPlayer`. |
+| `scripts/core` | Autoloads: `Db` (database), `State` (switches/variables/party), `AudioPlayer`; `SaveSystem` (save slots). |
 | `scripts/map` | `GameMap`, `Character`, `Player`, `MapEvent`, `MoveRouteRunner`. |
 | `scripts/interp/Interpreter.cs` | Event command interpreter (port of `Game_Interpreter`). |
 | `scripts/ui` | Window skin, message box (faces, `\n<Name>` name box, choices, text codes), pictures, title. |
@@ -38,8 +38,14 @@ Working: title screen, all 14 maps with autotiles/animated water/shadows, RPG Ma
 movement and dashing, events (pages, conditions, triggers: action/touch/autorun/parallel), move routes,
 messages with faces/name boxes/choices, switches/variables/self switches, items, party changes, transfers
 with fades, screen fade/tint/flash/shake, pictures, BGM/BGS/ME/SE, balloons.
+Save/load: 16 slots in `user://saves/saveNN.json` (on Windows:
+`%APPDATA%\Godot\app_userdata\JRPG Tour - Cracen's Bizarre Adventure\saves`), menu (Esc/X) with Save and
+Game End, title Continue, and the save/menu-access, Open Save Screen, Game Over and Return to Title event
+commands. A save stores game state, the current map's event positions, music and screen state; an event
+that was running when saving (Open Save Screen) does not resume after loading.
 
-Not ported yet: battles (Battle Processing currently counts as a win), main menu, save/load, shops,
+Not ported yet: battles (Battle Processing currently counts as a win), the rest of the main menu
+(items, skills, equipment, status), shops,
 name input, timers, party followers, bush/ladder visuals, script calls.
 
 ## Licensing note

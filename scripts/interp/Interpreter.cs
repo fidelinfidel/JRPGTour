@@ -298,6 +298,13 @@ public class Interpreter
                 break;
             }
 
+            // ---- system / scene
+            case 134: GameState.I.SaveDisabled = p[0].Int() == 0; break;
+            case 135: GameState.I.MenuDisabled = p[0].Int() == 0; break;
+            case 352: await _main.OpenSaveScreen(); break;
+            case 353: _stopped = true; await _main.GameOver(); break;
+            case 354: _stopped = true; await _main.ReturnToTitle(); break;
+
             case 355:
                 Unsupported(code, "script: " + p[0].Str());
                 break;

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using Godot;
 
@@ -19,17 +18,23 @@ public static class J
         return JsonNode.Parse(f.GetAsText())!;
     }
 
-    public static int Int(this JsonNode? n) =>
-        n is JsonValue v && v.GetValueKind() == JsonValueKind.Number ? (int)v.GetValue<double>() : 0;
+    /// <summary>Number from a parsed value or one created in code (e.g. new JsonObject { ["x"] = 1 }).</summary>
+    public static double Num(this JsonNode? n)
+    {
+        if (n is not JsonValue v) return 0;
+        if (v.TryGetValue(out double d)) return d;
+        if (v.TryGetValue(out int i)) return i;
+        if (v.TryGetValue(out long l)) return l;
+        if (v.TryGetValue(out float f)) return f;
+        return 0;
+    }
 
-    public static double Num(this JsonNode? n) =>
-        n is JsonValue v && v.GetValueKind() == JsonValueKind.Number ? v.GetValue<double>() : 0;
+    public static int Int(this JsonNode? n) => (int)n.Num();
 
-    public static bool Bool(this JsonNode? n) =>
-        n is JsonValue v && v.GetValueKind() == JsonValueKind.True;
+    public static bool Bool(this JsonNode? n) => n is JsonValue v && v.TryGetValue(out bool b) && b;
 
     public static string Str(this JsonNode? n) =>
-        n is JsonValue v && v.GetValueKind() == JsonValueKind.String ? v.GetValue<string>() : "";
+        n is JsonValue v && v.TryGetValue(out string? str) ? str ?? "" : "";
 
     public static int Int(this JsonNode n, string key) => n[key].Int();
     public static bool Bool(this JsonNode n, string key) => n[key].Bool();

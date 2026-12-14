@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 using Godot;
 
 namespace JRPGTour;
@@ -17,6 +18,9 @@ public class GameActor
     public int CharacterIndex;
     public string FaceName = "";
     public int FaceIndex;
+
+    [JsonConstructor]
+    public GameActor() { }
 
     public GameActor(int id)
     {
@@ -39,8 +43,8 @@ public class GameActor
         return cls?["params"] is { } table ? table.TableAt(id, Level) : 1;
     }
 
-    public int Mhp => Math.Max(1, Param(0));
-    public int Mmp => Math.Max(0, Param(1));
+    [JsonIgnore] public int Mhp => Math.Max(1, Param(0));
+    [JsonIgnore] public int Mmp => Math.Max(0, Param(1));
     public void RecoverAll() { Hp = Mhp; Mp = Mmp; }
 }
 
@@ -63,6 +67,11 @@ public partial class GameState : Node
     public Dictionary<int, int> Armors { get; } = new();
     public int Gold { get; set; }
     public int Steps { get; set; }
+    public int SaveCount { get; set; }
+    public bool SaveDisabled { get; set; }
+    public bool MenuDisabled { get; set; }
+    /// <summary>Frames spent in-game (60 per second), for the save file playtime.</summary>
+    public long PlaytimeFrames { get; set; }
 
     /// <summary>Set when anything that affects event page conditions changed (RPG Maker's need_refresh).</summary>
     public bool NeedRefresh { get; set; }
@@ -81,6 +90,10 @@ public partial class GameState : Node
         Armors.Clear();
         Gold = 0;
         Steps = 0;
+        SaveCount = 0;
+        SaveDisabled = false;
+        MenuDisabled = false;
+        PlaytimeFrames = 0;
         foreach (var id in Database.I.System["party_members"].Items())
             AddActor(id.Int());
         NeedRefresh = true;
@@ -131,6 +144,45 @@ public partial class GameState : Node
         bag[id] = Math.Clamp(ItemCount(bag, id) + amount, 0, 99);
         if (bag[id] == 0) bag.Remove(id);
         I.NeedRefresh = true;
+    }
+
+    public void Capture(SaveData d)
+    {
+        d.Switches = new(_switches);
+        d.Variables = new(_variables);
+        d.SelfSwitches = _selfSwitches.ToList();
+        d.Actors = _actors.Values.ToList();
+        d.Party = Party.ToList();
+        d.Items = new(Items);
+        d.Weapons = new(Weapons);
+        d.Armors = new(Armors);
+        d.Gold = Gold;
+        d.Steps = Steps;
+        d.SaveCount = SaveCount;
+        d.SaveDisabled = SaveDisabled;
+        d.MenuDisabled = MenuDisabled;
+        d.PlaytimeFrames = PlaytimeFrames;
+    }
+
+    public void Restore(SaveData d)
+    {
+        NewGame();
+        Party.Clear();
+        foreach (var (k, v) in d.Switches) _switches[k] = v;
+        foreach (var (k, v) in d.Variables) _variables[k] = v;
+        foreach (var k in d.SelfSwitches) _selfSwitches.Add(k);
+        foreach (var a in d.Actors) _actors[a.Id] = a;
+        Party.AddRange(d.Party);
+        foreach (var (k, v) in d.Items) Items[k] = v;
+        foreach (var (k, v) in d.Weapons) Weapons[k] = v;
+        foreach (var (k, v) in d.Armors) Armors[k] = v;
+        Gold = d.Gold;
+        Steps = d.Steps;
+        SaveCount = d.SaveCount;
+        SaveDisabled = d.SaveDisabled;
+        MenuDisabled = d.MenuDisabled;
+        PlaytimeFrames = d.PlaytimeFrames;
+        NeedRefresh = true;
     }
 
     public void GainGold(int amount) => Gold = Math.Clamp(Gold + amount, 0, 99_999_999);

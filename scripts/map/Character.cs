@@ -196,6 +196,28 @@ public partial class Character : Node2D
         SetDirection(_prelockDirection);
     }
 
+    // ---------------------------------------------------------------- save / load
+
+    public virtual CharacterSave Capture() => new()
+    {
+        X = X, Y = Y, Direction = Direction, Opacity = Opacity, Transparent = Transparent, Through = Through,
+        CharacterName = CharacterName, CharacterIndex = CharacterIndex, TileId = TileId,
+    };
+
+    public virtual void Restore(CharacterSave s)
+    {
+        MoveTo(s.X, s.Y);
+        Direction = s.Direction;
+        Opacity = s.Opacity;
+        Transparent = s.Transparent;
+        Through = s.Through;
+        CharacterName = s.CharacterName;
+        CharacterIndex = s.CharacterIndex;
+        TileId = s.TileId;
+        RefreshGraphic();
+        SyncPosition();
+    }
+
     // ---------------------------------------------------------------- move routes
 
     public void ForceMoveRoute(JsonNode route)

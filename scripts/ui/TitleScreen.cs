@@ -1,16 +1,13 @@
-using System;
 using Godot;
 
 namespace JRPGTour;
 
-/// <summary>Title screen (Scene_Title): title images, game title, New Game / Shutdown.</summary>
+/// <summary>Title screen visuals (Scene_Title): title images, game title and the command window.
+/// <see cref="Main"/> drives the command selection.</summary>
 public partial class TitleScreen : CanvasLayer
 {
-    public event Action? NewGame;
-
-    readonly string[] _commands = { "New Game", "Shutdown" };
-    int _index;
-    NinePatchRect _cursor = null!;
+    public const int NewGame = 0, Continue = 1, Shutdown = 2;
+    public CommandWindow Commands { get; private set; } = null!;
 
     public override void _Ready()
     {
@@ -36,48 +33,13 @@ public partial class TitleScreen : CanvasLayer
             AddChild(title);
         }
 
-        const int w = 175;
-        var window = new RmWindow
+        bool canContinue = SaveSystem.AnyExists();
+        Commands = new CommandWindow(new[] { "New Game", "Continue", "Shutdown" }, 175, new[] { true, canContinue, true })
         {
-            Size = new Vector2(w, _commands.Length * 24 + RmWindow.Padding * 2),
-            Position = new Vector2((544 - w) / 2f, 288),
+            Index = canContinue ? Continue : NewGame,
         };
-        AddChild(window);
-        _cursor = RmWindow.MakeCursor();
-        window.AddChild(_cursor);
-        for (int i = 0; i < _commands.Length; i++)
-        {
-            var l = RmWindow.MakeLabel(_commands[i]);
-            l.Position = new Vector2(RmWindow.Padding + 4, RmWindow.Padding + i * 24 - 2);
-            window.AddChild(l);
-        }
-        UpdateCursor();
+        Commands.Position = new Vector2((544 - Commands.Size.X) / 2f, 280);
+        AddChild(Commands);
         AudioManager.I.PlayBgm(sys["title_bgm"]);
-    }
-
-    void UpdateCursor()
-    {
-        _cursor.Position = new Vector2(RmWindow.Padding, RmWindow.Padding + _index * 24);
-        _cursor.Size = new Vector2(175 - RmWindow.Padding * 2, 24);
-    }
-
-    bool _chosen;
-
-    public override void _PhysicsProcess(double delta)
-    {
-        if (_chosen) return;
-        if (Input.IsActionJustPressed(Controls.Down) || Input.IsActionJustPressed(Controls.Up))
-        {
-            _index = (_index + 1) % _commands.Length;
-            AudioManager.I.PlaySystemSe(0);
-            UpdateCursor();
-        }
-        else if (Input.IsActionJustPressed(Controls.Confirm))
-        {
-            _chosen = true;
-            AudioManager.I.PlaySystemSe(1);
-            if (_index == 0) NewGame?.Invoke();
-            else GetTree().Quit();
-        }
     }
 }

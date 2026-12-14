@@ -111,6 +111,22 @@ public partial class MapEvent : Character
         return true;
     }
 
+    public override CharacterSave Capture()
+    {
+        var s = base.Capture();
+        s.Id = Id;
+        s.Erased = Erased;
+        return s;
+    }
+
+    /// <summary>Restores position/graphic changes made by move routes. Call after the page has been chosen.</summary>
+    public override void Restore(CharacterSave s)
+    {
+        if (s.Erased) { Erase(); return; }
+        if (!HasPage) { MoveTo(s.X, s.Y); return; }
+        base.Restore(s);
+    }
+
     public void Erase()
     {
         Erased = true;

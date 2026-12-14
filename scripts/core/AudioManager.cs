@@ -12,7 +12,12 @@ public partial class AudioManager : Node
     readonly AudioStreamPlayer[] _se = new AudioStreamPlayer[8];
     int _nextSe;
     string _bgmName = "";
+
+    /// <summary>The BGM/BGS currently set (for save files).</summary>
+    public JsonNode? CurrentBgm { get; private set; }
+    public JsonNode? CurrentBgs { get; private set; }
     float _bgmResumePos;
+    Tween? _bgmFade;
 
     public override void _EnterTree()
     {
@@ -61,6 +66,9 @@ public partial class AudioManager : Node
     {
         var name = audio?.Str("name") ?? "";
         if (name == "") { StopBgm(); return; }
+        CurrentBgm = audio!.DeepClone();
+        _bgmFade?.Kill();
+        _bgmFade = null;
         Apply(_bgm, audio!);
         if (name == _bgmName && _bgm.Playing) return;
         _bgmName = name;
@@ -68,20 +76,37 @@ public partial class AudioManager : Node
         if (!_me.Playing) _bgm.Play();
     }
 
-    public void StopBgm() { _bgmName = ""; _bgm.Stop(); }
+    public void StopBgm()
+    {
+        _bgmFade?.Kill();
+        _bgmFade = null;
+        _bgmName = "";
+        CurrentBgm = null;
+        _bgm.Stop();
+    }
+
+    public void StopAll()
+    {
+        StopBgm();
+        CurrentBgs = null;
+        _bgs.Stop();
+        _me.Stop();
+    }
 
     public void FadeBgm(float seconds)
     {
         if (!_bgm.Playing) return;
-        var tw = CreateTween();
-        tw.TweenProperty(_bgm, "volume_db", -60f, seconds);
-        tw.TweenCallback(Callable.From(StopBgm));
+        _bgmFade?.Kill();
+        _bgmFade = CreateTween();
+        _bgmFade.TweenProperty(_bgm, "volume_db", -60f, seconds);
+        _bgmFade.TweenCallback(Callable.From(StopBgm));
     }
 
     public void PlayBgs(JsonNode? audio)
     {
         var name = audio?.Str("name") ?? "";
-        if (name == "") { _bgs.Stop(); return; }
+        if (name == "") { CurrentBgs = null; _bgs.Stop(); return; }
+        CurrentBgs = audio!.DeepClone();
         Apply(_bgs, audio!);
         _bgs.Stream = LoadStream("BGS", name, true);
         _bgs.Play();
