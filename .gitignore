@@ -1,0 +1,7 @@
+.godot/
+.vs/
+bin/
+obj/
+*.user
+__pycache__/
+*.pyc

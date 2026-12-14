@@ -1,0 +1,84 @@
+using Godot;
+
+namespace JRPGTour;
+
+/// <summary>A window drawn with RPG Maker's Graphics/System/Window.png skin (background, pattern and frame).</summary>
+public partial class RmWindow : Control
+{
+    public const int Padding = 12;
+    static Font? _font;
+    static Image? _skinImage;
+
+    public static Texture2D Skin => Assets.Graphic("System", "Window")!;
+
+    public static Font Font => _font ??= GD.Load<FontFile>("res://assets/fonts/VL-Gothic-Regular.ttf");
+    public const int FontSize = 24;
+
+    /// <summary>Text color n from the window skin palette (used by \C[n]).</summary>
+    public static Color TextColor(int n)
+    {
+        _skinImage ??= Skin.GetImage();
+        return _skinImage.GetPixel(64 + n % 8 * 8 + 4, 96 + n / 8 * 8 + 4);
+    }
+
+    public int BackOpacity = 192;
+
+    public RmWindow()
+    {
+        MouseFilter = MouseFilterEnum.Ignore;
+        var back = new TextureRect
+        {
+            Texture = new AtlasTexture { Atlas = Skin, Region = new Rect2(0, 0, 64, 64) },
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.Scale,
+            Modulate = new Color(1, 1, 1, BackOpacity / 255f),
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        var pattern = new TextureRect
+        {
+            Texture = new AtlasTexture { Atlas = Skin, Region = new Rect2(0, 64, 64, 64) },
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.Tile,
+            Modulate = new Color(1, 1, 1, BackOpacity / 255f),
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        var frame = new NinePatchRect
+        {
+            Texture = Skin,
+            RegionRect = new Rect2(64, 0, 64, 64),
+            PatchMarginLeft = 16, PatchMarginTop = 16, PatchMarginRight = 16, PatchMarginBottom = 16,
+            DrawCenter = false,
+            AxisStretchHorizontal = NinePatchRect.AxisStretchMode.Stretch,
+            AxisStretchVertical = NinePatchRect.AxisStretchMode.Stretch,
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        foreach (var c in new Control[] { back, pattern })
+        {
+            AddChild(c);
+            c.SetAnchorsPreset(LayoutPreset.FullRect);
+            c.OffsetLeft = 2; c.OffsetTop = 2; c.OffsetRight = -2; c.OffsetBottom = -2;
+        }
+        AddChild(frame);
+        frame.SetAnchorsPreset(LayoutPreset.FullRect);
+    }
+
+    public static Label MakeLabel(string text = "")
+    {
+        var l = new Label { Text = text, MouseFilter = MouseFilterEnum.Ignore };
+        l.AddThemeFontOverride("font", Font);
+        l.AddThemeFontSizeOverride("font_size", FontSize);
+        l.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.5f));
+        l.AddThemeConstantOverride("shadow_offset_x", 1);
+        l.AddThemeConstantOverride("shadow_offset_y", 1);
+        return l;
+    }
+
+    /// <summary>Selection highlight drawn from the window skin cursor area.</summary>
+    public static NinePatchRect MakeCursor() => new()
+    {
+        Texture = Skin,
+        RegionRect = new Rect2(64, 64, 32, 32),
+        PatchMarginLeft = 4, PatchMarginTop = 4, PatchMarginRight = 4, PatchMarginBottom = 4,
+        MouseFilter = MouseFilterEnum.Ignore,
+    };
+}

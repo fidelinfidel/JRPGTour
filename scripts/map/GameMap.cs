@@ -1,0 +1,145 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json.Nodes;
+using Godot;
+
+namespace JRPGTour;
+
+/// <summary>
+/// Root of every converted map scene (scenes/maps/MapNNN.tscn). The tile layers are edited in the Godot
+/// editor; map settings and events come from data/maps/MapNNN.json.
+/// Passability follows RPG Maker rules using each tile's "rm_flags" custom data.
+/// </summary>
+public partial class GameMap : Node2D
+{
+    [Export] public int MapId;
+
+    public Main Main = null!;
+    public JsonNode Data = null!;
+    public int Width, Height;
+    public Player Player = null!;
+    public readonly List<MapEvent> Events = new();
+    public Node2D Characters = null!;
+
+    TileMapLayer[] _layers = null!; // top to bottom: Upper, Ground2, Ground
+    int[] _regions = System.Array.Empty<int>();
+
+    public bool DisableDashing => Data.Bool("disable_dashing");
+    public string DisplayName => Data.Str("display_name");
+
+    public void Setup(Main main, Player player)
+    {
+        Main = main;
+        Data = Database.LoadMap(MapId);
+        Width = Data.Int("width");
+        Height = Data.Int("height");
+        _layers = new[] { GetNode<TileMapLayer>("Upper"), GetNode<TileMapLayer>("Ground2"), GetNode<TileMapLayer>("Ground") };
+        _regions = Data["regions"].Items().Select(n => n.Int()).ToArray();
+        Characters = GetNode<Node2D>("Characters");
+
+        Player = player;
+        player.Map = this;
+        Characters.AddChild(player);
+
+        foreach (var ev in Data["events"].Items())
+        {
+            var e = new MapEvent();
+            e.Init(this, ev);
+            Events.Add(e);
+            Characters.AddChild(e);
+        }
+        Refresh();
+    }
+
+    public void Refresh()
+    {
+        foreach (var e in Events) e.Refresh();
+    }
+
+    public void UpdateFrame()
+    {
+        Player.UpdateFrame();
+        foreach (var e in Events) e.UpdateFrame();
+    }
+
+    public MapEvent? Event(int id) => Events.FirstOrDefault(e => e.Id == id);
+
+    public IEnumerable<MapEvent> EventsAt(int x, int y) => Events.Where(e => e.X == x && e.Y == y);
+
+    public bool IsValid(int x, int y) => x >= 0 && x < Width && y >= 0 && y < Height;
+
+    public int RegionId(int x, int y) => IsValid(x, y) ? _regions[y * Width + x] : 0;
+
+    static int LayerFlag(TileMapLayer layer, int x, int y)
+    {
+        var td = layer.GetCellTileData(new Vector2I(x, y));
+        return td == null ? 0x10 : td.GetCustomData("rm_flags").AsInt32();
+    }
+
+    int TileIdFlag(int tileId)
+    {
+        var (src, ax, ay) = TileLocation(tileId);
+        if (_layers[0].TileSet.GetSource(src) is TileSetAtlasSource atlas && atlas.HasTile(new Vector2I(ax, ay)))
+            return atlas.GetTileData(new Vector2I(ax, ay), 0).GetCustomData("rm_flags").AsInt32();
+        return 0x10;
+    }
+
+    IEnumerable<int> AllFlags(int x, int y)
+    {
+        foreach (var e in EventsAt(x, y))
+            if (e.HasPage && e.TileId > 0 && e.PriorityType == 0)
+                yield return TileIdFlag(e.TileId);
+        foreach (var l in _layers)
+            yield return LayerFlag(l, x, y);
+    }
+
+    /// <summary>RPG Maker passability: d is 2/4/6/8.</summary>
+    public bool IsPassable(int x, int y, int d)
+    {
+        int bit = (1 << (d / 2 - 1)) & 0x0f;
+        foreach (int flag in AllFlags(x, y))
+        {
+            if ((flag & 0x10) != 0) continue;       // star: no effect on passage
+            if ((flag & bit) == 0) return true;     // passable
+            if ((flag & bit) == bit) return false;  // blocked
+        }
+        return false;
+    }
+
+    bool AnyLayerFlag(int x, int y, int bit) => IsValid(x, y) && _layers.Any(l => (LayerFlag(l, x, y) & bit) != 0 && LayerFlag(l, x, y) != 0x10);
+    public bool IsCounter(int x, int y) => AnyLayerFlag(x, y, 0x80);
+    public bool IsBush(int x, int y) => AnyLayerFlag(x, y, 0x40);
+    public bool IsLadder(int x, int y) => AnyLayerFlag(x, y, 0x20);
+
+    /// <summary>Converted TileSet layout: see tools/convert_rmvxa.py tile_location().</summary>
+    public static (int source, int x, int y) TileLocation(int tileId)
+    {
+        if (tileId >= 2048)
+        {
+            int kind = (tileId - 2048) / 48, shape = (tileId - 2048) % 48;
+            if (kind < 16) return (0, shape, kind);
+            if (kind < 48) return (1, shape, kind - 16);
+            if (kind < 80) return (2, shape, kind - 48);
+            return (3, shape, kind - 80);
+        }
+        if (tileId >= 1536)
+        {
+            int t = tileId - 1536;
+            return (4, t % 8, t / 8);
+        }
+        int sheet = 5 + tileId / 256, n = tileId % 256;
+        return (sheet, n / 128 * 8 + n % 8, n % 128 / 8);
+    }
+
+    public bool TileTexture(int tileId, out Texture2D? texture, out Rect2 region)
+    {
+        texture = null;
+        region = default;
+        var (src, ax, ay) = TileLocation(tileId);
+        if (_layers[0].TileSet.GetSource(src) is not TileSetAtlasSource atlas || !atlas.HasTile(new Vector2I(ax, ay)))
+            return false;
+        texture = atlas.Texture;
+        region = atlas.GetTileTextureRegion(new Vector2I(ax, ay));
+        return true;
+    }
+}

@@ -1,0 +1,1314 @@
+{
+ "parallax_name": "",
+ "height": 13,
+ "parallax_sx": 0,
+ "bgm": {
+  "_class": "RPG::BGM",
+  "name": "Scene5",
+  "volume": 100,
+  "pitch": 100
+ },
+ "tileset_id": 5,
+ "encounter_step": 30,
+ "width": 17,
+ "bgs": {
+  "_class": "RPG::BGS",
+  "name": "",
+  "volume": 80,
+  "pitch": 100
+ },
+ "parallax_loop_y": false,
+ "autoplay_bgm": true,
+ "encounter_list": [],
+ "autoplay_bgs": false,
+ "parallax_show": false,
+ "scroll_type": 0,
+ "parallax_loop_x": false,
+ "disable_dashing": false,
+ "parallax_sy": 0,
+ "display_name": "",
+ "specify_battleback": false,
+ "note": "",
+ "battleback1_name": "",
+ "battleback2_name": "",
+ "id": 9,
+ "name": "CracFidelAPT2",
+ "parent_id": 7,
+ "regions": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "events": [
+  {
+   "_class": "RPG::Event",
+   "id": 1,
+   "name": "ChronoWelcomeHome",
+   "x": 9,
+   "y": 6,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 17,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 0
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": false,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 111,
+       "parameters": [
+        2,
+        "A",
+        1
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 111,
+       "parameters": [
+        0,
+        7,
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Cracen>Maybe I'll go check out that pizza first."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 205,
+       "parameters": [
+        -1,
+        {
+         "_class": "RPG::MoveRoute",
+         "repeat": false,
+         "skippable": false,
+         "wait": true,
+         "list": [
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 1,
+           "parameters": []
+          },
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 0,
+           "parameters": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 505,
+       "parameters": [
+        {
+         "_class": "RPG::MoveCommand",
+         "code": 1,
+         "parameters": []
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Meow?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Be right back buddy!"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 411,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono> Meow."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Cracen> Hey buddy how was your day?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono> Mreow!"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Cracen> Ok first pets then I'll start the "
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "tour."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 123,
+       "parameters": [
+        "A",
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 412,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 411,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 412,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 2,
+   "name": "JRPGIsekai",
+   "x": 8,
+   "y": 2,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 0
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": false,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 111,
+       "parameters": [
+        0,
+        6,
+        1
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "Pet Crono First?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 102,
+       "parameters": [
+        [
+         "Yes",
+         "No"
+        ],
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 402,
+       "parameters": [
+        0,
+        "Yes"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 121,
+       "parameters": [
+        6,
+        6,
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Mreow."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 402,
+       "parameters": [
+        1,
+        "No"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Mow?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 2,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 404,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 411,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "\\n<Cracen> Alright Time to start the tour.  "
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "I know it's my 30th playthrough of Valkyrie "
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "Profile, but I'm sure I'll get the good ending "
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "this time."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono> Mreow!"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "\\n<Cracen> Crono no!"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 205,
+       "parameters": [
+        4,
+        {
+         "_class": "RPG::MoveRoute",
+         "repeat": false,
+         "skippable": false,
+         "wait": true,
+         "list": [
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 4,
+           "parameters": []
+          },
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 17,
+           "parameters": []
+          },
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 14,
+           "parameters": [
+            0,
+            1
+           ]
+          },
+          {
+           "_class": "RPG::MoveCommand",
+           "code": 0,
+           "parameters": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 505,
+       "parameters": [
+        {
+         "_class": "RPG::MoveCommand",
+         "code": 4,
+         "parameters": []
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 505,
+       "parameters": [
+        {
+         "_class": "RPG::MoveCommand",
+         "code": 17,
+         "parameters": []
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 505,
+       "parameters": [
+        {
+         "_class": "RPG::MoveCommand",
+         "code": 14,
+         "parameters": [
+          0,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 250,
+       "parameters": [
+        {
+         "_class": "RPG::SE",
+         "name": "Water2",
+         "pitch": 100,
+         "volume": 80
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 230,
+       "parameters": [
+        120
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 250,
+       "parameters": [
+        {
+         "_class": "RPG::SE",
+         "name": "Explosion1",
+         "pitch": 100,
+         "volume": 80
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 211,
+       "parameters": [
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 201,
+       "parameters": [
+        0,
+        10,
+        0,
+        12,
+        0,
+        1
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 123,
+       "parameters": [
+        "A",
+        1
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 412,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 3,
+   "name": "EV003",
+   "x": 5,
+   "y": 4,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 0
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 250,
+       "parameters": [
+        {
+         "_class": "RPG::SE",
+         "name": "Move",
+         "pitch": 100,
+         "volume": 80
+        }
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 201,
+       "parameters": [
+        0,
+        8,
+        9,
+        4,
+        0,
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 4,
+   "name": "Crono",
+   "x": 9,
+   "y": 3,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "Animal",
+      "character_index": 1,
+      "direction": 2,
+      "pattern": 0
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": false,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono> Meow."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 401,
+       "parameters": [
+        "Pet Crono?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 102,
+       "parameters": [
+        [
+         "Yes",
+         "No"
+        ],
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 402,
+       "parameters": [
+        0,
+        "Yes"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Mreow."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 121,
+       "parameters": [
+        6,
+        6,
+        0
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 402,
+       "parameters": [
+        1,
+        "No"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 401,
+       "parameters": [
+        "\\n<Crono>Mow?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 1,
+       "code": 0,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 404,
+       "parameters": []
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

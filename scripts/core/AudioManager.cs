@@ -1,0 +1,126 @@
+using System.Text.Json.Nodes;
+using Godot;
+
+namespace JRPGTour;
+
+/// <summary>Autoload "AudioPlayer": BGM / BGS / ME / SE playback using RPG Maker audio file objects.</summary>
+public partial class AudioManager : Node
+{
+    public static AudioManager I { get; private set; } = null!;
+
+    AudioStreamPlayer _bgm = null!, _bgs = null!, _me = null!;
+    readonly AudioStreamPlayer[] _se = new AudioStreamPlayer[8];
+    int _nextSe;
+    string _bgmName = "";
+    float _bgmResumePos;
+
+    public override void _EnterTree()
+    {
+        I = this;
+        _bgm = Make("BGM");
+        _bgs = Make("BGS");
+        _me = Make("ME");
+        _me.Finished += OnMeFinished;
+        for (int i = 0; i < _se.Length; i++)
+            _se[i] = Make("SE" + i);
+    }
+
+    AudioStreamPlayer Make(string name)
+    {
+        var p = new AudioStreamPlayer { Name = name };
+        AddChild(p);
+        return p;
+    }
+
+    static AudioStream? LoadStream(string folder, string name, bool loop)
+    {
+        if (string.IsNullOrEmpty(name)) return null;
+        foreach (var ext in new[] { ".ogg", ".wav", ".mp3" })
+        {
+            var path = $"res://assets/audio/{folder}/{name}{ext}";
+            if (!ResourceLoader.Exists(path)) continue;
+            var stream = GD.Load<AudioStream>(path);
+            switch (stream)
+            {
+                case AudioStreamOggVorbis ogg: ogg.Loop = loop; break;
+                case AudioStreamMP3 mp3: mp3.Loop = loop; break;
+            }
+            return stream;
+        }
+        GD.PushWarning($"Missing audio {folder}/{name}");
+        return null;
+    }
+
+    static void Apply(AudioStreamPlayer p, JsonNode audio)
+    {
+        p.VolumeDb = Mathf.LinearToDb(Mathf.Max(audio.Int("volume"), 1) / 100f);
+        p.PitchScale = Mathf.Max(audio.Int("pitch"), 50) / 100f;
+    }
+
+    public void PlayBgm(JsonNode? audio)
+    {
+        var name = audio?.Str("name") ?? "";
+        if (name == "") { StopBgm(); return; }
+        Apply(_bgm, audio!);
+        if (name == _bgmName && _bgm.Playing) return;
+        _bgmName = name;
+        _bgm.Stream = LoadStream("BGM", name, true);
+        if (!_me.Playing) _bgm.Play();
+    }
+
+    public void StopBgm() { _bgmName = ""; _bgm.Stop(); }
+
+    public void FadeBgm(float seconds)
+    {
+        if (!_bgm.Playing) return;
+        var tw = CreateTween();
+        tw.TweenProperty(_bgm, "volume_db", -60f, seconds);
+        tw.TweenCallback(Callable.From(StopBgm));
+    }
+
+    public void PlayBgs(JsonNode? audio)
+    {
+        var name = audio?.Str("name") ?? "";
+        if (name == "") { _bgs.Stop(); return; }
+        Apply(_bgs, audio!);
+        _bgs.Stream = LoadStream("BGS", name, true);
+        _bgs.Play();
+    }
+
+    /// <summary>Music effect: pauses the BGM, then resumes it when finished.</summary>
+    public void PlayMe(JsonNode? audio)
+    {
+        var name = audio?.Str("name") ?? "";
+        if (name == "") return;
+        _me.Stream = LoadStream("ME", name, false);
+        if (_me.Stream == null) return;
+        Apply(_me, audio!);
+        if (_bgm.Playing)
+        {
+            _bgmResumePos = _bgm.GetPlaybackPosition();
+            _bgm.Stop();
+        }
+        _me.Play();
+    }
+
+    void OnMeFinished()
+    {
+        if (_bgmName != "" && _bgm.Stream != null)
+            _bgm.Play(_bgmResumePos);
+    }
+
+    public void PlaySe(JsonNode? audio)
+    {
+        var name = audio?.Str("name") ?? "";
+        var stream = LoadStream("SE", name, false);
+        if (stream == null) return;
+        var p = _se[_nextSe];
+        _nextSe = (_nextSe + 1) % _se.Length;
+        Apply(p, audio!);
+        p.Stream = stream;
+        p.Play();
+    }
+
+    /// <summary>One of the system sounds from System.json (0 cursor, 1 ok, 2 cancel, 3 buzzer...).</summary>
+    public void PlaySystemSe(int index) => PlaySe(Database.I.System["sounds"]?[index]);
+}
