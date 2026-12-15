@@ -172,8 +172,9 @@ public partial class DexScreen : CanvasLayer
             Text(_infoRows, $"#{g.Number}  ???", new Vector2(P + 4, TextY));
             return;
         }
-        Scrolling(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), InfoW - P * 2 - 8);
-        Scrolling(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), InfoW - P * 2 - 8);
+        ScrollingLabel.Sync(
+            Scrolling(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), InfoW - P * 2 - 8),
+            Scrolling(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), InfoW - P * 2 - 8));
     }
 
     static string Summary(TourGame g)
@@ -200,6 +201,7 @@ public partial class DexScreen : CanvasLayer
         w.AddChild(name);
         name.Text = g.Name;
         y += Line * 2 + 8;
+        var values = new List<ScrollingLabel>();
         foreach (var (label, value) in new[]
         {
             ("No.", g.Number.ToString()),
@@ -210,9 +212,10 @@ public partial class DexScreen : CanvasLayer
         })
         {
             Text(w, label, new Vector2(x, y - 2)).Modulate = RmWindow.TextColor(16);
-            Scrolling(w, value, new Vector2(x + 124, y - 2), w.Size.X - x - 124 - P);
+            values.Add(Scrolling(w, value, new Vector2(x + 124, y - 2), w.Size.X - x - 124 - P));
             y += Line;
         }
+        ScrollingLabel.Sync(values.ToArray());
         var verdict = new TextBox(new Vector2(w.Size.X - P * 2 - 8, Line * 2)) { Position = new Vector2(P + 4, P + 204 - 2) };
         w.AddChild(verdict);
         verdict.Text = g.Verdict != "" ? $"\"{g.Verdict}\"" : "";
@@ -310,8 +313,12 @@ public partial class DexScreen : CanvasLayer
     }
 
     /// <summary>Full-size text in a strip of this width; too-long text scrolls instead of being squeezed.</summary>
-    static void Scrolling(Control parent, string text, Vector2 at, float width) =>
-        parent.AddChild(new ScrollingLabel(text, width) { Position = at });
+    static ScrollingLabel Scrolling(Control parent, string text, Vector2 at, float width)
+    {
+        var l = new ScrollingLabel(text, width) { Position = at };
+        parent.AddChild(l);
+        return l;
+    }
 
     static void Clear(Control rows)
     {
