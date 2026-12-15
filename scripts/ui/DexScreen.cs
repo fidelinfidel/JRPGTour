@@ -9,7 +9,8 @@ namespace JRPGTour;
 /// <summary>
 /// The JRPGRPG List Dex: every tour game as a card in list order, filterable by dungeon (doc: Menus and
 /// screens). Beaten games show their box art (a title card until art is added); the rest are grey "???"
-/// cards. The bottom box describes the highlighted game, and Confirm opens its full entry.
+/// cards. The bottom box describes the highlighted game (with the caught count in its own box beside it),
+/// and Confirm opens its full entry.
 /// Up from the top row reaches the dungeon tabs, where Left/Right changes the filter.
 /// To keep the list's length a mystery, only games up to the furthest one caught are shown, only the
 /// dungeons reached so far get tabs, and the counter shows how many are caught with no total.
@@ -19,6 +20,7 @@ public partial class DexScreen : CanvasLayer
     const int W = 544, H = 416, Line = 24, P = RmWindow.Padding;
     // InfoH has 8px spare so the second row's descenders ("by", "hours") clear the frame; TextY centres the rows in it.
     const int TabsH = 48, InfoH = Line * 2 + P * 2 + 8, TextY = P + 2, GridY = TabsH, GridH = H - TabsH - InfoH;
+    const int CountW = 112, InfoW = W - CountW; // the caught count gets its own box at the bottom right
     const int Cols = 8, CardW = 60, CardH = 80, GapX = (W - P * 2 - Cols * CardW) / (Cols - 1), GapY = 6;
     const int Rows = (GridH - P * 2 + GapY) / (CardH + GapY);
     static readonly string[] Tabs = { "All", "Dungeon 1", "Dungeon 2", "Dungeon 3", "Dungeon 4", "Tower" };
@@ -27,7 +29,8 @@ public partial class DexScreen : CanvasLayer
     int _tab, _index, _top, _tabCount, _furthest;
     bool _onTabs;
     List<TourGame> _games = new();
-    RmWindow _tabs = null!, _grid = null!, _info = null!;
+    RmWindow _tabs = null!, _grid = null!, _info = null!, _count = null!;
+    Label _countNumber = null!;
     Control _gridRows = null!, _infoRows = null!;
     NinePatchRect _tabCursor = null!, _cardCursor = null!;
 
@@ -65,10 +68,21 @@ public partial class DexScreen : CanvasLayer
         _cardCursor = RmWindow.MakeCursor();
         _grid.AddChild(_cardCursor);
 
-        _info = new RmWindow { Position = new Vector2(0, H - InfoH), Size = new Vector2(W, InfoH) };
+        _info = new RmWindow { Position = new Vector2(0, H - InfoH), Size = new Vector2(InfoW, InfoH) };
         AddChild(_info);
         _infoRows = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         _info.AddChild(_infoRows);
+
+        _count = new RmWindow { Position = new Vector2(InfoW, H - InfoH), Size = new Vector2(CountW, InfoH) };
+        AddChild(_count);
+        var caught = Text(_count, "Caught", new Vector2(P, TextY));
+        caught.Modulate = RmWindow.TextColor(16);
+        _countNumber = Text(_count, "", new Vector2(P, TextY + Line));
+        foreach (var l in new[] { caught, _countNumber })
+        {
+            l.Size = new Vector2(CountW - P * 2, Line);
+            l.HorizontalAlignment = HorizontalAlignment.Center;
+        }
 
         Filter();
         Refresh();
@@ -146,9 +160,7 @@ public partial class DexScreen : CanvasLayer
 
         // The highlighted game, and how many in view are caught (never the total).
         Clear(_infoRows);
-        var count = Text(_infoRows, $"Caught {_games.Count(Beaten)}", new Vector2(W - P * 2 - 120, TextY));
-        count.Size = new Vector2(116, Line);
-        count.HorizontalAlignment = HorizontalAlignment.Right;
+        _countNumber.Text = _games.Count(Beaten).ToString();
         if (_onTabs || _games.Count == 0)
         {
             Text(_infoRows, Tabs[_tab], new Vector2(P + 4, TextY));
@@ -160,8 +172,8 @@ public partial class DexScreen : CanvasLayer
             Text(_infoRows, $"#{g.Number}  ???", new Vector2(P + 4, TextY));
             return;
         }
-        Scrolling(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), W - P * 2 - 140);
-        Scrolling(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), W - P * 2 - 8);
+        Scrolling(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), InfoW - P * 2 - 8);
+        Scrolling(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), InfoW - P * 2 - 8);
     }
 
     static string Summary(TourGame g)
