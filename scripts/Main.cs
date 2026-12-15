@@ -279,7 +279,7 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var names = new List<string> { "Items", "Save", "Game End" };
+        var names = new List<string> { "Items", "Equip", "Save", "Game End" };
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -302,8 +302,20 @@ public partial class Main : Node
                 {
                     var items = new ItemScreen(this);
                     AddChild(items);
+                    layer.Visible = false;
                     await items.Run();
+                    layer.Visible = true;
                     items.QueueFree();
+                    continue;
+                }
+                if (command == "Equip")
+                {
+                    var equip = new EquipScreen(this);
+                    AddChild(equip);
+                    layer.Visible = false;
+                    await equip.Run();
+                    layer.Visible = true;
+                    equip.QueueFree();
                     continue;
                 }
                 if (command == "Save")

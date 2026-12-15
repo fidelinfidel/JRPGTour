@@ -43,8 +43,15 @@ public partial class ItemData : Resource
     public bool HasMenuEffect => Kind == Kinds.Consumable && UsableInMenu && (HealHp > 0 || FullHeal || Revives || FullHealsActor > 0);
 
     [ExportGroup("Equipment")]
+    /// <summary>Which equipment slot it goes in.</summary>
+    [Export] public EquipSlot Slot { get; set; } = EquipSlot.Special;
     /// <summary>Actor id of the party member it was made for; 0 = anyone can wear it.</summary>
     [Export] public int EquipFor { get; set; }
+    /// <summary>Added to MaxHP, MaxMP, ATK, DEF, MAT, MDF, AGI, LUK while worn.</summary>
+    [Export] public int[] StatBonus { get; set; } = new int[8];
+
+    public int Bonus(Stat stat) => (int)stat < StatBonus.Length ? StatBonus[(int)stat] : 0;
+    public bool CanEquip(int actorId, EquipSlot slot) => Kind == Kinds.Equip && Slot == slot && (EquipFor == 0 || EquipFor == actorId);
 
     [ExportGroup("Gag item")]
     /// <summary>The tour game it comes from.</summary>

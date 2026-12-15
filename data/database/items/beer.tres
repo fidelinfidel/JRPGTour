@@ -8,3 +8,4 @@ Name = "Beer"
 Kind = 3
 DesignNote = "Round of Beers heals double."
 EquipFor = 3
+Slot = 4

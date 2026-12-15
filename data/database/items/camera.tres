@@ -8,3 +8,4 @@ Name = "Camera"
 Kind = 3
 DesignNote = "Fuzzy Pickles also saves a photo for the credits."
 EquipFor = 5
+Slot = 4

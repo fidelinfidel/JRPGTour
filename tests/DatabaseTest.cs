@@ -43,6 +43,14 @@ public partial class DatabaseTest : Node
         Check(gags.Select(g => g.FromGame).Distinct().Count() == gags.Count, "one gag item per game");
         Check(db.Items.Values.Count(i => i.Kind == ItemData.Kinds.Equip && i.EquipFor > 0) == 6, "six equipment items made for party members");
 
+        // Menu description boxes show two lines, 512 px wide.
+        foreach (var it in db.Items.Values)
+        {
+            int lines = TextBox.Wrap(it.Description, 544 - RmWindow.Padding * 2 - 8).Count;
+            if (lines > 2) Check(false, $"\"{it.Name}\" description fits in two lines ({lines})");
+        }
+        Check(true, "item descriptions checked for length");
+
         GD.Print(_failed == 0 ? "ALL PASSED" : $"{_failed} FAILED");
         GetTree().Quit(_failed == 0 ? 0 : 1);
     }

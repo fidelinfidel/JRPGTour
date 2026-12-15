@@ -8,3 +8,4 @@ Name = "\"Meow\""
 Kind = 3
 DesignNote = "Meow's roll favours the good outcomes."
 EquipFor = 2
+Slot = 4

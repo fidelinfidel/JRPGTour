@@ -25,7 +25,7 @@ public partial class ItemScreen : CanvasLayer
     };
 
     readonly Main _main;
-    Label _help = null!;
+    TextBox _help = null!;
     RmWindow _cats = null!, _list = null!;
     Control _rows = null!; // the list's icons and labels, rebuilt on every refresh
     NinePatchRect _catCursor = null!, _listCursor = null!;
@@ -43,10 +43,8 @@ public partial class ItemScreen : CanvasLayer
         AddChild(new ColorRect { Color = new Color(0, 0, 0, 0.6f), Size = new Vector2(W, H) });
         var help = new RmWindow { Size = new Vector2(W, HelpH) };
         AddChild(help);
-        _help = RmWindow.MakeLabel();
+        _help = new TextBox(new Vector2(W - P * 2 - 8, Line * 2));
         _help.Position = new Vector2(P + 4, P - 2);
-        _help.Size = new Vector2(W - P * 2 - 8, Line * 2);
-        _help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         help.AddChild(_help);
 
         _cats = new RmWindow { Size = new Vector2(W, CatH), Position = new Vector2(0, HelpH) };

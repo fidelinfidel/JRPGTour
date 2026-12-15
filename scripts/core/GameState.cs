@@ -34,8 +34,28 @@ public class GameActor
         RecoverAll();
     }
 
-    /// <summary>A base stat at the current level, from the actor's growth in the database.</summary>
-    public int Param(Stat stat) => Database.I.Actor(Id)?.StatAt(stat, Level) ?? 1;
+    /// <summary>Item key worn in each slot (see EquipSlot), by slot name.</summary>
+    public Dictionary<string, string> Equips = new();
+
+    /// <summary>A stat at the current level, from the actor's growth plus what they're wearing.</summary>
+    public int Param(Stat stat) => (Database.I.Actor(Id)?.StatAt(stat, Level) ?? 1)
+        + Equips.Values.Sum(k => Database.I.Item(k)?.Bonus(stat) ?? 0);
+
+    public string? Equipped(EquipSlot slot) => Equips.GetValueOrDefault(slot.ToString());
+
+    /// <summary>Wears an item from the bag in its slot (null = take the slot off), putting what was there back in the bag.</summary>
+    public void Equip(EquipSlot slot, string? key)
+    {
+        if (Equipped(slot) is { } old) GameState.I.GainItem(old, 1);
+        Equips.Remove(slot.ToString());
+        if (key != null)
+        {
+            GameState.I.GainItem(key, -1);
+            Equips[slot.ToString()] = key;
+        }
+        Hp = Math.Min(Hp, Mhp);
+        Mp = Math.Min(Mp, Mmp);
+    }
 
     [JsonIgnore] public int Mhp => Math.Max(1, Param(Stat.MaxHp));
     [JsonIgnore] public int Mmp => Math.Max(0, Param(Stat.MaxMp));

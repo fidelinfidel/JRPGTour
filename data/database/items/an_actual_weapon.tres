@@ -8,3 +8,4 @@ Name = "An actual weapon"
 Kind = 3
 DesignNote = "By far the best ATK in the party."
 EquipFor = 4
+Slot = 4
