@@ -1,0 +1,177 @@
+# Migrated word for word from the RPG Maker events on these maps. The words are unchanged:
+# a name box became "Name: ", a face became [#face=File:N], and {{" "}} keeps a space that the
+# original had at the start or end of a message. One title per event page.
+
+# ---- Route1LostWoods (map 11)
+
+~ Route1LostWoods_Lost_Woods_Sign_p0
+Lost Sign: Don't Get Lost!
+Cracen: I was expecting Route 1.
+Crono: Mrow.
+Cracen: Yeah I know buddy.  It's almost as \nthough someone was trying to rip off an iconic \ndungeon from a well know francise.
+Mysterious Voice: The JRPG Gods are displeased at \nCracen's mocking words.
+do HurtParty(1)
+Cracen loses 1 HP.
+Cracen: Okay I won't make fun of the environments\nanymore.
+Crono: Buddy. Of course I'll still pet you before \nwe go on.
+=> END
+
+~ Route1LostWoods_EV002_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 10, 0)
+=> END
+
+~ Route1LostWoods_EV003_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 10, 0)
+=> END
+
+~ Route1LostWoods_EV004_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 10, 0)
+=> END
+
+~ Route1LostWoods_EV005_p0
+if not SelfFlag("A")
+	Cracen: BARREL!
+	Cracen Found a potion!
+	do GiveItem("Potion")
+	do SetSelfFlag("A")
+=> END
+
+~ Route1LostWoods_EV006_p0
+if not SelfFlag("A")
+	Cracen: BARREL!
+	Cracen Found a potion!
+	do GiveItem("Potion")
+	do SetSelfFlag("A")
+=> END
+
+~ Route1LostWoods_EV007_p0
+if not SelfFlag("A")
+	Cracen: BARREL!
+	Cracen Found a potion!
+	do GiveItem("Potion")
+	do SetSelfFlag("A")
+=> END
+
+~ Route1LostWoods_EV008_p0
+if not SelfFlag("A")
+	Cracen: BAR.....
+	\I[122]BarrelChan!\I[122]: Ooooh! Hello there!\nI'm BarrelChan! \I[122]
+	\I[122]BarrelChan!\I[122]: BarrelChan has good gift for you just reach in and\ntake it!
+	\I[122]BarrelChan!\I[122]: BarrelChan loves giving gifts.\I[122]
+	\I[122]BarrelChan!\I[122]: Just please reach your nice long strong arms \nall the way and feel my bottom please.\I[122]\I[122]\I[122]\I[122]
+	\I[122]BarrelChan!\I[122]: BarrelChan promises it's in there!\n\I[122]
+	- \I[122]
+		\I[122]BarrelChan!\I[122]: BarrelChan will never forget\nwhat you did for her!{{" "}}
+		\I[122]BarrelChan!\I[122]: I mean, what BarrelChan was able to\ndo for you!
+		do GiveItem("BarrelChan Promise Ring")
+		You found a ring.  It was from BarrelChan.  It would\nbe a shame not to wear it.
+		do SetSelfFlag("B")
+	- \I[123]\I[124]
+		Cracen: Never mind.  Keep it.
+		BarrelChan: BarrelChan is sad.  BarrelChan just want to help.
+	do SetSelfFlag("A")
+else
+	if SelfFlag("B")
+		\I[122]\I[122]\I[122]BarrelChan!\I[122]\I[122]\I[122]: *Blushes* \I[122]\I[122]\I[122]
+	else
+		\I[123]BarrelChan\I[124]: You are such a meanie! You were so mean to \nBarrelChan! \I[123]\I[124]
+=> END
+
+~ Route1LostWoods_EV009_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 18, 17, "up")
+=> END
+
+~ Route1LostWoods_EV010_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 18, 17, "up")
+=> END
+
+~ Route1LostWoods_EV011_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 16, 4, "right")
+=> END
+
+~ Route1LostWoods_EV012_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 25, 15, "down")
+=> END
+
+~ Route1LostWoods_EV013_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 23, 9, "up")
+=> END
+
+~ Route1LostWoods_EV014_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 23, 9, "up")
+=> END
+
+~ Route1LostWoods_EV015_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 14, 10, "right")
+=> END
+
+~ Route1LostWoods_EV016_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 20, 4, "down")
+=> END
+
+~ Route1LostWoods_EV017_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 18, 9, "up")
+=> END
+
+~ Route1LostWoods_EV018_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 25, 2, "down")
+=> END
+
+~ Route1LostWoods_EV019_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 49, 69)
+do SetFlag("LostWoodsComplete")
+=> END
+
+~ Route1LostWoods_EV020_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 10, 24, "down")
+=> END
+
+~ Route1LostWoods_EV021_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 25, 2, "down")
+=> END
+
+~ Route1LostWoods_EV022_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 25, 15, "down")
+=> END
+
+~ Route1LostWoods_EV023_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 8, 9, "up")
+=> END
+
+~ Route1LostWoods_EV024_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 23, 9, "up")
+=> END
+
+~ Route1LostWoods_EV025_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 8, 9, "up")
+=> END
+
+~ Route1LostWoods_EV026_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 12, 13, "left")
+=> END
+
+~ Route1LostWoods_EV027_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 12, 13, "left")
+=> END

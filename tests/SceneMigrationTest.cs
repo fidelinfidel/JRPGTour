@@ -65,8 +65,11 @@ public partial class SceneMigrationTest : Node
                     int room = 520 - (got.Face != "" ? 112 : 0);
                     foreach (string row in MessageBox.Convert(got.Text).bbcode.Split('\n'))
                     {
-                        string plain = System.Text.RegularExpressions.Regex.Replace(row, @"\[.*?\]", "").TrimEnd(); // trailing spaces don't show
-                        float width = RmWindow.MessageFont.GetStringSize(plain, HorizontalAlignment.Left, -1, RmWindow.MessageFontSize).X;
+                        // Icons (\I[n]) are 24 pixels each; other BBCode tags take no room.
+                        int icons = System.Text.RegularExpressions.Regex.Matches(row, @"\[img[^\]]*\].*?\[/img\]").Count;
+                        string plain = System.Text.RegularExpressions.Regex.Replace(row, @"\[img[^\]]*\].*?\[/img\]", "");
+                        plain = System.Text.RegularExpressions.Regex.Replace(plain, @"\[.*?\]", "").TrimEnd(); // trailing spaces don't show
+                        float width = RmWindow.MessageFont.GetStringSize(plain, HorizontalAlignment.Left, -1, RmWindow.MessageFontSize).X + icons * 24;
                         if (width > room - 4) Fail($"{where}: \"{plain}\" is {width:0} pixels wide, the window has {room - 4}");
                     }
                     int wantCancel = e["cancel"]?.GetValue<int>() ?? 0;

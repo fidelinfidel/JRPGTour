@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://coui2xuk7rb2j"
+path="res://.godot/imported/lost_woods.dialogue-f49cb125e8f0778224774ad5fd8e543b.tres"
+
+[deps]
+
+source_file="res://dialogue/lost_woods.dialogue"
+dest_files=["res://.godot/imported/lost_woods.dialogue-f49cb125e8f0778224774ad5fd8e543b.tres"]
+
+[params]
+
+defaults=true

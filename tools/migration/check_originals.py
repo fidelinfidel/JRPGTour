@@ -1,14 +1,16 @@
 """
 Independent check for the migration: re-reads every message straight from the RPG Maker event data as it
-was before the migration (commit 243c9b1) and confirms tools/migration/expected_lines.json holds exactly
+was before its migration (the commits in BEFORE) and confirms tools/migration/expected_lines.json holds exactly
 those messages, in order, with nothing added, dropped or changed. tests/scene_migration_test.tscn then
 checks the .dialogue files against expected_lines.json.
 """
 import json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BEFORE = "243c9b1"
-MAPS = [8, 9, 10, 12, 13, 3, 2, 5, 6]
+# Each map as it was just before its migration.
+BEFORE = {8: "243c9b1", 9: "243c9b1", 10: "243c9b1", 12: "243c9b1", 13: "243c9b1", 3: "243c9b1", 2: "243c9b1",
+          5: "243c9b1", 6: "243c9b1", 11: "895478b", 14: "895478b"}
+MAPS = list(BEFORE)
 
 def messages(page):
     out, lst, i = [], page["list"], 0
@@ -29,7 +31,7 @@ def messages(page):
 
 original = []
 for m in MAPS:
-    data = json.loads(subprocess.check_output(["git", "-C", ROOT, "show", f"{BEFORE}:data/maps/Map{m:03}.json"]).decode("utf-8"))
+    data = json.loads(subprocess.check_output(["git", "-C", ROOT, "show", f"{BEFORE[m]}:data/maps/Map{m:03}.json"]).decode("utf-8"))
     ev = data["events"]
     for e in sorted((x for x in (ev.values() if isinstance(ev, dict) else ev) if x), key=lambda x: x["id"]):
         for page in e["pages"]:

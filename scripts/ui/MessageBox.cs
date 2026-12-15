@@ -24,7 +24,7 @@ public partial class MessageBox : CanvasLayer
     TextureRect _face = null!;
     RichTextLabel _text = null!;
     RmWindow _nameWindow = null!;
-    Label _nameLabel = null!;
+    RichTextLabel _nameLabel = null!;
     RmWindow _choiceWindow = null!;
     VBoxContainer _choiceList = null!;
     NinePatchRect _cursor = null!;
@@ -73,8 +73,22 @@ public partial class MessageBox : CanvasLayer
 
         _nameWindow = new RmWindow { Visible = false };
         AddChild(_nameWindow);
-        _nameLabel = RmWindow.MakeLabel();
-        _nameLabel.Position = new Vector2(RmWindow.Padding, RmWindow.Padding - 2);
+        // Yanfly's name box draws text codes too (BarrelChan's name has heart icons in it).
+        _nameLabel = new RichTextLabel
+        {
+            BbcodeEnabled = true,
+            ScrollActive = false,
+            AutowrapMode = TextServer.AutowrapMode.Off,
+            ClipContents = false,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Position = new Vector2(RmWindow.Padding, RmWindow.Padding - 2),
+            Size = new Vector2(Width, LineHeight + 4),
+        };
+        _nameLabel.AddThemeFontOverride("normal_font", RmWindow.Font);
+        _nameLabel.AddThemeFontSizeOverride("normal_font_size", RmWindow.FontSize);
+        _nameLabel.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.5f));
+        _nameLabel.AddThemeConstantOverride("shadow_offset_x", 1);
+        _nameLabel.AddThemeConstantOverride("shadow_offset_y", 1);
         _nameWindow.AddChild(_nameLabel);
 
         _choiceWindow = new RmWindow { Visible = false };
@@ -127,8 +141,9 @@ public partial class MessageBox : CanvasLayer
         _nameWindow.Visible = name != "";
         if (name != "")
         {
-            _nameLabel.Text = name;
-            float w = RmWindow.Font.GetStringSize(name, HorizontalAlignment.Left, -1, RmWindow.FontSize).X + RmWindow.Padding * 2 + 8;
+            var (nameBbcode, _, _, _) = Convert(name);
+            _nameLabel.Text = nameBbcode;
+            float w = TextWidth(nameBbcode, RmWindow.Font, RmWindow.FontSize) + RmWindow.Padding * 2 + 8;
             _nameWindow.Size = new Vector2(w, LineHeight + RmWindow.Padding * 2);
             float nx = nameRight ? Width - w : 0;
             float ny = position == 0 ? y + Height : y - _nameWindow.Size.Y;
@@ -193,7 +208,7 @@ public partial class MessageBox : CanvasLayer
             label.AddThemeFontSizeOverride("normal_font_size", RmWindow.FontSize);
             label.CustomMinimumSize = new Vector2(0, LineHeight);
             _choiceList.AddChild(label);
-            maxW = Mathf.Max(maxW, RmWindow.Font.GetStringSize(Regex.Replace(bb, @"\[.*?\]", ""), HorizontalAlignment.Left, -1, RmWindow.FontSize).X + 16);
+            maxW = Mathf.Max(maxW, TextWidth(bb, RmWindow.Font, RmWindow.FontSize) + 16);
             label.Size = new Vector2(maxW, LineHeight);
         }
         foreach (var child in _choiceList.GetChildren()) ((Control)child).CustomMinimumSize = new Vector2(maxW, LineHeight);
@@ -225,6 +240,36 @@ public partial class MessageBox : CanvasLayer
     }
 
     // ------------------------------------------------------------------ text codes
+
+    static readonly Dictionary<int, string> IconPaths = new();
+
+    /// <summary>A resource path for icon n of Graphics/System/IconSet, cut out as its own 24x24 texture
+    /// and registered in the resource cache so BBCode [img] tags can load it.</summary>
+    static string IconPath(int icon)
+    {
+        if (IconPaths.TryGetValue(icon, out var path)) return path;
+        path = $"res://__icons/{icon}.tres";
+        var sheet = GD.Load<Texture2D>("res://assets/graphics/System/IconSet.png").GetImage();
+        var image = sheet.GetRegion(new Rect2I(icon % 16 * 24, icon / 16 * 24, 24, 24));
+        var texture = ImageTexture.CreateFromImage(image);
+        texture.TakeOverPath(path);
+        IconPaths[icon] = path;
+        _iconTextures.Add(texture); // keep it alive so the cache entry stays valid
+        return path;
+    }
+
+    static readonly List<Texture2D> _iconTextures = new();
+
+    static readonly Regex IconTag = new(@"\[img[^\]]*\].*?\[/img\]");
+
+    /// <summary>Width of one line of converted text: its letters, plus 24 pixels per icon.</summary>
+    internal static float TextWidth(string bbcode, Font font, int size)
+    {
+        int icons = IconTag.Matches(bbcode).Count;
+        string plain = Regex.Replace(IconTag.Replace(bbcode, ""), @"\[lb\]", "[");
+        plain = Regex.Replace(plain, @"\[/?[a-z]+[^\]]*\]", "");
+        return font.GetStringSize(plain, HorizontalAlignment.Left, -1, size).X + icons * 24;
+    }
 
     static readonly Regex NameBox = new(@"\\n(r?)<(.*?)>", RegexOptions.IgnoreCase);
 
@@ -282,7 +327,9 @@ public partial class MessageBox : CanvasLayer
                     case 'I' when arg.Success:
                     {
                         int icon = int.Parse(arg.Groups[1].Value);
-                        sb.Append($"[img region={icon % 16 * 24},{icon / 16 * 24},24,24]res://assets/graphics/System/IconSet.png[/img]");
+                        // Top-aligned like RPG Maker's draw_icon. Each icon is its own texture: drawing a region of
+                        // the whole sheet let a sliver of the icon above show in taller lines (the name box).
+                        sb.Append($"[img=top]{IconPath(icon)}[/img]");
                         visible++;
                         i += 1 + arg.Length;
                         continue;

@@ -997,5 +997,285 @@
    "background": 0,
    "position": 2
   }
+ ],
+ "lost_woods~Route1LostWoods_Lost_Woods_Sign_p0": [
+  {
+   "text": "\\n<Lost Sign>Don't Get Lost!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>I was expecting Route 1.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Mrow.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Yeah I know buddy.  It's almost as \nthough someone was trying to rip off an iconic \ndungeon from a well know francise.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Mysterious Voice>The JRPG Gods are displeased at \nCracen's mocking words.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen loses 1 HP.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Okay I won't make fun of the environments\nanymore.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Buddy. Of course I'll still pet you before \nwe go on.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "lost_woods~Route1LostWoods_EV002_p0": [],
+ "lost_woods~Route1LostWoods_EV003_p0": [],
+ "lost_woods~Route1LostWoods_EV004_p0": [],
+ "lost_woods~Route1LostWoods_EV005_p0": [
+  {
+   "text": "\\N<Cracen>BARREL!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen Found a potion!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "lost_woods~Route1LostWoods_EV006_p0": [
+  {
+   "text": "\\N<Cracen>BARREL!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen Found a potion!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "lost_woods~Route1LostWoods_EV007_p0": [
+  {
+   "text": "\\N<Cracen>BARREL!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen Found a potion!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "lost_woods~Route1LostWoods_EV008_p0": [
+  {
+   "text": "\\N<Cracen>BAR.....",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>Ooooh! Hello there!\nI'm BarrelChan! \\I[122]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan has good gift for you just reach in and\ntake it!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan loves giving gifts.\\I[122]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>Just please reach your nice long strong arms \nall the way and feel my bottom please.\\I[122]\\I[122]\\I[122]\\I[122]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan promises it's in there!\n\\I[122]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "\\I[122]",
+    "\\I[123]\\I[124]"
+   ],
+   "cancel": 0
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan will never forget\nwhat you did for her! ",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]BarrelChan!\\I[122]>I mean, what BarrelChan was able to\ndo for you!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "You found a ring.  It was from BarrelChan.  It would\nbe a shame not to wear it.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Never mind.  Keep it.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<BarrelChan>BarrelChan is sad.  BarrelChan just want to help.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<\\I[122]\\I[122]\\I[122]BarrelChan!\\I[122]\\I[122]\\I[122]>*Blushes* \\I[122]\\I[122]\\I[122]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\N<\\I[123]BarrelChan\\I[124]>You are such a meanie! You were so mean to \nBarrelChan! \\I[123]\\I[124]",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "lost_woods~Route1LostWoods_EV009_p0": [],
+ "lost_woods~Route1LostWoods_EV010_p0": [],
+ "lost_woods~Route1LostWoods_EV011_p0": [],
+ "lost_woods~Route1LostWoods_EV012_p0": [],
+ "lost_woods~Route1LostWoods_EV013_p0": [],
+ "lost_woods~Route1LostWoods_EV014_p0": [],
+ "lost_woods~Route1LostWoods_EV015_p0": [],
+ "lost_woods~Route1LostWoods_EV016_p0": [],
+ "lost_woods~Route1LostWoods_EV017_p0": [],
+ "lost_woods~Route1LostWoods_EV018_p0": [],
+ "lost_woods~Route1LostWoods_EV019_p0": [],
+ "lost_woods~Route1LostWoods_EV020_p0": [],
+ "lost_woods~Route1LostWoods_EV021_p0": [],
+ "lost_woods~Route1LostWoods_EV022_p0": [],
+ "lost_woods~Route1LostWoods_EV023_p0": [],
+ "lost_woods~Route1LostWoods_EV024_p0": [],
+ "lost_woods~Route1LostWoods_EV025_p0": [],
+ "lost_woods~Route1LostWoods_EV026_p0": [],
+ "lost_woods~Route1LostWoods_EV027_p0": [],
+ "jrpg_town_2~JRPGTown_2_Onett_EV001_p0": [
+  {
+   "text": "Would you like to fast travel to JRPGTown?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "Yes",
+    "No",
+    "Cancel"
+   ],
+   "cancel": 3
+  }
+ ],
+ "jrpg_town_2~JRPGTown_2_Onett_EV002_p0": [
+  {
+   "text": "\\N<Sign Post>JRPGTown#2",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>JRPGTown#2? These town names sure are\ndistinctive.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Mysterious Voice>*Rage Noises*",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Sorry. Sorry.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town_2~JRPGTown_2_Onett_Professor_Oak_s_Lab_p0": [
+  {
+   "text": "\\n<Professor Oak's Lab>Hey you found me! Hopefully\nit wasn't very hard.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
  ]
 }

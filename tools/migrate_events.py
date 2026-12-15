@@ -8,6 +8,7 @@ The game renders both forms identically, and tests/scene_migration_test.tscn che
 Usage (from the project folder):
     python tools/migrate_events.py            # write the .dialogue files, rewrite the map pages
     python tools/migrate_events.py --dry-run  # only print what would be written
+    python tools/migrate_events.py lost_woods # only these scene files (the rest are already migrated)
 
 Writes:
     dialogue/<file>.dialogue                     one scene title per migrated event page
@@ -25,6 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = {
     "prologue": [8, 9],
     "jrpg_town": [10, 12, 13, 3, 2, 5, 6],
+    "lost_woods": [11],
+    "jrpg_town_2": [14],
 }
 
 
@@ -353,6 +356,14 @@ class PageConverter:
             self.emit(depth, "do FadeOut()")
         elif c == 222:
             self.emit(depth, "do FadeIn()")
+        elif c == 225:
+            power, speed, frames, wait = p
+            self.emit(depth, f"do Shake({power}, {speed}, {seconds(frames)}{', true' if wait else ''})")
+        elif c == 311:
+            actor_type, actor, op, operand_type, value, can_kill = p
+            if actor_type != 0 or actor != 0 or op != 1 or operand_type != 0:
+                raise MigrationError(f"change HP {p}")
+            self.emit(depth, f"do HurtParty({value}{', true' if can_kill else ''})")
         elif c == 230:
             self.emit(depth, f"do Wait({seconds(p[0])})")
         elif c == 231:
@@ -443,8 +454,18 @@ def title_for(map_name, event, page_index):
 
 def main():
     dry = "--dry-run" in sys.argv
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for name in only:
+        if name not in FILES:
+            raise MigrationError(f"no scene file called {name}")
+    expected_path = os.path.join(ROOT, "tools", "migration", "expected_lines.json")
     expected_all = {}
+    if os.path.exists(expected_path):
+        with open(expected_path, encoding="utf-8") as f:
+            expected_all = {k: v for k, v in json.load(f).items() if not only or k.split("~")[0] not in only}
     for file_name, map_ids in FILES.items():
+        if only and file_name not in only:
+            continue
         out = [
             "# Migrated word for word from the RPG Maker events on these maps. The words are unchanged:",
             "# a name box became \"Name: \", a face became [#face=File:N], and {{\" \"}} keeps a space that the",
@@ -492,7 +513,8 @@ def main():
     if not dry:
         os.makedirs(os.path.join(ROOT, "tools", "migration"), exist_ok=True)
         save("tools/migration/expected_lines.json", expected_all)
-    print(f"{sum(len(v) for v in expected_all.values())} messages in {len(expected_all)} scenes")
+    done = {k: v for k, v in expected_all.items() if not only or k.split("~")[0] in only}
+    print(f"{sum(len(v) for v in done.values())} messages in {len(done)} scenes")
 
 
 if __name__ == "__main__":

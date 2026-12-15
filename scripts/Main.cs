@@ -123,6 +123,9 @@ public partial class Main : Node
         await FadeRect(_transferFade, 0f, 24);
     }
 
+    /// <summary>DEBUG: remove with scripts/debug. Lets the debug teleport test start without the title.</summary>
+    internal Task DebugLeaveTitle() => _title != null ? LeaveTitle() : Task.CompletedTask;
+
     async Task LeaveTitle()
     {
         _transferFade.Color = new Color(0, 0, 0, 0);
@@ -315,7 +318,9 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var commands = new CommandWindow(new[] { "Save", "Game End" }, 160, new[] { !GameState.I.SaveDisabled, true });
+        var commands = DebugMenu.Enabled // DEBUG: remove with scripts/debug
+            ? new CommandWindow(new[] { "Save", "Game End", "Debug" }, 160, new[] { !GameState.I.SaveDisabled, true, true })
+            : new CommandWindow(new[] { "Save", "Game End" }, 160, new[] { !GameState.I.SaveDisabled, true });
         layer.AddChild(commands);
         var gold = new RmWindow { Size = new Vector2(160, 48), Position = new Vector2(0, 416 - 48) };
         var goldLabel = RmWindow.MakeLabel($"{GameState.I.Gold} {Database.I.CurrencyUnit}");
@@ -335,6 +340,18 @@ public partial class Main : Node
                 {
                     await OpenSaveScreen();
                     continue;
+                }
+                if (choice == 2) // DEBUG: remove with scripts/debug
+                {
+                    var areas = new CommandWindow(DebugMenu.Names, 260);
+                    areas.Position = new Vector2(160, 0);
+                    layer.AddChild(areas);
+                    int a = await areas.Select(this);
+                    areas.QueueFree();
+                    if (a < 0) continue;
+                    layer.Visible = false;
+                    await DebugMenu.Teleport(this, a);
+                    return;
                 }
                 var end = new CommandWindow(new[] { "To Title", "Shutdown", "Cancel" }, 200);
                 end.Position = new Vector2((544 - end.Size.X) / 2f, (416 - end.Size.Y) / 2f);

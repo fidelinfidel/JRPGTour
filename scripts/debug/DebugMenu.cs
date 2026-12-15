@@ -1,0 +1,75 @@
+using System;
+using System.Threading.Tasks;
+using Godot;
+
+namespace JRPGTour;
+
+/// <summary>
+/// DEBUG ONLY - remove before handing the game over (delete this folder and the "Debug" lines in
+/// Main.OpenMenu). Adds "Debug" to the main menu: jump to any area with the story state you'd have on
+/// arriving there by playing. Every jump starts a fresh game, then sets that area's flags.
+/// </summary>
+public static class DebugMenu
+{
+    public const bool Enabled = true;
+
+    record Area(string Name, int MapId, int X, int Y, int Direction, Action Setup, bool HidePlayer = false);
+
+    static GameApi G => GameApi.I;
+
+    // Each area's setup runs the ones before it first, so the story state builds up in play order.
+    static readonly Area[] Areas =
+    {
+        new("Apartment (start)", 8, 15, 12, 0, () => { }),
+        new("Apartment: Crono's room", 9, 5, 4, 0, Pizza),
+        new("Waking up", 10, 0, 12, 0, WakingUp, HidePlayer: true),
+        new("Cracen's house 2F", 13, 9, 4, 0, House2F),
+        new("Cracen's house 1F", 3, 11, 10, 0, House1F),
+        new("JRPG Town", 2, 5, 7, 0, Town),
+        new("Deformed's house", 5, 13, 15, 0, Town),
+        new("JRPG Town bar", 6, 20, 12, 0, Town),
+        new("Lost Woods", 11, 33, 6, 0, Town),
+        new("JRPG Town #2 (Onett)", 14, 49, 69, 0, Onett),
+    };
+
+    // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
+    static void Pizza() { G.GiveItem("Pizza"); }
+
+    // Crono petted, then the cup of water: the isekai.
+    static void WakingUp() { Pizza(); G.SetFlag("DidPetChrono"); }
+
+    // Mom's wake-up scene is done; Cracen's "What the heck?" thoughts play on arrival.
+    static void House2F() { WakingUp(); G.SetFlag("OpenWindows"); G.SetFlag("TalkToCrono"); G.SetFlag("GetWakeup"); }
+
+    // Downstairs, about to talk to Crono.
+    static void House1F() { House2F(); G.SetFlag("GetWakeup", false); }
+
+    // Crono talked to, petted three times and in the party; out of the house.
+    static void Town()
+    {
+        House1F();
+        G.SetFlag("TalkToCrono", false);
+        G.JoinParty("Chrono", false);
+        G.SetCounter("ChronoAcq", 4);
+        G.SetFlag("LeftouseFirstTime");
+    }
+
+    // Through the Lost Woods.
+    static void Onett() { Town(); G.SetFlag("LostWoodsComplete"); }
+
+    public static string[] Names => Array.ConvertAll(Areas, a => a.Name);
+
+    public static async Task Teleport(Main main, int index)
+    {
+        var area = Areas[index];
+        GameState.I.NewGame();
+        area.Setup();
+        await main.Transfer(area.MapId, area.X, area.Y, area.Direction, 0);
+        if (main.Map != null)
+        {
+            main.Map.Player.Transparent = area.HidePlayer;
+            main.Map.Player.RefreshFromParty();
+        }
+        GD.Print($"[debug] teleported to {area.Name}");
+    }
+}

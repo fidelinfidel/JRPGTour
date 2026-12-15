@@ -182,6 +182,14 @@ public partial class GameApi : Node
         foreach (var a in GameState.I.Members.ToList()) a.RecoverAll();
     }
 
+    /// <summary>Takes HP from everyone in the party. Nobody drops below 1 HP unless canKill.</summary>
+    public void HurtParty(int amount, bool canKill = false)
+    {
+        Cmd();
+        foreach (var a in GameState.I.Members.ToList())
+            a.Hp = Math.Clamp(a.Hp - amount, canKill ? 0 : 1, a.Mhp);
+    }
+
     static int ActorId(string actor)
     {
         int id = Keys.Find(Database.I.Actors, actor);
@@ -335,7 +343,13 @@ public partial class GameApi : Node
         M.FlashScreen(c, Frames(seconds));
     }
 
-    public void Shake(int power = 5, int speed = 5, float seconds = 0.5f) { Cmd(); M.Shake(power, speed, Frames(seconds)); }
+    /// <summary>Shakes the screen. With wait, the scene carries on once the shake is over.</summary>
+    public async Task Shake(int power = 5, int speed = 5, float seconds = 0.5f, bool wait = false)
+    {
+        Cmd();
+        M.Shake(power, speed, Frames(seconds));
+        if (wait) await Wait(seconds);
+    }
 
     static int Frames(float seconds) => Mathf.Max(1, Mathf.RoundToInt(seconds * 60));
 

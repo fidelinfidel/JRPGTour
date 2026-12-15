@@ -1,0 +1,32 @@
+# Migrated word for word from the RPG Maker events on these maps. The words are unchanged:
+# a name box became "Name: ", a face became [#face=File:N], and {{" "}} keeps a space that the
+# original had at the start or end of a message. One title per event page.
+
+# ---- JRPGTown#2 Onett (map 14)
+
+~ JRPGTown_2_Onett_EV001_p0
+if Flag("LostWoodsComplete")
+	Would you like to fast travel to JRPGTown? [#cancel=3]
+	- Yes
+		do PlaySound("Move", 80)
+		do GoTo("JRPGTown", 10, 0)
+	- No
+		do PlaySound("Move", 80)
+		do GoTo("Route1LostWoods", 9, 5)
+	- Cancel
+else
+	do PlaySound("Move", 80)
+	do GoTo("Route1LostWoods", 9, 5)
+=> END
+
+~ JRPGTown_2_Onett_EV002_p0
+Sign Post: JRPGTown#2
+Cracen: JRPGTown#2? These town names sure are\ndistinctive.
+do Shake(5, 5, 1, true)
+Mysterious Voice: *Rage Noises*
+Cracen: Sorry. Sorry.
+=> END
+
+~ JRPGTown_2_Onett_Professor_Oak_s_Lab_p0
+Professor Oak's Lab: Hey you found me! Hopefully\nit wasn't very hard.
+=> END

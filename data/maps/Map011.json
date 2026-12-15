@@ -1146,206 +1146,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 101,
+       "code": 108,
        "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Lost Sign>Don't Get Lost!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>I was expecting Route 1."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Crono>Mrow."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>Yeah I know buddy.  It's almost as "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "though someone was trying to rip off an iconic "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "dungeon from a well know francise."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Mysterious Voice>The JRPG Gods are displeased at "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "Cracen's mocking words."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 311,
-       "parameters": [
-        0,
-        0,
-        1,
-        0,
-        1,
-        false
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "Cracen loses 1 HP."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>Okay I won't make fun of the environments"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "anymore."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Crono>Buddy. Of course I'll still pet you before "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "we go on."
+        "scene: lost_woods ~ Route1LostWoods_Lost_Woods_Sign_p0"
        ]
       },
       {
@@ -1417,27 +1220,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        2,
-        10,
-        0,
-        0,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV002_p0"
        ]
       },
       {
@@ -1509,27 +1294,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        2,
-        10,
-        0,
-        0,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV003_p0"
        ]
       },
       {
@@ -1601,27 +1368,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        2,
-        10,
-        0,
-        0,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV004_p0"
        ]
       },
       {
@@ -1693,94 +1442,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: lost_woods ~ Route1LostWoods_EV005_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>BARREL!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "Cracen Found a potion!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 126,
-       "parameters": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -1851,94 +1516,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: lost_woods ~ Route1LostWoods_EV006_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>BARREL!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "Cracen Found a potion!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 126,
-       "parameters": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -2009,94 +1590,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: lost_woods ~ Route1LostWoods_EV007_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>BARREL!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "Cracen Found a potion!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 126,
-       "parameters": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -2167,459 +1664,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: lost_woods ~ Route1LostWoods_EV008_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>BAR....."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>Ooooh! Hello there!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "I'm BarrelChan! \\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan has good gift for you just reach in and"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "take it!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan loves giving gifts.\\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>Just please reach your nice long strong arms "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "all the way and feel my bottom please.\\I[122]\\I[122]\\I[122]\\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan promises it's in there!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 102,
-       "parameters": [
-        [
-         "\\I[122]",
-         "\\I[123]\\I[124]"
-        ],
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 402,
-       "parameters": [
-        0,
-        "\\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>BarrelChan will never forget"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "what you did for her! "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]BarrelChan!\\I[122]>I mean, what BarrelChan was able to"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "do for you!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 128,
-       "parameters": [
-        61,
-        0,
-        0,
-        1,
-        false
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "You found a ring.  It was from BarrelChan.  It would"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "be a shame not to wear it."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 123,
-       "parameters": [
-        "B",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 402,
-       "parameters": [
-        1,
-        "\\I[123]\\I[124]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>Never mind.  Keep it."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\n<BarrelChan>BarrelChan is sad.  BarrelChan just want to help."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 404,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 111,
-       "parameters": [
-        2,
-        "B",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\n<\\I[122]\\I[122]\\I[122]BarrelChan!\\I[122]\\I[122]\\I[122]>*Blushes* \\I[122]\\I[122]\\I[122]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "\\N<\\I[123]BarrelChan\\I[124]>You are such a meanie! You were so mean to "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 401,
-       "parameters": [
-        "BarrelChan! \\I[123]\\I[124]"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 2,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 412,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -2690,27 +1738,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        18,
-        17,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV009_p0"
        ]
       },
       {
@@ -2782,27 +1812,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        18,
-        17,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV010_p0"
        ]
       },
       {
@@ -2874,27 +1886,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        16,
-        4,
-        6,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV011_p0"
        ]
       },
       {
@@ -2966,27 +1960,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        25,
-        15,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV012_p0"
        ]
       },
       {
@@ -3058,27 +2034,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        23,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV013_p0"
        ]
       },
       {
@@ -3150,27 +2108,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        23,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV014_p0"
        ]
       },
       {
@@ -3242,27 +2182,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        14,
-        10,
-        6,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV015_p0"
        ]
       },
       {
@@ -3334,27 +2256,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        20,
-        4,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV016_p0"
        ]
       },
       {
@@ -3426,27 +2330,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        18,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV017_p0"
        ]
       },
       {
@@ -3518,27 +2404,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        25,
-        2,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV018_p0"
        ]
       },
       {
@@ -3610,37 +2478,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        14,
-        49,
-        69,
-        0,
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 121,
-       "parameters": [
-        9,
-        9,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV019_p0"
        ]
       },
       {
@@ -3712,27 +2552,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        10,
-        24,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV020_p0"
        ]
       },
       {
@@ -3804,27 +2626,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        25,
-        2,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV021_p0"
        ]
       },
       {
@@ -3896,27 +2700,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        25,
-        15,
-        2,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV022_p0"
        ]
       },
       {
@@ -3988,27 +2774,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        8,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV023_p0"
        ]
       },
       {
@@ -4080,27 +2848,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        23,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV024_p0"
        ]
       },
       {
@@ -4172,27 +2922,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        8,
-        9,
-        8,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV025_p0"
        ]
       },
       {
@@ -4264,27 +2996,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        12,
-        13,
-        4,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV026_p0"
        ]
       },
       {
@@ -4356,27 +3070,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        11,
-        12,
-        13,
-        4,
-        0
+        "scene: lost_woods ~ Route1LostWoods_EV027_p0"
        ]
       },
       {
