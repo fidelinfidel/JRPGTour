@@ -160,8 +160,8 @@ public partial class DexScreen : CanvasLayer
             Text(_infoRows, $"#{g.Number}  ???", new Vector2(P + 4, TextY));
             return;
         }
-        Text(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), W - P * 2 - 140);
-        Text(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), W - P * 2 - 8);
+        Scrolling(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), W - P * 2 - 140);
+        Scrolling(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), W - P * 2 - 8);
     }
 
     static string Summary(TourGame g)
@@ -198,7 +198,7 @@ public partial class DexScreen : CanvasLayer
         })
         {
             Text(w, label, new Vector2(x, y - 2)).Modulate = RmWindow.TextColor(16);
-            Text(w, value, new Vector2(x + 124, y - 2), w.Size.X - x - 124 - P);
+            Scrolling(w, value, new Vector2(x + 124, y - 2), w.Size.X - x - 124 - P);
             y += Line;
         }
         var verdict = new TextBox(new Vector2(w.Size.X - P * 2 - 8, Line * 2)) { Position = new Vector2(P + 4, P + 204 - 2) };
@@ -289,18 +289,17 @@ public partial class DexScreen : CanvasLayer
         return l;
     }
 
-    static Label Text(Control parent, string text, Vector2 at, float width = 0)
+    static Label Text(Control parent, string text, Vector2 at)
     {
         var l = RmWindow.MakeLabel(text);
         l.Position = at;
         parent.AddChild(l);
-        if (width > 0)
-        {
-            float w = RmWindow.Font.GetStringSize(text, HorizontalAlignment.Left, -1, RmWindow.FontSize).X;
-            if (w > width) l.Scale = new Vector2(width / w, 1); // squeeze, as VX Ace does
-        }
         return l;
     }
+
+    /// <summary>Full-size text in a strip of this width; too-long text scrolls instead of being squeezed.</summary>
+    static void Scrolling(Control parent, string text, Vector2 at, float width) =>
+        parent.AddChild(new ScrollingLabel(text, width) { Position = at });
 
     static void Clear(Control rows)
     {
