@@ -102,10 +102,9 @@ public partial class Main : Node
                         return;
                     }
                     break;
-                default:
-                    await FadeRect(_transferFade, 1f, 24);
-                    GetTree().Quit();
-                    return;
+                default: // Shutdown: one of Miza_Waltz's requests, then back to the title commands
+                    await QuitPrompt.Ask(this);
+                    break;
             }
         }
     }
@@ -380,18 +379,8 @@ public partial class Main : Node
                 layer.AddChild(end);
                 int e = await end.Select(this);
                 end.QueueFree();
-                if (e == 0)
-                {
-                    layer.Visible = false;
-                    await ReturnToTitle();
-                    return;
-                }
-                if (e == 1)
-                {
-                    await FadeRect(_transferFade, 1f, 24);
-                    GetTree().Quit();
-                    return;
-                }
+                // To Title and Shutdown both get one of Miza_Waltz's requests instead, then it's back to the menu.
+                if (e == 0 || e == 1) await QuitPrompt.Ask(this);
             }
         }
         finally

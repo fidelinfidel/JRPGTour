@@ -23,6 +23,11 @@ public partial class SystemData : Resource
     /// <summary>Money's name, shown after amounts and by \G in messages.</summary>
     [Export] public string Currency { get; set; } = "Bits";
 
+    [ExportGroup("Quitting")]
+    /// <summary>Miza_Waltz's requests: every quit prompt shows one at random (never the same one twice in a
+    /// row) in place of "Are you sure you want to quit?", and neither answer quits.</summary>
+    [Export] public string[] QuitRequests { get; set; } = { };
+
     [ExportGroup("Sounds")]
     [Export] public AudioCue? BattleMusic { get; set; }
     [Export] public AudioCue? VictoryMe { get; set; }
