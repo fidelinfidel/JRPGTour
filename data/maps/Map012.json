@@ -414,7 +414,7 @@
   {
    "_class": "RPG::Event",
    "id": 3,
-   "name": "ChronoDialogue",
+   "name": "CronoDialogue",
    "x": 8,
    "y": 3,
    "pages": [
@@ -482,7 +482,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse2FWakingUp_ChronoDialogue_p0"
+        "scene: jrpg_town ~ CracenHouse2FWakingUp_CronoDialogue_p0"
        ]
       },
       {
@@ -547,7 +547,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse2FWakingUp_ChronoDialogue_p1"
+        "scene: jrpg_town ~ CracenHouse2FWakingUp_CronoDialogue_p1"
        ]
       },
       {
@@ -612,7 +612,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse2FWakingUp_ChronoDialogue_p2"
+        "scene: jrpg_town ~ CracenHouse2FWakingUp_CronoDialogue_p2"
        ]
       },
       {
@@ -677,7 +677,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse2FWakingUp_ChronoDialogue_p3"
+        "scene: jrpg_town ~ CracenHouse2FWakingUp_CronoDialogue_p3"
        ]
       },
       {
@@ -742,7 +742,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse2FWakingUp_ChronoDialogue_p4"
+        "scene: jrpg_town ~ CracenHouse2FWakingUp_CronoDialogue_p4"
        ]
       },
       {

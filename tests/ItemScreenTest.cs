@@ -6,7 +6,7 @@ namespace JRPGTour;
 /// <summary>
 /// Drives the Items menu with key presses and saves screenshots to user://item_screen_N.png.
 /// Run with a window (not headless): Godot --path . res://tests/item_screen_test.tscn
-/// Exit code 0 = a Potion was used on Chrono and healed him.
+/// Exit code 0 = a Potion was used on Crono and healed him.
 /// </summary>
 public partial class ItemScreenTest : Node
 {
@@ -19,10 +19,10 @@ public partial class ItemScreenTest : Node
         AddChild(_main);
         for (int i = 0; i < 10; i++) await Frame();
         await _main.DebugLeaveTitle();
-        await DebugMenu.Teleport(_main, 5); // JRPG Town: Cracen and Chrono
+        await DebugMenu.Teleport(_main, 5); // JRPG Town: Cracen and Crono
         DebugMenu.GiveEveryItem();
-        var chrono = GameState.I.Actor(2);
-        int hpBefore = chrono.Hp, potions = GameState.I.ItemCount("potion");
+        var crono = GameState.I.Actor(2);
+        int hpBefore = crono.Hp, potions = GameState.I.ItemCount("potion");
 
         var screen = new ItemScreen(_main);
         _main.AddChild(screen);
@@ -33,7 +33,7 @@ public partial class ItemScreenTest : Node
         for (int i = 0; i < 5; i++) await Press(Controls.Right);
         await Shot();
         await Press(Controls.Confirm); await Shot();  // party list
-        await Press(Controls.Down);                   // Chrono
+        await Press(Controls.Down);                   // Crono
         await Press(Controls.Confirm); await Shot();  // used
         await Press(Controls.Cancel);
         await Press(Controls.Cancel);
@@ -46,8 +46,8 @@ public partial class ItemScreenTest : Node
         await Press(Controls.Cancel);
         await Wait(5);
 
-        bool healed = chrono.Hp > hpBefore && GameState.I.ItemCount("potion") == potions - 1;
-        GD.Print($"RESULT chrono {hpBefore} -> {chrono.Hp}/{chrono.Mhp}, potions {potions} -> {GameState.I.ItemCount("potion")}, closed={run.IsCompleted}");
+        bool healed = crono.Hp > hpBefore && GameState.I.ItemCount("potion") == potions - 1;
+        GD.Print($"RESULT crono {hpBefore} -> {crono.Hp}/{crono.Mhp}, potions {potions} -> {GameState.I.ItemCount("potion")}, closed={run.IsCompleted}");
         GetTree().Quit(healed && run.IsCompleted ? 0 : 1);
     }
 

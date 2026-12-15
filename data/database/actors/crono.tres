@@ -9,8 +9,8 @@
 [resource]
 script = ExtResource("5_c45ck")
 Id = 2
-Name = "Chrono"
-Nickname = "Chrono"
+Name = "Crono"
+Nickname = "Crono"
 Description = "Cracen's faithful companion.  Some even think he knows what you are saying"
 CharacterName = "$Crono"
 FaceName = "Crono"

@@ -2,13 +2,13 @@
 
 ~ start
 do SetFlag("api_test_flag")
-do SetFlag("did_pet_chrono")
+do SetFlag("did_pet_crono")
 do GiveItem("Potion", 2)
 do TakeItem("Potion")
 do GiveBits(50)
 do AddCounter("api_test_counter", 3)
 do AddCounter("api_test_counter")
-do JoinParty("Chrono")
+do JoinParty("Crono")
 if Flag("api_test_flag") and HasItem("Potion") and ItemCount("Potion") == 1
 	do SetCounter("api_test_branch", 1)
 else

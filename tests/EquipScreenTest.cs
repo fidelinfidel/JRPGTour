@@ -6,7 +6,7 @@ namespace JRPGTour;
 /// <summary>
 /// Drives the Equip menu with key presses and saves screenshots to user://equip_screen_N.png.
 /// Run with a window (not headless): Godot --path . res://tests/equip_screen_test.tscn
-/// Exit code 0 = Cracen wore the Promise Ring, Chrono wore "Meow", and taking the ring off put it back in the bag.
+/// Exit code 0 = Cracen wore the Promise Ring, Crono wore "Meow", and taking the ring off put it back in the bag.
 /// </summary>
 public partial class EquipScreenTest : Node
 {
@@ -19,7 +19,7 @@ public partial class EquipScreenTest : Node
         AddChild(_main);
         for (int i = 0; i < 10; i++) await Wait(1);
         await _main.DebugLeaveTitle();
-        await DebugMenu.Teleport(_main, 5); // JRPG Town: Cracen and Chrono
+        await DebugMenu.Teleport(_main, 5); // JRPG Town: Cracen and Crono
         DebugMenu.GiveEveryItem();
         var s = GameState.I;
         const string ring = "barrelchan_promise_ring";
@@ -33,10 +33,10 @@ public partial class EquipScreenTest : Node
         await Press(Controls.Confirm); await Shot();                   // ring worn
         bool cracenRing = s.Actor(1).Equipped(EquipSlot.Special) == ring && s.ItemCount(ring) == 2;
 
-        await Press(Controls.Right);                                   // Chrono
+        await Press(Controls.Right);                                   // Crono
         await Press(Controls.Confirm); await Shot();                   // choices: "Meow", ring, take off
         await Press(Controls.Confirm); await Shot();
-        bool chronoMeow = s.Actor(2).Equipped(EquipSlot.Special) == "meow";
+        bool cronoMeow = s.Actor(2).Equipped(EquipSlot.Special) == "meow";
 
         await Press(Controls.Left);                                    // back to Cracen
         await Press(Controls.Confirm);
@@ -46,8 +46,8 @@ public partial class EquipScreenTest : Node
         await Press(Controls.Cancel);
         await Wait(5);
 
-        GD.Print($"RESULT cracenRing={cracenRing} chronoMeow={chronoMeow} tookOff={tookOff} closed={run.IsCompleted}");
-        GetTree().Quit(cracenRing && chronoMeow && tookOff && run.IsCompleted ? 0 : 1);
+        GD.Print($"RESULT cracenRing={cracenRing} cronoMeow={cronoMeow} tookOff={tookOff} closed={run.IsCompleted}");
+        GetTree().Quit(cracenRing && cronoMeow && tookOff && run.IsCompleted ? 0 : 1);
     }
 
     async Task Wait(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }

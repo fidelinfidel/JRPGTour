@@ -5,7 +5,7 @@ namespace JRPGTour;
 
 /// <summary>
 /// Name-based lookups so scene files can say "Coffee" or "crono" instead of database ids.
-/// Matching ignores case, spaces and punctuation: "did_pet_chrono" finds the switch "DidPetChrono".
+/// Matching ignores case, spaces and punctuation: "did_pet_crono" finds the switch "DidPetCrono".
 /// </summary>
 public static class Keys
 {

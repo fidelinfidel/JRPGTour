@@ -25,12 +25,12 @@ public partial class DatabaseTest : Node
         Check(sys.StartingParty.SequenceEqual(new[] { 1 }), "new game party is Cracen");
         Check(sys.Currency == "Bits", "money is Bits");
         Check(sys.SystemSounds.Count == 24 && sys.SystemSounds.All(s => s != null && s.Name != ""), "24 system sounds");
-        Check(sys.Flags.Length > 9 && sys.Flags[6] == "DidPetChrono" && sys.Flags[9] == "LostWoodsComplete", "flag numbers unchanged");
-        Check(sys.Counters.Length > 2 && sys.Counters[1] == "ChronoAcq", "counter numbers unchanged");
+        Check(sys.Flags.Length > 9 && sys.Flags[6] == "DidPetCrono" && sys.Flags[9] == "LostWoodsComplete", "flag numbers unchanged");
+        Check(sys.Counters.Length > 2 && sys.Counters[1] == "CronoAcq", "counter numbers unchanged");
         Check(db.FindMap("JRPGTown") == 2 && db.FindMap("Route1LostWoods") == 11, "maps by name");
 
         Check(db.Actors.Count == 5, "five party members");
-        Check(new[] { "Cracen", "Chrono", "Deformed", "MisterJRPG", "ManaDryad" }.Select(db.FindActor).SequenceEqual(new[] { 1, 2, 3, 4, 5 }), "party members by name");
+        Check(new[] { "Cracen", "Crono", "Deformed", "MisterJRPG", "ManaDryad" }.Select(db.FindActor).SequenceEqual(new[] { 1, 2, 3, 4, 5 }), "party members by name");
         Check(db.Actors.Values.All(a => a.Skills.Count == 3 && a.Skills.All(s => s != null && s.Name != "")), "everyone has three skills");
         Check(db.Actor(1)!.MaxLevel == 1 && db.Actor(2)!.MaxLevel == 30, "Cracen stays level 1; others reach 30");
         Check(db.Actors.Values.All(a => a.StatsAtLevel1.Length == 8 && a.StatsAtMaxLevel.Length == 8 && a.StatAt(Stat.MaxHp, 1) > 0), "stats are set");

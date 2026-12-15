@@ -27,8 +27,8 @@ public partial class DebugTeleportTest : Node
         var g = GameApi.I;
         var p = main.Map!.Player;
         GD.Print($"RESULT area={area} name=\"{DebugMenu.Names[area]}\" map={main.Map.MapId} pos={p.X},{p.Y} hidden={p.Transparent} " +
-                 $"party=[{string.Join(",", GameState.I.Party)}] ChronoAcq={g.Counter("ChronoAcq")} " +
-                 $"flags={string.Join(",", new[] { "DidPetChrono", "OpenWindows", "TalkToCrono", "GetWakeup", "LeftouseFirstTime", "LostWoodsComplete" }.Where(f => g.Flag(f)))} " +
+                 $"party=[{string.Join(",", GameState.I.Party)}] CronoAcq={g.Counter("CronoAcq")} " +
+                 $"flags={string.Join(",", new[] { "DidPetCrono", "OpenWindows", "TalkToCrono", "GetWakeup", "LeftouseFirstTime", "LostWoodsComplete" }.Where(f => g.Flag(f)))} " +
                  $"pizza={g.ItemCount("Pizza")} scene={scene} message={message}");
         GetTree().Quit(0);
     }

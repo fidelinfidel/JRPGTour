@@ -261,7 +261,7 @@
   {
    "_class": "RPG::Event",
    "id": 1,
-   "name": "ChronoWelcomeHome",
+   "name": "CronoWelcomeHome",
    "x": 9,
    "y": 6,
    "pages": [
@@ -319,7 +319,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: prologue ~ CracFidelAPT2_ChronoWelcomeHome_p0"
+        "scene: prologue ~ CracFidelAPT2_CronoWelcomeHome_p0"
        ]
       },
       {

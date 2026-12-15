@@ -41,7 +41,7 @@
    "position": 2
   }
  ],
- "prologue~CracFidelAPT2_ChronoWelcomeHome_p0": [
+ "prologue~CracFidelAPT2_CronoWelcomeHome_p0": [
   {
    "text": "\\n<Cracen>Maybe I'll go check out that pizza first.",
    "face": "",
@@ -260,7 +260,7 @@
    "position": 2
   },
   {
-   "text": "\\n<Cracen's Mom> Oh? You are taking Chrono with you?",
+   "text": "\\n<Cracen's Mom> Oh? You are taking Crono with you?",
    "face": "",
    "face_index": 0,
    "background": 0,
@@ -274,14 +274,14 @@
    "position": 2
   },
   {
-   "text": "\\n<Cracen's Mom> And Chrono?",
+   "text": "\\n<Cracen's Mom> And Crono?",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Mrowl?",
+   "text": "\\n<Crono> Mrowl?",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
@@ -309,78 +309,78 @@
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p0": [
+ "jrpg_town~CracenHouse2FWakingUp_CronoDialogue_p0": [
   {
-   "text": "\\n<Chrono> Where the heck are we?",
+   "text": "\\n<Crono> Where the heck are we?",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Meow.",
+   "text": "\\n<Crono> Meow.",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p1": [
+ "jrpg_town~CracenHouse2FWakingUp_CronoDialogue_p1": [
   {
-   "text": "\\n<Chrono> Mew.",
+   "text": "\\n<Crono> Mew.",
    "face": "Crono",
    "face_index": 7,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p2": [
+ "jrpg_town~CracenHouse2FWakingUp_CronoDialogue_p2": [
   {
-   "text": "\\n<Chrono> Mewerl?",
+   "text": "\\n<Crono> Mewerl?",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p3": [
+ "jrpg_town~CracenHouse2FWakingUp_CronoDialogue_p3": [
   {
-   "text": "\\n<Chrono> Hello!",
+   "text": "\\n<Crono> Hello!",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "Chrono was added to your party!",
+   "text": "Crono was added to your party!",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Oh you want to come with me \nbuddy?  Okay!",
+   "text": "\\n<Crono> Oh you want to come with me \nbuddy?  Okay!",
    "face": "",
    "face_index": 0,
    "background": 0,
@@ -394,7 +394,7 @@
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p4": [],
+ "jrpg_town~CracenHouse2FWakingUp_CronoDialogue_p4": [],
  "jrpg_town~CracenHouse2FWakingUp_EV004_p0": [],
  "jrpg_town~CracenHouse2FWakingUp_EV005_p0": [],
  "jrpg_town~CracenHouse2F_JRPGCollection_p0": [
@@ -521,7 +521,7 @@
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Mrowl?",
+   "text": "\\n<Crono> Mrowl?",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
@@ -549,78 +549,78 @@
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse1F_ChronoDialogue_p0": [
+ "jrpg_town~CracenHouse1F_CronoDialogue_p0": [
   {
-   "text": "\\n<Chrono> Where the heck are we?",
+   "text": "\\n<Crono> Where the heck are we?",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Meow.",
+   "text": "\\n<Crono> Meow.",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse1F_ChronoDialogue_p1": [
+ "jrpg_town~CracenHouse1F_CronoDialogue_p1": [
   {
-   "text": "\\n<Chrono> Mew.",
+   "text": "\\n<Crono> Mew.",
    "face": "Crono",
    "face_index": 7,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse1F_ChronoDialogue_p2": [
+ "jrpg_town~CracenHouse1F_CronoDialogue_p2": [
   {
-   "text": "\\n<Chrono> Mewerl?",
+   "text": "\\n<Crono> Mewerl?",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Okay moar pets.",
+   "text": "\\n<Crono> Okay moar pets.",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse1F_ChronoDialogue_p3": [
+ "jrpg_town~CracenHouse1F_CronoDialogue_p3": [
   {
-   "text": "\\n<Chrono> Hello!",
+   "text": "\\n<Crono> Hello!",
    "face": "Crono",
    "face_index": 1,
    "background": 0,
    "position": 2
   },
   {
-   "text": "Chrono was added to your party!",
+   "text": "Crono was added to your party!",
    "face": "",
    "face_index": 0,
    "background": 0,
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Oh you want to come with me \nbuddy?  Okay!",
+   "text": "\\n<Crono> Oh you want to come with me \nbuddy?  Okay!",
    "face": "",
    "face_index": 0,
    "background": 0,
@@ -634,7 +634,7 @@
    "position": 2
   }
  ],
- "jrpg_town~CracenHouse1F_ChronoDialogue_p4": [],
+ "jrpg_town~CracenHouse1F_CronoDialogue_p4": [],
  "jrpg_town~CracenHouse1F_EV006_p0": [
   {
    "text": "\\n<Cracen> Crono what did you do?",
@@ -665,7 +665,7 @@
    "position": 2
   },
   {
-   "text": "\\n<Chrono> Mrowl!",
+   "text": "\\n<Crono> Mrowl!",
    "face": "",
    "face_index": 0,
    "background": 0,

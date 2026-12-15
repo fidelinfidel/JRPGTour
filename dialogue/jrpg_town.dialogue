@@ -31,7 +31,7 @@ Mom: You were so excited about beating\nmore JRPGs you didn't sleep well did you
 Mom: I want you to behave yourself today!
 do Move("MomDialogue", "left 3, down 3, hide, left")
 Crono: Mreow!
-do Move("ChronoDialogue", "left 2, down 4, graphic none, hide")
+do Move("CronoDialogue", "left 2, down 4, graphic none, hide")
 do SetFlag("TalkToCrono")
 do SetFlag("GetWakeup")
 do GoTo("CracenHouse2F", 9, 4)
@@ -39,52 +39,52 @@ do Wait(2)
 => END
 
 ~ CracenHouse2FWakingUp_MomDialogue_p0
-if Counter("ChronoAcq") == 4
+if Counter("CronoAcq") == 4
 	Cracen's Mom: {{" "}}Hi Honey.
 	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
-	Cracen's Mom: {{" "}}Oh? You are taking Chrono with you?
+	Cracen's Mom: {{" "}}Oh? You are taking Crono with you?
 	Cracen's Mom: {{" "}}That's fine.  Just be safe.
-	Cracen's Mom: {{" "}}And Chrono?
-	Chrono: {{" "}}Mrowl? [#face=Crono:1]
+	Cracen's Mom: {{" "}}And Crono?
+	Crono: {{" "}}Mrowl? [#face=Crono:1]
 	Cracen's Mom: {{" "}}Make sure to interrupt Cracen whenever it's most \ninconvienient.
 else
 	Cracen's Mom: {{" "}}Hi Honey.
 	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
 => END
 
-~ CracenHouse2FWakingUp_ChronoDialogue_p0
-Chrono: {{" "}}Where the heck are we?
-Chrono: {{" "}}Meow. [#face=Crono:1]
-Chrono: {{" "}}Okay moar pets.
-do AddCounter("ChronoAcq")
+~ CracenHouse2FWakingUp_CronoDialogue_p0
+Crono: {{" "}}Where the heck are we?
+Crono: {{" "}}Meow. [#face=Crono:1]
+Crono: {{" "}}Okay moar pets.
+do AddCounter("CronoAcq")
 => END
 
-~ CracenHouse2FWakingUp_ChronoDialogue_p1
-Chrono: {{" "}}Mew. [#face=Crono:7]
-Chrono: {{" "}}Okay moar pets.
-do AddCounter("ChronoAcq")
+~ CracenHouse2FWakingUp_CronoDialogue_p1
+Crono: {{" "}}Mew. [#face=Crono:7]
+Crono: {{" "}}Okay moar pets.
+do AddCounter("CronoAcq")
 => END
 
-~ CracenHouse2FWakingUp_ChronoDialogue_p2
-do AddCounter("ChronoAcq")
-Chrono: {{" "}}Mewerl? [#face=Crono:1]
-Chrono: {{" "}}Okay moar pets.
+~ CracenHouse2FWakingUp_CronoDialogue_p2
+do AddCounter("CronoAcq")
+Crono: {{" "}}Mewerl? [#face=Crono:1]
+Crono: {{" "}}Okay moar pets.
 => END
 
-~ CracenHouse2FWakingUp_ChronoDialogue_p3
-Chrono: {{" "}}Hello! [#face=Crono:1]
-Chrono was added to your party!
+~ CracenHouse2FWakingUp_CronoDialogue_p3
+Crono: {{" "}}Hello! [#face=Crono:1]
+Crono was added to your party!
 do PlayFanfare("Victory1")
 do Wait(1)
 do PlaySound("Cat", 80)
-do JoinParty("Chrono", false)
-do AddCounter("ChronoAcq")
-Chrono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
+do JoinParty("Crono", false)
+do AddCounter("CronoAcq")
+Crono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
 do Wait(1.5)
 Cracen: {{" "}}Also what the heck was that fanfare?
 => END
 
-~ CracenHouse2FWakingUp_ChronoDialogue_p4
+~ CracenHouse2FWakingUp_CronoDialogue_p4
 do HidePlayer()
 => END
 
@@ -151,52 +151,52 @@ A rather confused looking Cracen stares back at you.  \nYou are ready to play so
 => END
 
 ~ CracenHouse1F_MomDialogue_p0
-if Counter("ChronoAcq") == 4
+if Counter("CronoAcq") == 4
 	Cracen's Mom: {{" "}}Hi Honey.
 	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
 	Cracen's Mom: {{" "}}Oh? You are taking Crono with you?
 	Cracen's Mom: {{" "}}That's fine.  Just be safe.
 	Cracen's Mom: {{" "}}And Crono?
-	Chrono: {{" "}}Mrowl? [#face=Crono:1]
+	Crono: {{" "}}Mrowl? [#face=Crono:1]
 	Cracen's Mom: {{" "}}Make sure to interrupt Cracen whenever it's most \ninconvienient.
 else
 	Cracen's Mom: {{" "}}Hi Honey.
 	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
 => END
 
-~ CracenHouse1F_ChronoDialogue_p0
-Chrono: {{" "}}Where the heck are we?
-Chrono: {{" "}}Meow. [#face=Crono:1]
-Chrono: {{" "}}Okay moar pets.
-do AddCounter("ChronoAcq")
+~ CracenHouse1F_CronoDialogue_p0
+Crono: {{" "}}Where the heck are we?
+Crono: {{" "}}Meow. [#face=Crono:1]
+Crono: {{" "}}Okay moar pets.
+do AddCounter("CronoAcq")
 => END
 
-~ CracenHouse1F_ChronoDialogue_p1
-Chrono: {{" "}}Mew. [#face=Crono:7]
-Chrono: {{" "}}Okay moar pets.
-do AddCounter("ChronoAcq")
+~ CracenHouse1F_CronoDialogue_p1
+Crono: {{" "}}Mew. [#face=Crono:7]
+Crono: {{" "}}Okay moar pets.
+do AddCounter("CronoAcq")
 => END
 
-~ CracenHouse1F_ChronoDialogue_p2
-do AddCounter("ChronoAcq")
-Chrono: {{" "}}Mewerl? [#face=Crono:1]
-Chrono: {{" "}}Okay moar pets.
+~ CracenHouse1F_CronoDialogue_p2
+do AddCounter("CronoAcq")
+Crono: {{" "}}Mewerl? [#face=Crono:1]
+Crono: {{" "}}Okay moar pets.
 => END
 
-~ CracenHouse1F_ChronoDialogue_p3
-Chrono: {{" "}}Hello! [#face=Crono:1]
-Chrono was added to your party!
+~ CracenHouse1F_CronoDialogue_p3
+Crono: {{" "}}Hello! [#face=Crono:1]
+Crono was added to your party!
 do PlayFanfare("Victory1")
 do Wait(1)
 do PlaySound("Cat", 80)
-do JoinParty("Chrono", false)
-do AddCounter("ChronoAcq")
-Chrono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
+do JoinParty("Crono", false)
+do AddCounter("CronoAcq")
+Crono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
 do Wait(1.5)
 Cracen: {{" "}}Also what the heck was that fanfare?
 => END
 
-~ CracenHouse1F_ChronoDialogue_p4
+~ CracenHouse1F_CronoDialogue_p4
 do HidePlayer()
 => END
 
@@ -205,7 +205,7 @@ Cracen: {{" "}}Crono what did you do?
 Cracen: Where are we?
 Crono: {{" "}}Mrellow?
 Cracen: {{" "}}Well I guess I should have \nlearned my lesson after the first water glass\nincident.
-Chrono: {{" "}}Mrowl!
+Crono: {{" "}}Mrowl!
 Cracen: {{" "}}Ok some pets for you first then \nI'll figure it out.
 do SetFlag("TalkToCrono", false)
 => END
@@ -271,7 +271,7 @@ do GoTo("JRPGTownBar", 20, 12)
 => END
 
 ~ JRPGTown_EV007_p0
-if InParty("Chrono")
+if InParty("Crono")
 	if Flag("LostWoodsComplete")
 		Would you like to fast travel to JRPGTown#2? [#cancel=3]
 		- Yes
@@ -294,7 +294,7 @@ else
 Sign Post: Careful! Wild Pokemon live in the \nTall Grass!
 Sign Post: You should have a pokemon with you \nfor protection!
 Sign Post: It's dangerous to go alone!
-if InParty("Chrono")
+if InParty("Crono")
 	Cracen: Hah Crono! It's like you are my \nPokemon!
 	Crono: Mow?
 	Cracen: Wait Pokemon? Are we in a pokemon\ngame?

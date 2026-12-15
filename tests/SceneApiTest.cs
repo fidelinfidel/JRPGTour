@@ -20,11 +20,11 @@ public partial class SceneApiTest : Node
 
         var g = GameApi.I;
         Check(g.Flag("api_test_flag"), "new flag set from a scene");
-        Check(GameState.I.GetSwitch(6), "flag name matching switch DidPetChrono sets switch 6");
+        Check(GameState.I.GetSwitch(6), "flag name matching switch DidPetCrono sets switch 6");
         Check(g.ItemCount("Potion") == 1, "GiveItem 2 then TakeItem 1 leaves 1 Potion");
         Check(GameState.I.Gold == gold + 50, "GiveBits(50)");
         Check(g.Counter("api_test_counter") == 4, "AddCounter 3 then 1 = 4");
-        Check(g.InParty("Chrono"), "JoinParty(\"Chrono\")");
+        Check(g.InParty("Crono"), "JoinParty(\"Crono\")");
         Check(g.Counter("api_test_branch") == 1, "if/and conditions call C# methods");
         Check(g.Flag("api_test_battle_won"), "awaited Task<bool> StartBattle in a condition");
         Check(g.Flag("api_test_nested"), "RunScene can chain into another title");

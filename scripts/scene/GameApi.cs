@@ -14,7 +14,7 @@ namespace JRPGTour;
 /// with "do", or inside conditions and {{ }}:
 ///
 ///   do GiveItem("Coffee")
-///   if Flag("did_pet_chrono")
+///   if Flag("did_pet_crono")
 ///   do Move("player", "up 2, face left")
 ///
 /// Names are looked up in the database (case, spaces and underscores don't matter), so scenes never
@@ -58,7 +58,7 @@ public partial class GameApi : Node
 
     // ================================================================== flags and counters
 
-    /// <summary>A story flag. Names that match an existing switch (e.g. "DidPetChrono") use that switch,
+    /// <summary>A story flag. Names that match an existing switch (e.g. "DidPetCrono") use that switch,
     /// so map event pages keyed on it keep working; any other name is a new flag.</summary>
     public bool Flag(string name)
     {

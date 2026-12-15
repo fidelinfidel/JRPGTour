@@ -37,7 +37,7 @@ public static class DebugMenu
     static void Pizza() { G.GiveItem("Pizza"); }
 
     // Crono petted, then the cup of water: the isekai.
-    static void WakingUp() { Pizza(); G.SetFlag("DidPetChrono"); }
+    static void WakingUp() { Pizza(); G.SetFlag("DidPetCrono"); }
 
     // Mom's wake-up scene is done; Cracen's "What the heck?" thoughts play on arrival.
     static void House2F() { WakingUp(); G.SetFlag("OpenWindows"); G.SetFlag("TalkToCrono"); G.SetFlag("GetWakeup"); }
@@ -50,8 +50,8 @@ public static class DebugMenu
     {
         House1F();
         G.SetFlag("TalkToCrono", false);
-        G.JoinParty("Chrono", false);
-        G.SetCounter("ChronoAcq", 4);
+        G.JoinParty("Crono", false);
+        G.SetCounter("CronoAcq", 4);
         G.SetFlag("LeftouseFirstTime");
     }
 

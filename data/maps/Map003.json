@@ -750,7 +750,7 @@
   {
    "_class": "RPG::Event",
    "id": 4,
-   "name": "ChronoDialogue",
+   "name": "CronoDialogue",
    "x": 15,
    "y": 10,
    "pages": [
@@ -818,7 +818,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse1F_ChronoDialogue_p0"
+        "scene: jrpg_town ~ CracenHouse1F_CronoDialogue_p0"
        ]
       },
       {
@@ -883,7 +883,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse1F_ChronoDialogue_p1"
+        "scene: jrpg_town ~ CracenHouse1F_CronoDialogue_p1"
        ]
       },
       {
@@ -948,7 +948,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse1F_ChronoDialogue_p2"
+        "scene: jrpg_town ~ CracenHouse1F_CronoDialogue_p2"
        ]
       },
       {
@@ -1013,7 +1013,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse1F_ChronoDialogue_p3"
+        "scene: jrpg_town ~ CracenHouse1F_CronoDialogue_p3"
        ]
       },
       {
@@ -1078,7 +1078,7 @@
        "indent": 0,
        "code": 108,
        "parameters": [
-        "scene: jrpg_town ~ CracenHouse1F_ChronoDialogue_p4"
+        "scene: jrpg_town ~ CracenHouse1F_CronoDialogue_p4"
        ]
       },
       {

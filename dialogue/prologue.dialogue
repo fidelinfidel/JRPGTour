@@ -33,7 +33,7 @@ else
 
 # ---- CracFidelAPT2 (map 9)
 
-~ CracFidelAPT2_ChronoWelcomeHome_p0
+~ CracFidelAPT2_CronoWelcomeHome_p0
 if not SelfFlag("A")
 	if Flag("GotPizza")
 		Cracen: Maybe I'll go check out that pizza first.
@@ -49,10 +49,10 @@ if not SelfFlag("A")
 => END
 
 ~ CracFidelAPT2_JRPGIsekai_p0
-if not Flag("DidPetChrono")
+if not Flag("DidPetCrono")
 	Pet Crono First? [#cancel=2]
 	- Yes
-		do SetFlag("DidPetChrono")
+		do SetFlag("DidPetCrono")
 		Crono: Mreow.
 	- No
 		Crono: Mow?
@@ -79,7 +79,7 @@ Crono: {{" "}}Meow.
 Pet Crono? [#cancel=2]
 - Yes
 	Crono: Mreow.
-	do SetFlag("DidPetChrono")
+	do SetFlag("DidPetCrono")
 - No
 	Crono: Mow?
 => END
