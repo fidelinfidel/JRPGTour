@@ -456,7 +456,7 @@
        "indent": 0,
        "code": 401,
        "parameters": [
-        "\\n<Deformed's Mom> Oh hi Cracen!"
+        "\\n<Deformed's Sister> Oh hi Cracen!"
        ]
       },
       {
@@ -475,7 +475,15 @@
        "indent": 0,
        "code": 401,
        "parameters": [
-        "\\n<Deformed's Mom> You are probably looking for Deformed."
+        "\\n<Cracen>Wait, does Deformed even have a sister?"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 401,
+       "parameters": [
+        "I'm honestly not sure."
        ]
       },
       {
@@ -494,7 +502,26 @@
        "indent": 0,
        "code": 401,
        "parameters": [
-        "\\n<Deformed's Mom> He went to go find more coffee since we are"
+        "\\n<Deformed's Sister> You are probably looking for Deformed."
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 101,
+       "parameters": [
+        "",
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 401,
+       "parameters": [
+        "\\n<Deformed's Sister> He went to go find more coffee since we are"
        ]
       },
       {
@@ -521,7 +548,7 @@
        "indent": 0,
        "code": 401,
        "parameters": [
-        "\\n<Deformed's Mom> He's probably out at the coffee shop, but I "
+        "\\n<Deformed's Sister> He's probably out at the coffee shop, but I "
        ]
       },
       {
@@ -548,7 +575,7 @@
        "indent": 0,
        "code": 401,
        "parameters": [
-        "\\n<Deformed's Mom> Poor Deformed."
+        "\\n<Deformed's Sister> Poor Deformed."
        ]
       },
       {

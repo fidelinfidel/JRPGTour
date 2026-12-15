@@ -5,3 +5,5 @@ obj/
 *.user
 __pycache__/
 *.pyc
+Build/
+*.pck

@@ -1183,7 +1183,7 @@
        "indent": 1,
        "code": 101,
        "parameters": [
-        "ChronoTest",
+        "Crono",
         1,
         0,
         2
@@ -1324,8 +1324,8 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Crono",
+      "character_index": 0,
       "direction": 2,
       "pattern": 0
      },
@@ -1386,7 +1386,7 @@
        "indent": 0,
        "code": 101,
        "parameters": [
-        "ChronoTest",
+        "Crono",
         1,
         0,
         2
@@ -1460,8 +1460,8 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Crono",
+      "character_index": 0,
       "direction": 2,
       "pattern": 0
      },
@@ -1493,7 +1493,7 @@
        "indent": 0,
        "code": 101,
        "parameters": [
-        "ChronoTest",
+        "Crono",
         7,
         0,
         2
@@ -1567,8 +1567,8 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Crono",
+      "character_index": 0,
       "direction": 2,
       "pattern": 0
      },
@@ -1612,7 +1612,7 @@
        "indent": 0,
        "code": 101,
        "parameters": [
-        "ChronoTest",
+        "Crono",
         1,
         0,
         2
@@ -1674,8 +1674,8 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Crono",
+      "character_index": 0,
       "direction": 2,
       "pattern": 0
      },
@@ -1707,7 +1707,7 @@
        "indent": 0,
        "code": 101,
        "parameters": [
-        "ChronoTest",
+        "Crono",
         1,
         0,
         2
