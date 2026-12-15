@@ -37,9 +37,21 @@ public class GameActor
     /// <summary>Item key worn in each slot (see EquipSlot), by slot name.</summary>
     public Dictionary<string, string> Equips = new();
 
-    /// <summary>A stat at the current level, from the actor's growth plus what they're wearing.</summary>
+    /// <summary>A stat at the current level, from the actor's growth plus what they're wearing
+    /// (and, for Cracen, his Love of JRPGs).</summary>
     public int Param(Stat stat) => (Database.I.Actor(Id)?.StatAt(stat, Level) ?? 1)
-        + Equips.Values.Sum(k => Database.I.Item(k)?.Bonus(stat) ?? 0);
+        + Equips.Values.Sum(k => Database.I.Item(k)?.Bonus(stat) ?? 0)
+        + (Id == CracenId ? LoveBonus(stat, GameState.I.LoveOfJrpgs) : 0);
+
+    public const int CracenId = 1;
+
+    /// <summary>Every 10 Love of JRPGs gives Cracen +2 ATK, +2 DEF and +10 HP (doc: Battle system).</summary>
+    public static int LoveBonus(Stat stat, int love) => stat switch
+    {
+        Stat.MaxHp => love / 10 * 10,
+        Stat.Atk or Stat.Def => love / 10 * 2,
+        _ => 0,
+    };
 
     public string? Equipped(EquipSlot slot) => Equips.GetValueOrDefault(slot.ToString());
 
@@ -81,6 +93,10 @@ public partial class GameState : Node
     /// <summary>Items carried, by item key (the file name in data/database/items).</summary>
     public Dictionary<string, int> Items { get; } = new();
     public int Gold { get; set; }
+    /// <summary>Cracen's follower count: raids from viewer NPCs and BGG, plus 1 per battle (doc: Battle system).</summary>
+    public int Followers { get; set; }
+    /// <summary>Cracen's Love of JRPGs: +1 per themed monster, +5 per List Dex game beaten.</summary>
+    public int LoveOfJrpgs { get; set; }
     public int Steps { get; set; }
     public int SaveCount { get; set; }
     public bool SaveDisabled { get; set; }
@@ -104,6 +120,8 @@ public partial class GameState : Node
         Party.Clear();
         Items.Clear();
         Gold = 0;
+        Followers = 0;
+        LoveOfJrpgs = 0;
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
@@ -178,6 +196,8 @@ public partial class GameState : Node
         d.Party = Party.ToList();
         d.Items = new(Items);
         d.Gold = Gold;
+        d.Followers = Followers;
+        d.LoveOfJrpgs = LoveOfJrpgs;
         d.Steps = Steps;
         d.SaveCount = SaveCount;
         d.SaveDisabled = SaveDisabled;
@@ -198,6 +218,8 @@ public partial class GameState : Node
         Party.AddRange(d.Party);
         foreach (var (k, v) in d.Items) Items[k] = v;
         Gold = d.Gold;
+        Followers = d.Followers;
+        LoveOfJrpgs = d.LoveOfJrpgs;
         Steps = d.Steps;
         SaveCount = d.SaveCount;
         SaveDisabled = d.SaveDisabled;

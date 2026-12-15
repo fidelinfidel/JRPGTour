@@ -26,7 +26,7 @@ public class SaveData
     public List<GameActor> Actors = new();
     public List<int> Party = new();
     public Dictionary<string, int> Items = new();
-    public int Gold, Steps, SaveCount;
+    public int Gold, Steps, SaveCount, Followers, LoveOfJrpgs;
     public bool SaveDisabled, MenuDisabled;
 
     // Map

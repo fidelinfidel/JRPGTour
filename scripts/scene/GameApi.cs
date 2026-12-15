@@ -140,6 +140,14 @@ public partial class GameApi : Node
     public void GiveBits(int amount) { Cmd(); GameState.I.GainGold(amount); }
     public void TakeBits(int amount) => GiveBits(-amount);
 
+    /// <summary>Cracen's follower count (see Battle system in the doc).</summary>
+    public int Followers() { Cmd(); return GameState.I.Followers; }
+    public void GiveFollowers(int amount) { Cmd(); GameState.I.Followers = Math.Max(0, GameState.I.Followers + amount); }
+
+    /// <summary>Cracen's Love of JRPGs; every 10 raises his ATK, DEF and HP.</summary>
+    public int Love() { Cmd(); return GameState.I.LoveOfJrpgs; }
+    public void GiveLove(int amount) { Cmd(); GameState.I.LoveOfJrpgs = Math.Max(0, GameState.I.LoveOfJrpgs + amount); }
+
     // ================================================================== party
 
     public void JoinParty(string actor, bool fullHeal = true)
