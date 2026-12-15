@@ -34,7 +34,7 @@ public partial class Main : Node
     int _shakePower, _shakeSpeed, _shakeDuration, _shakeDirection = 1;
 
     /// <summary>True while the player must not act: event running, message open, transfer, menu or title.</summary>
-    public bool IsBusy => _interpreter.Running || Message.IsOpen || _transferring || _menuOpen || _title != null;
+    public bool IsBusy => _interpreter.Running || GameApi.I.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _title != null;
 
     public SignalAwaiter NextFrame() => ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
@@ -68,6 +68,7 @@ public partial class Main : Node
 
         _player = new Player { Name = "Player", Main = this };
         _interpreter = new Interpreter(this);
+        GameApi.I.Attach(this);
 
         ShowTitle();
     }
@@ -145,7 +146,7 @@ public partial class Main : Node
             Map.Refresh();
             RefreshCommonParallel();
         }
-        if (!_interpreter.Running && !Message.IsOpen) SetupStartingEvent();
+        if (!_interpreter.Running && !GameApi.I.SceneRunning && !Message.IsOpen) SetupStartingEvent();
         Map.UpdateFrame();
         UpdateShake();
         UpdateCamera();
@@ -160,7 +161,8 @@ public partial class Main : Node
         if (e != null)
         {
             e.Starting = false;
-            _interpreter.Start(e.List, e.Id);
+            if (SceneReference(e.List) is { } scene) RunEventScene(e, scene.file, scene.title);
+            else _interpreter.Start(e.List, e.Id);
             return;
         }
         foreach (var ce in Database.I.CommonEvents.Items())
@@ -171,6 +173,26 @@ public partial class Main : Node
                 return;
             }
         }
+    }
+
+    /// <summary>
+    /// An event page whose first command is a comment "scene: file ~ title" runs that Dialogue Manager
+    /// scene (res://dialogue/file.dialogue) instead of RPG Maker commands. The rest of the page is ignored.
+    /// </summary>
+    static (string file, string title)? SceneReference(System.Text.Json.Nodes.JsonArray list)
+    {
+        if (list.Count == 0 || list[0].Int("code") != 108) return null;
+        string comment = list[0]!["parameters"]![0].Str().Trim();
+        if (!comment.StartsWith("scene:", StringComparison.OrdinalIgnoreCase)) return null;
+        var parts = comment[6..].Split('~', 2, StringSplitOptions.TrimEntries);
+        return (parts[0], parts.Length > 1 && parts[1] != "" ? parts[1] : "start");
+    }
+
+    async void RunEventScene(MapEvent e, string file, string title)
+    {
+        int mapId = Map!.MapId;
+        await GameApi.I.RunScene(file, title, e.Id);
+        if (Map != null && Map.MapId == mapId) Map.Event(e.Id)?.Unlock();
     }
 
     void RefreshCommonParallel()

@@ -1,0 +1,23 @@
+# Automated test for the game API. Mutations and conditions only: no dialogue lines.
+
+~ start
+do SetFlag("api_test_flag")
+do SetFlag("did_pet_chrono")
+do GiveItem("Potion", 2)
+do TakeItem("Potion")
+do GiveBits(50)
+do AddCounter("api_test_counter", 3)
+do AddCounter("api_test_counter")
+do JoinParty("Chrono")
+if Flag("api_test_flag") and HasItem("Potion") and ItemCount("Potion") == 1
+	do SetCounter("api_test_branch", 1)
+else
+	do SetCounter("api_test_branch", 2)
+if StartBattle("Slime")
+	do SetFlag("api_test_battle_won")
+do RunScene("tests/api_test", "nested")
+=> END
+
+~ nested
+do SetFlag("api_test_nested")
+=> END

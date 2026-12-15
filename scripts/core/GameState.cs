@@ -58,6 +58,8 @@ public partial class GameState : Node
 
     readonly Dictionary<int, bool> _switches = new();
     readonly Dictionary<int, int> _variables = new();
+    readonly Dictionary<string, bool> _flags = new();
+    readonly Dictionary<string, int> _counters = new();
     readonly HashSet<string> _selfSwitches = new();
     readonly Dictionary<int, GameActor> _actors = new();
 
@@ -82,6 +84,8 @@ public partial class GameState : Node
     {
         _switches.Clear();
         _variables.Clear();
+        _flags.Clear();
+        _counters.Clear();
         _selfSwitches.Clear();
         _actors.Clear();
         Party.Clear();
@@ -101,6 +105,12 @@ public partial class GameState : Node
 
     public bool GetSwitch(int id) => _switches.TryGetValue(id, out var v) && v;
     public void SetSwitch(int id, bool value) { _switches[id] = value; NeedRefresh = true; }
+
+    /// <summary>Named story flags and counters set by scene files (see GameApi.Flag / Counter).</summary>
+    public bool GetFlag(string name) => _flags.TryGetValue(Keys.Normalize(name), out var v) && v;
+    public void SetFlag(string name, bool value) { _flags[Keys.Normalize(name)] = value; NeedRefresh = true; }
+    public int GetCounter(string name) => _counters.TryGetValue(Keys.Normalize(name), out var v) ? v : 0;
+    public void SetCounter(string name, int value) { _counters[Keys.Normalize(name)] = value; NeedRefresh = true; }
 
     public int GetVariable(int id) => _variables.TryGetValue(id, out var v) ? v : 0;
     public void SetVariable(int id, int value) { _variables[id] = value; NeedRefresh = true; }
@@ -150,6 +160,8 @@ public partial class GameState : Node
     {
         d.Switches = new(_switches);
         d.Variables = new(_variables);
+        d.Flags = new(_flags);
+        d.Counters = new(_counters);
         d.SelfSwitches = _selfSwitches.ToList();
         d.Actors = _actors.Values.ToList();
         d.Party = Party.ToList();
@@ -170,6 +182,8 @@ public partial class GameState : Node
         Party.Clear();
         foreach (var (k, v) in d.Switches) _switches[k] = v;
         foreach (var (k, v) in d.Variables) _variables[k] = v;
+        foreach (var (k, v) in d.Flags) _flags[k] = v;
+        foreach (var (k, v) in d.Counters) _counters[k] = v;
         foreach (var k in d.SelfSwitches) _selfSwitches.Add(k);
         foreach (var a in d.Actors) _actors[a.Id] = a;
         Party.AddRange(d.Party);

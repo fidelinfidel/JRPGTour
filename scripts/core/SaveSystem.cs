@@ -20,6 +20,8 @@ public class SaveData
     // Game state (GameState)
     public Dictionary<int, bool> Switches = new();
     public Dictionary<int, int> Variables = new();
+    public Dictionary<string, bool> Flags = new();
+    public Dictionary<string, int> Counters = new();
     public List<string> SelfSwitches = new();
     public List<GameActor> Actors = new();
     public List<int> Party = new();
