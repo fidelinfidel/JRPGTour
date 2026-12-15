@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_0qelc"]
+
+[resource]
+script = ExtResource("1_0qelc")
+Name = "Glasses"
+Description = "See through the fog. There is no fog."
+Price = 4999
+Kind = 2
+FromGame = "Shin Megami Tensei: Persona 4"

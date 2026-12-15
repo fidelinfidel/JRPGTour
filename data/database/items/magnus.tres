@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_yif7x"]
+
+[resource]
+script = ExtResource("1_yif7x")
+Name = "Magnus"
+Description = "A card with something in it. Probably."
+Price = 4999
+Kind = 2
+FromGame = "Baten Kaitos: Eternal Wings and the Lost Ocean"

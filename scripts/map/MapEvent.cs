@@ -50,7 +50,7 @@ public partial class MapEvent : Character
         if (c.Bool("switch2_valid") && !s.GetSwitch(c.Int("switch2_id"))) return false;
         if (c.Bool("variable_valid") && s.GetVariable(c.Int("variable_id")) < c.Int("variable_value")) return false;
         if (c.Bool("self_switch_valid") && !s.GetSelfSwitch(Map.MapId, Id, c.Str("self_switch_ch"))) return false;
-        if (c.Bool("item_valid") && GameState.ItemCount(s.Items, c.Int("item_id")) == 0) return false;
+        if (c.Bool("item_valid")) return false; // RPG Maker item numbers are gone; no page uses this condition
         if (c.Bool("actor_valid") && !s.Party.Contains(c.Int("actor_id"))) return false;
         return true;
     }

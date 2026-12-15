@@ -116,7 +116,7 @@ public partial class Main : Node
         _player.RefreshFromParty();
         var sys = Database.I.System;
         await LeaveTitle();
-        LoadMap(sys.Int("start_map_id"), sys.Int("start_x"), sys.Int("start_y"), 2);
+        LoadMap(sys.StartMapId, sys.StartPosition.X, sys.StartPosition.Y, 2);
         await FadeRect(_transferFade, 0f, 24);
     }
 
@@ -279,12 +279,12 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var commands = DebugMenu.Enabled // DEBUG: remove with scripts/debug
-            ? new CommandWindow(new[] { "Save", "Game End", "Debug" }, 160, new[] { !GameState.I.SaveDisabled, true, true })
-            : new CommandWindow(new[] { "Save", "Game End" }, 160, new[] { !GameState.I.SaveDisabled, true });
+        var names = new List<string> { "Items", "Save", "Game End" };
+        if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
+        var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
         var gold = new RmWindow { Size = new Vector2(160, 48), Position = new Vector2(0, 416 - 48) };
-        var goldLabel = RmWindow.MakeLabel($"{GameState.I.Gold} {Database.I.CurrencyUnit}");
+        var goldLabel = RmWindow.MakeLabel($"{GameState.I.Gold} {Database.I.Currency}");
         goldLabel.HorizontalAlignment = HorizontalAlignment.Right;
         goldLabel.Position = new Vector2(RmWindow.Padding, RmWindow.Padding - 2);
         goldLabel.Size = new Vector2(160 - RmWindow.Padding * 2 - 4, 24);
@@ -297,13 +297,29 @@ public partial class Main : Node
             {
                 int choice = await commands.Select(this);
                 if (choice < 0) return;
-                if (choice == 0)
+                string command = names[choice];
+                if (command == "Items")
+                {
+                    var items = new ItemScreen(this);
+                    AddChild(items);
+                    await items.Run();
+                    items.QueueFree();
+                    continue;
+                }
+                if (command == "Save")
                 {
                     await OpenSaveScreen();
                     continue;
                 }
-                if (choice == 2) // DEBUG: remove with scripts/debug
+                if (command == "Debug") // DEBUG: remove with scripts/debug
                 {
+                    var tools = new CommandWindow(new[] { "Teleport", "Give every item" }, 200);
+                    tools.Position = new Vector2(160, 0);
+                    layer.AddChild(tools);
+                    int t = await tools.Select(this);
+                    tools.QueueFree();
+                    if (t == 1) { DebugMenu.GiveEveryItem(); AudioManager.I.PlaySystemSe(22); continue; }
+                    if (t < 0) continue;
                     var areas = new CommandWindow(DebugMenu.Names, 260);
                     areas.Position = new Vector2(160, 0);
                     layer.AddChild(areas);
@@ -437,7 +453,7 @@ public partial class Main : Node
         layer.AddChild(new ColorRect { Color = Colors.Black, Size = new Vector2(544, 416) });
         layer.AddChild(pic);
         AddChild(layer);
-        AudioManager.I.PlayMe(Database.I.System["gameover_me"]);
+        AudioManager.I.PlayMe(Database.I.System.GameOverMe?.ToJson());
         for (int i = 1; i <= 60; i++) { await NextFrame(); pic.Modulate = new Color(1, 1, 1, i / 60f); }
         while (!Input.IsActionJustPressed(Controls.Confirm)) await NextFrame();
         _transferring = false;

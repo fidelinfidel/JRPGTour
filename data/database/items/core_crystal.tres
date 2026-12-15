@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_qkuc0"]
+
+[resource]
+script = ExtResource("1_qkuc0")
+Name = "Core Crystal"
+Description = "Resonance failed."
+Price = 49999
+Kind = 2
+FromGame = "Xenoblade Chronicles 2"

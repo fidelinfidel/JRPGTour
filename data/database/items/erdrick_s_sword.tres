@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_4pvu8"]
+
+[resource]
+script = ExtResource("1_4pvu8")
+Name = "Erdrick's Sword"
+Description = "Only the true heir can wield it. You're Cracen."
+Price = 99999
+Kind = 2
+FromGame = "Dragon Quest"

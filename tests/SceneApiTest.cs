@@ -29,7 +29,7 @@ public partial class SceneApiTest : Node
         Check(g.Flag("api_test_battle_won"), "awaited Task<bool> StartBattle in a condition");
         Check(g.Flag("api_test_nested"), "RunScene can chain into another title");
         Check(!GameApi.SceneRunning, "SceneRunning resets when the scene ends");
-        Check(Keys.Find(Database.I.MapInfos, "JRPGTown") == 2, "map names resolve to ids");
+        Check(Database.I.FindMap("JRPGTown") == 2, "map names resolve to ids");
 
         GD.Print(failures.Count == 0 ? "ALL PASSED" : $"{failures.Count} FAILED");
         GetTree().Quit(failures.Count == 0 ? 0 : 1);

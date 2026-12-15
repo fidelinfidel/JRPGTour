@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_15ihy"]
+
+[resource]
+script = ExtResource("1_15ihy")
+Name = "Pile of Leaves"
+Description = "Money in some worlds. Not this one."
+Price = 7999
+Kind = 2
+FromGame = "Octopath Traveler"

@@ -63,14 +63,14 @@ public partial class GameApi : Node
     public bool Flag(string name)
     {
         Cmd();
-        int id = Keys.Find(Database.I.System["switches"], name);
+        int id = Keys.Find(Database.I.System.Flags, name);
         return id > 0 ? GameState.I.GetSwitch(id) : GameState.I.GetFlag(name);
     }
 
     public void SetFlag(string name, bool value = true)
     {
         Cmd();
-        int id = Keys.Find(Database.I.System["switches"], name);
+        int id = Keys.Find(Database.I.System.Flags, name);
         if (id > 0) GameState.I.SetSwitch(id, value);
         else GameState.I.SetFlag(name, value);
     }
@@ -81,14 +81,14 @@ public partial class GameApi : Node
     public int Counter(string name)
     {
         Cmd();
-        int id = Keys.Find(Database.I.System["variables"], name);
+        int id = Keys.Find(Database.I.System.Counters, name);
         return id > 0 ? GameState.I.GetVariable(id) : GameState.I.GetCounter(name);
     }
 
     public void SetCounter(string name, int value)
     {
         Cmd();
-        int id = Keys.Find(Database.I.System["variables"], name);
+        int id = Keys.Find(Database.I.System.Counters, name);
         if (id > 0) GameState.I.SetVariable(id, Math.Clamp(value, -99_999_999, 99_999_999));
         else GameState.I.SetCounter(name, value);
     }
@@ -114,8 +114,8 @@ public partial class GameApi : Node
     public void GiveItem(string name, int amount = 1)
     {
         Cmd();
-        var (bag, id) = FindItem(name);
-        if (id > 0) GameState.GainItem(bag, id, amount);
+        var key = FindItem(name);
+        if (key != null) GameState.I.GainItem(key, amount);
     }
 
     public void TakeItem(string name, int amount = 1) => GiveItem(name, -amount);
@@ -125,22 +125,15 @@ public partial class GameApi : Node
     public int ItemCount(string name)
     {
         Cmd();
-        var (bag, id) = FindItem(name);
-        return id > 0 ? GameState.ItemCount(bag, id) : 0;
+        var key = FindItem(name);
+        return key != null ? GameState.I.ItemCount(key) : 0;
     }
 
-    /// <summary>Items, then weapons, then armour, by name.</summary>
-    static (Dictionary<int, int> bag, int id) FindItem(string name)
+    static string? FindItem(string name)
     {
-        var s = GameState.I;
-        int id = Keys.Find(Database.I.Items, name);
-        if (id > 0) return (s.Items, id);
-        id = Keys.Find(Database.I.Weapons, name);
-        if (id > 0) return (s.Weapons, id);
-        id = Keys.Find(Database.I.Armors, name);
-        if (id > 0) return (s.Armors, id);
-        GD.PushError($"Scene: no item, weapon or armour called \"{name}\"");
-        return (s.Items, 0);
+        var key = Database.I.FindItem(name);
+        if (key == null) GD.PushError($"Scene: no item called \"{name}\"");
+        return key;
     }
 
     public int Bits() { Cmd(); return GameState.I.Gold; }
@@ -192,7 +185,7 @@ public partial class GameApi : Node
 
     static int ActorId(string actor)
     {
-        int id = Keys.Find(Database.I.Actors, actor);
+        int id = Database.I.FindActor(actor);
         if (id == 0) GD.PushError($"Scene: no actor called \"{actor}\"");
         return id;
     }
@@ -382,7 +375,7 @@ public partial class GameApi : Node
     public Task GoTo(string map, int x, int y, string facing = "", string fade = "black")
     {
         Cmd();
-        int id = Keys.Find(Database.I.MapInfos, map);
+        int id = Database.I.FindMap(map);
         if (id == 0)
         {
             GD.PushError($"Scene: no map called \"{map}\"");

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_13ww4"]
+
+[resource]
+script = ExtResource("1_13ww4")
+Name = "Gummi Block"
+Description = "Builds a ship. Gummi bear sized"
+Price = 7999
+Kind = 2
+FromGame = "Kingdom Hearts 3"

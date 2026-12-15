@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_qcdyi"]
+
+[resource]
+script = ExtResource("1_qcdyi")
+Name = "Legendary Bat"
+Description = "Swings for the fences. Misses."
+Price = 29999
+Kind = 2
+FromGame = "Yakuza: Like a Dragon"

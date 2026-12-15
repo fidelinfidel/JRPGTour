@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_w1po7"]
+
+[resource]
+script = ExtResource("1_w1po7")
+Name = "Frozen Flame"
+Description = "Grants any wish. Currently frozen."
+Price = 999999
+Kind = 2
+FromGame = "Chrono Cross"

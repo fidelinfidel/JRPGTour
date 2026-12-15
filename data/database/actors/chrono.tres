@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ActorData" format=3 uid="uid://du64v4v05gfmx"]
+
+[ext_resource type="Script" uid="uid://c22gyekda75g7" path="res://scripts/data/SkillData.cs" id="1_gwonu"]
+[ext_resource type="Resource" path="res://data/database/skills/meow.tres" id="2_1ey2k"]
+[ext_resource type="Resource" path="res://data/database/skills/interrupt.tres" id="3_uil5u"]
+[ext_resource type="Resource" path="res://data/database/skills/water_glass.tres" id="4_mygqq"]
+[ext_resource type="Script" uid="uid://c0urco7iafru5" path="res://scripts/data/ActorData.cs" id="5_c45ck"]
+
+[resource]
+script = ExtResource("5_c45ck")
+Id = 2
+Name = "Chrono"
+Nickname = "Chrono"
+Description = "Cracen's faithful companion.  Some even think he knows what you are saying"
+CharacterName = "$Crono"
+FaceName = "Crono"
+FaceIndex = 4
+StatsAtLevel1 = PackedInt32Array(682, 46, 22, 14, 11, 12, 35, 15)
+StatsAtMaxLevel = PackedInt32Array(3081, 288, 78, 49, 39, 45, 147, 79)
+Skills = Array[ExtResource("1_gwonu")]([ExtResource("2_1ey2k"), ExtResource("3_uil5u"), ExtResource("4_mygqq")])

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_xbqr1"]
+[ext_resource type="Resource" path="res://data/database/skills/ring_fit_workout.tres" id="2_ug30a"]
+[ext_resource type="Resource" path="res://data/database/skills/hype.tres" id="3_e0g63"]
+[ext_resource type="Resource" path="res://data/database/skills/fuzzy_pickles.tres" id="4_vm7bw"]
+[ext_resource type="Script" path="res://scripts/data/ActorData.cs" id="5_hxbv0"]
+
+[resource]
+script = ExtResource("5_hxbv0")
+Id = 5
+Name = "ManaDryad"
+StatsAtLevel1 = PackedInt32Array(423, 78, 18, 13, 10, 12, 34, 33)
+StatsAtMaxLevel = PackedInt32Array(2169, 353, 66, 53, 38, 48, 132, 138)
+Skills = Array[ExtResource("1_xbqr1")]([ExtResource("2_ug30a"), ExtResource("3_e0g63"), ExtResource("4_vm7bw")])

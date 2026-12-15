@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_kv3gi"]
+
+[resource]
+script = ExtResource("1_kv3gi")
+Name = "Atla"
+Description = "Holds a piece of a village. The wrong village."
+Price = 9999
+Kind = 2
+FromGame = "Dark Cloud"

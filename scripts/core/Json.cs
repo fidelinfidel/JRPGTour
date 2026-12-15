@@ -47,13 +47,4 @@ public static class J
                 if (x != null)
                     yield return x;
     }
-
-    /// <summary>Value from a converted RPG Maker Table (2D: x + y * xsize).</summary>
-    public static int TableAt(this JsonNode table, int x, int y)
-    {
-        int xs = table.Int("xsize");
-        var data = table["data"]!.AsArray();
-        int i = x + y * xs;
-        return i < data.Count ? data[i].Int() : 0;
-    }
 }

@@ -245,7 +245,7 @@ public partial class MessageBox : CanvasLayer
 
     /// <summary>A resource path for icon n of Graphics/System/IconSet, cut out as its own 24x24 texture
     /// and registered in the resource cache so BBCode [img] tags can load it.</summary>
-    static string IconPath(int icon)
+    internal static string IconPath(int icon)
     {
         if (IconPaths.TryGetValue(icon, out var path)) return path;
         path = $"res://__icons/{icon}.tres";
@@ -296,7 +296,7 @@ public partial class MessageBox : CanvasLayer
             int i = int.Parse(x.Groups[1].Value) - 1;
             return i >= 0 && i < s.Party.Count ? s.Actor(s.Party[i]).Name : "";
         }, RegexOptions.IgnoreCase);
-        text = Regex.Replace(text, @"\\G", Database.I.CurrencyUnit, RegexOptions.IgnoreCase);
+        text = Regex.Replace(text, @"\\G", Database.I.Currency, RegexOptions.IgnoreCase);
         name = Regex.Replace(name, @"\\N\[(\d+)\]", x => s.Actor(int.Parse(x.Groups[1].Value)).Name, RegexOptions.IgnoreCase);
 
         var sb = new StringBuilder();

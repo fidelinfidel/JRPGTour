@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_4vhw8"]
+
+[resource]
+script = ExtResource("1_4vhw8")
+Name = "Tablet Fragment"
+Description = "Part of a lost island. One piece is always missing."
+Price = 7999
+Kind = 2
+FromGame = "Dragon Quest VII: Fragments of the Forgotten Past"

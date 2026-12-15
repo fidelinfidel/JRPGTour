@@ -25,7 +25,7 @@ public class SaveData
     public List<string> SelfSwitches = new();
     public List<GameActor> Actors = new();
     public List<int> Party = new();
-    public Dictionary<int, int> Items = new(), Weapons = new(), Armors = new();
+    public Dictionary<string, int> Items = new();
     public int Gold, Steps, SaveCount;
     public bool SaveDisabled, MenuDisabled;
 

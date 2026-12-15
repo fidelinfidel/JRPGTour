@@ -8,6 +8,7 @@ namespace JRPGTour;
 /// DEBUG ONLY - remove before handing the game over (delete this folder and the "Debug" lines in
 /// Main.OpenMenu). Adds "Debug" to the main menu: jump to any area with the story state you'd have on
 /// arriving there by playing. Every jump starts a fresh game, then sets that area's flags.
+/// "Give every item" fills the bag for trying the Items menu.
 /// </summary>
 public static class DebugMenu
 {
@@ -56,6 +57,13 @@ public static class DebugMenu
 
     // Through the Lost Woods.
     static void Onett() { Town(); G.SetFlag("LostWoodsComplete"); }
+
+    /// <summary>Three of every item in the database, and everyone hurt to half HP so healing items can be tried.</summary>
+    public static void GiveEveryItem()
+    {
+        foreach (var key in Database.I.Items.Keys) GameState.I.GainItem(key, 3);
+        foreach (var a in GameState.I.Members) a.Hp = Math.Max(1, a.Mhp / 2);
+    }
 
     public static string[] Names => Array.ConvertAll(Areas, a => a.Name);
 

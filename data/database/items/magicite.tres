@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_un3s0"]
+
+[resource]
+script = ExtResource("1_un3s0")
+Name = "Magicite"
+Description = "The esper inside went to get cigs and will probably be back."
+Price = 49999
+Kind = 2
+FromGame = "Final Fantasy VI"

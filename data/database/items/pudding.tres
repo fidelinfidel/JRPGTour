@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_arr7g"]
+
+[resource]
+script = ExtResource("1_arr7g")
+Name = "Pudding"
+Description = "Neptune's. She'll want it back."
+Price = 4999
+Kind = 2
+FromGame = "Hyperdimension Neptunia"

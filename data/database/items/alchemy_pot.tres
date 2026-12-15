@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_81l32"]
+
+[resource]
+script = ExtResource("1_81l32")
+Name = "Alchemy Pot"
+Description = "Mix anything with anything. Get nothing."
+Price = 29999
+Kind = 2
+FromGame = "Dragon Quest VIII: Journey of the Cursed King"

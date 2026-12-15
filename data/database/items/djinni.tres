@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_sp3c7"]
+
+[resource]
+script = ExtResource("1_sp3c7")
+Name = "Djinni"
+Description = "Hides in your pocket and won't come out."
+Price = 29999
+Kind = 2
+FromGame = "Golden Sun"

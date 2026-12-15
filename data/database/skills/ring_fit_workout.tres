@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_4xtcg"]
+
+[resource]
+script = ExtResource("1_4xtcg")
+Name = "Ring Fit Workout"
+DesignNote = "Party ATK and DEF up."
+Target = 3

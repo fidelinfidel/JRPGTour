@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_d4agg"]
+
+[resource]
+script = ExtResource("1_d4agg")
+Name = "Pun-ishment"
+DesignNote = "Hits all enemies."
+Target = 1

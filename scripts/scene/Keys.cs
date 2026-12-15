@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using System.Linq;
-using System.Text.Json.Nodes;
 
 namespace JRPGTour;
 
@@ -11,24 +11,13 @@ public static class Keys
 {
     public static string Normalize(string s) => new(s.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
 
-    /// <summary>Index of the first entry whose "name" (or, for plain string arrays, value) matches the key; 0 if none.</summary>
-    public static int Find(JsonNode? table, string key)
+    /// <summary>Index of the first name that matches the key (index 0 is never used); 0 if none.</summary>
+    public static int Find(IReadOnlyList<string> names, string key)
     {
         if (int.TryParse(key, out int id)) return id;
         string k = Normalize(key);
-        if (table is JsonObject byId) // e.g. MapInfos: { "1": { "name": ... } }
-        {
-            foreach (var (idText, n) in byId)
-                if (Normalize(n?["name"].Str() ?? "") == k && int.TryParse(idText, out int found)) return found;
-            return 0;
-        }
-        if (table is not JsonArray a) return 0;
-        for (int i = 1; i < a.Count; i++)
-        {
-            var n = a[i];
-            string name = n is JsonObject ? n.Str("name") : n.Str();
-            if (name != "" && Normalize(name) == k) return i;
-        }
+        for (int i = 1; i < names.Count; i++)
+            if (names[i] != "" && Normalize(names[i]) == k) return i;
         return 0;
     }
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_tlcc3"]
+
+[resource]
+script = ExtResource("1_tlcc3")
+Name = "Coffee"
+Description = "Fully heals Deformed, heals anyone else 30."
+Price = 30
+HealHp = 30
+DesignNote = "Fully heals Deformed. Sold from dungeon 1 on."
+FullHealsActor = 3

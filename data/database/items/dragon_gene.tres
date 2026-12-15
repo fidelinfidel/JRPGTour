@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_mdnv3"]
+
+[resource]
+script = ExtResource("1_mdnv3")
+Name = "Dragon Gene"
+Description = "Turns you into a dragon. Gene is recessive."
+Price = 49999
+Kind = 2
+FromGame = "Breath of Fire III"

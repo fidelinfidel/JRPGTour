@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_3fwq2"]
+
+[resource]
+script = ExtResource("1_3fwq2")
+Name = "\"Meow\""
+Kind = 3
+DesignNote = "Meow's roll favours the good outcomes."
+EquipFor = 2

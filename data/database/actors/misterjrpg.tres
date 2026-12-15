@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_bfjwe"]
+[ext_resource type="Resource" path="res://data/database/skills/leif_alone.tres" id="2_ja7id"]
+[ext_resource type="Resource" path="res://data/database/skills/pun_ishment.tres" id="3_mm170"]
+[ext_resource type="Resource" path="res://data/database/skills/dragon_quest_ion.tres" id="4_4kkio"]
+[ext_resource type="Script" path="res://scripts/data/ActorData.cs" id="5_kxmm2"]
+
+[resource]
+script = ExtResource("5_kxmm2")
+Id = 4
+Name = "MisterJRPG"
+StatsAtLevel1 = PackedInt32Array(523, 77, 22, 17, 12, 10, 25, 20)
+StatsAtMaxLevel = PackedInt32Array(2572, 407, 82, 57, 42, 42, 119, 90)
+Skills = Array[ExtResource("1_bfjwe")]([ExtResource("2_ja7id"), ExtResource("3_mm170"), ExtResource("4_4kkio")])

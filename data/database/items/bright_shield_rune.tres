@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_12iyv"]
+
+[resource]
+script = ExtResource("1_12iyv")
+Name = "Bright Shield Rune"
+Description = "Shines brightly. Shields nothing."
+Price = 99999
+Kind = 2
+FromGame = "Suikoden II"

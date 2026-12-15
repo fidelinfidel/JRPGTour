@@ -10,6 +10,9 @@ Usage (from the project folder):
     python tools/migrate_events.py --dry-run  # only print what would be written
     python tools/migrate_events.py lost_woods # only these scene files (the rest are already migrated)
 
+Needs the RPG Maker database in data/db, which was replaced by data/database: to run this again, first
+restore it with  git checkout 5bca668 -- data/db  (and delete it again afterwards).
+
 Writes:
     dialogue/<file>.dialogue                     one scene title per migrated event page
     data/maps/MapNNN.json                        each migrated page becomes: comment "scene: file ~ title"

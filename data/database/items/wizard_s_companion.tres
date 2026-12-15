@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_58ho5"]
+
+[resource]
+script = ExtResource("1_58ho5")
+Name = "Wizard's Companion"
+Description = "Full of spells. You can't read any of them."
+Price = 29999
+Kind = 2
+FromGame = "Ni No Kuni: Wrath of the White Witch"

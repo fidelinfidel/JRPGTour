@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_vlino"]
+
+[resource]
+script = ExtResource("1_vlino")
+Name = "Blitzball"
+Description = "You don't want to play this anyhow."
+Price = 9999
+Kind = 2
+FromGame = "Final Fantasy X"

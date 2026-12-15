@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_vbgnf"]
+
+[resource]
+script = ExtResource("1_vbgnf")
+Name = "Ragnaid"
+Description = "Heals in battle. Not this battle."
+Price = 7999
+Kind = 2
+FromGame = "Valkyria Chronicles"

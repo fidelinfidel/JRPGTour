@@ -14,15 +14,15 @@ public partial class TitleScreen : CanvasLayer
         Layer = 30;
         var sys = Database.I.System;
         AddChild(new ColorRect { Color = Colors.Black, Size = new Vector2(544, 416) });
-        foreach (var (folder, key) in new[] { ("Titles1", "title1_name"), ("Titles2", "title2_name") })
+        foreach (var (folder, image) in new[] { ("Titles1", sys.TitleBackground), ("Titles2", sys.TitleFrame) })
         {
-            var tex = Assets.Graphic(folder, sys.Str(key));
+            var tex = Assets.Graphic(folder, image);
             if (tex != null) AddChild(new TextureRect { Texture = tex, Size = new Vector2(544, 416) });
         }
 
-        if (sys.Bool("opt_draw_title"))
+        if (sys.DrawTitle)
         {
-            var title = RmWindow.MakeLabel(sys.Str("game_title").Trim());
+            var title = RmWindow.MakeLabel(sys.GameTitle.Trim());
             title.AddThemeFontSizeOverride("font_size", 32);
             title.AddThemeColorOverride("font_outline_color", Colors.Black);
             title.AddThemeConstantOverride("outline_size", 8);
@@ -40,6 +40,6 @@ public partial class TitleScreen : CanvasLayer
         };
         Commands.Position = new Vector2((544 - Commands.Size.X) / 2f, 280);
         AddChild(Commands);
-        AudioManager.I.PlayBgm(sys["title_bgm"]);
+        AudioManager.I.PlayBgm(sys.TitleMusic?.ToJson());
     }
 }

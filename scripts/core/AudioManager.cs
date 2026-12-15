@@ -146,6 +146,10 @@ public partial class AudioManager : Node
         p.Play();
     }
 
-    /// <summary>One of the system sounds from System.json (0 cursor, 1 ok, 2 cancel, 3 buzzer...).</summary>
-    public void PlaySystemSe(int index) => PlaySe(Database.I.System["sounds"]?[index]);
+    /// <summary>One of the system sounds (0 cursor, 1 ok, 2 cancel, 3 buzzer...; see SystemData.SystemSounds).</summary>
+    public void PlaySystemSe(int index)
+    {
+        var sounds = Database.I.System.SystemSounds;
+        if (index < sounds.Count) PlaySe(sounds[index]?.ToJson());
+    }
 }

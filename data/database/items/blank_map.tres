@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_kfyy8"]
+
+[resource]
+script = ExtResource("1_kfyy8")
+Name = "Blank Map"
+Description = "Draw your own map. Pencil not included."
+Price = 4999
+Kind = 2
+FromGame = "Etrian Odyssey III: The Drowned City"

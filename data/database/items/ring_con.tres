@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_kqwdr"]
+
+[resource]
+script = ExtResource("1_kqwdr")
+Name = "Ring-Con"
+Description = "Exercise required."
+Price = 29999
+Kind = 2
+FromGame = "Ring Fit Adventure"

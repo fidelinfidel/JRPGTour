@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_yelqu"]
+
+[resource]
+script = ExtResource("1_yelqu")
+Name = "Mana Sword"
+Description = "Rusty. Very rusty."
+Price = 99999
+Kind = 2
+FromGame = "Secret of Mana"

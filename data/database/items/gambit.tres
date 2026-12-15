@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_8xa1m"]
+
+[resource]
+script = ExtResource("1_8xa1m")
+Name = "Gambit"
+Description = "Gambling is bad."
+Price = 29999
+Kind = 2
+FromGame = "Final Fantasy XII"

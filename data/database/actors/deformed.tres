@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ActorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_sdimw"]
+[ext_resource type="Resource" path="res://data/database/skills/coffee.tres" id="2_naecq"]
+[ext_resource type="Resource" path="res://data/database/skills/round_of_beers.tres" id="3_ud4dr"]
+[ext_resource type="Resource" path="res://data/database/skills/you_ll_be_fiiine.tres" id="4_oax2h"]
+[ext_resource type="Script" path="res://scripts/data/ActorData.cs" id="5_rpvib"]
+
+[resource]
+script = ExtResource("5_rpvib")
+Id = 3
+Name = "Deformed"
+CharacterName = "Deformed"
+FaceName = "Deformed Face"
+StatsAtLevel1 = PackedInt32Array(327, 104, 14, 13, 19, 19, 22, 27)
+StatsAtMaxLevel = PackedInt32Array(1923, 518, 48, 52, 69, 72, 91, 110)
+Skills = Array[ExtResource("1_sdimw")]([ExtResource("2_naecq"), ExtResource("3_ud4dr"), ExtResource("4_oax2h")])

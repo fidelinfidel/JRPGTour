@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_e6iyu"]
+
+[resource]
+script = ExtResource("1_e6iyu")
+Name = "Player Pin"
+Description = "Needs a Player. You're a tourist."
+Price = 9999
+Kind = 2
+FromGame = "The World Ends With You"

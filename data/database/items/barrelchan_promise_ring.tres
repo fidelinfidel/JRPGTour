@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_t3wum"]
+
+[resource]
+script = ExtResource("1_t3wum")
+Name = "BarrelChan Promise Ring"
+Description = "BarrelChan seemed reaaalllllly happy to give you this."
+Icon = 512
+Kind = 3

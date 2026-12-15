@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_8ypap"]
+
+[resource]
+script = ExtResource("1_8ypap")
+Name = "Kinship Stone"
+Description = "Bonds you with a monster. Monster not found."
+Price = 29999
+Kind = 2
+FromGame = "Monster Hunter Stories"

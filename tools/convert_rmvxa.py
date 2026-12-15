@@ -11,7 +11,8 @@ Produces (inside the Godot project):
     resources/tilesets/*.tres      Godot TileSets (custom data "rm_flags" = RPG Maker flags)
     scenes/maps/MapNNN.tscn        one scene per map with TileMapLayers
     data/maps/MapNNN.json          map metadata + events
-    data/db/*.json                 database (actors, items, skills, system, ...)
+    data/db/*.json                 database (actors, items, skills, system, ...); later rebuilt by hand
+                                   as data/database/*.tres, so a re-run's data/db is only reference
     assets/graphics/**, assets/audio/**   referenced pictures/sounds (project + RTP)
 
 Re-running overwrites generated files. It never writes to the RPG Maker project.

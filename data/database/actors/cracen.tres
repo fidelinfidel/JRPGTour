@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ActorData" format=3 uid="uid://bbhkl4t21ycip"]
+
+[ext_resource type="Script" uid="uid://c22gyekda75g7" path="res://scripts/data/SkillData.cs" id="1_wkufs"]
+[ext_resource type="Resource" path="res://data/database/skills/rate.tres" id="2_v4i45"]
+[ext_resource type="Resource" path="res://data/database/skills/follower_strike.tres" id="3_wya68"]
+[ext_resource type="Resource" path="res://data/database/skills/skip_grinding.tres" id="4_k08gn"]
+[ext_resource type="Script" uid="uid://c0urco7iafru5" path="res://scripts/data/ActorData.cs" id="5_btm0f"]
+
+[resource]
+script = ExtResource("5_btm0f")
+Id = 1
+Name = "Cracen"
+Nickname = "JRPG Master"
+Description = "Tou, JRPG Hero!"
+CharacterName = "Actor4"
+FaceName = "Actor4"
+MaxLevel = 1
+StatsAtLevel1 = PackedInt32Array(562, 41, 20, 16, 10, 10, 20, 15)
+StatsAtMaxLevel = PackedInt32Array(562, 41, 20, 16, 10, 10, 20, 15)
+Skills = Array[ExtResource("1_wkufs")]([ExtResource("2_v4i45"), ExtResource("3_wya68"), ExtResource("4_k08gn")])

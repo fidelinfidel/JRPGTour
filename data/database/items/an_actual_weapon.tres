@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_ojkx4"]
+
+[resource]
+script = ExtResource("1_ojkx4")
+Name = "An actual weapon"
+Kind = 3
+DesignNote = "By far the best ATK in the party."
+EquipFor = 4

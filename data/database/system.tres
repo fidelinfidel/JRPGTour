@@ -1,0 +1,171 @@
+[gd_resource type="Resource" script_class="SystemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AudioCue.cs" id="1_cxwr6"]
+[ext_resource type="Script" path="res://scripts/data/SystemData.cs" id="2_hwmvw"]
+
+[sub_resource type="Resource" id="Resource_cwla8"]
+script = ExtResource("1_cxwr6")
+Name = "Battle1"
+
+[sub_resource type="Resource" id="Resource_on4i4"]
+script = ExtResource("1_cxwr6")
+Name = "Gameover1"
+
+[sub_resource type="Resource" id="Resource_2pc0a"]
+script = ExtResource("1_cxwr6")
+Name = "Cursor2"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_n73nh"]
+script = ExtResource("1_cxwr6")
+Name = "Decision3"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_pwuju"]
+script = ExtResource("1_cxwr6")
+Name = "Cancel2"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_5ob0x"]
+script = ExtResource("1_cxwr6")
+Name = "Buzzer1"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_gjtfu"]
+script = ExtResource("1_cxwr6")
+Name = "Equip1"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_kolqm"]
+script = ExtResource("1_cxwr6")
+Name = "Save"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_v4ki5"]
+script = ExtResource("1_cxwr6")
+Name = "Load"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_pb82o"]
+script = ExtResource("1_cxwr6")
+Name = "Battle1"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_u3k7w"]
+script = ExtResource("1_cxwr6")
+Name = "Run"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_nef02"]
+script = ExtResource("1_cxwr6")
+Name = "Attack3"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_iu42b"]
+script = ExtResource("1_cxwr6")
+Name = "Damage4"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_m2j5y"]
+script = ExtResource("1_cxwr6")
+Name = "Collapse1"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_yrq13"]
+script = ExtResource("1_cxwr6")
+Name = "Collapse3"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_8g0it"]
+script = ExtResource("1_cxwr6")
+Name = "Collapse4"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_dye3c"]
+script = ExtResource("1_cxwr6")
+Name = "Damage5"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_yco01"]
+script = ExtResource("1_cxwr6")
+Name = "Collapse2"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_b0anr"]
+script = ExtResource("1_cxwr6")
+Name = "Recovery"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_22v3e"]
+script = ExtResource("1_cxwr6")
+Name = "Miss"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_skaee"]
+script = ExtResource("1_cxwr6")
+Name = "Evasion1"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_nbm5e"]
+script = ExtResource("1_cxwr6")
+Name = "Evasion2"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_k8vss"]
+script = ExtResource("1_cxwr6")
+Name = "Reflection"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_mie8n"]
+script = ExtResource("1_cxwr6")
+Name = "Shop"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_taj2c"]
+script = ExtResource("1_cxwr6")
+Name = "Item3"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_65iws"]
+script = ExtResource("1_cxwr6")
+Name = "Item3"
+Volume = 80
+
+[sub_resource type="Resource" id="Resource_qufyq"]
+script = ExtResource("1_cxwr6")
+Name = "Theme1"
+
+[sub_resource type="Resource" id="Resource_nwkxd"]
+script = ExtResource("1_cxwr6")
+Name = "Victory1"
+
+[resource]
+script = ExtResource("2_hwmvw")
+GameTitle = "The JRPG Tour RPG-Cracen's Bizarre Adventure"
+TitleBackground = "Plain"
+TitleFrame = "Forest"
+TitleMusic = SubResource("Resource_qufyq")
+StartMapId = 8
+StartPosition = Vector2i(15, 12)
+BattleMusic = SubResource("Resource_cwla8")
+VictoryMe = SubResource("Resource_nwkxd")
+GameOverMe = SubResource("Resource_on4i4")
+SystemSounds = Array[ExtResource("1_cxwr6")]([SubResource("Resource_2pc0a"), SubResource("Resource_n73nh"), SubResource("Resource_pwuju"), SubResource("Resource_5ob0x"), SubResource("Resource_gjtfu"), SubResource("Resource_kolqm"), SubResource("Resource_v4ki5"), SubResource("Resource_pb82o"), SubResource("Resource_u3k7w"), SubResource("Resource_nef02"), SubResource("Resource_iu42b"), SubResource("Resource_m2j5y"), SubResource("Resource_yrq13"), SubResource("Resource_8g0it"), SubResource("Resource_dye3c"), SubResource("Resource_yco01"), SubResource("Resource_b0anr"), SubResource("Resource_22v3e"), SubResource("Resource_skaee"), SubResource("Resource_nbm5e"), SubResource("Resource_k8vss"), SubResource("Resource_mie8n"), SubResource("Resource_taj2c"), SubResource("Resource_65iws")])
+Flags = PackedStringArray("", "BothHouses", "LeftouseFirstTime", "OpenWindows", "TalkToCrono", "GetWakeup", "DidPetChrono", "GotPizza", "SpokewithDefoMom", "LostWoodsComplete", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+Counters = PackedStringArray("", "ChronoAcq", "CheckedBothSigns", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+Maps = Dictionary[int, String]({
+1: "JRPG World",
+2: "JRPGTown",
+3: "CracenHouse1F",
+4: "Items Shop",
+5: "DeformedHouse",
+6: "JRPGTownBar",
+7: "RealWorld",
+8: "CracFidelAPT1",
+9: "CracFidelAPT2",
+10: "WakingUp",
+11: "Route1LostWoods",
+12: "CracenHouse2FWakingUp",
+13: "CracenHouse2F",
+14: "JRPGTown#2 Onett"
+})

@@ -11,7 +11,6 @@ public class GameActor
 {
     public int Id;
     public string Name = "";
-    public int ClassId;
     public int Level;
     public int Hp, Mp;
     public string CharacterName = "";
@@ -26,25 +25,20 @@ public class GameActor
     {
         var a = Database.I.Actor(id)!;
         Id = id;
-        Name = a.Str("name");
-        ClassId = a.Int("class_id");
-        Level = a.Int("initial_level");
-        CharacterName = a.Str("character_name");
-        CharacterIndex = a.Int("character_index");
-        FaceName = a.Str("face_name");
-        FaceIndex = a.Int("face_index");
+        Name = a.Name;
+        Level = a.InitialLevel;
+        CharacterName = a.CharacterName;
+        CharacterIndex = a.CharacterIndex;
+        FaceName = a.FaceName;
+        FaceIndex = a.FaceIndex;
         RecoverAll();
     }
 
-    /// <summary>Base parameter from the class curve: 0 MHP, 1 MMP, 2 ATK, 3 DEF, 4 MAT, 5 MDF, 6 AGI, 7 LUK.</summary>
-    public int Param(int id)
-    {
-        var cls = Database.I.Classes[ClassId];
-        return cls?["params"] is { } table ? table.TableAt(id, Level) : 1;
-    }
+    /// <summary>A base stat at the current level, from the actor's growth in the database.</summary>
+    public int Param(Stat stat) => Database.I.Actor(Id)?.StatAt(stat, Level) ?? 1;
 
-    [JsonIgnore] public int Mhp => Math.Max(1, Param(0));
-    [JsonIgnore] public int Mmp => Math.Max(0, Param(1));
+    [JsonIgnore] public int Mhp => Math.Max(1, Param(Stat.MaxHp));
+    [JsonIgnore] public int Mmp => Math.Max(0, Param(Stat.MaxMp));
     public void RecoverAll() { Hp = Mhp; Mp = Mmp; }
 }
 
@@ -64,9 +58,8 @@ public partial class GameState : Node
     readonly Dictionary<int, GameActor> _actors = new();
 
     public List<int> Party { get; } = new();
-    public Dictionary<int, int> Items { get; } = new();
-    public Dictionary<int, int> Weapons { get; } = new();
-    public Dictionary<int, int> Armors { get; } = new();
+    /// <summary>Items carried, by item key (the file name in data/database/items).</summary>
+    public Dictionary<string, int> Items { get; } = new();
     public int Gold { get; set; }
     public int Steps { get; set; }
     public int SaveCount { get; set; }
@@ -90,16 +83,14 @@ public partial class GameState : Node
         _actors.Clear();
         Party.Clear();
         Items.Clear();
-        Weapons.Clear();
-        Armors.Clear();
         Gold = 0;
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
         MenuDisabled = false;
         PlaytimeFrames = 0;
-        foreach (var id in Database.I.System["party_members"].Items())
-            AddActor(id.Int());
+        foreach (var id in Database.I.System.StartingParty)
+            AddActor(id);
         NeedRefresh = true;
     }
 
@@ -147,13 +138,13 @@ public partial class GameState : Node
         NeedRefresh = true;
     }
 
-    public static int ItemCount(Dictionary<int, int> bag, int id) => bag.TryGetValue(id, out var n) ? n : 0;
+    public int ItemCount(string key) => Items.TryGetValue(key, out var n) ? n : 0;
 
-    public static void GainItem(Dictionary<int, int> bag, int id, int amount)
+    public void GainItem(string key, int amount)
     {
-        bag[id] = Math.Clamp(ItemCount(bag, id) + amount, 0, 99);
-        if (bag[id] == 0) bag.Remove(id);
-        I.NeedRefresh = true;
+        Items[key] = Math.Clamp(ItemCount(key) + amount, 0, 99);
+        if (Items[key] == 0) Items.Remove(key);
+        NeedRefresh = true;
     }
 
     public void Capture(SaveData d)
@@ -166,8 +157,6 @@ public partial class GameState : Node
         d.Actors = _actors.Values.ToList();
         d.Party = Party.ToList();
         d.Items = new(Items);
-        d.Weapons = new(Weapons);
-        d.Armors = new(Armors);
         d.Gold = Gold;
         d.Steps = Steps;
         d.SaveCount = SaveCount;
@@ -188,8 +177,6 @@ public partial class GameState : Node
         foreach (var a in d.Actors) _actors[a.Id] = a;
         Party.AddRange(d.Party);
         foreach (var (k, v) in d.Items) Items[k] = v;
-        foreach (var (k, v) in d.Weapons) Weapons[k] = v;
-        foreach (var (k, v) in d.Armors) Armors[k] = v;
         Gold = d.Gold;
         Steps = d.Steps;
         SaveCount = d.SaveCount;

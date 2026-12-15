@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_56tye"]
+
+[resource]
+script = ExtResource("1_56tye")
+Name = "Eternal Sword"
+Description = "Cuts through time by how long it takes to swing."
+Price = 999999
+Kind = 2
+FromGame = "Tales of Phantasia"

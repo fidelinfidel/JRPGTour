@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_x6bf5"]
+
+[resource]
+script = ExtResource("1_x6bf5")
+Name = "Dual Blade"
+Description = "Needs two hands and a reason."
+Price = 999999
+Kind = 2
+FromGame = "Lufia II: Rise of the Sinistrals"

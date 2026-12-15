@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_7mgpc"]
+
+[resource]
+script = ExtResource("1_7mgpc")
+Name = "Key of Lorelei"
+Description = "Unlocks a hyperresonance somewhere else."
+Price = 99999
+Kind = 2
+FromGame = "Tales of the Abyss"

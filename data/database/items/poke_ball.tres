@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_71uw4"]
+
+[resource]
+script = ExtResource("1_71uw4")
+Name = "Poké Ball"
+Description = "Boy I sure hope there are pokemon in this game"
+Price = 4999
+Kind = 2
+FromGame = "Pokemon Sword and Shield"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_jgjlr"]
+
+[resource]
+script = ExtResource("1_jgjlr")
+Name = "Round of Beers"
+DesignNote = "Heals everyone, may leave them tipsy."
+Target = 3

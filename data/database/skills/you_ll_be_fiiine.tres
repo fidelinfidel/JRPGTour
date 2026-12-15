@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_6vf47"]
+
+[resource]
+script = ExtResource("1_6vf47")
+Name = "You'll be fiiine"
+DesignNote = "Revives at 1 HP."
+Target = 2

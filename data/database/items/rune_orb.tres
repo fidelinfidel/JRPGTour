@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_upik4"]
+
+[resource]
+script = ExtResource("1_upik4")
+Name = "Rune Orb"
+Description = "Nobody here can attach it."
+Price = 29999
+Kind = 2
+FromGame = "Suikoden"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_h0313"]
+
+[resource]
+script = ExtResource("1_h0313")
+Name = "Dragoon Spirit"
+Description = "Turns you into a Dragoon. Transformation pending."
+Price = 99999
+Kind = 2
+FromGame = "Legend of Dragoon"
