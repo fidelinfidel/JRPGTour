@@ -17,7 +17,8 @@ namespace JRPGTour;
 public partial class DexScreen : CanvasLayer
 {
     const int W = 544, H = 416, Line = 24, P = RmWindow.Padding;
-    const int TabsH = 48, InfoH = Line * 2 + P * 2, GridY = TabsH, GridH = H - TabsH - InfoH;
+    // InfoH has 8px spare so the second row's descenders ("by", "hours") clear the frame; TextY centres the rows in it.
+    const int TabsH = 48, InfoH = Line * 2 + P * 2 + 8, TextY = P + 2, GridY = TabsH, GridH = H - TabsH - InfoH;
     const int Cols = 8, CardW = 60, CardH = 80, GapX = (W - P * 2 - Cols * CardW) / (Cols - 1), GapY = 6;
     const int Rows = (GridH - P * 2 + GapY) / (CardH + GapY);
     static readonly string[] Tabs = { "All", "Dungeon 1", "Dungeon 2", "Dungeon 3", "Dungeon 4", "Tower" };
@@ -145,22 +146,22 @@ public partial class DexScreen : CanvasLayer
 
         // The highlighted game, and how many in view are caught (never the total).
         Clear(_infoRows);
-        var count = Text(_infoRows, $"Caught {_games.Count(Beaten)}", new Vector2(W - P * 2 - 120, P - 2));
+        var count = Text(_infoRows, $"Caught {_games.Count(Beaten)}", new Vector2(W - P * 2 - 120, TextY));
         count.Size = new Vector2(116, Line);
         count.HorizontalAlignment = HorizontalAlignment.Right;
         if (_onTabs || _games.Count == 0)
         {
-            Text(_infoRows, Tabs[_tab], new Vector2(P + 4, P - 2));
+            Text(_infoRows, Tabs[_tab], new Vector2(P + 4, TextY));
             return;
         }
         var g = _games[_index];
         if (!Beaten(g))
         {
-            Text(_infoRows, $"#{g.Number}  ???", new Vector2(P + 4, P - 2));
+            Text(_infoRows, $"#{g.Number}  ???", new Vector2(P + 4, TextY));
             return;
         }
-        Text(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, P - 2), W - P * 2 - 140);
-        Text(_infoRows, Summary(g), new Vector2(P + 4, P + Line - 2), W - P * 2 - 8);
+        Text(_infoRows, $"#{g.Number}  {g.Name}", new Vector2(P + 4, TextY), W - P * 2 - 140);
+        Text(_infoRows, Summary(g), new Vector2(P + 4, TextY + Line), W - P * 2 - 8);
     }
 
     static string Summary(TourGame g)
@@ -176,7 +177,7 @@ public partial class DexScreen : CanvasLayer
     /// <summary>The full entry: box art (or title card) beside the name, picker, rating, hours and verdict.</summary>
     async Task ShowEntry(TourGame g)
     {
-        var w = new RmWindow { Size = new Vector2(480, 272) };
+        var w = new RmWindow { Size = new Vector2(480, 288) }; // room under a two-line verdict
         w.Position = new Vector2((W - w.Size.X) / 2, (H - w.Size.Y) / 2);
         AddChild(w);
         var art = Card(g, new Vector2(144, 192), 18);
