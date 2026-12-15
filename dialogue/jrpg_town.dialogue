@@ -1,0 +1,361 @@
+# Migrated word for word from the RPG Maker events on these maps. The words are unchanged:
+# a name box became "Name: ", a face became [#face=File:N], and {{" "}} keeps a space that the
+# original had at the start or end of a message. One title per event page.
+
+# ---- WakingUp (map 10)
+
+~ WakingUp_MomWakeupDark_p0
+do Wait(2)
+Cracen: Ugh, Where am I?  Why do I feel \nso sleepy?
+do Wait(2)
+???: Cracen...
+???: Cracen!
+???: Good morning, Cracen!
+do FadeOut()
+do ShowPlayer()
+do GoTo("CracenHouse2FWakingUp", 10, 4)
+=> END
+
+# ---- CracenHouse2FWakingUp (map 12)
+
+~ CracenHouse2FWakingUp_EV001_p0
+do FadeIn()
+do Wait(1)
+do Move("MomDialogue", "right")
+Mom: {{" "}}Come on, sleepy head!\nGet up!
+do Move("MomDialogue", "face up, up 2")
+do SetFlag("OpenWindows")
+Mom: Ah, I'm sure you'll beat a bunch of \nJRPG's today.
+do Move("MomDialogue", "down 2, face right")
+Mom: You were so excited about beating\nmore JRPGs you didn't sleep well did you?
+Mom: I want you to behave yourself today!
+do Move("MomDialogue", "left 3, down 3, hide, left")
+Crono: Mreow!
+do Move("ChronoDialogue", "left 2, down 4, graphic none, hide")
+do SetFlag("TalkToCrono")
+do SetFlag("GetWakeup")
+do GoTo("CracenHouse2F", 9, 4)
+do Wait(2)
+=> END
+
+~ CracenHouse2FWakingUp_MomDialogue_p0
+if Counter("ChronoAcq") == 4
+	Cracen's Mom: {{" "}}Hi Honey.
+	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
+	Cracen's Mom: {{" "}}Oh? You are taking Chrono with you?
+	Cracen's Mom: {{" "}}That's fine.  Just be safe.
+	Cracen's Mom: {{" "}}And Chrono?
+	Chrono: {{" "}}Mrowl? [#face=Crono:1]
+	Cracen's Mom: {{" "}}Make sure to interrupt Cracen whenever it's most \ninconvienient.
+else
+	Cracen's Mom: {{" "}}Hi Honey.
+	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
+=> END
+
+~ CracenHouse2FWakingUp_ChronoDialogue_p0
+Chrono: {{" "}}Where the heck are we?
+Chrono: {{" "}}Meow. [#face=Crono:1]
+Chrono: {{" "}}Okay moar pets.
+do AddCounter("ChronoAcq")
+=> END
+
+~ CracenHouse2FWakingUp_ChronoDialogue_p1
+Chrono: {{" "}}Mew. [#face=Crono:7]
+Chrono: {{" "}}Okay moar pets.
+do AddCounter("ChronoAcq")
+=> END
+
+~ CracenHouse2FWakingUp_ChronoDialogue_p2
+do AddCounter("ChronoAcq")
+Chrono: {{" "}}Mewerl? [#face=Crono:1]
+Chrono: {{" "}}Okay moar pets.
+=> END
+
+~ CracenHouse2FWakingUp_ChronoDialogue_p3
+Chrono: {{" "}}Hello! [#face=Crono:1]
+Chrono was added to your party!
+do PlayFanfare("Victory1")
+do Wait(1)
+do PlaySound("Cat", 80)
+do JoinParty("Chrono", false)
+do AddCounter("ChronoAcq")
+Chrono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
+do Wait(1.5)
+Cracen: {{" "}}Also what the heck was that fanfare?
+=> END
+
+~ CracenHouse2FWakingUp_ChronoDialogue_p4
+do HidePlayer()
+=> END
+
+~ CracenHouse2FWakingUp_EV004_p0
+do ShowPlayer()
+=> END
+
+~ CracenHouse2FWakingUp_EV005_p0
+do ShowPlayer()
+=> END
+
+# ---- CracenHouse2F (map 13)
+
+~ CracenHouse2F_JRPGCollection_p0
+Thousands of JRPGs are in the bookshelf, \nneatly organized.
+=> END
+
+~ CracenHouse2F_EV002_p0
+do PlaySound("Move", 80)
+do GoTo("CracenHouse1F", 11, 10)
+=> END
+
+~ CracenHouse2F_HomeRest_p0
+Would you like to rest?\$ [#cancel=2]
+- Yes
+	do FadeOut()
+	do PlayFanfare("Inn")
+	do Wait(5)
+	do HealParty()
+	do FadeIn()
+- No
+=> END
+
+~ CracenHouse2F_EV004_p0
+do Wait(2)
+Cracen: Why would my mom be here?
+Cracen: And better question...Where is here?
+Cracen: And behave myself?
+Cracen: I've heard that somewhere before...
+Cracen: What the heck?
+do SetFlag("GetWakeup", false)
+=> END
+
+~ CracenHouse2F_EV005_p0
+if not SelfFlag("A")
+	Cracen: BARREL!
+	Cracen Found a potion!
+	do GiveItem("Potion")
+	do SetSelfFlag("A")
+=> END
+
+# ---- CracenHouse1F (map 3)
+
+~ CracenHouse1F_EV001_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 5, 7)
+=> END
+
+~ CracenHouse1F_CracenMirror_p0
+A rather confused looking Cracen stares back at you.  \nYou are ready to play some JRPGs. But where the\n heck are you
+=> END
+
+~ CracenHouse1F_MomDialogue_p0
+if Counter("ChronoAcq") == 4
+	Cracen's Mom: {{" "}}Hi Honey.
+	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
+	Cracen's Mom: {{" "}}Oh? You are taking Crono with you?
+	Cracen's Mom: {{" "}}That's fine.  Just be safe.
+	Cracen's Mom: {{" "}}And Crono?
+	Chrono: {{" "}}Mrowl? [#face=Crono:1]
+	Cracen's Mom: {{" "}}Make sure to interrupt Cracen whenever it's most \ninconvienient.
+else
+	Cracen's Mom: {{" "}}Hi Honey.
+	Cracen's Mom: {{" "}}I hope you have fun beating some JRPGs.
+=> END
+
+~ CracenHouse1F_ChronoDialogue_p0
+Chrono: {{" "}}Where the heck are we?
+Chrono: {{" "}}Meow. [#face=Crono:1]
+Chrono: {{" "}}Okay moar pets.
+do AddCounter("ChronoAcq")
+=> END
+
+~ CracenHouse1F_ChronoDialogue_p1
+Chrono: {{" "}}Mew. [#face=Crono:7]
+Chrono: {{" "}}Okay moar pets.
+do AddCounter("ChronoAcq")
+=> END
+
+~ CracenHouse1F_ChronoDialogue_p2
+do AddCounter("ChronoAcq")
+Chrono: {{" "}}Mewerl? [#face=Crono:1]
+Chrono: {{" "}}Okay moar pets.
+=> END
+
+~ CracenHouse1F_ChronoDialogue_p3
+Chrono: {{" "}}Hello! [#face=Crono:1]
+Chrono was added to your party!
+do PlayFanfare("Victory1")
+do Wait(1)
+do PlaySound("Cat", 80)
+do JoinParty("Chrono", false)
+do AddCounter("ChronoAcq")
+Chrono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
+do Wait(1.5)
+Cracen: {{" "}}Also what the heck was that fanfare?
+=> END
+
+~ CracenHouse1F_ChronoDialogue_p4
+do HidePlayer()
+=> END
+
+~ CracenHouse1F_EV006_p0
+Cracen: {{" "}}Crono what did you do?
+Cracen: Where are we?
+Crono: {{" "}}Mrellow?
+Cracen: {{" "}}Well I guess I should have \nlearned my lesson after the first water glass\nincident.
+Chrono: {{" "}}Mrowl!
+Cracen: {{" "}}Ok some pets for you first then \nI'll figure it out.
+do SetFlag("TalkToCrono", false)
+=> END
+
+~ CracenHouse1F_EV007_p0
+if not Flag("LeftouseFirstTime")
+	do SetFlag("LeftouseFirstTime")
+	Cracen: {{" "}}I don't know who that lady was, \nbut that definitely wasn't my mother.
+=> END
+
+~ CracenHouse1F_EV008_p0
+do PlaySound("Move", 80)
+do GoTo("CracenHouse2F", 6, 7)
+=> END
+
+# ---- JRPGTown (map 2)
+
+~ JRPGTown_EV001_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("CracenHouse1F", 16, 18)
+=> END
+
+~ JRPGTown_EV002_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("DeformedHouse", 13, 15)
+=> END
+
+~ JRPGTown_EV003_p0
+if Flag("BothHouses")
+	Cracen's House
+else
+	Cracen's House
+	Cracen: I don't know why there is a sign outside my\nhouse with my name on it.
+	do SetFlag("BothHouses")
+=> END
+
+~ JRPGTown_EV004_p0
+if not Flag("BothHouses")
+	Deformed's House
+else
+	Deformed's House
+	Well at least Deformed has one too.
+	do SetFlag("BothHouses")
+Cracen: Wait...Deformed?
+=> END
+
+~ JRPGTown_JRPGTownCoffeeSign_p0
+JRPG Town Coffee Shop
+=> END
+
+~ JRPGTown_EV006_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("JRPGTownBar", 20, 12)
+=> END
+
+~ JRPGTown_EV007_p0
+if InParty("Chrono")
+	if Flag("LostWoodsComplete")
+		Would you like to fast travel to JRPGTown#2? [#cancel=3]
+		- Yes
+			do PlaySound("Move", 80)
+			do GoTo("JRPGTown#2 Onett", 49, 69)
+		- No
+			do PlaySound("Move", 80)
+			do GoTo("Route1LostWoods", 33, 6)
+		- Cancel
+	else
+		do PlaySound("Move", 80)
+		do GoTo("Route1LostWoods", 33, 6)
+else
+	Cracen: I really feel bad for Crono.{{"  "}}
+	Cracen: Maybe I should go give him some pets.
+	do Move("player", "down")
+=> END
+
+~ JRPGTown_EV008_p0
+Sign Post: Careful! Wild Pokemon live in the \nTall Grass!
+Sign Post: You should have a pokemon with you \nfor protection!
+Sign Post: It's dangerous to go alone!
+if InParty("Chrono")
+	Cracen: Hah Crono! It's like you are my \nPokemon!
+	Crono: Mow?
+	Cracen: Wait Pokemon? Are we in a pokemon\ngame?
+	Cracen: That last line though.  That's not a \nPokemon quote!
+=> END
+
+# ---- DeformedHouse (map 5)
+
+~ DeformedHouse_MomDialogue_p0
+Deformed's Sister: {{" "}}Oh hi Cracen!
+Cracen: Wait, does Deformed even have a sister?\nI'm honestly not sure.
+Deformed's Sister: {{" "}}You are probably looking for Deformed.
+Deformed's Sister: {{" "}}He went to go find more coffee since we are\nout at home.
+Deformed's Sister: {{" "}}He's probably out at the coffee shop, but I \nheard they were out there too.{{"  "}}
+Deformed's Sister: {{" "}}Poor Deformed.
+do SetFlag("SpokewithDefoMom")
+=> END
+
+~ DeformedHouse_EV002_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 14, 7)
+=> END
+
+~ DeformedHouse_EV003_p0
+if not SelfFlag("A")
+	Cracen: Wait Deformed is here?
+	Cracen: Now I have even less idea what is going on.
+	do SetSelfFlag("A")
+=> END
+
+# ---- JRPGTownBar (map 6)
+
+~ JRPGTownBar_EV001_p0
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up, through on")
+do Move("player", "forward", true, true)
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 14, 13)
+=> END
+
+~ JRPGTownBar_DeformedMoping_p0
+Deformed: {{" "}}Oh Hi Cracen.
+Deformed: There's no coffee here either.
+Deformed: What am I going to do.
+=> END
+
+~ JRPGTownBar_Oak_p0
+do ShowPicture(1, "Professor Oak2", 250, 220, 255, 130, true)
+???: Sorry to keep you waiting!
+???: {{" "}}Welcome to the world of JRPGs!
+Professor Oak?: My name is Professor uh, hmm...
+Professor ?: Yggdrasil. Good enough.\nHave to at least keep the tree names you know?
+Professor Yggdrasil: Yeah.  Yggdrasil. Good strong JRPG \nreference.  For tree.  Get it? Haha.
+Definitely not Professor Oak: This joke would be more \nrelevant if someone had actually completed one\nof my games!
+Professor Yggdrasil: At least I don't need to guess\nwhether the main character is a boy or girl\nin this one. Phew.
+Professor Yggdrasil: *Joke may actually be relevant,\nbut games take time to complete and at the time of\n this dialogue being written it wasn't so sorry.*
+do ErasePicture(1)
+Professor Yggdrasil: Er.  Okay enough of that.{{"  "}}
+Professor Yggdrasil: I have something that may help you\nwith your quest.{{" "}}
+Professor Yggdrasil: Please visit my lab in JRPGtown #2 \nI'm sure it will help!
+=> END

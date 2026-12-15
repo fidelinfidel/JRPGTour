@@ -317,82 +317,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: prologue ~ CracFidelAPT1_FidWelcome_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<Fidelinfidel> Ayo Cracen I made some "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "food in the kitchen for you. How was work?"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 121,
-       "parameters": [
-        7,
-        7,
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -463,27 +391,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        9,
-        5,
-        4,
-        0,
-        0
+        "scene: prologue ~ CracFidelAPT1_EV002_p0"
        ]
       },
       {
@@ -555,28 +465,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 101,
+       "code": 108,
        "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen> Of course Fidelinfidel always"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "watches cartoon network.  Unsurprising."
+        "scene: prologue ~ CracFidelAPT1_EV003_p0"
        ]
       },
       {
@@ -648,123 +539,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: prologue ~ CracFidelAPT1_Pizza_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen> Thanks for the pizza Fidel."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 126,
-       "parameters": [
-        17,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "Cracen got 1 slice of pizza!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 121,
-       "parameters": [
-        7,
-        7,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "I'll save the rest for Fidel"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",

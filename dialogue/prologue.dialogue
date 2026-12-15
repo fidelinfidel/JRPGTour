@@ -1,0 +1,85 @@
+# Migrated word for word from the RPG Maker events on these maps. The words are unchanged:
+# a name box became "Name: ", a face became [#face=File:N], and {{" "}} keeps a space that the
+# original had at the start or end of a message. One title per event page.
+
+# ---- CracFidelAPT1 (map 8)
+
+~ CracFidelAPT1_FidWelcome_p0
+if not SelfFlag("A")
+	Fidelinfidel: {{" "}}Ayo Cracen I made some \nfood in the kitchen for you. How was work?
+	do SetSelfFlag("A")
+	do SetFlag("GotPizza")
+=> END
+
+~ CracFidelAPT1_EV002_p0
+do PlaySound("Move", 80)
+do GoTo("CracFidelAPT2", 5, 4)
+=> END
+
+~ CracFidelAPT1_EV003_p0
+Cracen: {{" "}}Of course Fidelinfidel always\nwatches cartoon network.  Unsurprising.
+=> END
+
+~ CracFidelAPT1_Pizza_p0
+if not SelfFlag("A")
+	Cracen: {{" "}}Thanks for the pizza Fidel.
+	do GiveItem("Pizza")
+	Cracen got 1 slice of pizza!
+	do SetSelfFlag("A")
+	do SetFlag("GotPizza", false)
+else
+	I'll save the rest for Fidel
+=> END
+
+# ---- CracFidelAPT2 (map 9)
+
+~ CracFidelAPT2_ChronoWelcomeHome_p0
+if not SelfFlag("A")
+	if Flag("GotPizza")
+		Cracen: Maybe I'll go check out that pizza first.
+		do Move("player", "down")
+		Crono: Meow?
+		Crono: Be right back buddy!
+	else
+		Crono: {{" "}}Meow.
+		Cracen: {{" "}}Hey buddy how was your day?
+		Crono: {{" "}}Mreow!
+		Cracen: {{" "}}Ok first pets then I'll start the \ntour.
+		do SetSelfFlag("A")
+=> END
+
+~ CracFidelAPT2_JRPGIsekai_p0
+if not Flag("DidPetChrono")
+	Pet Crono First? [#cancel=2]
+	- Yes
+		do SetFlag("DidPetChrono")
+		Crono: Mreow.
+	- No
+		Crono: Mow?
+else
+	Cracen: {{" "}}Alright Time to start the tour.  \nI know it's my 30th playthrough of Valkyrie \nProfile, but I'm sure I'll get the good ending \nthis time.
+	Crono: {{" "}}Mreow!
+	Cracen: {{" "}}Crono no!
+	do Move("Crono", "up, face left, jump 0 1")
+	do PlaySound("Water2", 80)
+	do Wait(2)
+	do PlaySound("Explosion1", 80)
+	do HidePlayer()
+	do GoTo("WakingUp", 0, 12, "", "white")
+	do SetSelfFlag("A", false)
+=> END
+
+~ CracFidelAPT2_EV003_p0
+do PlaySound("Move", 80)
+do GoTo("CracFidelAPT1", 9, 4)
+=> END
+
+~ CracFidelAPT2_Crono_p0
+Crono: {{" "}}Meow.
+Pet Crono? [#cancel=2]
+- Yes
+	Crono: Mreow.
+	do SetFlag("DidPetChrono")
+- No
+	Crono: Mow?
+=> END

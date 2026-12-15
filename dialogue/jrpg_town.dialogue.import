@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8jbtejmreox6"
+path="res://.godot/imported/jrpg_town.dialogue-be48f7422b5034683c4567f997a063d2.tres"
+
+[deps]
+
+source_file="res://dialogue/jrpg_town.dialogue"
+dest_files=["res://.godot/imported/jrpg_town.dialogue-be48f7422b5034683c4567f997a063d2.tres"]
+
+[params]
+
+defaults=true

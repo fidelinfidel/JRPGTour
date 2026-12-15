@@ -59,6 +59,7 @@ public partial class MapEvent : Character
         _page = page;
         ParallelInterpreter?.Stop();
         ParallelInterpreter = null;
+        _parallelScene = null;
         OwnRoute = null;
         if (page == null)
         {
@@ -97,7 +98,8 @@ public partial class MapEvent : Character
         PriorityType = page.Int("priority_type");
         Trigger = page.Int("trigger");
         List = page["list"]!.AsArray();
-        if (Trigger == 4)
+        _parallelScene = Trigger == 4 ? Main.SceneReference(List) : null;
+        if (Trigger == 4 && _parallelScene == null)
             ParallelInterpreter = new Interpreter(Map.Main, isParallel: true);
         RefreshGraphic();
     }
@@ -150,6 +152,20 @@ public partial class MapEvent : Character
         if (Trigger == 3 && HasPage) Start();
         if (ParallelInterpreter != null && !ParallelInterpreter.Running)
             ParallelInterpreter.Start(List, Id);
+        if (_parallelScene is { } scene && !_parallelSceneRunning)
+            RunParallelScene(scene.file, scene.title);
+    }
+
+    (string file, string title)? _parallelScene;
+    bool _parallelSceneRunning;
+
+    /// <summary>A parallel-process page that runs a scene: it restarts each time it ends, while the page
+    /// is active, and doesn't stop the player.</summary>
+    async void RunParallelScene(string file, string title)
+    {
+        _parallelSceneRunning = true;
+        await GameApi.Run(file, title, Id, parallel: true);
+        if (IsInstanceValid(this)) _parallelSceneRunning = false;
     }
 
     int StopCountThreshold => 30 * (5 - MoveFrequency);

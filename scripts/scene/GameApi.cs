@@ -10,8 +10,8 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// The game API that .dialogue scene files call into (autoload "Game"). Every public method here can be
-/// used from a scene with "do", or inside conditions and {{ }}:
+/// The game API that .dialogue scene files call into. Every public method here can be used from a scene
+/// with "do", or inside conditions and {{ }}:
 ///
 ///   do GiveItem("Coffee")
 ///   if Flag("did_pet_chrono")
@@ -19,26 +19,41 @@ namespace JRPGTour;
 ///
 /// Names are looked up in the database (case, spaces and underscores don't matter), so scenes never
 /// carry raw ids. This class holds no dialogue: every line comes from the .dialogue files.
+///
+/// The autoload ("Game") starts scenes. Each running scene gets its own GameApi object, which knows the
+/// map event that started it ("this") and whether it runs in parallel with the player.
 /// </summary>
 public partial class GameApi : Node
 {
     public static GameApi I { get; private set; } = null!;
 
-    Main? _main;
-    Main M => _main ?? throw new InvalidOperationException("GameApi used before the game started");
+    static Main? _main;
+    static Main M => _main ?? throw new InvalidOperationException("GameApi used before the game started");
+    static int _blockingScenes;
 
-    /// <summary>True while a scene is running; the player can't act.</summary>
-    public bool SceneRunning { get; private set; }
+    /// <summary>True while a (non-parallel) scene is running; the player can't act.</summary>
+    public static bool SceneRunning => _blockingScenes > 0;
 
-    /// <summary>The map event that started the current scene (for "this"); 0 if none.</summary>
-    int _sceneEventId;
+    int _eventId;
+    bool _parallel;
+    bool _showedMessage;   // this scene's text is in the message window
 
-    public override void _EnterTree() => I = this;
-
-    internal void Attach(Main main)
+    public override void _EnterTree()
     {
-        _main = main;
-        DialogueManager.Mutated += _ => { if (SceneRunning) M.Message.Close(); };
+        if (I == null || !IsInstanceValid(I)) I = this;
+    }
+
+    internal static void Attach(Main main) => _main = main;
+
+    /// <summary>
+    /// Every command closes an open message window first, the way RPG Maker closes it when the next
+    /// event command isn't more text. A parallel scene only closes its own text, never a window another
+    /// scene has open.
+    /// </summary>
+    void Cmd()
+    {
+        if (!_parallel || _showedMessage) _main?.Message.Close();
+        _showedMessage = false;
     }
 
     // ================================================================== flags and counters
@@ -47,12 +62,14 @@ public partial class GameApi : Node
     /// so map event pages keyed on it keep working; any other name is a new flag.</summary>
     public bool Flag(string name)
     {
+        Cmd();
         int id = Keys.Find(Database.I.System["switches"], name);
         return id > 0 ? GameState.I.GetSwitch(id) : GameState.I.GetFlag(name);
     }
 
     public void SetFlag(string name, bool value = true)
     {
+        Cmd();
         int id = Keys.Find(Database.I.System["switches"], name);
         if (id > 0) GameState.I.SetSwitch(id, value);
         else GameState.I.SetFlag(name, value);
@@ -63,33 +80,40 @@ public partial class GameApi : Node
     /// <summary>A story number. Names that match an existing variable use it; others are new counters.</summary>
     public int Counter(string name)
     {
+        Cmd();
         int id = Keys.Find(Database.I.System["variables"], name);
         return id > 0 ? GameState.I.GetVariable(id) : GameState.I.GetCounter(name);
     }
 
     public void SetCounter(string name, int value)
     {
+        Cmd();
         int id = Keys.Find(Database.I.System["variables"], name);
-        if (id > 0) GameState.I.SetVariable(id, value);
+        if (id > 0) GameState.I.SetVariable(id, Math.Clamp(value, -99_999_999, 99_999_999));
         else GameState.I.SetCounter(name, value);
     }
 
     public void AddCounter(string name, int amount = 1) => SetCounter(name, Counter(name) + amount);
 
     /// <summary>A flag that belongs to the event running this scene (RPG Maker's self switch A-D).</summary>
-    public bool SelfFlag(string letter = "A") =>
-        _sceneEventId > 0 && M.Map != null && GameState.I.GetSelfSwitch(M.Map.MapId, _sceneEventId, letter.ToUpperInvariant());
+    public bool SelfFlag(string letter = "A")
+    {
+        Cmd();
+        return _eventId > 0 && _main?.Map != null && GameState.I.GetSelfSwitch(M.Map!.MapId, _eventId, letter.ToUpperInvariant());
+    }
 
     public void SetSelfFlag(string letter = "A", bool value = true)
     {
-        if (_sceneEventId > 0 && M.Map != null)
-            GameState.I.SetSelfSwitch(M.Map.MapId, _sceneEventId, letter.ToUpperInvariant(), value);
+        Cmd();
+        if (_eventId > 0 && _main?.Map != null)
+            GameState.I.SetSelfSwitch(M.Map!.MapId, _eventId, letter.ToUpperInvariant(), value);
     }
 
     // ================================================================== items and Bits
 
     public void GiveItem(string name, int amount = 1)
     {
+        Cmd();
         var (bag, id) = FindItem(name);
         if (id > 0) GameState.GainItem(bag, id, amount);
     }
@@ -100,12 +124,13 @@ public partial class GameApi : Node
 
     public int ItemCount(string name)
     {
+        Cmd();
         var (bag, id) = FindItem(name);
         return id > 0 ? GameState.ItemCount(bag, id) : 0;
     }
 
     /// <summary>Items, then weapons, then armour, by name.</summary>
-    (Dictionary<int, int> bag, int id) FindItem(string name)
+    static (Dictionary<int, int> bag, int id) FindItem(string name)
     {
         var s = GameState.I;
         int id = Keys.Find(Database.I.Items, name);
@@ -118,14 +143,15 @@ public partial class GameApi : Node
         return (s.Items, 0);
     }
 
-    public int Bits() => GameState.I.Gold;
-    public void GiveBits(int amount) => GameState.I.GainGold(amount);
-    public void TakeBits(int amount) => GameState.I.GainGold(-amount);
+    public int Bits() { Cmd(); return GameState.I.Gold; }
+    public void GiveBits(int amount) { Cmd(); GameState.I.GainGold(amount); }
+    public void TakeBits(int amount) => GiveBits(-amount);
 
     // ================================================================== party
 
     public void JoinParty(string actor, bool fullHeal = true)
     {
+        Cmd();
         int id = ActorId(actor);
         if (id == 0) return;
         if (fullHeal) GameState.I.Actor(id).RecoverAll();
@@ -135,6 +161,7 @@ public partial class GameApi : Node
 
     public void LeaveParty(string actor)
     {
+        Cmd();
         int id = ActorId(actor);
         if (id == 0) return;
         GameState.I.RemoveActor(id);
@@ -143,8 +170,16 @@ public partial class GameApi : Node
 
     public bool InParty(string actor)
     {
+        Cmd();
         int id = ActorId(actor);
         return id > 0 && GameState.I.Party.Contains(id);
+    }
+
+    /// <summary>Restores HP and MP for the whole party.</summary>
+    public void HealParty()
+    {
+        Cmd();
+        foreach (var a in GameState.I.Members.ToList()) a.RecoverAll();
     }
 
     static int ActorId(string actor)
@@ -158,21 +193,25 @@ public partial class GameApi : Node
 
     /// <summary>
     /// Runs a move route on "player", "this" (the event running the scene) or an event by name.
-    /// Steps are comma-separated: "up", "down 3", "face left", "turn toward player", "toward player",
-    /// "away from player", "jump 1 0", "wait 0.5", "speed 3", "through on", "hide", "show".
+    /// Steps are comma-separated: "up", "down 3", "forward", "face left", "face toward player",
+    /// "face away from player", "toward player", "away from player", "jump 1 0", "wait 0.5", "speed 3",
+    /// "through on", "through off", "hide", "show", "graphic Actor1 2", "graphic none".
+    /// skippable: skip a step that's blocked instead of waiting for the way to clear.
     /// </summary>
-    public async Task Move(string who, string route, bool wait = true)
+    public async Task Move(string who, string route, bool wait = true, bool skippable = false)
     {
+        Cmd();
         var c = Who(who);
         if (c == null) return;
-        c.ForceMoveRoute(ParseRoute(route));
+        c.ForceMoveRoute(ParseRoute(route, skippable));
         if (wait)
-            while (GodotObject.IsInstanceValid(c) && c.IsRouteForced)
+            while (IsInstanceValid(c) && c.IsRouteForced)
                 await M.NextFrame();
     }
 
     public void Face(string who, string direction)
     {
+        Cmd();
         int d = Keys.Direction(direction);
         if (d > 0) Who(who)?.SetDirection(d);
     }
@@ -180,6 +219,7 @@ public partial class GameApi : Node
     /// <summary>Instantly places a character on a tile, optionally facing a direction.</summary>
     public void Place(string who, int x, int y, string facing = "")
     {
+        Cmd();
         var c = Who(who);
         if (c == null) return;
         c.MoveTo(x, y);
@@ -190,8 +230,12 @@ public partial class GameApi : Node
     /// <summary>Removes the event running this scene (or a named one) until the map reloads.</summary>
     public void Remove(string who = "this")
     {
+        Cmd();
         if (Who(who) is MapEvent e) e.Erase();
     }
+
+    public void HidePlayer() { Cmd(); if (_main?.Map != null) M.Map!.Player.Transparent = true; }
+    public void ShowPlayer() { Cmd(); if (_main?.Map != null) M.Map!.Player.Transparent = false; }
 
     static readonly string[] BalloonNames =
         { "", "exclamation", "question", "music", "heart", "anger", "sweat", "cobweb", "silence", "idea", "zzz" };
@@ -200,51 +244,51 @@ public partial class GameApi : Node
     /// silence, idea, zzz.</summary>
     public async Task Balloon(string who, string kind, bool wait = true)
     {
+        Cmd();
         var c = Who(who);
-        int id = Array.FindIndex(BalloonNames, n => n == Keys.Normalize(kind));
-        if (c == null || id <= 0)
-        {
-            if (id <= 0) GD.PushError($"Scene: unknown balloon \"{kind}\"");
-            return;
-        }
+        int id = Array.IndexOf(BalloonNames, Keys.Normalize(kind));
+        if (id <= 0) GD.PushError($"Scene: unknown balloon \"{kind}\"");
+        if (c == null || id <= 0) return;
         var balloon = M.ShowBalloon(c, id);
         if (wait)
-            while (GodotObject.IsInstanceValid(balloon))
+            while (IsInstanceValid(balloon))
                 await M.NextFrame();
     }
 
     Character? Who(string who)
     {
-        var map = M.Map;
+        var map = _main?.Map;
         if (map == null) return null;
         string k = Keys.Normalize(who);
         if (k is "player" or "cracen" or "") return map.Player;
-        if (k == "this") return map.Event(_sceneEventId);
+        if (k == "this") return map.Event(_eventId);
         var e = map.Events.FirstOrDefault(ev => Keys.Normalize(ev.EventName) == k);
         if (e == null) GD.PushError($"Scene: no character called \"{who}\" on map {map.MapId}");
         return e;
     }
 
-    static JsonObject ParseRoute(string route)
+    static JsonObject ParseRoute(string route, bool skippable)
     {
         var list = new JsonArray();
         void Add(int code, params JsonNode?[] p) => list.Add(new JsonObject { ["code"] = code, ["parameters"] = new JsonArray(p) });
 
         foreach (var raw in route.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
-            var w = raw.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var w = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string first = w[0].ToLowerInvariant();
             int Num(int i, int fallback) => w.Length > i && int.TryParse(w[i], out int n) ? n : fallback;
-            int dir = Keys.Direction(w[0]);
+            int dir = Keys.Direction(first);
             if (dir > 0)
             {
                 for (int i = 0; i < Num(1, 1); i++) Add(dir / 2); // 2→1 down, 4→2 left, 6→3 right, 8→4 up
                 continue;
             }
-            switch (w[0])
+            string lower = raw.ToLowerInvariant();
+            switch (first)
             {
                 case "face" or "turn":
-                    if (raw.Contains("toward")) Add(25);
-                    else if (raw.Contains("away")) Add(26);
+                    if (lower.Contains("toward")) Add(25);
+                    else if (lower.Contains("away")) Add(26);
                     else if (Keys.Direction(w[^1]) is var d && d > 0) Add(15 + d / 2); // 16 down, 17 left, 18 right, 19 up
                     else GD.PushError($"Scene: unknown move step \"{raw}\"");
                     break;
@@ -254,57 +298,67 @@ public partial class GameApi : Node
                 case "jump": Add(14, Num(1, 0), Num(2, 0)); break;
                 case "wait":
                     float secs = w.Length > 1 && float.TryParse(w[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var s) ? s : 0.25f;
-                    Add(15, Mathf.Max(1, Mathf.RoundToInt(secs * 60)));
+                    Add(15, Frames(secs));
                     break;
                 case "speed": Add(29, Num(1, 4)); break;
-                case "through": Add(w.Length > 1 && w[1] == "off" ? 38 : 37); break;
+                case "through": Add(w.Length > 1 && w[1].ToLowerInvariant() == "off" ? 38 : 37); break;
                 case "hide": Add(39); break;
                 case "show": Add(40); break;
+                case "graphic":
+                    if (w.Length < 2 || w[1].ToLowerInvariant() == "none") Add(41, "", 0);
+                    else Add(41, w[1], Num(2, 0));
+                    break;
                 default: GD.PushError($"Scene: unknown move step \"{raw}\""); break;
             }
         }
         Add(0);
-        return new JsonObject { ["list"] = list, ["repeat"] = false, ["skippable"] = true, ["wait"] = true };
+        return new JsonObject { ["list"] = list, ["repeat"] = false, ["skippable"] = skippable, ["wait"] = true };
     }
 
     // ================================================================== timing and screen
 
     public async Task Wait(float seconds)
     {
-        int frames = Mathf.Max(1, Mathf.RoundToInt(seconds * 60));
+        Cmd();
+        int frames = Frames(seconds);
         for (int i = 0; i < frames; i++) await M.NextFrame();
     }
 
-    public Task FadeOut(float seconds = 0.5f) => M.FadeTo(1f, Frames(seconds));
-    public Task FadeIn(float seconds = 0.5f) => M.FadeTo(0f, Frames(seconds));
+    public Task FadeOut(float seconds = 0.5f) { Cmd(); return M.FadeTo(1f, Frames(seconds)); }
+    public Task FadeIn(float seconds = 0.5f) { Cmd(); return M.FadeTo(0f, Frames(seconds)); }
 
     public void Flash(string color = "white", float seconds = 0.5f)
     {
+        Cmd();
         var c = Color.FromString(color, Colors.White);
         c.A = 0.67f;
         M.FlashScreen(c, Frames(seconds));
     }
 
-    public void Shake(int power = 5, int speed = 5, float seconds = 0.5f) => M.Shake(power, speed, Frames(seconds));
+    public void Shake(int power = 5, int speed = 5, float seconds = 0.5f) { Cmd(); M.Shake(power, speed, Frames(seconds)); }
 
     static int Frames(float seconds) => Mathf.Max(1, Mathf.RoundToInt(seconds * 60));
 
     // ================================================================== pictures
 
-    /// <summary>Shows Graphics/Pictures/&lt;name&gt; in slot 1-100, top-left at (x, y).</summary>
-    public void ShowPicture(int slot, string name, float x = 0, float y = 0, int opacity = 255) =>
-        M.Pictures.Show(slot, name, 0, x, y, 100, 100, opacity);
+    /// <summary>Shows Graphics/Pictures/&lt;name&gt; in slot 1-100 at (x, y): its top-left corner, or its centre
+    /// if centered. zoom is a percentage.</summary>
+    public void ShowPicture(int slot, string name, float x = 0, float y = 0, int opacity = 255, int zoom = 100, bool centered = false)
+    {
+        Cmd();
+        M.Pictures.Show(slot, name, centered ? 1 : 0, x, y, zoom, zoom, opacity);
+    }
 
-    public void ErasePicture(int slot) => M.Pictures.Erase(slot);
+    public void ErasePicture(int slot) { Cmd(); M.Pictures.Erase(slot); }
 
     // ================================================================== audio
 
-    public void PlayMusic(string name, int volume = 100, int pitch = 100) => AudioManager.I.PlayBgm(Audio(name, volume, pitch));
-    public void FadeOutMusic(float seconds = 1f) => AudioManager.I.FadeBgm(seconds);
-    public void StopMusic() => AudioManager.I.StopBgm();
-    public void PlayAmbience(string name, int volume = 100, int pitch = 100) => AudioManager.I.PlayBgs(Audio(name, volume, pitch));
-    public void PlayFanfare(string name, int volume = 100, int pitch = 100) => AudioManager.I.PlayMe(Audio(name, volume, pitch));
-    public void PlaySound(string name, int volume = 100, int pitch = 100) => AudioManager.I.PlaySe(Audio(name, volume, pitch));
+    public void PlayMusic(string name, int volume = 100, int pitch = 100) { Cmd(); AudioManager.I.PlayBgm(Audio(name, volume, pitch)); }
+    public void FadeOutMusic(float seconds = 1f) { Cmd(); AudioManager.I.FadeBgm(seconds); }
+    public void StopMusic() { Cmd(); AudioManager.I.StopBgm(); }
+    public void PlayAmbience(string name, int volume = 100, int pitch = 100) { Cmd(); AudioManager.I.PlayBgs(Audio(name, volume, pitch)); }
+    public void PlayFanfare(string name, int volume = 100, int pitch = 100) { Cmd(); AudioManager.I.PlayMe(Audio(name, volume, pitch)); }
+    public void PlaySound(string name, int volume = 100, int pitch = 100) { Cmd(); AudioManager.I.PlaySe(Audio(name, volume, pitch)); }
 
     static JsonObject Audio(string name, int volume, int pitch) => new() { ["name"] = name, ["volume"] = volume, ["pitch"] = pitch };
 
@@ -313,6 +367,7 @@ public partial class GameApi : Node
     /// <summary>Moves the player to a map (by id or name) and tile. fade: black, white or none.</summary>
     public Task GoTo(string map, int x, int y, string facing = "", string fade = "black")
     {
+        Cmd();
         int id = Keys.Find(Database.I.MapInfos, map);
         if (id == 0)
         {
@@ -327,21 +382,32 @@ public partial class GameApi : Node
     /// battle counts as a win, as the old event interpreter does.</summary>
     public Task<bool> StartBattle(string enemies, bool canEscape = true, bool canLose = false)
     {
+        Cmd();
         GD.PushWarning($"Scene: battle \"{enemies}\" skipped (battles are not built yet) - counted as a win.");
         return Task.FromResult(true);
     }
 
-    public Task<bool> OpenSave() => M.OpenSaveScreen();
-    public Task GameOver() => M.GameOver();
-    public Task ReturnToTitle() => M.ReturnToTitle();
-    public void SetMenuEnabled(bool enabled) => GameState.I.MenuDisabled = !enabled;
-    public void SetSaveEnabled(bool enabled) => GameState.I.SaveDisabled = !enabled;
+    public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }
+    public Task GameOver() { Cmd(); return M.GameOver(); }
+    public Task ReturnToTitle() { Cmd(); return M.ReturnToTitle(); }
+    public void SetMenuEnabled(bool enabled) { Cmd(); GameState.I.MenuDisabled = !enabled; }
+    public void SetSaveEnabled(bool enabled) { Cmd(); GameState.I.SaveDisabled = !enabled; }
 
     // ================================================================== running scenes
 
-    /// <summary>Runs a scene: res://dialogue/&lt;file&gt;.dialogue from "~ title".
-    /// Scenes can also chain into another file with "do RunScene(...)".</summary>
-    public async Task RunScene(string file, string title = "start", int eventId = 0)
+    /// <summary>Runs another scene from inside a scene: res://dialogue/&lt;file&gt;.dialogue from "~ title".
+    /// It keeps this scene's event ("this").</summary>
+    public Task RunScene(string file, string title = "start")
+    {
+        Cmd();
+        return Run(file, title, _eventId, _parallel);
+    }
+
+    /// <summary>
+    /// Runs a scene. eventId is the map event it belongs to ("this"); a parallel scene doesn't stop the
+    /// player, like an RPG Maker parallel-process page.
+    /// </summary>
+    public static async Task Run(string file, string title = "start", int eventId = 0, bool parallel = false)
     {
         var resource = GD.Load<Resource>($"res://dialogue/{file}.dialogue");
         if (resource == null)
@@ -349,30 +415,30 @@ public partial class GameApi : Node
             GD.PushError($"Scene file not found: res://dialogue/{file}.dialogue");
             return;
         }
-        bool nested = SceneRunning;
-        int outerEvent = _sceneEventId;
-        SceneRunning = true;
-        if (eventId > 0 || !nested) _sceneEventId = eventId;
-        var states = new Godot.Collections.Array<Variant> { this };
+        var api = new GameApi { _eventId = eventId, _parallel = parallel };
+        if (!parallel) _blockingScenes++;
+        var states = new Godot.Collections.Array<Variant> { api };
         try
         {
             var line = await DialogueManager.GetNextDialogueLine(resource, title, states);
             while (line != null)
             {
                 string next = line.NextId;
-                var portrait = Portraits.For(line);
-                string text = line.Character != "" ? $"\\n<{line.Character}>{line.Text}" : line.Text;
-                int position = line.GetTagValue("pos") switch { "top" => 0, "middle" => 1, _ => 2 };
-                int background = line.GetTagValue("bg") switch { "dim" => 1, "none" => 2, _ => 0 };
-                var allowed = line.Responses.Where(r => r.IsAllowed).ToList();
-                if (allowed.Count > 0)
+                var view = SceneLine.From(line);
+                if (view.Choices.Length > 0)
                 {
-                    int choice = await M.Message.Show(text, portrait.Face, portrait.Index, background, position,
-                        allowed.Select(r => r.Text).ToArray(), cancelType: 0);
+                    int choice = await M.Message.Show(view.Text, view.Face, view.FaceIndex, view.Background, view.Position,
+                        view.Choices, view.CancelType);
+                    // RPG Maker's "cancel" branch (cancel type 5) is the response after the listed choices.
+                    var allowed = line.Responses.Where(r => r.IsAllowed).ToList();
                     next = allowed[Math.Clamp(choice, 0, allowed.Count - 1)].NextId;
                     M.Message.Close();
                 }
-                else await M.Message.Show(text, portrait.Face, portrait.Index, background, position);
+                else
+                {
+                    await M.Message.Show(view.Text, view.Face, view.FaceIndex, view.Background, view.Position);
+                    api._showedMessage = true;
+                }
                 line = await DialogueManager.GetNextDialogueLine(resource, next, states);
             }
         }
@@ -382,9 +448,37 @@ public partial class GameApi : Node
         }
         finally
         {
-            if (!nested) _main?.Message.Close();
-            _sceneEventId = outerEvent;
-            SceneRunning = nested;
+            // A parallel scene that ends on text closes it, as RPG Maker does when its event finishes.
+            if (parallel && api._showedMessage) _main?.Message.Close();
+            if (!parallel)
+            {
+                _blockingScenes--;
+                if (_blockingScenes == 0) _main?.Message.Close();
+            }
+            api.Free();
         }
+    }
+}
+
+/// <summary>How one Dialogue Manager line is shown in the message window.</summary>
+public readonly record struct SceneLine(string Text, string Face, int FaceIndex, int Background, int Position,
+    string[] Choices, int CancelType)
+{
+    /// <summary>
+    /// The character becomes the RPG Maker name box (\n&lt;Name&gt;). Tags: [#face=File:N] or a portrait tag,
+    /// [#pos=top|middle] (default bottom), [#bg=dim|none] (default window), [#cancel=N] for choices
+    /// (RPG Maker's cancel type: 0 cancel disabled, 1-4 picks that choice, 5 the extra cancel branch).
+    /// </summary>
+    public static SceneLine From(DialogueLine line)
+    {
+        var portrait = Portraits.For(line);
+        string text = line.Character != "" ? $"\\n<{line.Character}>{line.Text}" : line.Text;
+        int position = line.GetTagValue("pos") switch { "top" => 0, "middle" => 1, _ => 2 };
+        int background = line.GetTagValue("bg") switch { "dim" => 1, "none" => 2, _ => 0 };
+        int cancel = int.TryParse(line.GetTagValue("cancel"), out int c) ? c : 0;
+        var choices = line.Responses.Where(r => r.IsAllowed).Select(r => r.Text).ToArray();
+        // With cancel type 5 the last response is the cancel branch, which isn't shown as a choice.
+        if (cancel == 5 && choices.Length > 0) choices = choices[..^1];
+        return new SceneLine(text, portrait.Face, portrait.Index, background, position, choices, cancel);
     }
 }

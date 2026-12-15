@@ -55,12 +55,12 @@ public partial class MessageBox : CanvasLayer
             ClipContents = false,
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
-        _text.AddThemeFontOverride("normal_font", RmWindow.Font);
-        _text.AddThemeFontSizeOverride("normal_font_size", RmWindow.FontSize);
-        _text.AddThemeConstantOverride("line_separation", LineHeight - (int)RmWindow.Font.GetHeight(RmWindow.FontSize));
-        _text.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.5f));
-        _text.AddThemeConstantOverride("shadow_offset_x", 1);
-        _text.AddThemeConstantOverride("shadow_offset_y", 1);
+        // Yanfly's message font: outlined (RPG Maker's default outline colour), no shadow.
+        _text.AddThemeFontOverride("normal_font", RmWindow.MessageFont);
+        _text.AddThemeFontSizeOverride("normal_font_size", RmWindow.MessageFontSize);
+        _text.AddThemeConstantOverride("line_separation", LineHeight - (int)RmWindow.MessageFont.GetHeight(RmWindow.MessageFontSize));
+        _text.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.5f));
+        _text.AddThemeConstantOverride("outline_size", 2);
         _content.AddChild(_text);
 
         _pause = new Sprite2D
@@ -229,7 +229,7 @@ public partial class MessageBox : CanvasLayer
     static readonly Regex NameBox = new(@"\\n(r?)<(.*?)>", RegexOptions.IgnoreCase);
 
     /// <summary>Converts RPG Maker text to BBCode, collecting wait/flow codes by visible-character index.</summary>
-    static (string bbcode, Dictionary<int, List<char>> controls, string name, bool nameRight) Convert(string text)
+    internal static (string bbcode, Dictionary<int, List<char>> controls, string name, bool nameRight) Convert(string text)
     {
         var s = GameState.I;
         string name = "";

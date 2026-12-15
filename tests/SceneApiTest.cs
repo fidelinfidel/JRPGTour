@@ -16,7 +16,7 @@ public partial class SceneApiTest : Node
 
         GameState.I.NewGame();
         int gold = GameState.I.Gold;
-        await GameApi.I.RunScene("tests/api_test");
+        await GameApi.Run("tests/api_test");
 
         var g = GameApi.I;
         Check(g.Flag("api_test_flag"), "new flag set from a scene");
@@ -28,7 +28,7 @@ public partial class SceneApiTest : Node
         Check(g.Counter("api_test_branch") == 1, "if/and conditions call C# methods");
         Check(g.Flag("api_test_battle_won"), "awaited Task<bool> StartBattle in a condition");
         Check(g.Flag("api_test_nested"), "RunScene can chain into another title");
-        Check(!g.SceneRunning, "SceneRunning resets when the scene ends");
+        Check(!GameApi.SceneRunning, "SceneRunning resets when the scene ends");
         Check(Keys.Find(Database.I.MapInfos, "JRPGTown") == 2, "map names resolve to ids");
 
         GD.Print(failures.Count == 0 ? "ALL PASSED" : $"{failures.Count} FAILED");

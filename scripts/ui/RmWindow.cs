@@ -14,6 +14,36 @@ public partial class RmWindow : Control
     public static Font Font => _font ??= GD.Load<FontFile>("res://assets/fonts/VL-Gothic-Regular.ttf");
     public const int FontSize = 24;
 
+    static Font? _messageFont;
+    static int _messageFontSize;
+
+    /// <summary>
+    /// The message window's font, from Yanfly's message system in the original game:
+    /// MESSAGE_WINDOW_FONT_NAME = ["Verdana", "Arial", "Courier New"], size 24, outline on, shadow off.
+    /// </summary>
+    public static Font MessageFont => _messageFont ??= new SystemFont
+    {
+        FontNames = ["Verdana", "Arial", "Courier New"],
+        Fallbacks = [Font],
+    };
+
+    /// <summary>
+    /// RPG Maker's font size is the height of a line of text, not the glyph size Godot uses, so "24"
+    /// draws smaller letters there. This is the largest Godot size whose line height fits 24 pixels.
+    /// </summary>
+    public static int MessageFontSize
+    {
+        get
+        {
+            if (_messageFontSize == 0)
+            {
+                _messageFontSize = FontSize;
+                while (_messageFontSize > 8 && MessageFont.GetHeight(_messageFontSize) > FontSize + 0.5f) _messageFontSize--;
+            }
+            return _messageFontSize;
+        }
+    }
+
     /// <summary>Text color n from the window skin palette (used by \C[n]).</summary>
     public static Color TextColor(int n)
     {

@@ -1,0 +1,1001 @@
+{
+ "prologue~CracFidelAPT1_FidWelcome_p0": [
+  {
+   "text": "\\n<Fidelinfidel> Ayo Cracen I made some \nfood in the kitchen for you. How was work?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "prologue~CracFidelAPT1_EV002_p0": [],
+ "prologue~CracFidelAPT1_EV003_p0": [
+  {
+   "text": "\\n<Cracen> Of course Fidelinfidel always\nwatches cartoon network.  Unsurprising.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "prologue~CracFidelAPT1_Pizza_p0": [
+  {
+   "text": "\\n<Cracen> Thanks for the pizza Fidel.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen got 1 slice of pizza!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "I'll save the rest for Fidel",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "prologue~CracFidelAPT2_ChronoWelcomeHome_p0": [
+  {
+   "text": "\\n<Cracen>Maybe I'll go check out that pizza first.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Meow?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Be right back buddy!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono> Meow.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Hey buddy how was your day?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono> Mreow!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Ok first pets then I'll start the \ntour.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "prologue~CracFidelAPT2_JRPGIsekai_p0": [
+  {
+   "text": "Pet Crono First?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "cancel": 2
+  },
+  {
+   "text": "\\n<Crono>Mreow.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Mow?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Alright Time to start the tour.  \nI know it's my 30th playthrough of Valkyrie \nProfile, but I'm sure I'll get the good ending \nthis time.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono> Mreow!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Crono no!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "prologue~CracFidelAPT2_EV003_p0": [],
+ "prologue~CracFidelAPT2_Crono_p0": [
+  {
+   "text": "\\n<Crono> Meow.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Pet Crono?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "cancel": 2
+  },
+  {
+   "text": "\\n<Crono>Mreow.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Mow?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~WakingUp_MomWakeupDark_p0": [
+  {
+   "text": "\\n<Cracen>Ugh, Where am I?  Why do I feel \nso sleepy?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<???>Cracen...",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<???>Cracen!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<???>Good morning, Cracen!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_EV001_p0": [
+  {
+   "text": "\\n<Mom> Come on, sleepy head!\nGet up!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Mom>Ah, I'm sure you'll beat a bunch of \nJRPG's today.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Mom>You were so excited about beating\nmore JRPGs you didn't sleep well did you?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Mom>I want you to behave yourself today!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Mreow!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_MomDialogue_p0": [
+  {
+   "text": "\\n<Cracen's Mom> Hi Honey.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> I hope you have fun beating some JRPGs.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Oh? You are taking Chrono with you?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> That's fine.  Just be safe.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> And Chrono?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Mrowl?",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Make sure to interrupt Cracen whenever it's most \ninconvienient.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Hi Honey.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> I hope you have fun beating some JRPGs.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p0": [
+  {
+   "text": "\\n<Chrono> Where the heck are we?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Meow.",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p1": [
+  {
+   "text": "\\n<Chrono> Mew.",
+   "face": "Crono",
+   "face_index": 7,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p2": [
+  {
+   "text": "\\n<Chrono> Mewerl?",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p3": [
+  {
+   "text": "\\n<Chrono> Hello!",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Chrono was added to your party!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Oh you want to come with me \nbuddy?  Okay!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Also what the heck was that fanfare?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2FWakingUp_ChronoDialogue_p4": [],
+ "jrpg_town~CracenHouse2FWakingUp_EV004_p0": [],
+ "jrpg_town~CracenHouse2FWakingUp_EV005_p0": [],
+ "jrpg_town~CracenHouse2F_JRPGCollection_p0": [
+  {
+   "text": "Thousands of JRPGs are in the bookshelf, \nneatly organized.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2F_EV002_p0": [],
+ "jrpg_town~CracenHouse2F_HomeRest_p0": [
+  {
+   "text": "Would you like to rest?\\$",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "cancel": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2F_EV004_p0": [
+  {
+   "text": "\\n<Cracen>Why would my mom be here?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>And better question...Where is here?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\N<Cracen>And behave myself?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\N<Cracen>I've heard that somewhere before...",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\N<Cracen>What the heck?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse2F_EV005_p0": [
+  {
+   "text": "\\N<Cracen>BARREL!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen Found a potion!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_EV001_p0": [],
+ "jrpg_town~CracenHouse1F_CracenMirror_p0": [
+  {
+   "text": "A rather confused looking Cracen stares back at you.  \nYou are ready to play some JRPGs. But where the\n heck are you",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_MomDialogue_p0": [
+  {
+   "text": "\\n<Cracen's Mom> Hi Honey.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> I hope you have fun beating some JRPGs.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Oh? You are taking Crono with you?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> That's fine.  Just be safe.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> And Crono?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Mrowl?",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Make sure to interrupt Cracen whenever it's most \ninconvienient.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> Hi Honey.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen's Mom> I hope you have fun beating some JRPGs.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_ChronoDialogue_p0": [
+  {
+   "text": "\\n<Chrono> Where the heck are we?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Meow.",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_ChronoDialogue_p1": [
+  {
+   "text": "\\n<Chrono> Mew.",
+   "face": "Crono",
+   "face_index": 7,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_ChronoDialogue_p2": [
+  {
+   "text": "\\n<Chrono> Mewerl?",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Okay moar pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_ChronoDialogue_p3": [
+  {
+   "text": "\\n<Chrono> Hello!",
+   "face": "Crono",
+   "face_index": 1,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Chrono was added to your party!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Oh you want to come with me \nbuddy?  Okay!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Also what the heck was that fanfare?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_ChronoDialogue_p4": [],
+ "jrpg_town~CracenHouse1F_EV006_p0": [
+  {
+   "text": "\\n<Cracen> Crono what did you do?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Where are we?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono> Mrellow?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Well I guess I should have \nlearned my lesson after the first water glass\nincident.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Chrono> Mrowl!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen> Ok some pets for you first then \nI'll figure it out.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_EV007_p0": [
+  {
+   "text": "\\n<Cracen> I don't know who that lady was, \nbut that definitely wasn't my mother.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~CracenHouse1F_EV008_p0": [],
+ "jrpg_town~JRPGTown_EV001_p0": [],
+ "jrpg_town~JRPGTown_EV002_p0": [],
+ "jrpg_town~JRPGTown_EV003_p0": [
+  {
+   "text": "Cracen's House",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Cracen's House",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>I don't know why there is a sign outside my\nhouse with my name on it.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTown_EV004_p0": [
+  {
+   "text": "Deformed's House",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Deformed's House",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "Well at least Deformed has one too.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Wait...Deformed?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTown_JRPGTownCoffeeSign_p0": [
+  {
+   "text": "JRPG Town Coffee Shop",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTown_EV006_p0": [],
+ "jrpg_town~JRPGTown_EV007_p0": [
+  {
+   "text": "Would you like to fast travel to JRPGTown#2?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2,
+   "choices": [
+    "Yes",
+    "No",
+    "Cancel"
+   ],
+   "cancel": 3
+  },
+  {
+   "text": "\\n<Cracen>I really feel bad for Crono.  ",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Maybe I should go give him some pets.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTown_EV008_p0": [
+  {
+   "text": "\\n<Sign Post>Careful! Wild Pokemon live in the \nTall Grass!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Sign Post>You should have a pokemon with you \nfor protection!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Sign Post>It's dangerous to go alone!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Hah Crono! It's like you are my \nPokemon!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Crono>Mow?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Wait Pokemon? Are we in a pokemon\ngame?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>That last line though.  That's not a \nPokemon quote!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~DeformedHouse_MomDialogue_p0": [
+  {
+   "text": "\\n<Deformed's Sister> Oh hi Cracen!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Wait, does Deformed even have a sister?\nI'm honestly not sure.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed's Sister> You are probably looking for Deformed.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed's Sister> He went to go find more coffee since we are\nout at home.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed's Sister> He's probably out at the coffee shop, but I \nheard they were out there too.  ",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed's Sister> Poor Deformed.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~DeformedHouse_EV002_p0": [],
+ "jrpg_town~DeformedHouse_EV003_p0": [
+  {
+   "text": "\\n<Cracen>Wait Deformed is here?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Cracen>Now I have even less idea what is going on.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTownBar_EV001_p0": [],
+ "jrpg_town~JRPGTownBar_DeformedMoping_p0": [
+  {
+   "text": "\\n<Deformed> Oh Hi Cracen.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed>There's no coffee here either.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Deformed>What am I going to do.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ],
+ "jrpg_town~JRPGTownBar_Oak_p0": [
+  {
+   "text": "\\n<???>Sorry to keep you waiting!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<???> Welcome to the world of JRPGs!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Oak?>My name is Professor uh, hmm...",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor ?>Yggdrasil. Good enough.\nHave to at least keep the tree names you know?",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>Yeah.  Yggdrasil. Good strong JRPG \nreference.  For tree.  Get it? Haha.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Definitely not Professor Oak>This joke would be more \nrelevant if someone had actually completed one\nof my games!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>At least I don't need to guess\nwhether the main character is a boy or girl\nin this one. Phew.",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>*Joke may actually be relevant,\nbut games take time to complete and at the time of\n this dialogue being written it wasn't so sorry.*",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>Er.  Okay enough of that.  ",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>I have something that may help you\nwith your quest. ",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  },
+  {
+   "text": "\\n<Professor Yggdrasil>Please visit my lab in JRPGtown #2 \nI'm sure it will help!",
+   "face": "",
+   "face_index": 0,
+   "background": 0,
+   "position": 2
+  }
+ ]
+}

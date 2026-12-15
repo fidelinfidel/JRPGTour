@@ -317,28 +317,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 101,
+       "code": 108,
        "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "Thousands of JRPGs are in the bookshelf, "
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "neatly organized."
+        "scene: jrpg_town ~ CracenHouse2F_JRPGCollection_p0"
        ]
       },
       {
@@ -410,27 +391,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 250,
+       "code": 108,
        "parameters": [
-        {
-         "_class": "RPG::SE",
-         "name": "Move",
-         "pitch": 100,
-         "volume": 80
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 201,
-       "parameters": [
-        0,
-        3,
-        11,
-        10,
-        0,
-        0
+        "scene: jrpg_town ~ CracenHouse2F_EV002_p0"
        ]
       },
       {
@@ -502,111 +465,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 101,
+       "code": 108,
        "parameters": [
-        "",
-        0,
-        0,
-        2
+        "scene: jrpg_town ~ CracenHouse2F_HomeRest_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "Would you like to rest?\\$"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 102,
-       "parameters": [
-        [
-         "Yes",
-         "No"
-        ],
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 402,
-       "parameters": [
-        0,
-        "Yes"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 221,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 249,
-       "parameters": [
-        {
-         "_class": "RPG::ME",
-         "name": "Inn",
-         "pitch": 100,
-         "volume": 100
-        }
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 230,
-       "parameters": [
-        300
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 314,
-       "parameters": [
-        0,
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 222,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 402,
-       "parameters": [
-        1,
-        "No"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 404,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
@@ -677,114 +539,9 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 230,
+       "code": 108,
        "parameters": [
-        120
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>Why would my mom be here?"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\n<Cracen>And better question...Where is here?"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>And behave myself?"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>I've heard that somewhere before..."
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>What the heck?"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 121,
-       "parameters": [
-        5,
-        5,
-        1
+        "scene: jrpg_town ~ CracenHouse2F_EV004_p0"
        ]
       },
       {
@@ -856,94 +613,10 @@
       {
        "_class": "RPG::EventCommand",
        "indent": 0,
-       "code": 111,
+       "code": 108,
        "parameters": [
-        2,
-        "A",
-        1
+        "scene: jrpg_town ~ CracenHouse2F_EV005_p0"
        ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "\\N<Cracen>BARREL!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 101,
-       "parameters": [
-        "",
-        0,
-        0,
-        2
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 401,
-       "parameters": [
-        "Cracen Found a potion!"
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 126,
-       "parameters": [
-        1,
-        0,
-        0,
-        1
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 123,
-       "parameters": [
-        "A",
-        0
-       ]
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 411,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 1,
-       "code": 0,
-       "parameters": []
-      },
-      {
-       "_class": "RPG::EventCommand",
-       "indent": 0,
-       "code": 412,
-       "parameters": []
       },
       {
        "_class": "RPG::EventCommand",
