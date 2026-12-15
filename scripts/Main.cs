@@ -356,13 +356,23 @@ public partial class Main : Node
                 }
                 if (command == "Debug") // DEBUG: remove with scripts/debug
                 {
-                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex" }, 220);
+                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex", "Nakuri's shop", "Give 100,000 Bits", "Clear dungeon 1" }, 220);
                     tools.Position = new Vector2(160, 0);
                     layer.AddChild(tools);
                     int t = await tools.Select(this);
                     tools.QueueFree();
                     if (t == 1) { DebugMenu.GiveEveryItem(); AudioManager.I.PlaySystemSe(22); continue; }
                     if (t == 2) { DebugMenu.FillDex(); AudioManager.I.PlaySystemSe(22); continue; }
+                    if (t == 3)
+                    {
+                        layer.Visible = false;
+                        await OpenShop("nakuri");
+                        layer.Visible = true;
+                        goldLabel.Text = $"{GameState.I.Gold} {Database.I.Currency}";
+                        continue;
+                    }
+                    if (t == 4) { GameState.I.GainGold(100_000); goldLabel.Text = $"{GameState.I.Gold} {Database.I.Currency}"; AudioManager.I.PlaySystemSe(21); continue; }
+                    if (t == 5) { GameState.I.SetFlag("Dungeon1Cleared", true); AudioManager.I.PlaySystemSe(22); continue; } // Coffee goes on sale
                     if (t < 0) continue;
                     var areas = new CommandWindow(DebugMenu.Names, 260);
                     areas.Position = new Vector2(160, 0);
@@ -409,7 +419,26 @@ public partial class Main : Node
         }
         screen.QueueFree();
         _menuOpen = wasOpen;
+        _menuClosedFrame = Engine.GetPhysicsFrames(); // the Cancel that closed it must not open the menu
         return ok;
+    }
+
+    /// <summary>Opens a shop (data/database/shops/name.tres) over the map until the player leaves it.</summary>
+    public async Task OpenShop(string name)
+    {
+        if (!Database.I.Shops.TryGetValue(name, out var shop))
+        {
+            GD.PushError($"No shop called '{name}' in data/database/shops");
+            return;
+        }
+        bool wasOpen = _menuOpen;
+        _menuOpen = true;
+        var screen = new ShopScreen(this, shop);
+        AddChild(screen);
+        await screen.Run();
+        screen.QueueFree();
+        _menuOpen = wasOpen;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
     }
 
     SaveData BuildSaveData()

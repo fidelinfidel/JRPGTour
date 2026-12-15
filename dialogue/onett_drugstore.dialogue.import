@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlpnf7pq21w6j"
+path="res://.godot/imported/onett_drugstore.dialogue-66e89ee347af1b40f2fa946493406917.tres"
+
+[deps]
+
+source_file="res://dialogue/onett_drugstore.dialogue"
+dest_files=["res://.godot/imported/onett_drugstore.dialogue-66e89ee347af1b40f2fa946493406917.tres"]
+
+[params]
+
+defaults=true

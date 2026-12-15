@@ -1,0 +1,24 @@
+# Onett's drugstore (map 15, OnettDrugstore): Nakuri's shop, a payphone and an ATM, after EarthBound's Onett drugstore.
+# Lines marked "Placeholder (you write this)" are yours to write; the tone notes are only suggestions.
+
+~ OnettDrugstore_Nakuri_p0
+# Placeholder (you write this): Nakuri's greeting before the shop opens, and maybe a line when you leave.
+# Tone: a cheerful shopkeeper who is very proud of how he has rearranged everything since your last visit.
+do Shop("nakuri")
+=> END
+
+~ OnettDrugstore_Payphone_p0
+# Placeholder (you write this): the call before saving. In EarthBound, Ness phones his dad, who saves the game.
+# Tone: a quick, warm phone call home.
+do OpenSave()
+=> END
+
+~ OnettDrugstore_ATM_p0
+# Placeholder (you write this): what the ATM does or says. In EarthBound it's where you take out the money Dad sends.
+# Tone: up to you. Nothing happens here yet.
+=> END
+
+~ OnettDrugstore_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 21, 10, "down")
+=> END

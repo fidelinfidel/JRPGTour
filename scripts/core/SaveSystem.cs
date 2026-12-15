@@ -27,6 +27,7 @@ public class SaveData
     public List<int> Party = new();
     public Dictionary<string, int> Items = new();
     public List<int> Dex = new();
+    public List<string> GagsSeen = new();
     public int Gold, Steps, SaveCount, Followers, LoveOfJrpgs;
     public bool SaveDisabled, MenuDisabled;
 

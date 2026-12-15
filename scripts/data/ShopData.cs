@@ -1,0 +1,20 @@
+using Godot;
+
+namespace JRPGTour;
+
+/// <summary>A shop's stock (doc: Items and economy). Scenes open one with Shop("nakuri"), by file name.</summary>
+[GlobalClass]
+public partial class ShopData : Resource
+{
+    /// <summary>Items for sale, by item file name, at each item's own price.</summary>
+    [Export] public string[] Goods { get; set; } = { };
+    /// <summary>Show the goods in a new random order every visit (Nakuri rearranges his shop).</summary>
+    [Export] public bool ShuffleEachVisit { get; set; }
+    /// <summary>Add one gag item to the shelf each visit, picked at random from those not seen in a shop yet
+    /// (any gag item once all have been seen).</summary>
+    [Export] public bool GagShelf { get; set; }
+    /// <summary>The gag item on the shelf the first time any gag shelf is seen.</summary>
+    [Export] public string FirstGag { get; set; } = "";
+    /// <summary>Goods listed as sold out until a story flag is set: item file name -> flag name.</summary>
+    [Export] public Godot.Collections.Dictionary<string, string> SoldOutUntil { get; set; } = new();
+}

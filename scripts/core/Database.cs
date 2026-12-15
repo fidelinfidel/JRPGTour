@@ -10,6 +10,7 @@ namespace JRPGTour;
 ///   tour_list.tres every game on the tour (the JRPGRPG List Dex)
 ///   system.tres   title screen, new game start, money, system sounds, story flag names, map names
 ///   actors/       party members (ActorData); skills/ their skills (SkillData); items/ everything carried (ItemData)
+///   shops/        what each shop sells (ShopData), by file name
 /// Items are known by their file name ("hi_potion"), which saves use; scenes can also use the item's name.
 /// </summary>
 public partial class Database : Node
@@ -20,6 +21,7 @@ public partial class Database : Node
     public SystemData System { get; private set; } = null!;
     public IReadOnlyDictionary<int, ActorData> Actors { get; private set; } = null!;
     public IReadOnlyDictionary<string, ItemData> Items { get; private set; } = null!;
+    public IReadOnlyDictionary<string, ShopData> Shops { get; private set; } = null!;
     public TourList Tour { get; private set; } = null!;
 
     public override void _EnterTree()
@@ -29,6 +31,7 @@ public partial class Database : Node
         System = GD.Load<SystemData>($"{Folder}/system.tres");
         Actors = LoadAll<ActorData>("actors").Values.ToDictionary(a => a.Id);
         Items = LoadAll<ItemData>("items");
+        Shops = LoadAll<ShopData>("shops");
         Tour = GD.Load<TourList>($"{Folder}/tour_list.tres");
     }
 

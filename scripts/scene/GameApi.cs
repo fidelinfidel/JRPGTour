@@ -424,6 +424,8 @@ public partial class GameApi : Node
     }
 
     public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }
+    /// <summary>Opens a shop by its file name in data/database/shops ("nakuri") and waits until the player leaves.</summary>
+    public Task Shop(string shop) { Cmd(); return M.OpenShop(shop); }
     public Task GameOver() { Cmd(); return M.GameOver(); }
     public Task ReturnToTitle() { Cmd(); return M.ReturnToTitle(); }
     public void SetMenuEnabled(bool enabled) { Cmd(); GameState.I.MenuDisabled = !enabled; }

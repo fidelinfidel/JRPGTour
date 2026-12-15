@@ -99,6 +99,8 @@ public partial class GameState : Node
     public int LoveOfJrpgs { get; set; }
     /// <summary>Tour game numbers beaten in battle: the JRPGRPG List Dex.</summary>
     public HashSet<int> Dex { get; } = new();
+    /// <summary>Gag items already shown on a shop's gag shelf, by item file name.</summary>
+    public HashSet<string> GagsSeen { get; } = new();
     public int Steps { get; set; }
     public int SaveCount { get; set; }
     public bool SaveDisabled { get; set; }
@@ -125,6 +127,7 @@ public partial class GameState : Node
         Followers = 0;
         LoveOfJrpgs = 0;
         Dex.Clear();
+        GagsSeen.Clear();
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
@@ -202,6 +205,7 @@ public partial class GameState : Node
         d.Followers = Followers;
         d.LoveOfJrpgs = LoveOfJrpgs;
         d.Dex = Dex.Order().ToList();
+        d.GagsSeen = GagsSeen.Order().ToList();
         d.Steps = Steps;
         d.SaveCount = SaveCount;
         d.SaveDisabled = SaveDisabled;
@@ -225,6 +229,7 @@ public partial class GameState : Node
         Followers = d.Followers;
         LoveOfJrpgs = d.LoveOfJrpgs;
         Dex.UnionWith(d.Dex);
+        GagsSeen.UnionWith(d.GagsSeen);
         Steps = d.Steps;
         SaveCount = d.SaveCount;
         SaveDisabled = d.SaveDisabled;

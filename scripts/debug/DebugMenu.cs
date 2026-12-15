@@ -31,6 +31,7 @@ public static class DebugMenu
         new("JRPG Town bar", 6, 20, 12, 0, Town),
         new("Lost Woods", 11, 33, 6, 0, Town),
         new("JRPG Town #2 (Onett)", 14, 49, 69, 0, Onett),
+        new("Onett drugstore", 15, 10, 15, 0, Onett),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
