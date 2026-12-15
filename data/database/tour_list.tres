@@ -2,6 +2,210 @@
 
 [ext_resource type="Script" path="res://scripts/data/TourGame.cs" id="1_game"]
 [ext_resource type="Script" path="res://scripts/data/TourList.cs" id="2_list"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/001.png" id="box_001"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/002.png" id="box_002"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/003.png" id="box_003"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/004.png" id="box_004"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/005.png" id="box_005"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/006.png" id="box_006"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/007.png" id="box_007"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/008.png" id="box_008"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/009.png" id="box_009"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/010.png" id="box_010"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/011.png" id="box_011"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/012.png" id="box_012"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/013.png" id="box_013"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/014.png" id="box_014"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/015.png" id="box_015"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/016.png" id="box_016"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/017.png" id="box_017"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/018.png" id="box_018"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/019.png" id="box_019"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/020.png" id="box_020"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/021.png" id="box_021"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/022.png" id="box_022"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/023.png" id="box_023"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/024.png" id="box_024"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/025.png" id="box_025"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/026.png" id="box_026"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/027.png" id="box_027"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/028.png" id="box_028"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/029.png" id="box_029"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/030.png" id="box_030"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/031.png" id="box_031"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/032.png" id="box_032"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/033.png" id="box_033"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/034.png" id="box_034"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/035.png" id="box_035"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/036.png" id="box_036"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/037.png" id="box_037"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/038.png" id="box_038"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/039.png" id="box_039"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/040.png" id="box_040"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/041.png" id="box_041"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/042.png" id="box_042"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/043.png" id="box_043"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/044.png" id="box_044"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/045.png" id="box_045"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/046.png" id="box_046"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/047.png" id="box_047"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/048.png" id="box_048"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/049.png" id="box_049"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/050.png" id="box_050"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/051.png" id="box_051"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/052.png" id="box_052"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/053.png" id="box_053"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/054.png" id="box_054"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/055.png" id="box_055"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/056.png" id="box_056"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/057.png" id="box_057"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/058.png" id="box_058"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/059.png" id="box_059"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/060.png" id="box_060"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/061.png" id="box_061"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/062.png" id="box_062"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/063.png" id="box_063"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/064.png" id="box_064"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/065.png" id="box_065"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/066.png" id="box_066"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/067.png" id="box_067"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/068.png" id="box_068"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/069.png" id="box_069"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/070.png" id="box_070"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/071.png" id="box_071"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/072.png" id="box_072"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/073.png" id="box_073"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/074.png" id="box_074"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/075.png" id="box_075"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/076.png" id="box_076"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/077.png" id="box_077"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/078.png" id="box_078"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/079.png" id="box_079"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/080.png" id="box_080"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/081.png" id="box_081"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/082.png" id="box_082"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/083.png" id="box_083"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/084.png" id="box_084"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/085.png" id="box_085"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/086.png" id="box_086"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/087.png" id="box_087"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/088.png" id="box_088"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/089.png" id="box_089"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/090.png" id="box_090"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/091.png" id="box_091"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/092.png" id="box_092"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/093.png" id="box_093"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/094.png" id="box_094"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/095.png" id="box_095"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/096.png" id="box_096"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/097.png" id="box_097"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/098.png" id="box_098"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/099.png" id="box_099"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/100.png" id="box_100"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/101.png" id="box_101"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/102.png" id="box_102"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/103.png" id="box_103"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/104.png" id="box_104"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/105.png" id="box_105"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/106.png" id="box_106"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/107.png" id="box_107"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/108.png" id="box_108"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/109.png" id="box_109"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/110.png" id="box_110"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/111.png" id="box_111"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/112.png" id="box_112"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/113.png" id="box_113"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/114.png" id="box_114"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/115.png" id="box_115"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/116.png" id="box_116"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/117.png" id="box_117"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/118.png" id="box_118"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/119.png" id="box_119"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/120.png" id="box_120"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/121.png" id="box_121"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/122.png" id="box_122"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/123.png" id="box_123"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/124.png" id="box_124"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/125.png" id="box_125"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/126.png" id="box_126"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/127.png" id="box_127"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/128.png" id="box_128"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/129.png" id="box_129"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/130.png" id="box_130"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/131.png" id="box_131"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/132.png" id="box_132"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/133.png" id="box_133"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/134.png" id="box_134"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/135.png" id="box_135"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/136.png" id="box_136"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/137.png" id="box_137"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/138.png" id="box_138"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/139.png" id="box_139"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/140.png" id="box_140"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/141.png" id="box_141"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/142.png" id="box_142"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/143.png" id="box_143"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/144.png" id="box_144"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/145.png" id="box_145"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/146.png" id="box_146"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/147.png" id="box_147"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/148.png" id="box_148"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/149.png" id="box_149"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/150.png" id="box_150"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/151.png" id="box_151"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/152.png" id="box_152"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/153.png" id="box_153"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/154.png" id="box_154"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/155.png" id="box_155"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/156.png" id="box_156"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/157.png" id="box_157"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/158.png" id="box_158"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/159.png" id="box_159"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/160.png" id="box_160"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/161.png" id="box_161"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/162.png" id="box_162"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/163.png" id="box_163"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/164.png" id="box_164"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/165.png" id="box_165"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/166.png" id="box_166"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/167.png" id="box_167"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/168.png" id="box_168"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/169.png" id="box_169"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/170.png" id="box_170"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/171.png" id="box_171"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/172.png" id="box_172"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/173.png" id="box_173"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/174.png" id="box_174"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/175.png" id="box_175"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/176.png" id="box_176"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/177.png" id="box_177"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/178.png" id="box_178"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/179.png" id="box_179"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/180.png" id="box_180"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/181.png" id="box_181"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/182.png" id="box_182"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/183.png" id="box_183"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/184.png" id="box_184"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/185.png" id="box_185"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/186.png" id="box_186"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/187.png" id="box_187"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/188.png" id="box_188"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/189.png" id="box_189"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/190.png" id="box_190"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/191.png" id="box_191"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/192.png" id="box_192"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/193.png" id="box_193"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/194.png" id="box_194"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/195.png" id="box_195"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/196.png" id="box_196"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/197.png" id="box_197"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/198.png" id="box_198"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/199.png" id="box_199"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/200.png" id="box_200"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/201.png" id="box_201"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/202.png" id="box_202"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/203.png" id="box_203"]
+[ext_resource type="Texture2D" path="res://assets/graphics/BoxArt/204.png" id="box_204"]
 
 [sub_resource type="Resource" id="game_001"]
 script = ExtResource("1_game")
@@ -12,6 +216,7 @@ Rating = 6
 Verdict = "No I would not replay"
 Hours = 20.4
 Dungeon = 1
+BoxArt = ExtResource("box_001")
 
 [sub_resource type="Resource" id="game_002"]
 script = ExtResource("1_game")
@@ -22,6 +227,7 @@ Rating = 8
 Verdict = "Yes"
 Hours = 18.7
 Dungeon = 1
+BoxArt = ExtResource("box_002")
 
 [sub_resource type="Resource" id="game_003"]
 script = ExtResource("1_game")
@@ -32,6 +238,7 @@ Rating = 7
 Verdict = "Yes maybe one character"
 Hours = 48.3
 Dungeon = 1
+BoxArt = ExtResource("box_003")
 
 [sub_resource type="Resource" id="game_004"]
 script = ExtResource("1_game")
@@ -42,6 +249,7 @@ Rating = 8
 Verdict = "Yes"
 Hours = 25.8
 Dungeon = 1
+BoxArt = ExtResource("box_004")
 
 [sub_resource type="Resource" id="game_005"]
 script = ExtResource("1_game")
@@ -52,6 +260,7 @@ Rating = 5
 Verdict = "No I would not replay"
 Hours = 14.5
 Dungeon = 1
+BoxArt = ExtResource("box_005")
 
 [sub_resource type="Resource" id="game_006"]
 script = ExtResource("1_game")
@@ -62,6 +271,7 @@ Rating = 9
 Verdict = "No, but would watch playthroughs"
 Hours = 37.2
 Dungeon = 1
+BoxArt = ExtResource("box_006")
 
 [sub_resource type="Resource" id="game_007"]
 script = ExtResource("1_game")
@@ -72,6 +282,7 @@ Rating = 8
 Verdict = "Yes, but play differently"
 Hours = 32.1
 Dungeon = 1
+BoxArt = ExtResource("box_007")
 
 [sub_resource type="Resource" id="game_008"]
 script = ExtResource("1_game")
@@ -82,6 +293,7 @@ Rating = 9
 Verdict = "Yes, but not for awhile"
 Hours = 63.1
 Dungeon = 1
+BoxArt = ExtResource("box_008")
 
 [sub_resource type="Resource" id="game_009"]
 script = ExtResource("1_game")
@@ -92,6 +304,7 @@ Rating = 7
 Verdict = "No, but would be excited for a sequel"
 Hours = 32.7
 Dungeon = 1
+BoxArt = ExtResource("box_009")
 
 [sub_resource type="Resource" id="game_010"]
 script = ExtResource("1_game")
@@ -102,6 +315,7 @@ Rating = 9
 Verdict = "Yes, but after some time has passed"
 Hours = 49.3
 Dungeon = 1
+BoxArt = ExtResource("box_010")
 
 [sub_resource type="Resource" id="game_011"]
 script = ExtResource("1_game")
@@ -112,6 +326,7 @@ Rating = 6
 Verdict = "No"
 Hours = 42
 Dungeon = 1
+BoxArt = ExtResource("box_011")
 
 [sub_resource type="Resource" id="game_012"]
 script = ExtResource("1_game")
@@ -122,6 +337,7 @@ Rating = 8
 Verdict = "Yes in the future, and def some ancient cave"
 Hours = 22.9
 Dungeon = 1
+BoxArt = ExtResource("box_012")
 
 [sub_resource type="Resource" id="game_013"]
 script = ExtResource("1_game")
@@ -132,6 +348,7 @@ Rating = 8
 Verdict = "No, but looking forward Golden Sun 2"
 Hours = 18.9
 Dungeon = 1
+BoxArt = ExtResource("box_013")
 
 [sub_resource type="Resource" id="game_014"]
 script = ExtResource("1_game")
@@ -142,6 +359,7 @@ Rating = 6
 Verdict = "Not likely, but interested to see 2"
 Hours = 28.3
 Dungeon = 1
+BoxArt = ExtResource("box_014")
 
 [sub_resource type="Resource" id="game_015"]
 script = ExtResource("1_game")
@@ -152,6 +370,7 @@ Rating = 7
 Verdict = "Most likely not, but interested in rest of story"
 Hours = 30.6
 Dungeon = 1
+BoxArt = ExtResource("box_015")
 
 [sub_resource type="Resource" id="game_016"]
 script = ExtResource("1_game")
@@ -162,6 +381,7 @@ Rating = 6
 Verdict = "No"
 Hours = 33.7
 Dungeon = 1
+BoxArt = ExtResource("box_016")
 
 [sub_resource type="Resource" id="game_017"]
 script = ExtResource("1_game")
@@ -172,6 +392,7 @@ Rating = 8
 Verdict = "Yes"
 Hours = 27.4
 Dungeon = 1
+BoxArt = ExtResource("box_017")
 
 [sub_resource type="Resource" id="game_018"]
 script = ExtResource("1_game")
@@ -182,6 +403,7 @@ Rating = 8
 Verdict = "Yes after some time has passed"
 Hours = 19.5
 Dungeon = 1
+BoxArt = ExtResource("box_018")
 
 [sub_resource type="Resource" id="game_019"]
 script = ExtResource("1_game")
@@ -192,6 +414,7 @@ Rating = 6
 Verdict = "No"
 Hours = 49
 Dungeon = 1
+BoxArt = ExtResource("box_019")
 
 [sub_resource type="Resource" id="game_020"]
 script = ExtResource("1_game")
@@ -202,6 +425,7 @@ Rating = 7
 Verdict = "Most likely not"
 Hours = 21
 Dungeon = 1
+BoxArt = ExtResource("box_020")
 
 [sub_resource type="Resource" id="game_021"]
 script = ExtResource("1_game")
@@ -212,6 +436,7 @@ Rating = 7
 Verdict = "No"
 Hours = 50
 Dungeon = 1
+BoxArt = ExtResource("box_021")
 
 [sub_resource type="Resource" id="game_022"]
 script = ExtResource("1_game")
@@ -222,6 +447,7 @@ Rating = 6
 Verdict = "No"
 Hours = 44.3
 Dungeon = 1
+BoxArt = ExtResource("box_022")
 
 [sub_resource type="Resource" id="game_023"]
 script = ExtResource("1_game")
@@ -232,6 +458,7 @@ Rating = 6
 Verdict = "No (will check out manga if it exist)"
 Hours = 10.9
 Dungeon = 1
+BoxArt = ExtResource("box_023")
 
 [sub_resource type="Resource" id="game_024"]
 script = ExtResource("1_game")
@@ -242,6 +469,7 @@ Rating = 8
 Verdict = "Yes (but only 2 players)"
 Hours = 25.7
 Dungeon = 1
+BoxArt = ExtResource("box_024")
 
 [sub_resource type="Resource" id="game_025"]
 script = ExtResource("1_game")
@@ -252,6 +480,7 @@ Rating = 9
 Verdict = "No (A bit to long for me but will watch videos)"
 Hours = 100.6
 Dungeon = 1
+BoxArt = ExtResource("box_025")
 
 [sub_resource type="Resource" id="game_026"]
 script = ExtResource("1_game")
@@ -262,6 +491,7 @@ Rating = 6
 Verdict = "No"
 Hours = 30.3
 Dungeon = 1
+BoxArt = ExtResource("box_026")
 
 [sub_resource type="Resource" id="game_027"]
 script = ExtResource("1_game")
@@ -272,6 +502,7 @@ Rating = 3
 Verdict = "NO!!!!!!!!!!!!!!"
 Hours = 30
 Dungeon = 1
+BoxArt = ExtResource("box_027")
 
 [sub_resource type="Resource" id="game_028"]
 script = ExtResource("1_game")
@@ -282,6 +513,7 @@ Rating = 7
 Verdict = "No (but will watch other endings)"
 Hours = 12.2
 Dungeon = 1
+BoxArt = ExtResource("box_028")
 
 [sub_resource type="Resource" id="game_029"]
 script = ExtResource("1_game")
@@ -292,6 +524,7 @@ Rating = 7
 Verdict = "No"
 Hours = 34.8
 Dungeon = 1
+BoxArt = ExtResource("box_029")
 
 [sub_resource type="Resource" id="game_030"]
 script = ExtResource("1_game")
@@ -302,6 +535,7 @@ Rating = 7
 Verdict = "Yes"
 Hours = 19
 Dungeon = 1
+BoxArt = ExtResource("box_030")
 
 [sub_resource type="Resource" id="game_031"]
 script = ExtResource("1_game")
@@ -312,6 +546,7 @@ Rating = 8
 Verdict = "Not for a long time"
 Hours = 69.5
 Dungeon = 1
+BoxArt = ExtResource("box_031")
 
 [sub_resource type="Resource" id="game_032"]
 script = ExtResource("1_game")
@@ -322,6 +557,7 @@ Rating = 6
 Verdict = "Not likely"
 Hours = 25.1
 Dungeon = 1
+BoxArt = ExtResource("box_032")
 
 [sub_resource type="Resource" id="game_033"]
 script = ExtResource("1_game")
@@ -332,6 +568,7 @@ Rating = 7
 Verdict = "Not likely"
 Hours = 21
 Dungeon = 1
+BoxArt = ExtResource("box_033")
 
 [sub_resource type="Resource" id="game_034"]
 script = ExtResource("1_game")
@@ -342,6 +579,7 @@ Rating = 5
 Verdict = "Nope"
 Hours = 8.9
 Dungeon = 1
+BoxArt = ExtResource("box_034")
 
 [sub_resource type="Resource" id="game_035"]
 script = ExtResource("1_game")
@@ -352,6 +590,7 @@ Rating = 6
 Verdict = "No (watch other endings)"
 Hours = 61.2
 Dungeon = 1
+BoxArt = ExtResource("box_035")
 
 [sub_resource type="Resource" id="game_036"]
 script = ExtResource("1_game")
@@ -362,6 +601,7 @@ Rating = 5
 Verdict = "No (watch other endings)"
 Hours = 79.9
 Dungeon = 2
+BoxArt = ExtResource("box_036")
 
 [sub_resource type="Resource" id="game_037"]
 script = ExtResource("1_game")
@@ -372,6 +612,7 @@ Rating = 7
 Verdict = "No (but this game has alot of extra content for others)"
 Hours = 61.1
 Dungeon = 2
+BoxArt = ExtResource("box_037")
 
 [sub_resource type="Resource" id="game_038"]
 script = ExtResource("1_game")
@@ -382,6 +623,7 @@ Rating = 6
 Verdict = "Not likely (maybe the DS version)"
 Hours = 50.9
 Dungeon = 2
+BoxArt = ExtResource("box_038")
 
 [sub_resource type="Resource" id="game_039"]
 script = ExtResource("1_game")
@@ -392,6 +634,7 @@ Rating = 7
 Verdict = "Yeah (probably the playstation version)"
 Hours = 30.3
 Dungeon = 2
+BoxArt = ExtResource("box_039")
 
 [sub_resource type="Resource" id="game_040"]
 script = ExtResource("1_game")
@@ -402,6 +645,7 @@ Rating = 7
 Verdict = "Not likely"
 Hours = 15
 Dungeon = 2
+BoxArt = ExtResource("box_040")
 
 [sub_resource type="Resource" id="game_041"]
 script = ExtResource("1_game")
@@ -412,6 +656,7 @@ Rating = 8
 Verdict = "Sure, with another person though"
 Hours = 42.6
 Dungeon = 2
+BoxArt = ExtResource("box_041")
 
 [sub_resource type="Resource" id="game_042"]
 script = ExtResource("1_game")
@@ -422,6 +667,7 @@ Rating = 5
 Verdict = "Not likely"
 Hours = 39.9
 Dungeon = 2
+BoxArt = ExtResource("box_042")
 
 [sub_resource type="Resource" id="game_043"]
 script = ExtResource("1_game")
@@ -432,6 +678,7 @@ Rating = 10
 Verdict = "Yes I will absolutely play this again"
 Hours = 25.8
 Dungeon = 2
+BoxArt = ExtResource("box_043")
 
 [sub_resource type="Resource" id="game_044"]
 script = ExtResource("1_game")
@@ -442,6 +689,7 @@ Rating = 7
 Verdict = "Not likely, but still interested in the characters"
 Hours = 26.4
 Dungeon = 2
+BoxArt = ExtResource("box_044")
 
 [sub_resource type="Resource" id="game_045"]
 script = ExtResource("1_game")
@@ -452,6 +700,7 @@ Rating = 2
 Verdict = "Never, you couldnt pay me enough to replay it"
 Hours = 77
 Dungeon = 2
+BoxArt = ExtResource("box_045")
 
 [sub_resource type="Resource" id="game_046"]
 script = ExtResource("1_game")
@@ -462,6 +711,7 @@ Rating = 6
 Verdict = "Not likely"
 Hours = 25.5
 Dungeon = 2
+BoxArt = ExtResource("box_046")
 
 [sub_resource type="Resource" id="game_047"]
 script = ExtResource("1_game")
@@ -472,6 +722,7 @@ Rating = 6
 Verdict = "Not likely but would watch the movie"
 Hours = 31.6
 Dungeon = 2
+BoxArt = ExtResource("box_047")
 
 [sub_resource type="Resource" id="game_048"]
 script = ExtResource("1_game")
@@ -482,6 +733,7 @@ Rating = 7
 Verdict = "Not likely, probably look at some videos"
 Hours = 45.3
 Dungeon = 2
+BoxArt = ExtResource("box_048")
 
 [sub_resource type="Resource" id="game_049"]
 script = ExtResource("1_game")
@@ -492,6 +744,7 @@ Rating = 6
 Verdict = "No very unlikely, but I will watch the other endings"
 Hours = 47.9
 Dungeon = 2
+BoxArt = ExtResource("box_049")
 
 [sub_resource type="Resource" id="game_050"]
 script = ExtResource("1_game")
@@ -502,6 +755,7 @@ Rating = 6
 Verdict = "No, but will watch extra endings"
 Hours = 26.9
 Dungeon = 2
+BoxArt = ExtResource("box_050")
 
 [sub_resource type="Resource" id="game_051"]
 script = ExtResource("1_game")
@@ -512,6 +766,7 @@ Rating = 7
 Verdict = "Sure, but not for a long time (screw infinity)"
 Hours = 30.1
 Dungeon = 2
+BoxArt = ExtResource("box_051")
 
 [sub_resource type="Resource" id="game_052"]
 script = ExtResource("1_game")
@@ -522,6 +777,7 @@ Rating = 5
 Verdict = "NOPE"
 Hours = 21.9
 Dungeon = 2
+BoxArt = ExtResource("box_052")
 
 [sub_resource type="Resource" id="game_053"]
 script = ExtResource("1_game")
@@ -532,6 +788,7 @@ Rating = 7
 Verdict = "Sure, just not for awhile"
 Hours = 25.6
 Dungeon = 2
+BoxArt = ExtResource("box_053")
 
 [sub_resource type="Resource" id="game_054"]
 script = ExtResource("1_game")
@@ -542,6 +799,7 @@ Rating = 8
 Verdict = "Nope, but I will watch Ryo play all 3 like he promised"
 Hours = 39.9
 Dungeon = 2
+BoxArt = ExtResource("box_054")
 
 [sub_resource type="Resource" id="game_055"]
 script = ExtResource("1_game")
@@ -552,6 +810,7 @@ Rating = 7
 Verdict = "Nope not going to replay any time soon"
 Hours = 77.3
 Dungeon = 2
+BoxArt = ExtResource("box_055")
 
 [sub_resource type="Resource" id="game_056"]
 script = ExtResource("1_game")
@@ -562,6 +821,7 @@ Rating = 6
 Verdict = "Nope, I will watch the other endings"
 Hours = 26.1
 Dungeon = 2
+BoxArt = ExtResource("box_056")
 
 [sub_resource type="Resource" id="game_057"]
 script = ExtResource("1_game")
@@ -572,6 +832,7 @@ Rating = 7
 Verdict = "No plans to"
 Hours = 51.1
 Dungeon = 2
+BoxArt = ExtResource("box_057")
 
 [sub_resource type="Resource" id="game_058"]
 script = ExtResource("1_game")
@@ -582,6 +843,7 @@ Rating = 10
 Verdict = "Not for awhile, watch some youtube videos on story"
 Hours = 30.7
 Dungeon = 2
+BoxArt = ExtResource("box_058")
 
 [sub_resource type="Resource" id="game_059"]
 script = ExtResource("1_game")
@@ -592,6 +854,7 @@ Rating = 8
 Verdict = "Not likely, but will look up additional content"
 Hours = 45.9
 Dungeon = 2
+BoxArt = ExtResource("box_059")
 
 [sub_resource type="Resource" id="game_060"]
 script = ExtResource("1_game")
@@ -602,6 +865,7 @@ Rating = 4
 Verdict = "Not for awhile"
 Hours = 13.4
 Dungeon = 2
+BoxArt = ExtResource("box_060")
 
 [sub_resource type="Resource" id="game_061"]
 script = ExtResource("1_game")
@@ -612,6 +876,7 @@ Rating = 5
 Verdict = "No"
 Hours = 20.1
 Dungeon = 3
+BoxArt = ExtResource("box_061")
 
 [sub_resource type="Resource" id="game_062"]
 script = ExtResource("1_game")
@@ -622,6 +887,7 @@ Rating = 6
 Verdict = "Nope curious about the second game"
 Hours = 21.7
 Dungeon = 3
+BoxArt = ExtResource("box_062")
 
 [sub_resource type="Resource" id="game_063"]
 script = ExtResource("1_game")
@@ -632,6 +898,7 @@ Rating = 5
 Verdict = "Nope"
 Hours = 35
 Dungeon = 3
+BoxArt = ExtResource("box_063")
 
 [sub_resource type="Resource" id="game_064"]
 script = ExtResource("1_game")
@@ -642,6 +909,7 @@ Rating = 6
 Verdict = "No, but will watch extra endings"
 Hours = 31.9
 Dungeon = 3
+BoxArt = ExtResource("box_064")
 
 [sub_resource type="Resource" id="game_065"]
 script = ExtResource("1_game")
@@ -652,6 +920,7 @@ Rating = 9
 Verdict = "Not for awhile, will look up extra side stuff"
 Hours = 70.3
 Dungeon = 3
+BoxArt = ExtResource("box_065")
 
 [sub_resource type="Resource" id="game_066"]
 script = ExtResource("1_game")
@@ -662,6 +931,7 @@ Rating = 8
 Verdict = "Not for awhile, will watch all endings"
 Hours = 51.2
 Dungeon = 3
+BoxArt = ExtResource("box_066")
 
 [sub_resource type="Resource" id="game_067"]
 script = ExtResource("1_game")
@@ -672,6 +942,7 @@ Rating = 6
 Verdict = "No"
 Hours = 15.9
 Dungeon = 3
+BoxArt = ExtResource("box_067")
 
 [sub_resource type="Resource" id="game_068"]
 script = ExtResource("1_game")
@@ -682,6 +953,7 @@ Rating = 7
 Verdict = "Probably, but curious to check out the switch version"
 Hours = 17.3
 Dungeon = 3
+BoxArt = ExtResource("box_068")
 
 [sub_resource type="Resource" id="game_069"]
 script = ExtResource("1_game")
@@ -692,6 +964,7 @@ Rating = 6
 Verdict = "Nope"
 Hours = 47.9
 Dungeon = 3
+BoxArt = ExtResource("box_069")
 
 [sub_resource type="Resource" id="game_070"]
 script = ExtResource("1_game")
@@ -702,6 +975,7 @@ Rating = 2
 Verdict = "Nope NOPE nope NOPE nope NOPE nope NOPE"
 Hours = 48.5
 Dungeon = 3
+BoxArt = ExtResource("box_070")
 
 [sub_resource type="Resource" id="game_071"]
 script = ExtResource("1_game")
@@ -712,6 +986,7 @@ Rating = 6
 Verdict = "Nope"
 Hours = 23.3
 Dungeon = 3
+BoxArt = ExtResource("box_071")
 
 [sub_resource type="Resource" id="game_072"]
 script = ExtResource("1_game")
@@ -722,6 +997,7 @@ Rating = 7
 Verdict = "Maybe some day I still enjoy the game"
 Hours = 25.2
 Dungeon = 3
+BoxArt = ExtResource("box_072")
 
 [sub_resource type="Resource" id="game_073"]
 script = ExtResource("1_game")
@@ -732,6 +1008,7 @@ Rating = 7
 Verdict = "Nope, but will see if the P4 playthrough has different endings"
 Hours = 49.9
 Dungeon = 3
+BoxArt = ExtResource("box_073")
 
 [sub_resource type="Resource" id="game_074"]
 script = ExtResource("1_game")
@@ -742,6 +1019,7 @@ Rating = 7
 Verdict = "No, but will watch answer videos for story (may play the answer at some point)"
 Hours = 99.7
 Dungeon = 3
+BoxArt = ExtResource("box_074")
 
 [sub_resource type="Resource" id="game_075"]
 script = ExtResource("1_game")
@@ -752,6 +1030,7 @@ Rating = 6
 Verdict = "Not likely"
 Hours = 19.6
 Dungeon = 3
+BoxArt = ExtResource("box_075")
 
 [sub_resource type="Resource" id="game_076"]
 script = ExtResource("1_game")
@@ -762,6 +1041,7 @@ Rating = 6
 Verdict = "Not likely, I will watch a speedrun and additional story"
 Hours = 32.6
 Dungeon = 3
+BoxArt = ExtResource("box_076")
 
 [sub_resource type="Resource" id="game_077"]
 script = ExtResource("1_game")
@@ -772,6 +1052,7 @@ Rating = 6
 Verdict = "Not likely, curious to see what other dragons look like"
 Hours = 26.4
 Dungeon = 3
+BoxArt = ExtResource("box_077")
 
 [sub_resource type="Resource" id="game_078"]
 script = ExtResource("1_game")
@@ -782,6 +1063,7 @@ Rating = 8
 Verdict = "Not for awhile, but maybe to experience the 3ds version in a few years"
 Hours = 44.2
 Dungeon = 3
+BoxArt = ExtResource("box_078")
 
 [sub_resource type="Resource" id="game_079"]
 script = ExtResource("1_game")
@@ -792,6 +1074,7 @@ Rating = 7
 Verdict = "Not likely, def watch some videos on different decisions"
 Hours = 7.8
 Dungeon = 3
+BoxArt = ExtResource("box_079")
 
 [sub_resource type="Resource" id="game_080"]
 script = ExtResource("1_game")
@@ -802,6 +1085,7 @@ Rating = 3
 Verdict = "Absolutely Not"
 Hours = 30.9
 Dungeon = 3
+BoxArt = ExtResource("box_080")
 
 [sub_resource type="Resource" id="game_081"]
 script = ExtResource("1_game")
@@ -812,6 +1096,7 @@ Rating = 6
 Verdict = "Yeah in a few years"
 Hours = 17.9
 Dungeon = 3
+BoxArt = ExtResource("box_081")
 
 [sub_resource type="Resource" id="game_082"]
 script = ExtResource("1_game")
@@ -822,6 +1107,7 @@ Rating = 4
 Verdict = "No, but I will watch a speedrun, and probably a few streams"
 Hours = 21.2
 Dungeon = 3
+BoxArt = ExtResource("box_082")
 
 [sub_resource type="Resource" id="game_083"]
 script = ExtResource("1_game")
@@ -832,6 +1118,7 @@ Rating = 5
 Verdict = "Not likely, curious what is different about the PAL version"
 Hours = 32.9
 Dungeon = 3
+BoxArt = ExtResource("box_083")
 
 [sub_resource type="Resource" id="game_084"]
 script = ExtResource("1_game")
@@ -842,6 +1129,7 @@ Rating = 8
 Verdict = "No, but I want to see if there are multiple endings"
 Hours = 30.7
 Dungeon = 3
+BoxArt = ExtResource("box_084")
 
 [sub_resource type="Resource" id="game_085"]
 script = ExtResource("1_game")
@@ -852,6 +1140,7 @@ Rating = 4
 Verdict = "Nope"
 Hours = 13.2
 Dungeon = 3
+BoxArt = ExtResource("box_085")
 
 [sub_resource type="Resource" id="game_086"]
 script = ExtResource("1_game")
@@ -862,6 +1151,7 @@ Rating = 6
 Verdict = "Nope"
 Hours = 23.3
 Dungeon = 3
+BoxArt = ExtResource("box_086")
 
 [sub_resource type="Resource" id="game_087"]
 script = ExtResource("1_game")
@@ -872,6 +1162,7 @@ Rating = 8
 Verdict = "No, but will watch videos"
 Hours = 42.9
 Dungeon = 3
+BoxArt = ExtResource("box_087")
 
 [sub_resource type="Resource" id="game_088"]
 script = ExtResource("1_game")
@@ -882,6 +1173,7 @@ Rating = 9
 Verdict = "Yes, not for a bit, will rewatch some things I missed"
 Hours = 27.4
 Dungeon = 3
+BoxArt = ExtResource("box_088")
 
 [sub_resource type="Resource" id="game_089"]
 script = ExtResource("1_game")
@@ -892,6 +1184,7 @@ Rating = 6
 Verdict = "Nope, but was the best digimon so far"
 Hours = 44.9
 Dungeon = 3
+BoxArt = ExtResource("box_089")
 
 [sub_resource type="Resource" id="game_090"]
 script = ExtResource("1_game")
@@ -902,6 +1195,7 @@ Rating = 8
 Verdict = "No, but I will look up blades and interesting quest lines"
 Hours = 58.9
 Dungeon = 3
+BoxArt = ExtResource("box_090")
 
 [sub_resource type="Resource" id="game_091"]
 script = ExtResource("1_game")
@@ -912,6 +1206,7 @@ Rating = 4
 Verdict = "No, Nope, Never, Until Seth_K20 strikes again"
 Hours = 12.7
 Dungeon = 3
+BoxArt = ExtResource("box_091")
 
 [sub_resource type="Resource" id="game_092"]
 script = ExtResource("1_game")
@@ -922,6 +1217,7 @@ Rating = 8
 Verdict = "Not any time soon"
 Hours = 22.8
 Dungeon = 3
+BoxArt = ExtResource("box_092")
 
 [sub_resource type="Resource" id="game_093"]
 script = ExtResource("1_game")
@@ -932,6 +1228,7 @@ Rating = 7
 Verdict = "Maybe some day"
 Hours = 16
 Dungeon = 3
+BoxArt = ExtResource("box_093")
 
 [sub_resource type="Resource" id="game_094"]
 script = ExtResource("1_game")
@@ -942,6 +1239,7 @@ Rating = 7
 Verdict = "No"
 Hours = 61.5
 Dungeon = 3
+BoxArt = ExtResource("box_094")
 
 [sub_resource type="Resource" id="game_095"]
 script = ExtResource("1_game")
@@ -952,6 +1250,7 @@ Rating = 7
 Verdict = "Not likely any time soon"
 Hours = 4.9
 Dungeon = 3
+BoxArt = ExtResource("box_095")
 
 [sub_resource type="Resource" id="game_096"]
 script = ExtResource("1_game")
@@ -962,6 +1261,7 @@ Rating = 7
 Verdict = "Not likely"
 Hours = 10.7
 Dungeon = 3
+BoxArt = ExtResource("box_096")
 
 [sub_resource type="Resource" id="game_097"]
 script = ExtResource("1_game")
@@ -972,6 +1272,7 @@ Rating = 7
 Verdict = "Not likely"
 Hours = 51.8
 Dungeon = 3
+BoxArt = ExtResource("box_097")
 
 [sub_resource type="Resource" id="game_098"]
 script = ExtResource("1_game")
@@ -982,6 +1283,7 @@ Rating = 8
 Verdict = "Probably, but during the remakes most likely"
 Hours = 32.8
 Dungeon = 3
+BoxArt = ExtResource("box_098")
 
 [sub_resource type="Resource" id="game_099"]
 script = ExtResource("1_game")
@@ -992,6 +1294,7 @@ Rating = 6
 Verdict = "No, but will watch other endings"
 Hours = 24.8
 Dungeon = 3
+BoxArt = ExtResource("box_099")
 
 [sub_resource type="Resource" id="game_100"]
 script = ExtResource("1_game")
@@ -1002,6 +1305,7 @@ Rating = 10
 Verdict = "Hell YEAH"
 Hours = 19.4
 Dungeon = 3
+BoxArt = ExtResource("box_100")
 
 [sub_resource type="Resource" id="game_101"]
 script = ExtResource("1_game")
@@ -1012,6 +1316,7 @@ Rating = 6
 Verdict = "NAAAARRRRP"
 Hours = 43.2
 Dungeon = 4
+BoxArt = ExtResource("box_101")
 
 [sub_resource type="Resource" id="game_102"]
 script = ExtResource("1_game")
@@ -1022,6 +1327,7 @@ Rating = 6
 Verdict = "Not likely, but will look up additional content"
 Hours = 6
 Dungeon = 4
+BoxArt = ExtResource("box_102")
 
 [sub_resource type="Resource" id="game_103"]
 script = ExtResource("1_game")
@@ -1032,6 +1338,7 @@ Rating = 10
 Verdict = "Absolutely"
 Hours = 41
 Dungeon = 4
+BoxArt = ExtResource("box_103")
 
 [sub_resource type="Resource" id="game_104"]
 script = ExtResource("1_game")
@@ -1042,6 +1349,7 @@ Rating = 6
 Verdict = "Nope"
 Hours = 32
 Dungeon = 4
+BoxArt = ExtResource("box_104")
 
 [sub_resource type="Resource" id="game_105"]
 script = ExtResource("1_game")
@@ -1052,6 +1360,7 @@ Rating = 10
 Verdict = "Absolutely"
 Hours = 31.3
 Dungeon = 4
+BoxArt = ExtResource("box_105")
 
 [sub_resource type="Resource" id="game_106"]
 script = ExtResource("1_game")
@@ -1062,6 +1371,7 @@ Rating = 4
 Verdict = "HELP"
 Hours = 42
 Dungeon = 4
+BoxArt = ExtResource("box_106")
 
 [sub_resource type="Resource" id="game_107"]
 script = ExtResource("1_game")
@@ -1072,6 +1382,7 @@ Rating = 9
 Verdict = "I will do the other playthroughs at some point"
 Hours = 63.5
 Dungeon = 4
+BoxArt = ExtResource("box_107")
 
 [sub_resource type="Resource" id="game_108"]
 script = ExtResource("1_game")
@@ -1082,6 +1393,7 @@ Rating = 7
 Verdict = "No, but I am curious of other maps it has to offer"
 Hours = 18.5
 Dungeon = 4
+BoxArt = ExtResource("box_108")
 
 [sub_resource type="Resource" id="game_109"]
 script = ExtResource("1_game")
@@ -1092,6 +1404,7 @@ Rating = 6
 Verdict = "No, I will resort Ablation Alchemy"
 Hours = 34.4
 Dungeon = 4
+BoxArt = ExtResource("box_109")
 
 [sub_resource type="Resource" id="game_110"]
 script = ExtResource("1_game")
@@ -1102,6 +1415,7 @@ Rating = 9
 Verdict = "At some point"
 Hours = 41.6
 Dungeon = 4
+BoxArt = ExtResource("box_110")
 
 [sub_resource type="Resource" id="game_111"]
 script = ExtResource("1_game")
@@ -1112,6 +1426,7 @@ Rating = 4
 Verdict = "Absolutely freaking not"
 Hours = 53.1
 Dungeon = 4
+BoxArt = ExtResource("box_111")
 
 [sub_resource type="Resource" id="game_112"]
 script = ExtResource("1_game")
@@ -1122,6 +1437,7 @@ Rating = 4
 Verdict = "HELL NO WE WONT GO"
 Hours = 60.8
 Dungeon = 4
+BoxArt = ExtResource("box_112")
 
 [sub_resource type="Resource" id="game_113"]
 script = ExtResource("1_game")
@@ -1132,6 +1448,7 @@ Rating = 8
 Verdict = "Yeah, maybe in awhile or at the very least the episodes"
 Hours = 24.1
 Dungeon = 4
+BoxArt = ExtResource("box_113")
 
 [sub_resource type="Resource" id="game_114"]
 script = ExtResource("1_game")
@@ -1142,6 +1459,7 @@ Rating = 7
 Verdict = "Maybe at some point (will watch movie)"
 Hours = 9.2
 Dungeon = 4
+BoxArt = ExtResource("box_114")
 
 [sub_resource type="Resource" id="game_115"]
 script = ExtResource("1_game")
@@ -1152,6 +1470,7 @@ Rating = 7
 Verdict = "Absolutely"
 Hours = 9
 Dungeon = 4
+BoxArt = ExtResource("box_115")
 
 [sub_resource type="Resource" id="game_116"]
 script = ExtResource("1_game")
@@ -1162,6 +1481,7 @@ Rating = 7
 Verdict = "Nope"
 Hours = 39.1
 Dungeon = 4
+BoxArt = ExtResource("box_116")
 
 [sub_resource type="Resource" id="game_117"]
 script = ExtResource("1_game")
@@ -1172,6 +1492,7 @@ Rating = 6
 Verdict = "Nope, may look to see if any additional plot from endgame"
 Hours = 61.7
 Dungeon = 4
+BoxArt = ExtResource("box_117")
 
 [sub_resource type="Resource" id="game_118"]
 script = ExtResource("1_game")
@@ -1182,6 +1503,7 @@ Rating = 8
 Verdict = "Absolutely"
 Hours = 13.2
 Dungeon = 4
+BoxArt = ExtResource("box_118")
 
 [sub_resource type="Resource" id="game_119"]
 script = ExtResource("1_game")
@@ -1192,6 +1514,7 @@ Rating = 5
 Verdict = "Not this one"
 Hours = 15.8
 Dungeon = 4
+BoxArt = ExtResource("box_119")
 
 [sub_resource type="Resource" id="game_120"]
 script = ExtResource("1_game")
@@ -1202,6 +1525,7 @@ Rating = 4
 Verdict = "HECK NO"
 Hours = 39
 Dungeon = 4
+BoxArt = ExtResource("box_120")
 
 [sub_resource type="Resource" id="game_121"]
 script = ExtResource("1_game")
@@ -1212,6 +1536,7 @@ Rating = 8
 Verdict = "No thanks"
 Hours = 34.8
 Dungeon = 4
+BoxArt = ExtResource("box_121")
 
 [sub_resource type="Resource" id="game_122"]
 script = ExtResource("1_game")
@@ -1222,6 +1547,7 @@ Rating = 6
 Verdict = "Nope, but bear"
 Hours = 25.5
 Dungeon = 4
+BoxArt = ExtResource("box_122")
 
 [sub_resource type="Resource" id="game_123"]
 script = ExtResource("1_game")
@@ -1232,6 +1558,7 @@ Rating = 8
 Verdict = "Not likely at least for a few years"
 Hours = 64.8
 Dungeon = 4
+BoxArt = ExtResource("box_123")
 
 [sub_resource type="Resource" id="game_124"]
 script = ExtResource("1_game")
@@ -1242,6 +1569,7 @@ Rating = 7
 Verdict = "Not likely"
 Hours = 35.5
 Dungeon = 4
+BoxArt = ExtResource("box_124")
 
 [sub_resource type="Resource" id="game_125"]
 script = ExtResource("1_game")
@@ -1252,6 +1580,7 @@ Rating = 9
 Verdict = "Probably at some point"
 Hours = 17.7
 Dungeon = 4
+BoxArt = ExtResource("box_125")
 
 [sub_resource type="Resource" id="game_126"]
 script = ExtResource("1_game")
@@ -1262,6 +1591,7 @@ Rating = 3
 Verdict = "Natural NOPE!"
 Hours = 29
 Dungeon = 4
+BoxArt = ExtResource("box_126")
 
 [sub_resource type="Resource" id="game_127"]
 script = ExtResource("1_game")
@@ -1272,6 +1602,7 @@ Rating = 8
 Verdict = "No but I will watch aspects of story I missed"
 Hours = 55.8
 Dungeon = 4
+BoxArt = ExtResource("box_127")
 
 [sub_resource type="Resource" id="game_128"]
 script = ExtResource("1_game")
@@ -1282,6 +1613,7 @@ Rating = 6
 Verdict = "Not for awhile"
 Hours = 28
 Dungeon = 4
+BoxArt = ExtResource("box_128")
 
 [sub_resource type="Resource" id="game_129"]
 script = ExtResource("1_game")
@@ -1292,6 +1624,7 @@ Rating = 8
 Verdict = "Probably in a few years"
 Hours = 56.5
 Dungeon = 4
+BoxArt = ExtResource("box_129")
 
 [sub_resource type="Resource" id="game_130"]
 script = ExtResource("1_game")
@@ -1302,6 +1635,7 @@ Rating = 6
 Verdict = "Nope"
 Hours = 32.2
 Dungeon = 4
+BoxArt = ExtResource("box_130")
 
 [sub_resource type="Resource" id="game_131"]
 script = ExtResource("1_game")
@@ -1312,6 +1646,7 @@ Rating = 7
 Verdict = "Not likely, but may watch some Jude story"
 Hours = 36.5
 Dungeon = 4
+BoxArt = ExtResource("box_131")
 
 [sub_resource type="Resource" id="game_132"]
 script = ExtResource("1_game")
@@ -1322,6 +1657,7 @@ Rating = 8
 Verdict = "Not likely unless I play the DS version"
 Hours = 23.6
 Dungeon = 4
+BoxArt = ExtResource("box_132")
 
 [sub_resource type="Resource" id="game_133"]
 script = ExtResource("1_game")
@@ -1332,6 +1668,7 @@ Rating = 8
 Verdict = "No, due to not wanting to do raids"
 Hours = 49.8
 Dungeon = 4
+BoxArt = ExtResource("box_133")
 
 [sub_resource type="Resource" id="game_134"]
 script = ExtResource("1_game")
@@ -1342,6 +1679,7 @@ Rating = 5
 Verdict = "Albersolutely Not"
 Hours = 23.7
 Dungeon = 4
+BoxArt = ExtResource("box_134")
 
 [sub_resource type="Resource" id="game_135"]
 script = ExtResource("1_game")
@@ -1352,6 +1690,7 @@ Rating = 4
 Verdict = "Wont replay, but curious of different storylines"
 Hours = 26.1
 Dungeon = 4
+BoxArt = ExtResource("box_135")
 
 [sub_resource type="Resource" id="game_136"]
 script = ExtResource("1_game")
@@ -1362,6 +1701,7 @@ Rating = 6
 Verdict = "Absoultely not"
 Hours = 80.6
 Dungeon = 4
+BoxArt = ExtResource("box_136")
 
 [sub_resource type="Resource" id="game_137"]
 script = ExtResource("1_game")
@@ -1372,6 +1712,7 @@ Rating = 7
 Verdict = "No, but curious of stuff I missed"
 Hours = 51.1
 Dungeon = 4
+BoxArt = ExtResource("box_137")
 
 [sub_resource type="Resource" id="game_138"]
 script = ExtResource("1_game")
@@ -1382,6 +1723,7 @@ Rating = 8
 Verdict = "Yeah might replay again and go for different plot or continue"
 Hours = 54.5
 Dungeon = 4
+BoxArt = ExtResource("box_138")
 
 [sub_resource type="Resource" id="game_139"]
 script = ExtResource("1_game")
@@ -1392,6 +1734,7 @@ Rating = 8
 Verdict = "Yeah, but not for awhile"
 Hours = 35.4
 Dungeon = 4
+BoxArt = ExtResource("box_139")
 
 [sub_resource type="Resource" id="game_140"]
 script = ExtResource("1_game")
@@ -1402,6 +1745,7 @@ Rating = 9
 Verdict = "Not likely for a long time, would do other Yakuza games first"
 Hours = 100.9
 Dungeon = 4
+BoxArt = ExtResource("box_140")
 
 [sub_resource type="Resource" id="game_141"]
 script = ExtResource("1_game")
@@ -1412,6 +1756,7 @@ Rating = 5
 Verdict = "Tanks but no Tanks"
 Hours = 49.5
 Dungeon = 4
+BoxArt = ExtResource("box_141")
 
 [sub_resource type="Resource" id="game_142"]
 script = ExtResource("1_game")
@@ -1422,6 +1767,7 @@ Rating = 5
 Verdict = "Not likely, would have been fun to play with friends"
 Hours = 26
 Dungeon = 4
+BoxArt = ExtResource("box_142")
 
 [sub_resource type="Resource" id="game_143"]
 script = ExtResource("1_game")
@@ -1432,6 +1778,7 @@ Rating = 9
 Verdict = "Yes a Yes"
 Hours = 36.8
 Dungeon = 4
+BoxArt = ExtResource("box_143")
 
 [sub_resource type="Resource" id="game_144"]
 script = ExtResource("1_game")
@@ -1442,6 +1789,7 @@ Rating = 6
 Verdict = "No and its Probably Kyrie's fault"
 Hours = 21.6
 Dungeon = 4
+BoxArt = ExtResource("box_144")
 
 [sub_resource type="Resource" id="game_145"]
 script = ExtResource("1_game")
@@ -1452,6 +1800,7 @@ Rating = 7
 Verdict = "ROFUNOPEY"
 Hours = 44.1
 Dungeon = 4
+BoxArt = ExtResource("box_145")
 
 [sub_resource type="Resource" id="game_146"]
 script = ExtResource("1_game")
@@ -1462,6 +1811,7 @@ Rating = 8
 Verdict = "Nope........!"
 Hours = 31.3
 Dungeon = 4
+BoxArt = ExtResource("box_146")
 
 [sub_resource type="Resource" id="game_147"]
 script = ExtResource("1_game")
@@ -1472,6 +1822,7 @@ Rating = 8
 Verdict = "Not for awhile"
 Hours = 40.2
 Dungeon = 4
+BoxArt = ExtResource("box_147")
 
 [sub_resource type="Resource" id="game_148"]
 script = ExtResource("1_game")
@@ -1482,6 +1833,7 @@ Rating = 6
 Verdict = "When my arms fall off (Nope)"
 Hours = 68
 Dungeon = 4
+BoxArt = ExtResource("box_148")
 
 [sub_resource type="Resource" id="game_149"]
 script = ExtResource("1_game")
@@ -1492,6 +1844,7 @@ Rating = 7
 Verdict = "I Fear not. But will likely watch a speedrun and other charcter plots"
 Hours = 23.1
 Dungeon = 4
+BoxArt = ExtResource("box_149")
 
 [sub_resource type="Resource" id="game_150"]
 script = ExtResource("1_game")
@@ -1502,6 +1855,7 @@ Rating = 6
 Verdict = "cracenDERP UUUHHHNNNNN"
 Hours = 15
 Dungeon = 4
+BoxArt = ExtResource("box_150")
 
 [sub_resource type="Resource" id="game_151"]
 script = ExtResource("1_game")
@@ -1512,6 +1866,7 @@ Rating = 6
 Verdict = "The Last Time I will ever play this"
 Hours = 24.4
 Dungeon = 4
+BoxArt = ExtResource("box_151")
 
 [sub_resource type="Resource" id="game_152"]
 script = ExtResource("1_game")
@@ -1522,6 +1877,7 @@ Rating = 6
 Verdict = "Nate anytime soon. No...."
 Hours = 28.8
 Dungeon = 4
+BoxArt = ExtResource("box_152")
 
 [sub_resource type="Resource" id="game_153"]
 script = ExtResource("1_game")
@@ -1532,6 +1888,7 @@ Rating = 4
 Verdict = "My descendant can take over... I am not touching this"
 Hours = 41
 Dungeon = 4
+BoxArt = ExtResource("box_153")
 
 [sub_resource type="Resource" id="game_154"]
 script = ExtResource("1_game")
@@ -1542,6 +1899,7 @@ Rating = 8
 Verdict = "I will replay when the Earth Golem wakes up from its slumber"
 Hours = 42.6
 Dungeon = 4
+BoxArt = ExtResource("box_154")
 
 [sub_resource type="Resource" id="game_155"]
 script = ExtResource("1_game")
@@ -1552,6 +1910,7 @@ Rating = 9
 Verdict = "Doodly dont, anytime soon"
 Hours = 49.6
 Dungeon = 4
+BoxArt = ExtResource("box_155")
 
 [sub_resource type="Resource" id="game_156"]
 script = ExtResource("1_game")
@@ -1562,6 +1921,7 @@ Rating = 2
 Verdict = "Won't be RUSHing to replay it anytime soon"
 Hours = 66.3
 Dungeon = 4
+BoxArt = ExtResource("box_156")
 
 [sub_resource type="Resource" id="game_157"]
 script = ExtResource("1_game")
@@ -1572,6 +1932,7 @@ Rating = 6
 Verdict = "Magat-see you never"
 Hours = 60.5
 Dungeon = 4
+BoxArt = ExtResource("box_157")
 
 [sub_resource type="Resource" id="game_158"]
 script = ExtResource("1_game")
@@ -1582,6 +1943,7 @@ Rating = 5
 Verdict = "Twilight of the Nope"
 Hours = 44.6
 Dungeon = 4
+BoxArt = ExtResource("box_158")
 
 [sub_resource type="Resource" id="game_159"]
 script = ExtResource("1_game")
@@ -1592,6 +1954,7 @@ Rating = 7
 Verdict = "Got my money's worth"
 Hours = 28.6
 Dungeon = 4
+BoxArt = ExtResource("box_159")
 
 [sub_resource type="Resource" id="game_160"]
 script = ExtResource("1_game")
@@ -1602,6 +1965,7 @@ Rating = 3
 Verdict = "I am gonna synthesize a giant NOPE"
 Hours = 24.5
 Dungeon = 4
+BoxArt = ExtResource("box_160")
 
 [sub_resource type="Resource" id="game_161"]
 script = ExtResource("1_game")
@@ -1612,6 +1976,7 @@ Rating = 3
 Verdict = "I will kick myself before playing this again"
 Hours = 23
 Dungeon = 4
+BoxArt = ExtResource("box_161")
 
 [sub_resource type="Resource" id="game_162"]
 script = ExtResource("1_game")
@@ -1622,6 +1987,7 @@ Rating = 6
 Verdict = "Nah this game already been completely de-ciphered"
 Hours = 18.4
 Dungeon = 4
+BoxArt = ExtResource("box_162")
 
 [sub_resource type="Resource" id="game_163"]
 script = ExtResource("1_game")
@@ -1632,6 +1998,7 @@ Rating = 3
 Verdict = "Brigandont"
 Hours = 23.2
 Dungeon = 4
+BoxArt = ExtResource("box_163")
 
 [sub_resource type="Resource" id="game_164"]
 script = ExtResource("1_game")
@@ -1642,6 +2009,7 @@ Rating = 8
 Verdict = "Already found the odyssey, maybe when its lost again"
 Hours = 51.4
 Dungeon = 4
+BoxArt = ExtResource("box_164")
 
 [sub_resource type="Resource" id="game_165"]
 script = ExtResource("1_game")
@@ -1652,6 +2020,7 @@ Rating = 4
 Verdict = "The cards say no"
 Hours = 18.3
 Dungeon = 4
+BoxArt = ExtResource("box_165")
 
 [sub_resource type="Resource" id="game_166"]
 script = ExtResource("1_game")
@@ -1662,6 +2031,7 @@ Rating = 9
 Verdict = "This game can take my breath away anytime"
 Hours = 42
 Dungeon = 4
+BoxArt = ExtResource("box_166")
 
 [sub_resource type="Resource" id="game_167"]
 script = ExtResource("1_game")
@@ -1672,6 +2042,7 @@ Rating = 8
 Verdict = "Makes me want to play the first one again"
 Hours = 57.8
 Dungeon = 4
+BoxArt = ExtResource("box_167")
 
 [sub_resource type="Resource" id="game_168"]
 script = ExtResource("1_game")
@@ -1682,6 +2053,7 @@ Rating = 5
 Verdict = "Side kicking this game away until the end of time"
 Hours = 51.5
 Dungeon = 4
+BoxArt = ExtResource("box_168")
 
 [sub_resource type="Resource" id="game_169"]
 script = ExtResource("1_game")
@@ -1692,6 +2064,7 @@ Rating = 4
 Verdict = "Conflict Resolved.... forever"
 Hours = 59.2
 Dungeon = 4
+BoxArt = ExtResource("box_169")
 
 [sub_resource type="Resource" id="game_170"]
 script = ExtResource("1_game")
@@ -1702,6 +2075,7 @@ Rating = 5
 Verdict = "We didn't fit in to the ring"
 Hours = 47.8
 Dungeon = 4
+BoxArt = ExtResource("box_170")
 
 [sub_resource type="Resource" id="game_171"]
 script = ExtResource("1_game")
@@ -1712,6 +2086,7 @@ Rating = 6
 Verdict = "Lightning will not be back"
 Hours = 45.2
 Dungeon = 4
+BoxArt = ExtResource("box_171")
 
 [sub_resource type="Resource" id="game_172"]
 script = ExtResource("1_game")
@@ -1722,6 +2097,7 @@ Rating = 8
 Verdict = "Maybe some day"
 Hours = 34.9
 Dungeon = 4
+BoxArt = ExtResource("box_172")
 
 [sub_resource type="Resource" id="game_173"]
 script = ExtResource("1_game")
@@ -1732,6 +2108,7 @@ Rating = 6
 Verdict = "Nibelnope Valblehsti"
 Hours = 41.1
 Dungeon = 4
+BoxArt = ExtResource("box_173")
 
 [sub_resource type="Resource" id="game_174"]
 script = ExtResource("1_game")
@@ -1742,6 +2119,7 @@ Rating = 4
 Verdict = "Operation never again"
 Hours = 47.4
 Dungeon = 4
+BoxArt = ExtResource("box_174")
 
 [sub_resource type="Resource" id="game_175"]
 script = ExtResource("1_game")
@@ -1752,6 +2130,7 @@ Rating = 8
 Verdict = "Absolutely *hop*"
 Hours = 24.9
 Dungeon = 4
+BoxArt = ExtResource("box_175")
 
 [sub_resource type="Resource" id="game_176"]
 script = ExtResource("1_game")
@@ -1762,6 +2141,7 @@ Rating = 6
 Verdict = "Ys? How about no"
 Hours = 27.8
 Dungeon = 5
+BoxArt = ExtResource("box_176")
 
 [sub_resource type="Resource" id="game_177"]
 script = ExtResource("1_game")
@@ -1772,6 +2152,7 @@ Rating = 4
 Verdict = "Nah Were done here"
 Hours = 27.1
 Dungeon = 5
+BoxArt = ExtResource("box_177")
 
 [sub_resource type="Resource" id="game_178"]
 script = ExtResource("1_game")
@@ -1782,6 +2163,7 @@ Rating = 8
 Verdict = "Persona-lly not anytime soon. But will watch other route"
 Hours = 29.9
 Dungeon = 5
+BoxArt = ExtResource("box_178")
 
 [sub_resource type="Resource" id="game_179"]
 script = ExtResource("1_game")
@@ -1792,6 +2174,7 @@ Rating = 3
 Verdict = "Nope did not resonate with me at all"
 Hours = 54.9
 Dungeon = 5
+BoxArt = ExtResource("box_179")
 
 [sub_resource type="Resource" id="game_180"]
 script = ExtResource("1_game")
@@ -1802,6 +2185,7 @@ Rating = 8
 Verdict = "Yeah probably when the leading man returns"
 Hours = 39.8
 Dungeon = 5
+BoxArt = ExtResource("box_180")
 
 [sub_resource type="Resource" id="game_181"]
 script = ExtResource("1_game")
@@ -1812,6 +2196,7 @@ Rating = 8
 Verdict = "Yes but not until Althena returns again"
 Hours = 37.7
 Dungeon = 5
+BoxArt = ExtResource("box_181")
 
 [sub_resource type="Resource" id="game_182"]
 script = ExtResource("1_game")
@@ -1822,6 +2207,7 @@ Rating = 7
 Verdict = "Hilda no! Well at least not any time soon."
 Hours = 50.8
 Dungeon = 5
+BoxArt = ExtResource("box_182")
 
 [sub_resource type="Resource" id="game_183"]
 script = ExtResource("1_game")
@@ -1832,6 +2218,7 @@ Rating = 5
 Verdict = "Nvr Ag (Never Again)"
 Hours = 23.1
 Dungeon = 5
+BoxArt = ExtResource("box_183")
 
 [sub_resource type="Resource" id="game_184"]
 script = ExtResource("1_game")
@@ -1842,6 +2229,7 @@ Rating = 7
 Verdict = "Zero Chance. Ok maybe a Zeit chance. Nah..."
 Hours = 66.3
 Dungeon = 5
+BoxArt = ExtResource("box_184")
 
 [sub_resource type="Resource" id="game_185"]
 script = ExtResource("1_game")
@@ -1852,6 +2240,7 @@ Rating = 9
 Verdict = "The answer is Crysta clear... Yes"
 Hours = 16.8
 Dungeon = 5
+BoxArt = ExtResource("box_185")
 
 [sub_resource type="Resource" id="game_186"]
 script = ExtResource("1_game")
@@ -1862,6 +2251,7 @@ Rating = 7
 Verdict = "Etna way anytime soon. Will likely watch endings."
 Hours = 39.6
 Dungeon = 5
+BoxArt = ExtResource("box_186")
 
 [sub_resource type="Resource" id="game_187"]
 script = ExtResource("1_game")
@@ -1872,6 +2262,7 @@ Rating = 7
 Verdict = "You're JOKING, right? Looking bad joker."
 Hours = 49.5
 Dungeon = 5
+BoxArt = ExtResource("box_187")
 
 [sub_resource type="Resource" id="game_188"]
 script = ExtResource("1_game")
@@ -1882,6 +2273,7 @@ Rating = 7
 Verdict = "Rest Azured that I won't get back to this any time soon"
 Hours = 68.7
 Dungeon = 5
+BoxArt = ExtResource("box_188")
 
 [sub_resource type="Resource" id="game_189"]
 script = ExtResource("1_game")
@@ -1892,6 +2284,7 @@ Rating = 3
 Verdict = "Ragnarok more like ragnanot"
 Hours = 21.7
 Dungeon = 5
+BoxArt = ExtResource("box_189")
 
 [sub_resource type="Resource" id="game_190"]
 script = ExtResource("1_game")
@@ -1902,6 +2295,7 @@ Rating = 5
 Verdict = "A won't without a shadow of a doubt"
 Hours = 30.3
 Dungeon = 5
+BoxArt = ExtResource("box_190")
 
 [sub_resource type="Resource" id="game_191"]
 script = ExtResource("1_game")
@@ -1912,6 +2306,7 @@ Rating = 7
 Verdict = "Wynaut, maybe a nuzlocke but at least the post game"
 Hours = 20.7
 Dungeon = 5
+BoxArt = ExtResource("box_191")
 
 [sub_resource type="Resource" id="game_192"]
 script = ExtResource("1_game")
@@ -1922,6 +2317,7 @@ Rating = 6
 Verdict = "I will Leif this one alone"
 Hours = 68
 Dungeon = 5
+BoxArt = ExtResource("box_192")
 
 [sub_resource type="Resource" id="game_193"]
 script = ExtResource("1_game")
@@ -1932,6 +2328,7 @@ Rating = 9
 Verdict = "I doth request another playthrough"
 Hours = 35.1
 Dungeon = 5
+BoxArt = ExtResource("box_193")
 
 [sub_resource type="Resource" id="game_194"]
 script = ExtResource("1_game")
@@ -1942,6 +2339,7 @@ Rating = 5
 Verdict = "Maybe I will play it when im older - Not Gawn Happen"
 Hours = 31.3
 Dungeon = 5
+BoxArt = ExtResource("box_194")
 
 [sub_resource type="Resource" id="game_195"]
 script = ExtResource("1_game")
@@ -1952,6 +2350,7 @@ Rating = 9
 Verdict = "Of Course GOGOGO - Need to get the Chat back!"
 Hours = 14.4
 Dungeon = 5
+BoxArt = ExtResource("box_195")
 
 [sub_resource type="Resource" id="game_196"]
 script = ExtResource("1_game")
@@ -1962,6 +2361,7 @@ Rating = 6
 Verdict = "Tales of nope couldn't stahn another playthrough"
 Hours = 33.2
 Dungeon = 5
+BoxArt = ExtResource("box_196")
 
 [sub_resource type="Resource" id="game_197"]
 script = ExtResource("1_game")
@@ -1972,6 +2372,7 @@ Rating = 6
 Verdict = "I'll Paws"
 Hours = 37.5
 Dungeon = 5
+BoxArt = ExtResource("box_197")
 
 [sub_resource type="Resource" id="game_198"]
 script = ExtResource("1_game")
@@ -1982,6 +2383,7 @@ Rating = 2
 Verdict = "UnderNot-A-Chance"
 Hours = 47
 Dungeon = 5
+BoxArt = ExtResource("box_198")
 
 [sub_resource type="Resource" id="game_199"]
 script = ExtResource("1_game")
@@ -1992,6 +2394,7 @@ Rating = 7
 Verdict = "The 8 ball says not any time soon"
 Hours = 35.8
 Dungeon = 5
+BoxArt = ExtResource("box_199")
 
 [sub_resource type="Resource" id="game_200"]
 script = ExtResource("1_game")
@@ -2002,6 +2405,7 @@ Rating = 9
 Verdict = "When I ducking feel like it"
 Hours = 49.8
 Dungeon = 5
+BoxArt = ExtResource("box_200")
 
 [sub_resource type="Resource" id="game_201"]
 script = ExtResource("1_game")
@@ -2012,6 +2416,7 @@ Rating = 10
 Verdict = "For those that play after... me its me.."
 Hours = 112.4
 Dungeon = 5
+BoxArt = ExtResource("box_201")
 
 [sub_resource type="Resource" id="game_202"]
 script = ExtResource("1_game")
@@ -2022,6 +2427,7 @@ Rating = 6
 Verdict = "Thou shalt play the remake"
 Hours = 28.4
 Dungeon = 5
+BoxArt = ExtResource("box_202")
 
 [sub_resource type="Resource" id="game_203"]
 script = ExtResource("1_game")
@@ -2029,6 +2435,7 @@ Number = 203
 Name = "Final Fantasy XVI"
 PickedBy = "ManaDryad"
 Dungeon = 5
+BoxArt = ExtResource("box_203")
 
 [sub_resource type="Resource" id="game_204"]
 script = ExtResource("1_game")
@@ -2036,6 +2443,7 @@ Number = 204
 Name = "Atelier Ayesha: The Alchemist of Dusk"
 PickedBy = "miza_waltz"
 Dungeon = 5
+BoxArt = ExtResource("box_204")
 
 [resource]
 script = ExtResource("2_list")

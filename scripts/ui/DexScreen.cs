@@ -224,9 +224,10 @@ public partial class DexScreen : CanvasLayer
         {
             card.AddChild(new TextureRect
             {
+                // ExpandMode before Size: with the default mode the texture's own size is the minimum, so Size wouldn't shrink it
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 Texture = g.BoxArt,
                 Size = size,
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
                 MouseFilter = Control.MouseFilterEnum.Ignore,
             });
