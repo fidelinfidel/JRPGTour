@@ -11,6 +11,8 @@ namespace JRPGTour;
 /// screens). Beaten games show their box art (a title card until art is added); the rest are grey "???"
 /// cards. The bottom box describes the highlighted game, and Confirm opens its full entry.
 /// Up from the top row reaches the dungeon tabs, where Left/Right changes the filter.
+/// To keep the list's length a mystery, only games up to the furthest one caught are shown, only the
+/// dungeons reached so far get tabs, and the counter shows how many are caught with no total.
 /// </summary>
 public partial class DexScreen : CanvasLayer
 {
@@ -21,7 +23,7 @@ public partial class DexScreen : CanvasLayer
     static readonly string[] Tabs = { "All", "Dungeon 1", "Dungeon 2", "Dungeon 3", "Dungeon 4", "Tower" };
 
     readonly Main _main;
-    int _tab, _index, _top;
+    int _tab, _index, _top, _tabCount, _furthest;
     bool _onTabs;
     List<TourGame> _games = new();
     RmWindow _tabs = null!, _grid = null!, _info = null!;
@@ -41,8 +43,12 @@ public partial class DexScreen : CanvasLayer
         AddChild(_tabs);
         _tabCursor = RmWindow.MakeCursor();
         _tabs.AddChild(_tabCursor);
+        // The furthest game caught decides how much of the list exists so far (dungeons run in list order).
+        _furthest = GameState.I.Dex.Count > 0 ? GameState.I.Dex.Max() : 0;
+        var furthest = Database.I.Tour.Games.FirstOrDefault(g => g.Number == _furthest);
+        _tabCount = 1 + (furthest == null ? 0 : Math.Clamp(furthest.Dungeon, 1, Tabs.Length - 1));
         float tabW = (W - P * 2) / (float)Tabs.Length;
-        for (int i = 0; i < Tabs.Length; i++)
+        for (int i = 0; i < _tabCount; i++)
         {
             var l = Small(Tabs[i], 16);
             l.HorizontalAlignment = HorizontalAlignment.Center;
@@ -79,8 +85,8 @@ public partial class DexScreen : CanvasLayer
             if (Input.IsActionJustPressed(Controls.Cancel)) { AudioManager.I.PlaySystemSe(2); return; }
             if (_onTabs)
             {
-                if (Input.IsActionJustPressed(Controls.Right)) _tab = (_tab + 1) % Tabs.Length;
-                else if (Input.IsActionJustPressed(Controls.Left)) _tab = (_tab + Tabs.Length - 1) % Tabs.Length;
+                if (Input.IsActionJustPressed(Controls.Right)) _tab = (_tab + 1) % _tabCount;
+                else if (Input.IsActionJustPressed(Controls.Left)) _tab = (_tab + _tabCount - 1) % _tabCount;
                 else if ((Input.IsActionJustPressed(Controls.Down) || Input.IsActionJustPressed(Controls.Confirm)) && _games.Count > 0) _onTabs = false;
                 if (_tab != oldTab) { _index = _top = 0; Filter(); }
             }
@@ -110,7 +116,8 @@ public partial class DexScreen : CanvasLayer
 
     static bool Beaten(TourGame g) => GameState.I.Dex.Contains(g.Number);
 
-    void Filter() => _games = Database.I.Tour.Games.Where(g => _tab == 0 || g.Dungeon == _tab).ToList();
+    void Filter() => _games = Database.I.Tour.Games
+        .Where(g => g.Number <= _furthest && (_tab == 0 || g.Dungeon == _tab)).ToList();
 
     void Refresh()
     {
@@ -136,10 +143,9 @@ public partial class DexScreen : CanvasLayer
         _cardCursor.Position = CardPos(_index - _top * Cols) - new Vector2(3, 3);
         _cardCursor.Size = new Vector2(CardW + 6, CardH + 6);
 
-        // The highlighted game, and how much of the list is done.
+        // The highlighted game, and how many in view are caught (never the total).
         Clear(_infoRows);
-        int done = _games.Count(Beaten);
-        var count = Text(_infoRows, $"{done} / {_games.Count}", new Vector2(W - P * 2 - 120, P - 2));
+        var count = Text(_infoRows, $"Caught {_games.Count(Beaten)}", new Vector2(W - P * 2 - 120, P - 2));
         count.Size = new Vector2(116, Line);
         count.HorizontalAlignment = HorizontalAlignment.Right;
         if (_onTabs || _games.Count == 0)

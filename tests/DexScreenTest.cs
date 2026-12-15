@@ -27,9 +27,17 @@ public partial class DexScreenTest : Node
 
         await _main.DebugLeaveTitle();
         await DebugMenu.Teleport(_main, 5);
+
+        // Nothing caught: no cards, just the All tab.
+        GameState.I.Dex.Clear();
+        bool empty = await Check(1, 0);
+        // Only #40 caught: games 1-40 (Dungeons 1 and 2) are all that exist so far.
+        GameApi.I.AddToDex("40");
+        bool partial = await Check(3, 40);
+        await Wait(2);
+
         DebugMenu.FillDex();
         GameApi.I.AddToDex("Chrono Trigger");
-
         var screen = new DexScreen(_main);
         _main.AddChild(screen);
         var run = screen.Run();
@@ -44,10 +52,28 @@ public partial class DexScreenTest : Node
         await Press(Controls.Down); await Shot();
         await Press(Controls.Cancel);
         await Wait(5);
-        GD.Print($"RESULT list={list} closed={run.IsCompleted}");
-        GetTree().Quit(list && run.IsCompleted ? 0 : 1);
+        bool ok = list && empty && partial && run.IsCompleted;
+        GD.Print($"RESULT list={list} empty={empty} partial={partial} closed={run.IsCompleted}");
+        GetTree().Quit(ok ? 0 : 1);
     }
 
+    /// <summary>Opens the Dex, checks how many tabs and games it shows, cycles every tab, and closes it.</summary>
+    async Task<bool> Check(int tabs, int games)
+    {
+        var screen = new DexScreen(_main);
+        _main.AddChild(screen);
+        var run = screen.Run();
+        await Wait(10); await Shot();
+        int shown = (int)typeof(DexScreen).GetField("_tabCount", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(screen)!;
+        var list = (System.Collections.Generic.List<TourGame>)typeof(DexScreen).GetField("_games", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(screen)!;
+        bool ok = shown == tabs && list.Count == games && list.All(g => g.Number <= games);
+        await Press(Controls.Up);
+        for (int i = 0; i < tabs; i++) { await Press(Controls.Right); await Shot(); }   // wraps back to All
+        await Press(Controls.Cancel);
+        await Wait(5);
+        GD.Print($"check tabs={shown}/{tabs} games={list.Count}/{games} closed={run.IsCompleted}");
+        return ok && run.IsCompleted;
+    }
     async Task Wait(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
 
     async Task Press(string action)
