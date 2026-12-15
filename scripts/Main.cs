@@ -350,7 +350,9 @@ public partial class Main : Node
                 }
                 if (command == "Save")
                 {
+                    layer.Visible = false;
                     await OpenSaveScreen();
+                    layer.Visible = true;
                     continue;
                 }
                 if (command == "Debug") // DEBUG: remove with scripts/debug
@@ -408,11 +410,16 @@ public partial class Main : Node
         var screen = new SaveFileScreen(saveMode: true);
         AddChild(screen);
         int slot = await screen.Choose(this);
+        bool ok = false;
+        if (slot >= 0)
+        {
+            var data = BuildSaveData();
+            ok = SaveSystem.Write(slot, data);
+            AudioManager.I.PlaySystemSe(ok ? 5 : 3);
+            await screen.ShowSaved(this, slot, ok ? data : null);
+        }
         screen.QueueFree();
         _menuOpen = wasOpen;
-        if (slot < 0) return false;
-        bool ok = SaveSystem.Write(slot, BuildSaveData());
-        AudioManager.I.PlaySystemSe(ok ? 5 : 3);
         return ok;
     }
 
@@ -423,7 +430,7 @@ public partial class Main : Node
         var d = new SaveData
         {
             SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-            MapName = Map!.DisplayName != "" ? Map.DisplayName : Map.Data.Str("name"),
+            MapName = Database.AreaName(Map!.MapId),
             PartyGraphics = s.Members.Select(a => new CharacterGraphic { Name = a.CharacterName, Index = a.CharacterIndex }).ToList(),
             MapId = Map.MapId,
             Player = _player.Capture(),

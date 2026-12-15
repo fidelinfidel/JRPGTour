@@ -47,6 +47,20 @@ public partial class Database : Node
 
     public static JsonNode LoadMap(int id) => J.Load($"res://data/maps/Map{id:000}.json");
 
+    /// <summary>The player-facing name of where a map is: its own display name, or the nearest parent
+    /// map's (a shop inside JRPG Town is "JRPG Town"); empty if no map above it has one.</summary>
+    public static string AreaName(int mapId)
+    {
+        for (int id = mapId, guard = 0; id > 0 && guard < 100; guard++)
+        {
+            if (!FileAccess.FileExists($"res://data/maps/Map{id:000}.json")) break;
+            var map = LoadMap(id);
+            if (map.Str("display_name") is { Length: > 0 } name) return name;
+            id = map.Int("parent_id");
+        }
+        return "";
+    }
+
     public ActorData? Actor(int id) => Actors.GetValueOrDefault(id);
     public ItemData? Item(string key) => Items.GetValueOrDefault(key);
     public string Currency => System.Currency;
