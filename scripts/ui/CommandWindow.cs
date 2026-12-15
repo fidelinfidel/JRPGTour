@@ -25,6 +25,8 @@ public partial class CommandWindow : RmWindow
         {
             var l = MakeLabel(items[i]);
             l.Position = new Vector2(Padding + 4, Padding + i * LineHeight - 2);
+            float room = width - Padding * 2 - 8, w = Font.GetStringSize(items[i], HorizontalAlignment.Left, -1, FontSize).X;
+            if (w > room) l.Scale = new Vector2(room / w, 1); // squeeze long commands, as VX Ace does
             if (!_enabled[i]) l.Modulate = new Color(1, 1, 1, 0.5f);
             AddChild(l);
         }

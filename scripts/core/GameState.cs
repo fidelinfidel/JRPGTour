@@ -97,6 +97,8 @@ public partial class GameState : Node
     public int Followers { get; set; }
     /// <summary>Cracen's Love of JRPGs: +1 per themed monster, +5 per List Dex game beaten.</summary>
     public int LoveOfJrpgs { get; set; }
+    /// <summary>Tour game numbers beaten in battle: the JRPGRPG List Dex.</summary>
+    public HashSet<int> Dex { get; } = new();
     public int Steps { get; set; }
     public int SaveCount { get; set; }
     public bool SaveDisabled { get; set; }
@@ -122,6 +124,7 @@ public partial class GameState : Node
         Gold = 0;
         Followers = 0;
         LoveOfJrpgs = 0;
+        Dex.Clear();
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
@@ -198,6 +201,7 @@ public partial class GameState : Node
         d.Gold = Gold;
         d.Followers = Followers;
         d.LoveOfJrpgs = LoveOfJrpgs;
+        d.Dex = Dex.Order().ToList();
         d.Steps = Steps;
         d.SaveCount = SaveCount;
         d.SaveDisabled = SaveDisabled;
@@ -220,6 +224,7 @@ public partial class GameState : Node
         Gold = d.Gold;
         Followers = d.Followers;
         LoveOfJrpgs = d.LoveOfJrpgs;
+        Dex.UnionWith(d.Dex);
         Steps = d.Steps;
         SaveCount = d.SaveCount;
         SaveDisabled = d.SaveDisabled;

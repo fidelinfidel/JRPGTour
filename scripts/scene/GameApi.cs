@@ -144,6 +144,27 @@ public partial class GameApi : Node
     public int Followers() { Cmd(); return GameState.I.Followers; }
     public void GiveFollowers(int amount) { Cmd(); GameState.I.Followers = Math.Max(0, GameState.I.Followers + amount); }
 
+    /// <summary>Marks a tour game (by number or name) beaten in the JRPGRPG List Dex.</summary>
+    public void AddToDex(string game)
+    {
+        Cmd();
+        var g = FindGame(game);
+        if (g != null) GameState.I.Dex.Add(g.Number);
+    }
+
+    public bool InDex(string game) { Cmd(); return FindGame(game) is { } g && GameState.I.Dex.Contains(g.Number); }
+
+    public int DexCount() { Cmd(); return GameState.I.Dex.Count; }
+
+    static TourGame? FindGame(string game)
+    {
+        var tour = Database.I.Tour.Games;
+        var g = int.TryParse(game, out int n) ? tour.FirstOrDefault(t => t.Number == n)
+            : tour.FirstOrDefault(t => Keys.Normalize(t.Name) == Keys.Normalize(game));
+        if (g == null) GD.PushError($"Scene: no tour game \"{game}\"");
+        return g;
+    }
+
     /// <summary>Cracen's Love of JRPGs; every 10 raises his ATK, DEF and HP.</summary>
     public int Love() { Cmd(); return GameState.I.LoveOfJrpgs; }
     public void GiveLove(int amount) { Cmd(); GameState.I.LoveOfJrpgs = Math.Max(0, GameState.I.LoveOfJrpgs + amount); }

@@ -279,7 +279,7 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var names = new List<string> { "Items", "Skills", "Equip", "Status", "Save", "Game End" };
+        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Game End" };
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -338,6 +338,16 @@ public partial class Main : Node
                     status.QueueFree();
                     continue;
                 }
+                if (command == "JRPGRPG List Dex")
+                {
+                    var dex = new DexScreen(this);
+                    AddChild(dex);
+                    layer.Visible = false;
+                    await dex.Run();
+                    layer.Visible = true;
+                    dex.QueueFree();
+                    continue;
+                }
                 if (command == "Save")
                 {
                     await OpenSaveScreen();
@@ -345,12 +355,13 @@ public partial class Main : Node
                 }
                 if (command == "Debug") // DEBUG: remove with scripts/debug
                 {
-                    var tools = new CommandWindow(new[] { "Teleport", "Give every item" }, 200);
+                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex" }, 220);
                     tools.Position = new Vector2(160, 0);
                     layer.AddChild(tools);
                     int t = await tools.Select(this);
                     tools.QueueFree();
                     if (t == 1) { DebugMenu.GiveEveryItem(); AudioManager.I.PlaySystemSe(22); continue; }
+                    if (t == 2) { DebugMenu.FillDex(); AudioManager.I.PlaySystemSe(22); continue; }
                     if (t < 0) continue;
                     var areas = new CommandWindow(DebugMenu.Names, 260);
                     areas.Position = new Vector2(160, 0);

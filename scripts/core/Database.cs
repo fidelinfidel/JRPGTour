@@ -7,6 +7,7 @@ namespace JRPGTour;
 
 /// <summary>
 /// Autoload "Db": the game's database, loaded from the resources in data/database (edit them in the Inspector).
+///   tour_list.tres every game on the tour (the JRPGRPG List Dex)
 ///   system.tres   title screen, new game start, money, system sounds, story flag names, map names
 ///   actors/       party members (ActorData); skills/ their skills (SkillData); items/ everything carried (ItemData)
 /// Items are known by their file name ("hi_potion"), which saves use; scenes can also use the item's name.
@@ -19,6 +20,7 @@ public partial class Database : Node
     public SystemData System { get; private set; } = null!;
     public IReadOnlyDictionary<int, ActorData> Actors { get; private set; } = null!;
     public IReadOnlyDictionary<string, ItemData> Items { get; private set; } = null!;
+    public TourList Tour { get; private set; } = null!;
 
     public override void _EnterTree()
     {
@@ -27,6 +29,7 @@ public partial class Database : Node
         System = GD.Load<SystemData>($"{Folder}/system.tres");
         Actors = LoadAll<ActorData>("actors").Values.ToDictionary(a => a.Id);
         Items = LoadAll<ItemData>("items");
+        Tour = GD.Load<TourList>($"{Folder}/tour_list.tres");
     }
 
     /// <summary>Every resource in a folder, by file name without extension.</summary>

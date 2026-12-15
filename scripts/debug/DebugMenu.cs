@@ -65,6 +65,13 @@ public static class DebugMenu
         foreach (var a in GameState.I.Members) a.Hp = Math.Max(1, a.Mhp / 2);
     }
 
+    /// <summary>Every other tour game marked beaten, so the Dex shows both kinds of card.</summary>
+    public static void FillDex()
+    {
+        foreach (var g in Database.I.Tour.Games)
+            if (g.Number % 2 == 1) GameState.I.Dex.Add(g.Number);
+    }
+
     public static string[] Names => Array.ConvertAll(Areas, a => a.Name);
 
     public static async Task Teleport(Main main, int index)

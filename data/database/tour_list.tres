@@ -1,0 +1,2042 @@
+[gd_resource type="Resource" script_class="TourList" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/TourGame.cs" id="1_game"]
+[ext_resource type="Script" path="res://scripts/data/TourList.cs" id="2_list"]
+
+[sub_resource type="Resource" id="game_001"]
+script = ExtResource("1_game")
+Number = 1
+Name = "Suikoden"
+PickedBy = "Audiogarden"
+Rating = 6
+Verdict = "No I would not replay"
+Hours = 20.4
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_002"]
+script = ExtResource("1_game")
+Number = 2
+Name = "Shining Force"
+PickedBy = "Nakuri"
+Rating = 8
+Verdict = "Yes"
+Hours = 18.7
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_003"]
+script = ExtResource("1_game")
+Number = 3
+Name = "Saga Frontier"
+PickedBy = "Spleeniop22"
+Rating = 7
+Verdict = "Yes maybe one character"
+Hours = 48.3
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_004"]
+script = ExtResource("1_game")
+Number = 4
+Name = "Lunar: Silver Star Story Complete"
+PickedBy = "Kolthor_TheBarbarian"
+Rating = 8
+Verdict = "Yes"
+Hours = 25.8
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_005"]
+script = ExtResource("1_game")
+Number = 5
+Name = "Granstream Saga"
+PickedBy = "WatashiMachine"
+Rating = 5
+Verdict = "No I would not replay"
+Hours = 14.5
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_006"]
+script = ExtResource("1_game")
+Number = 6
+Name = "Skies of Arcadia"
+PickedBy = "Xephelion"
+Rating = 9
+Verdict = "No, but would watch playthroughs"
+Hours = 37.2
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_007"]
+script = ExtResource("1_game")
+Number = 7
+Name = "Shining Force II"
+PickedBy = "Nakuri"
+Rating = 8
+Verdict = "Yes, but play differently"
+Hours = 32.1
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_008"]
+script = ExtResource("1_game")
+Number = 8
+Name = "Xenoblade Chronicles"
+PickedBy = "BackgroundGuy02"
+Rating = 9
+Verdict = "Yes, but not for awhile"
+Hours = 63.1
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_009"]
+script = ExtResource("1_game")
+Number = 9
+Name = "Blue Dragon"
+PickedBy = "Holdenian"
+Rating = 7
+Verdict = "No, but would be excited for a sequel"
+Hours = 32.7
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_010"]
+script = ExtResource("1_game")
+Number = 10
+Name = "Xenogears"
+PickedBy = "Ajax556"
+Rating = 9
+Verdict = "Yes, but after some time has passed"
+Hours = 49.3
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_011"]
+script = ExtResource("1_game")
+Number = 11
+Name = "Arc the Lad II"
+PickedBy = "z0mbie_m0use"
+Rating = 6
+Verdict = "No"
+Hours = 42
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_012"]
+script = ExtResource("1_game")
+Number = 12
+Name = "Lufia II: Rise of the Sinistrals"
+PickedBy = "Nakuri"
+Rating = 8
+Verdict = "Yes in the future, and def some ancient cave"
+Hours = 22.9
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_013"]
+script = ExtResource("1_game")
+Number = 13
+Name = "Golden Sun"
+PickedBy = "DeformedFactotum"
+Rating = 8
+Verdict = "No, but looking forward Golden Sun 2"
+Hours = 18.9
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_014"]
+script = ExtResource("1_game")
+Number = 14
+Name = "Dark Cloud"
+PickedBy = "Aran97A7"
+Rating = 6
+Verdict = "Not likely, but interested to see 2"
+Hours = 28.3
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_015"]
+script = ExtResource("1_game")
+Number = 15
+Name = "Disgaea 4: A Promise Unforgotten"
+PickedBy = "Zmac808"
+Rating = 7
+Verdict = "Most likely not, but interested in rest of story"
+Hours = 30.6
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_016"]
+script = ExtResource("1_game")
+Number = 16
+Name = "Dark Cloud 2"
+PickedBy = "Snakenabox"
+Rating = 6
+Verdict = "No"
+Hours = 33.7
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_017"]
+script = ExtResource("1_game")
+Number = 17
+Name = "Fire Emblem: Path of Radiance"
+PickedBy = "Nakuri"
+Rating = 8
+Verdict = "Yes"
+Hours = 27.4
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_018"]
+script = ExtResource("1_game")
+Number = 18
+Name = "Mario & Luigi: Bowser's Inside Story"
+PickedBy = "DeformedFactotum"
+Rating = 8
+Verdict = "Yes after some time has passed"
+Hours = 19.5
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_019"]
+script = ExtResource("1_game")
+Number = 19
+Name = "Baten Kaitos: Eternal Wings and the Lost Ocean"
+PickedBy = "Eltanin_Z"
+Rating = 6
+Verdict = "No"
+Hours = 49
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_020"]
+script = ExtResource("1_game")
+Number = 20
+Name = "La Pucelle: Tactics"
+PickedBy = "DeformedFactotum"
+Rating = 7
+Verdict = "Most likely not"
+Hours = 21
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_021"]
+script = ExtResource("1_game")
+Number = 21
+Name = "Wild Arms 3"
+PickedBy = "BuddyJesus10"
+Rating = 7
+Verdict = "No"
+Hours = 50
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_022"]
+script = ExtResource("1_game")
+Number = 22
+Name = "Legend of Dragoon"
+PickedBy = "FidelInFidel"
+Rating = 6
+Verdict = "No"
+Hours = 44.3
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_023"]
+script = ExtResource("1_game")
+Number = 23
+Name = "Fragile Dreams: Farewell Ruins of the Moon"
+PickedBy = "Eltanin_Z"
+Rating = 6
+Verdict = "No (will check out manga if it exist)"
+Hours = 10.9
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_024"]
+script = ExtResource("1_game")
+Number = 24
+Name = "Eternal Sonata"
+PickedBy = "DesirexNoel"
+Rating = 8
+Verdict = "Yes (but only 2 players)"
+Hours = 25.7
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_025"]
+script = ExtResource("1_game")
+Number = 25
+Name = "Persona 5"
+PickedBy = "WhitemageRufia"
+Rating = 9
+Verdict = "No (A bit to long for me but will watch videos)"
+Hours = 100.6
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_026"]
+script = ExtResource("1_game")
+Number = 26
+Name = "Magna Carta 2"
+PickedBy = "Aran97A7"
+Rating = 6
+Verdict = "No"
+Hours = 30.3
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_027"]
+script = ExtResource("1_game")
+Number = 27
+Name = "Yggdra Union: We'll Never Fight Alone"
+PickedBy = "Matthewcarter50"
+Rating = 3
+Verdict = "NO!!!!!!!!!!!!!!"
+Hours = 30
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_028"]
+script = ExtResource("1_game")
+Number = 28
+Name = "Koudelka"
+PickedBy = "Deformedarse"
+Rating = 7
+Verdict = "No (but will watch other endings)"
+Hours = 12.2
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_029"]
+script = ExtResource("1_game")
+Number = 29
+Name = "The Legend of Heroes: Trails in the Sky"
+PickedBy = "Eltanin_Z"
+Rating = 7
+Verdict = "No"
+Hours = 34.8
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_030"]
+script = ExtResource("1_game")
+Number = 30
+Name = "Phantasy Star IV: The End of the Millennium"
+PickedBy = "BuddyJesus10"
+Rating = 7
+Verdict = "Yes"
+Hours = 19
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_031"]
+script = ExtResource("1_game")
+Number = 31
+Name = "Shin Megami Tensei: Persona 4"
+PickedBy = "eceshocker"
+Rating = 8
+Verdict = "Not for a long time"
+Hours = 69.5
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_032"]
+script = ExtResource("1_game")
+Number = 32
+Name = "Phantasy Star"
+PickedBy = "Nakuri"
+Rating = 6
+Verdict = "Not likely"
+Hours = 25.1
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_033"]
+script = ExtResource("1_game")
+Number = 33
+Name = "Final Fantasy XV"
+PickedBy = "Psolokratoras"
+Rating = 7
+Verdict = "Not likely"
+Hours = 21
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_034"]
+script = ExtResource("1_game")
+Number = 34
+Name = "Quest 64"
+PickedBy = "Cerein"
+Rating = 5
+Verdict = "Nope"
+Hours = 8.9
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_035"]
+script = ExtResource("1_game")
+Number = 35
+Name = "Shin Megami Tensei: Strange Journey"
+PickedBy = "Psolokratoras"
+Rating = 6
+Verdict = "No (watch other endings)"
+Hours = 61.2
+Dungeon = 1
+
+[sub_resource type="Resource" id="game_036"]
+script = ExtResource("1_game")
+Number = 36
+Name = "Etrian Odyssey III: The Drowned City"
+PickedBy = "Lordtyr01"
+Rating = 5
+Verdict = "No (watch other endings)"
+Hours = 79.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_037"]
+script = ExtResource("1_game")
+Number = 37
+Name = "Xenoblade Chronicles X"
+PickedBy = "Lord_Krelian"
+Rating = 7
+Verdict = "No (but this game has alot of extra content for others)"
+Hours = 61.1
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_038"]
+script = ExtResource("1_game")
+Number = 38
+Name = "Dragon Quest VI: Realms of Revelation"
+PickedBy = "Toon_lonk1"
+Rating = 6
+Verdict = "Not likely (maybe the DS version)"
+Hours = 50.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_039"]
+script = ExtResource("1_game")
+Number = 39
+Name = "Tales of Phantasia"
+PickedBy = "Eltanin_Z"
+Rating = 7
+Verdict = "Yeah (probably the playstation version)"
+Hours = 30.3
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_040"]
+script = ExtResource("1_game")
+Number = 40
+Name = "Pokemon Colosseum"
+PickedBy = "FidelinFidel"
+Rating = 7
+Verdict = "Not likely"
+Hours = 15
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_041"]
+script = ExtResource("1_game")
+Number = 41
+Name = "Tales of the Abyss"
+PickedBy = "Lord_Krelian"
+Rating = 8
+Verdict = "Sure, with another person though"
+Hours = 42.6
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_042"]
+script = ExtResource("1_game")
+Number = 42
+Name = "Mana Khemia: Alchemists of Al-Revis"
+PickedBy = "Johntonne"
+Rating = 5
+Verdict = "Not likely"
+Hours = 39.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_043"]
+script = ExtResource("1_game")
+Number = 43
+Name = "Nier: Automata"
+PickedBy = "DeformedFactotum"
+Rating = 10
+Verdict = "Yes I will absolutely play this again"
+Hours = 25.8
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_044"]
+script = ExtResource("1_game")
+Number = 44
+Name = "Fire Emblem (7)"
+PickedBy = "Zandock"
+Rating = 7
+Verdict = "Not likely, but still interested in the characters"
+Hours = 26.4
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_045"]
+script = ExtResource("1_game")
+Number = 45
+Name = "Digimon World 2"
+PickedBy = "Tyr_Dherab"
+Rating = 2
+Verdict = "Never, you couldnt pay me enough to replay it"
+Hours = 77
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_046"]
+script = ExtResource("1_game")
+Number = 46
+Name = "Super Robot Taisen OG Saga: Endless Frontier"
+PickedBy = "Shinodogood"
+Rating = 6
+Verdict = "Not likely"
+Hours = 25.5
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_047"]
+script = ExtResource("1_game")
+Number = 47
+Name = "Xenosaga Episode 1: Der Wille Zur Macht"
+PickedBy = "Overhunter1"
+Rating = 6
+Verdict = "Not likely but would watch the movie"
+Hours = 31.6
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_048"]
+script = ExtResource("1_game")
+Number = 48
+Name = "The Legend of Heroes: Trails in the Sky Second Chapter"
+PickedBy = "Eltanin_Z"
+Rating = 7
+Verdict = "Not likely, probably look at some videos"
+Hours = 45.3
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_049"]
+script = ExtResource("1_game")
+Number = 49
+Name = "Legend of Legaia"
+PickedBy = "UltraOtaku"
+Rating = 6
+Verdict = "No very unlikely, but I will watch the other endings"
+Hours = 47.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_050"]
+script = ExtResource("1_game")
+Number = 50
+Name = "Atelier Iris: Eternal Mana"
+PickedBy = "Atheistman4"
+Rating = 6
+Verdict = "No, but will watch extra endings"
+Hours = 26.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_051"]
+script = ExtResource("1_game")
+Number = 51
+Name = "Breath of Fire II"
+PickedBy = "Nakuri"
+Rating = 7
+Verdict = "Sure, but not for a long time (screw infinity)"
+Hours = 30.1
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_052"]
+script = ExtResource("1_game")
+Number = 52
+Name = "Pier Solar and the Great Architects"
+PickedBy = "toon_lonk1"
+Rating = 5
+Verdict = "NOPE"
+Hours = 21.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_053"]
+script = ExtResource("1_game")
+Number = 53
+Name = "Final Fantasy Tactics Advance"
+PickedBy = "FitzBits"
+Rating = 7
+Verdict = "Sure, just not for awhile"
+Hours = 25.6
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_054"]
+script = ExtResource("1_game")
+Number = 54
+Name = "The Legend of Heroes: Trails in the Sky The 3rd"
+PickedBy = "RedBlueFire"
+Rating = 8
+Verdict = "Nope, but I will watch Ryo play all 3 like he promised"
+Hours = 39.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_055"]
+script = ExtResource("1_game")
+Number = 55
+Name = "Dragon Quest VII: Fragments of the Forgotten Past"
+PickedBy = "Toon_lonk1"
+Rating = 7
+Verdict = "Nope not going to replay any time soon"
+Hours = 77.3
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_056"]
+script = ExtResource("1_game")
+Number = 56
+Name = "Ogre Battle 64: Person of Lordly Caliber"
+PickedBy = "mademelul"
+Rating = 6
+Verdict = "Nope, I will watch the other endings"
+Hours = 26.1
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_057"]
+script = ExtResource("1_game")
+Number = 57
+Name = "Tales of Graces F"
+PickedBy = "overhunter1"
+Rating = 7
+Verdict = "No plans to"
+Hours = 51.1
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_058"]
+script = ExtResource("1_game")
+Number = 58
+Name = "Valkyria Chronicles"
+PickedBy = "Psychorider"
+Rating = 10
+Verdict = "Not for awhile, watch some youtube videos on story"
+Hours = 30.7
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_059"]
+script = ExtResource("1_game")
+Number = 59
+Name = "Octopath Traveler"
+PickedBy = "JRPG Tour Community"
+Rating = 8
+Verdict = "Not likely, but will look up additional content"
+Hours = 45.9
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_060"]
+script = ExtResource("1_game")
+Number = 60
+Name = "Dragon Quest"
+PickedBy = "Lotothelegendaryhero88"
+Rating = 4
+Verdict = "Not for awhile"
+Hours = 13.4
+Dungeon = 2
+
+[sub_resource type="Resource" id="game_061"]
+script = ExtResource("1_game")
+Number = 61
+Name = "Mega Man X: Command Mission"
+PickedBy = "FonMasterKrelian"
+Rating = 5
+Verdict = "No"
+Hours = 20.1
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_062"]
+script = ExtResource("1_game")
+Number = 62
+Name = "Shin Megami Tensei: Digital Devil Saga"
+PickedBy = "Erroratu"
+Rating = 6
+Verdict = "Nope curious about the second game"
+Hours = 21.7
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_063"]
+script = ExtResource("1_game")
+Number = 63
+Name = "Shining in the Darkness"
+PickedBy = "Nakuri"
+Rating = 5
+Verdict = "Nope"
+Hours = 35
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_064"]
+script = ExtResource("1_game")
+Number = 64
+Name = "Ar Tonelico: Melody of Elemia"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "No, but will watch extra endings"
+Hours = 31.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_065"]
+script = ExtResource("1_game")
+Number = 65
+Name = "Dragon Quest XI"
+PickedBy = "Lotothelegendaryhero88"
+Rating = 9
+Verdict = "Not for awhile, will look up extra side stuff"
+Hours = 70.3
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_066"]
+script = ExtResource("1_game")
+Number = 66
+Name = "Stella Glow"
+PickedBy = "EdenValkyrie"
+Rating = 8
+Verdict = "Not for awhile, will watch all endings"
+Hours = 51.2
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_067"]
+script = ExtResource("1_game")
+Number = 67
+Name = "Threads of Fate"
+PickedBy = "DocKobryn"
+Rating = 6
+Verdict = "No"
+Hours = 15.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_068"]
+script = ExtResource("1_game")
+Number = 68
+Name = "The World Ends With You"
+PickedBy = "Boomcannon"
+Rating = 7
+Verdict = "Probably, but curious to check out the switch version"
+Hours = 17.3
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_069"]
+script = ExtResource("1_game")
+Number = 69
+Name = "Saga Frontier 2"
+PickedBy = "DocKobryn"
+Rating = 6
+Verdict = "Nope"
+Hours = 47.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_070"]
+script = ExtResource("1_game")
+Number = 70
+Name = "Ephemeral Fantasia"
+PickedBy = "Ajax556"
+Rating = 2
+Verdict = "Nope NOPE nope NOPE nope NOPE nope NOPE"
+Hours = 48.5
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_071"]
+script = ExtResource("1_game")
+Number = 71
+Name = "Pokemon Mystery Dungeon: Gates to Infinity"
+PickedBy = "Fidelinfidel"
+Rating = 6
+Verdict = "Nope"
+Hours = 23.3
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_072"]
+script = ExtResource("1_game")
+Number = 72
+Name = "Kingdom Hearts"
+PickedBy = "Glikkzy"
+Rating = 7
+Verdict = "Maybe some day I still enjoy the game"
+Hours = 25.2
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_073"]
+script = ExtResource("1_game")
+Number = 73
+Name = "Persona Q: Shadow of the Labyrinth"
+PickedBy = "Deuzim"
+Rating = 7
+Verdict = "Nope, but will see if the P4 playthrough has different endings"
+Hours = 49.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_074"]
+script = ExtResource("1_game")
+Number = 74
+Name = "Shin Megami Tensei: Persona 3"
+PickedBy = "Lotothelegendaryhero88"
+Rating = 7
+Verdict = "No, but will watch answer videos for story (may play the answer at some point)"
+Hours = 99.7
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_075"]
+script = ExtResource("1_game")
+Number = 75
+Name = "Kingdom Hearts: Re:Chain of Memories"
+PickedBy = "Rubenyny"
+Rating = 6
+Verdict = "Not likely"
+Hours = 19.6
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_076"]
+script = ExtResource("1_game")
+Number = 76
+Name = "Vagrant Story"
+PickedBy = "Limebiscuit"
+Rating = 6
+Verdict = "Not likely, I will watch a speedrun and additional story"
+Hours = 32.6
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_077"]
+script = ExtResource("1_game")
+Number = 77
+Name = "Bahamut Lagoon"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "Not likely, curious to see what other dragons look like"
+Hours = 26.4
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_078"]
+script = ExtResource("1_game")
+Number = 78
+Name = "Dragon Quest VIII: Journey of the Cursed King"
+PickedBy = "Strak88"
+Rating = 8
+Verdict = "Not for awhile, but maybe to experience the 3ds version in a few years"
+Hours = 44.2
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_079"]
+script = ExtResource("1_game")
+Number = 79
+Name = "Rhapsody: A Musical Adventure"
+PickedBy = "Boomcannon"
+Rating = 7
+Verdict = "Not likely, def watch some videos on different decisions"
+Hours = 7.8
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_080"]
+script = ExtResource("1_game")
+Number = 80
+Name = "Hyperdimension Neptunia"
+PickedBy = "Rbsm77"
+Rating = 3
+Verdict = "Absolutely Not"
+Hours = 30.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_081"]
+script = ExtResource("1_game")
+Number = 81
+Name = "Tecmo Secret of the Stars"
+PickedBy = "RedBlueFire"
+Rating = 6
+Verdict = "Yeah in a few years"
+Hours = 17.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_082"]
+script = ExtResource("1_game")
+Number = 82
+Name = "Digimon World"
+PickedBy = "Jullemasa"
+Rating = 4
+Verdict = "No, but I will watch a speedrun, and probably a few streams"
+Hours = 21.2
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_083"]
+script = ExtResource("1_game")
+Number = 83
+Name = "Digimon World 3"
+PickedBy = "Seth_K20"
+Rating = 5
+Verdict = "Not likely, curious what is different about the PAL version"
+Hours = 32.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_084"]
+script = ExtResource("1_game")
+Number = 84
+Name = "Shadow Hearts: Covenant"
+PickedBy = "Frankgrizz"
+Rating = 8
+Verdict = "No, but I want to see if there are multiple endings"
+Hours = 30.7
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_085"]
+script = ExtResource("1_game")
+Number = 85
+Name = "Eternal Eyes"
+PickedBy = "Seth_K20"
+Rating = 4
+Verdict = "Nope"
+Hours = 13.2
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_086"]
+script = ExtResource("1_game")
+Number = 86
+Name = "Sakura Wars: So Long, My Love"
+PickedBy = "Boomcannon"
+Rating = 6
+Verdict = "Nope"
+Hours = 23.3
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_087"]
+script = ExtResource("1_game")
+Number = 87
+Name = "Tales of Berseria"
+PickedBy = "Diova01"
+Rating = 8
+Verdict = "No, but will watch videos"
+Hours = 42.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_088"]
+script = ExtResource("1_game")
+Number = 88
+Name = "Kingdom Hearts 3"
+PickedBy = "Dayicide"
+Rating = 9
+Verdict = "Yes, not for a bit, will rewatch some things I missed"
+Hours = 27.4
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_089"]
+script = ExtResource("1_game")
+Number = 89
+Name = "Digimon Story: Cyber Sleuth"
+PickedBy = "Fidelinfidel"
+Rating = 6
+Verdict = "Nope, but was the best digimon so far"
+Hours = 44.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_090"]
+script = ExtResource("1_game")
+Number = 90
+Name = "Xenoblade Chronicles 2"
+PickedBy = "Dayicide (community decides)"
+Rating = 8
+Verdict = "No, but I will look up blades and interesting quest lines"
+Hours = 58.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_091"]
+script = ExtResource("1_game")
+Number = 91
+Name = "DemiKids: Light Version"
+PickedBy = "Seth_K20"
+Rating = 4
+Verdict = "No, Nope, Never, Until Seth_K20 strikes again"
+Hours = 12.7
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_092"]
+script = ExtResource("1_game")
+Number = 92
+Name = "Nier"
+PickedBy = "Rheal_"
+Rating = 8
+Verdict = "Not any time soon"
+Hours = 22.8
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_093"]
+script = ExtResource("1_game")
+Number = 93
+Name = "Mario & Luigi: Superstar Saga"
+PickedBy = "FonMasterKrelian"
+Rating = 7
+Verdict = "Maybe some day"
+Hours = 16
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_094"]
+script = ExtResource("1_game")
+Number = 94
+Name = "The Legend of Heroes: Trails of Cold Steel"
+PickedBy = "Ryoshiin"
+Rating = 7
+Verdict = "No"
+Hours = 61.5
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_095"]
+script = ExtResource("1_game")
+Number = 95
+Name = "Alcahest"
+PickedBy = "Nightbot"
+Rating = 7
+Verdict = "Not likely any time soon"
+Hours = 4.9
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_096"]
+script = ExtResource("1_game")
+Number = 96
+Name = "Summon Night: Swordcraft Story"
+PickedBy = "bienjet"
+Rating = 7
+Verdict = "Not likely"
+Hours = 10.7
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_097"]
+script = ExtResource("1_game")
+Number = 97
+Name = "Etrian Odyssey IV: Legends of the Titan"
+PickedBy = "Muckdile"
+Rating = 7
+Verdict = "Not likely"
+Hours = 51.8
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_098"]
+script = ExtResource("1_game")
+Number = 98
+Name = "Final Fantasy VII"
+PickedBy = "VioletSilver"
+Rating = 8
+Verdict = "Probably, but during the remakes most likely"
+Hours = 32.8
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_099"]
+script = ExtResource("1_game")
+Number = 99
+Name = "Soul Nomad & The World Eaters"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "No, but will watch other endings"
+Hours = 24.8
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_100"]
+script = ExtResource("1_game")
+Number = 100
+Name = "Chrono Trigger"
+PickedBy = "wgarrison"
+Rating = 10
+Verdict = "Hell YEAH"
+Hours = 19.4
+Dungeon = 3
+
+[sub_resource type="Resource" id="game_101"]
+script = ExtResource("1_game")
+Number = 101
+Name = "Rogue Galaxy"
+PickedBy = "Jullemasa"
+Rating = 6
+Verdict = "NAAAARRRRP"
+Hours = 43.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_102"]
+script = ExtResource("1_game")
+Number = 102
+Name = "E.V.O.: The Search for Eden"
+PickedBy = "Pallandoii"
+Rating = 6
+Verdict = "Not likely, but will look up additional content"
+Hours = 6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_103"]
+script = ExtResource("1_game")
+Number = 103
+Name = "Grandia"
+PickedBy = "atheistman_4"
+Rating = 10
+Verdict = "Absolutely"
+Hours = 41
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_104"]
+script = ExtResource("1_game")
+Number = 104
+Name = "Atelier Iris 2: The Azoth of Destiny"
+PickedBy = "Ensatzuken"
+Rating = 6
+Verdict = "Nope"
+Hours = 32
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_105"]
+script = ExtResource("1_game")
+Number = 105
+Name = "Final Fantasy VI"
+PickedBy = "FonMasterKrelian"
+Rating = 10
+Verdict = "Absolutely"
+Hours = 31.3
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_106"]
+script = ExtResource("1_game")
+Number = 106
+Name = "Phantasy Star II"
+PickedBy = "wgarrison"
+Rating = 4
+Verdict = "HELP"
+Hours = 42
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_107"]
+script = ExtResource("1_game")
+Number = 107
+Name = "Fire Emblem: Three Houses"
+PickedBy = "wgarrison (community decides)"
+Rating = 9
+Verdict = "I will do the other playthroughs at some point"
+Hours = 63.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_108"]
+script = ExtResource("1_game")
+Number = 108
+Name = ".hack//Infection"
+PickedBy = "ManaDryad"
+Rating = 7
+Verdict = "No, but I am curious of other maps it has to offer"
+Hours = 18.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_109"]
+script = ExtResource("1_game")
+Number = 109
+Name = "Atelier Sophie: The Alchemist of the Mysterious Book"
+PickedBy = "WhitemageRufia"
+Rating = 6
+Verdict = "No, I will resort Ablation Alchemy"
+Hours = 34.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_110"]
+script = ExtResource("1_game")
+Number = 110
+Name = "Final Fantasy X"
+PickedBy = "Knuxxie"
+Rating = 9
+Verdict = "At some point"
+Hours = 41.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_111"]
+script = ExtResource("1_game")
+Number = 111
+Name = "Ar Tonelico II: Melody of Metafalica"
+PickedBy = "Psychorider"
+Rating = 4
+Verdict = "Absolutely freaking not"
+Hours = 53.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_112"]
+script = ExtResource("1_game")
+Number = 112
+Name = "Super Robot Wars A"
+PickedBy = "Johntonne"
+Rating = 4
+Verdict = "HELL NO WE WONT GO"
+Hours = 60.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_113"]
+script = ExtResource("1_game")
+Number = 113
+Name = "Pokemon Mystery Dungeon: Explorers of Sky"
+PickedBy = "Fidelinfidel"
+Rating = 8
+Verdict = "Yeah, maybe in awhile or at the very least the episodes"
+Hours = 24.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_114"]
+script = ExtResource("1_game")
+Number = 114
+Name = "Sweet Home"
+PickedBy = "Glikkzy"
+Rating = 7
+Verdict = "Maybe at some point (will watch movie)"
+Hours = 9.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_115"]
+script = ExtResource("1_game")
+Number = 115
+Name = "Soul Blazer"
+PickedBy = "wgarrison"
+Rating = 7
+Verdict = "Absolutely"
+Hours = 9
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_116"]
+script = ExtResource("1_game")
+Number = 116
+Name = "Digimon Story: Cyber Sleuth Hackers Memory"
+PickedBy = "Catareachkon"
+Rating = 7
+Verdict = "Nope"
+Hours = 39.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_117"]
+script = ExtResource("1_game")
+Number = 117
+Name = "Arc Rise Fantasia"
+PickedBy = "Softcore_Gamer"
+Rating = 6
+Verdict = "Nope, may look to see if any additional plot from endgame"
+Hours = 61.7
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_118"]
+script = ExtResource("1_game")
+Number = 118
+Name = "Secret of Evermore"
+PickedBy = "ManaDryad"
+Rating = 8
+Verdict = "Absolutely"
+Hours = 13.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_119"]
+script = ExtResource("1_game")
+Number = 119
+Name = ".hack//Mutation"
+PickedBy = "ManaDryad"
+Rating = 5
+Verdict = "Not this one"
+Hours = 15.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_120"]
+script = ExtResource("1_game")
+Number = 120
+Name = "Black Sigil: Blade of the Exiled"
+PickedBy = "Axelrod"
+Rating = 4
+Verdict = "HECK NO"
+Hours = 39
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_121"]
+script = ExtResource("1_game")
+Number = 121
+Name = "Jeanne D'Arc"
+PickedBy = "Fidelinfidel"
+Rating = 8
+Verdict = "No thanks"
+Hours = 34.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_122"]
+script = ExtResource("1_game")
+Number = 122
+Name = "Infinite Undiscovery"
+PickedBy = "Honeyfuggler"
+Rating = 6
+Verdict = "Nope, but bear"
+Hours = 25.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_123"]
+script = ExtResource("1_game")
+Number = 123
+Name = "Valkyrie Profile"
+PickedBy = "Sumyana"
+Rating = 8
+Verdict = "Not likely at least for a few years"
+Hours = 64.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_124"]
+script = ExtResource("1_game")
+Number = 124
+Name = "Shin Megami Tensei: Digital Devil Saga 2"
+PickedBy = "Erroratu"
+Rating = 7
+Verdict = "Not likely"
+Hours = 35.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_125"]
+script = ExtResource("1_game")
+Number = 125
+Name = "Fire Emblem Awakening"
+PickedBy = "Catareachkon"
+Rating = 9
+Verdict = "Probably at some point"
+Hours = 17.7
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_126"]
+script = ExtResource("1_game")
+Number = 126
+Name = "Natural Doctrine"
+PickedBy = "Kirbymumu"
+Rating = 3
+Verdict = "Natural NOPE!"
+Hours = 29
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_127"]
+script = ExtResource("1_game")
+Number = 127
+Name = "Suikoden II"
+PickedBy = "Chrono75"
+Rating = 8
+Verdict = "No but I will watch aspects of story I missed"
+Hours = 55.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_128"]
+script = ExtResource("1_game")
+Number = 128
+Name = "Lufia & The Fortress of Doom"
+PickedBy = "Chrono75"
+Rating = 6
+Verdict = "Not for awhile"
+Hours = 28
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_129"]
+script = ExtResource("1_game")
+Number = 129
+Name = "Bravely Default: Flying Fairy"
+PickedBy = "Fidelinfidel"
+Rating = 8
+Verdict = "Probably in a few years"
+Hours = 56.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_130"]
+script = ExtResource("1_game")
+Number = 130
+Name = "Phantom Brave"
+PickedBy = "JindraAG"
+Rating = 6
+Verdict = "Nope"
+Hours = 32.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_131"]
+script = ExtResource("1_game")
+Number = 131
+Name = "Tales of Xillia"
+PickedBy = "TranceQuina"
+Rating = 7
+Verdict = "Not likely, but may watch some Jude story"
+Hours = 36.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_132"]
+script = ExtResource("1_game")
+Number = 132
+Name = "Front Mission"
+PickedBy = "Psychorider"
+Rating = 8
+Verdict = "Not likely unless I play the DS version"
+Hours = 23.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_133"]
+script = ExtResource("1_game")
+Number = 133
+Name = "Ys VIII: Lacrimosa Of Dana"
+PickedBy = "Ryoshiin"
+Rating = 8
+Verdict = "No, due to not wanting to do raids"
+Hours = 49.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_134"]
+script = ExtResource("1_game")
+Number = 134
+Name = "Albert Odyssey: Legend of Eldean"
+PickedBy = "Axelrod"
+Rating = 5
+Verdict = "Albersolutely Not"
+Hours = 23.7
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_135"]
+script = ExtResource("1_game")
+Number = 135
+Name = "Phantasy Star III: Generations of Doom"
+PickedBy = "Nakuri"
+Rating = 4
+Verdict = "Wont replay, but curious of different storylines"
+Hours = 26.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_136"]
+script = ExtResource("1_game")
+Number = 136
+Name = "Suikoden III"
+PickedBy = "s0ccer13"
+Rating = 6
+Verdict = "Absoultely not"
+Hours = 80.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_137"]
+script = ExtResource("1_game")
+Number = 137
+Name = "Golden Sun: The Lost Age"
+PickedBy = "DeformedFactotum"
+Rating = 7
+Verdict = "No, but curious of stuff I missed"
+Hours = 51.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_138"]
+script = ExtResource("1_game")
+Number = 138
+Name = "Tactics Ogre: Let Us Cling Together"
+PickedBy = "brispit"
+Rating = 8
+Verdict = "Yeah might replay again and go for different plot or continue"
+Hours = 54.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_139"]
+script = ExtResource("1_game")
+Number = 139
+Name = "Paper Mario: The Thousand-Year Door"
+PickedBy = "DeformedFactotum"
+Rating = 8
+Verdict = "Yeah, but not for awhile"
+Hours = 35.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_140"]
+script = ExtResource("1_game")
+Number = 140
+Name = "Yakuza: Like a Dragon"
+PickedBy = "MisterJRPG"
+Rating = 9
+Verdict = "Not likely for a long time, would do other Yakuza games first"
+Hours = 100.9
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_141"]
+script = ExtResource("1_game")
+Number = 141
+Name = "Metal Saga"
+PickedBy = "Glikkzy"
+Rating = 5
+Verdict = "Tanks but no Tanks"
+Hours = 49.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_142"]
+script = ExtResource("1_game")
+Number = 142
+Name = "Digimon World 4"
+PickedBy = "Jullemasa"
+Rating = 5
+Verdict = "Not likely, would have been fun to play with friends"
+Hours = 26
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_143"]
+script = ExtResource("1_game")
+Number = 143
+Name = "Live a Live"
+PickedBy = "Eltanin_Z (community decides)"
+Rating = 9
+Verdict = "Yes a Yes"
+Hours = 36.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_144"]
+script = ExtResource("1_game")
+Number = 144
+Name = "Sands of Destruction"
+PickedBy = "JindraAG"
+Rating = 6
+Verdict = "No and its Probably Kyrie's fault"
+Hours = 21.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_145"]
+script = ExtResource("1_game")
+Number = 145
+Name = "Front Mission 3"
+PickedBy = "KuroiTsubasaTenshi"
+Rating = 7
+Verdict = "ROFUNOPEY"
+Hours = 44.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_146"]
+script = ExtResource("1_game")
+Number = 146
+Name = "Mystic Ark"
+PickedBy = "Softcore_Gamer"
+Rating = 8
+Verdict = "Nope........!"
+Hours = 31.3
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_147"]
+script = ExtResource("1_game")
+Number = 147
+Name = "Chrono Cross"
+PickedBy = "MassiveAttK"
+Rating = 8
+Verdict = "Not for awhile"
+Hours = 40.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_148"]
+script = ExtResource("1_game")
+Number = 148
+Name = "Wild Arms XF"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "When my arms fall off (Nope)"
+Hours = 68
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_149"]
+script = ExtResource("1_game")
+Number = 149
+Name = "Star Ocean"
+PickedBy = "GaltierTheFallen"
+Rating = 7
+Verdict = "I Fear not. But will likely watch a speedrun and other charcter plots"
+Hours = 23.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_150"]
+script = ExtResource("1_game")
+Number = 150
+Name = "Breath of Fire: Dragon Quarter"
+PickedBy = "LancetJades"
+Rating = 6
+Verdict = "cracenDERP UUUHHHNNNNN"
+Hours = 15
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_151"]
+script = ExtResource("1_game")
+Number = 151
+Name = "The Last Story"
+PickedBy = "Softcore_Gamer"
+Rating = 6
+Verdict = "The Last Time I will ever play this"
+Hours = 24.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_152"]
+script = ExtResource("1_game")
+Number = 152
+Name = "Dragon Warrior Monsters"
+PickedBy = "Softcore_Gamer"
+Rating = 6
+Verdict = "Nate anytime soon. No...."
+Hours = 28.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_153"]
+script = ExtResource("1_game")
+Number = 153
+Name = "Romancing SaGa 2"
+PickedBy = "Kingtrojan"
+Rating = 4
+Verdict = "My descendant can take over... I am not touching this"
+Hours = 41
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_154"]
+script = ExtResource("1_game")
+Number = 154
+Name = "Wild Arms"
+PickedBy = "RedBlueFire"
+Rating = 8
+Verdict = "I will replay when the Earth Golem wakes up from its slumber"
+Hours = 42.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_155"]
+script = ExtResource("1_game")
+Number = 155
+Name = "Ni No Kuni: Wrath of the White Witch"
+PickedBy = "Axelrod"
+Rating = 9
+Verdict = "Doodly dont, anytime soon"
+Hours = 49.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_156"]
+script = ExtResource("1_game")
+Number = 156
+Name = "The Last Remnant"
+PickedBy = "DefinitelyDante"
+Rating = 2
+Verdict = "Won't be RUSHing to replay it anytime soon"
+Hours = 66.3
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_157"]
+script = ExtResource("1_game")
+Number = 157
+Name = "Shin Megami Tensei V"
+PickedBy = "thehappychocobo"
+Rating = 6
+Verdict = "Magat-see you never"
+Hours = 60.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_158"]
+script = ExtResource("1_game")
+Number = 158
+Name = "Arc The Lad: Twilight of the Spirits"
+PickedBy = "von_brandt"
+Rating = 5
+Verdict = "Twilight of the Nope"
+Hours = 44.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_159"]
+script = ExtResource("1_game")
+Number = 159
+Name = "Final Fantasy: The 4 Heroes of Light"
+PickedBy = "Softcore_Gamer"
+Rating = 7
+Verdict = "Got my money's worth"
+Hours = 28.6
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_160"]
+script = ExtResource("1_game")
+Number = 160
+Name = "Atelier Firis: The Alchemist and the Mysterious Journey"
+PickedBy = "JindraAG"
+Rating = 3
+Verdict = "I am gonna synthesize a giant NOPE"
+Hours = 24.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_161"]
+script = ExtResource("1_game")
+Number = 161
+Name = "Radiata Stories"
+PickedBy = "Axelrod"
+Rating = 3
+Verdict = "I will kick myself before playing this again"
+Hours = 23
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_162"]
+script = ExtResource("1_game")
+Number = 162
+Name = "Pokémon XD: Gale of Darkness"
+PickedBy = "Seth_K20"
+Rating = 6
+Verdict = "Nah this game already been completely de-ciphered"
+Hours = 18.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_163"]
+script = ExtResource("1_game")
+Number = 163
+Name = "Brigandine"
+PickedBy = "Glikkzy"
+Rating = 3
+Verdict = "Brigandont"
+Hours = 23.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_164"]
+script = ExtResource("1_game")
+Number = 164
+Name = "Lost Odyssey"
+PickedBy = "Chrono75"
+Rating = 8
+Verdict = "Already found the odyssey, maybe when its lost again"
+Hours = 51.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_165"]
+script = ExtResource("1_game")
+Number = 165
+Name = "Arcana"
+PickedBy = "Psychorider"
+Rating = 4
+Verdict = "The cards say no"
+Hours = 18.3
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_166"]
+script = ExtResource("1_game")
+Number = 166
+Name = "Breath of Fire III"
+PickedBy = "Anathdra"
+Rating = 9
+Verdict = "This game can take my breath away anytime"
+Hours = 42
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_167"]
+script = ExtResource("1_game")
+Number = 167
+Name = "Valkyria Chronicles 4"
+PickedBy = "DeformedFactotum"
+Rating = 8
+Verdict = "Makes me want to play the first one again"
+Hours = 57.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_168"]
+script = ExtResource("1_game")
+Number = 168
+Name = "Star Ocean: Till the End of Time"
+PickedBy = "empresschronikle"
+Rating = 5
+Verdict = "Side kicking this game away until the end of time"
+Hours = 51.5
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_169"]
+script = ExtResource("1_game")
+Number = 169
+Name = "Crisis Core: Final Fantasy VII"
+PickedBy = "Finalhana"
+Rating = 4
+Verdict = "Conflict Resolved.... forever"
+Hours = 59.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_170"]
+script = ExtResource("1_game")
+Number = 170
+Name = "Ring Fit Adventure"
+PickedBy = "ManaDryad"
+Rating = 5
+Verdict = "We didn't fit in to the ring"
+Hours = 47.8
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_171"]
+script = ExtResource("1_game")
+Number = 171
+Name = "Lightning Returns: Final Fantasy XIII"
+PickedBy = "Finalhana"
+Rating = 6
+Verdict = "Lightning will not be back"
+Hours = 45.2
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_172"]
+script = ExtResource("1_game")
+Number = 172
+Name = "Odin Sphere"
+PickedBy = "Softcore_Gamer"
+Rating = 8
+Verdict = "Maybe some day"
+Hours = 34.9
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_173"]
+script = ExtResource("1_game")
+Number = 173
+Name = "Valkyrie Profile 2"
+PickedBy = "Sumyana"
+Rating = 6
+Verdict = "Nibelnope Valblehsti"
+Hours = 41.1
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_174"]
+script = ExtResource("1_game")
+Number = 174
+Name = "Operation Darkness"
+PickedBy = "miza_waltz"
+Rating = 4
+Verdict = "Operation never again"
+Hours = 47.4
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_175"]
+script = ExtResource("1_game")
+Number = 175
+Name = "Mother 3"
+PickedBy = "happychocobo1"
+Rating = 8
+Verdict = "Absolutely *hop*"
+Hours = 24.9
+Dungeon = 4
+
+[sub_resource type="Resource" id="game_176"]
+script = ExtResource("1_game")
+Number = 176
+Name = "Ys Seven"
+PickedBy = "Chrono75"
+Rating = 6
+Verdict = "Ys? How about no"
+Hours = 27.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_177"]
+script = ExtResource("1_game")
+Number = 177
+Name = "Crimson Gem Saga"
+PickedBy = "Madaggar"
+Rating = 4
+Verdict = "Nah Were done here"
+Hours = 27.1
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_178"]
+script = ExtResource("1_game")
+Number = 178
+Name = "Shin Megami Tensei: Persona"
+PickedBy = "Softcore_Gamer"
+Rating = 8
+Verdict = "Persona-lly not anytime soon. But will watch other route"
+Hours = 29.9
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_179"]
+script = ExtResource("1_game")
+Number = 179
+Name = "Resonance of Fate"
+PickedBy = "Andy_Lurker"
+Rating = 3
+Verdict = "Nope did not resonate with me at all"
+Hours = 54.9
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_180"]
+script = ExtResource("1_game")
+Number = 180
+Name = "Final Fantasy XII"
+PickedBy = "Shadowflame33"
+Rating = 8
+Verdict = "Yeah probably when the leading man returns"
+Hours = 39.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_181"]
+script = ExtResource("1_game")
+Number = 181
+Name = "Lunar 2: Eternal Blue Complete"
+PickedBy = "BillyTheCop"
+Rating = 8
+Verdict = "Yes but not until Althena returns again"
+Hours = 37.7
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_182"]
+script = ExtResource("1_game")
+Number = 182
+Name = "Shadow Hearts: From the New World"
+PickedBy = "JimPanzeeEsq"
+Rating = 7
+Verdict = "Hilda no! Well at least not any time soon."
+Hours = 50.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_183"]
+script = ExtResource("1_game")
+Number = 183
+Name = "Paladin's Quest"
+PickedBy = "BillyTheCop"
+Rating = 5
+Verdict = "Nvr Ag (Never Again)"
+Hours = 23.1
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_184"]
+script = ExtResource("1_game")
+Number = 184
+Name = "The Legend of Heroes: Trails from Zero"
+PickedBy = "Psychorider"
+Rating = 7
+Verdict = "Zero Chance. Ok maybe a Zeit chance. Nah..."
+Hours = 66.3
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_185"]
+script = ExtResource("1_game")
+Number = 185
+Name = "Terranigma"
+PickedBy = "BillyTheCop"
+Rating = 9
+Verdict = "The answer is Crysta clear... Yes"
+Hours = 16.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_186"]
+script = ExtResource("1_game")
+Number = 186
+Name = "Disgaea"
+PickedBy = "Psychorider"
+Rating = 7
+Verdict = "Etna way anytime soon. Will likely watch endings."
+Hours = 39.6
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_187"]
+script = ExtResource("1_game")
+Number = 187
+Name = "Shin Megami Tensei: Persona 2: Innocent Sin"
+PickedBy = "Softcore_Gamer"
+Rating = 7
+Verdict = "You're JOKING, right? Looking bad joker."
+Hours = 49.5
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_188"]
+script = ExtResource("1_game")
+Number = 188
+Name = "The Legend of Heroes: Trails to Azure"
+PickedBy = "Psychorider"
+Rating = 7
+Verdict = "Rest Azured that I won't get back to this any time soon"
+Hours = 68.7
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_189"]
+script = ExtResource("1_game")
+Number = 189
+Name = "Ragnarok DS"
+PickedBy = "Madaggar"
+Rating = 3
+Verdict = "Ragnarok more like ragnanot"
+Hours = 21.7
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_190"]
+script = ExtResource("1_game")
+Number = 190
+Name = "Okage Shadow King"
+PickedBy = "Thirsty4Chicken"
+Rating = 5
+Verdict = "A won't without a shadow of a doubt"
+Hours = 30.3
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_191"]
+script = ExtResource("1_game")
+Number = 191
+Name = "Pokemon Sword and Shield"
+PickedBy = "DeformedFactotum"
+Rating = 7
+Verdict = "Wynaut, maybe a nuzlocke but at least the post game"
+Hours = 20.7
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_192"]
+script = ExtResource("1_game")
+Number = 192
+Name = "Fire Emblem: Genealogy of the Holy War"
+PickedBy = "MisterJRPG"
+Rating = 6
+Verdict = "I will Leif this one alone"
+Hours = 68
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_193"]
+script = ExtResource("1_game")
+Number = 193
+Name = "Final Fantasy Tactics"
+PickedBy = "Quarterling"
+Rating = 9
+Verdict = "I doth request another playthrough"
+Hours = 35.1
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_194"]
+script = ExtResource("1_game")
+Number = 194
+Name = "Wild Arms 4"
+PickedBy = "Softcore_Gamer"
+Rating = 5
+Verdict = "Maybe I will play it when im older - Not Gawn Happen"
+Hours = 31.3
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_195"]
+script = ExtResource("1_game")
+Number = 195
+Name = "Secret of Mana"
+PickedBy = "Fidelinfidel"
+Rating = 9
+Verdict = "Of Course GOGOGO - Need to get the Chat back!"
+Hours = 14.4
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_196"]
+script = ExtResource("1_game")
+Number = 196
+Name = "Tales of Destiny"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "Tales of nope couldn't stahn another playthrough"
+Hours = 33.2
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_197"]
+script = ExtResource("1_game")
+Number = 197
+Name = "Monster Hunter Stories"
+PickedBy = "DeformedFactotum"
+Rating = 6
+Verdict = "I'll Paws"
+Hours = 37.5
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_198"]
+script = ExtResource("1_game")
+Number = 198
+Name = "Undernauts: Labyrinth of Yomi"
+PickedBy = "miza_waltz"
+Rating = 2
+Verdict = "UnderNot-A-Chance"
+Hours = 47
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_199"]
+script = ExtResource("1_game")
+Number = 199
+Name = "Opoona"
+PickedBy = "brispit"
+Rating = 7
+Verdict = "The 8 ball says not any time soon"
+Hours = 35.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_200"]
+script = ExtResource("1_game")
+Number = 200
+Name = "The Alliance Alive"
+PickedBy = "Axelrod"
+Rating = 9
+Verdict = "When I ducking feel like it"
+Hours = 49.8
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_201"]
+script = ExtResource("1_game")
+Number = 201
+Name = "Clair Obscur: Expedition 33"
+PickedBy = "miza_waltz"
+Rating = 10
+Verdict = "For those that play after... me its me.."
+Hours = 112.4
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_202"]
+script = ExtResource("1_game")
+Number = 202
+Name = "Dragon Quest 2"
+PickedBy = "Psychorider"
+Rating = 6
+Verdict = "Thou shalt play the remake"
+Hours = 28.4
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_203"]
+script = ExtResource("1_game")
+Number = 203
+Name = "Final Fantasy XVI"
+PickedBy = "ManaDryad"
+Dungeon = 5
+
+[sub_resource type="Resource" id="game_204"]
+script = ExtResource("1_game")
+Number = 204
+Name = "Atelier Ayesha: The Alchemist of Dusk"
+PickedBy = "miza_waltz"
+Dungeon = 5
+
+[resource]
+script = ExtResource("2_list")
+Games = Array[ExtResource("1_game")]([SubResource("game_001"), SubResource("game_002"), SubResource("game_003"), SubResource("game_004"), SubResource("game_005"), SubResource("game_006"), SubResource("game_007"), SubResource("game_008"), SubResource("game_009"), SubResource("game_010"), SubResource("game_011"), SubResource("game_012"), SubResource("game_013"), SubResource("game_014"), SubResource("game_015"), SubResource("game_016"), SubResource("game_017"), SubResource("game_018"), SubResource("game_019"), SubResource("game_020"), SubResource("game_021"), SubResource("game_022"), SubResource("game_023"), SubResource("game_024"), SubResource("game_025"), SubResource("game_026"), SubResource("game_027"), SubResource("game_028"), SubResource("game_029"), SubResource("game_030"), SubResource("game_031"), SubResource("game_032"), SubResource("game_033"), SubResource("game_034"), SubResource("game_035"), SubResource("game_036"), SubResource("game_037"), SubResource("game_038"), SubResource("game_039"), SubResource("game_040"), SubResource("game_041"), SubResource("game_042"), SubResource("game_043"), SubResource("game_044"), SubResource("game_045"), SubResource("game_046"), SubResource("game_047"), SubResource("game_048"), SubResource("game_049"), SubResource("game_050"), SubResource("game_051"), SubResource("game_052"), SubResource("game_053"), SubResource("game_054"), SubResource("game_055"), SubResource("game_056"), SubResource("game_057"), SubResource("game_058"), SubResource("game_059"), SubResource("game_060"), SubResource("game_061"), SubResource("game_062"), SubResource("game_063"), SubResource("game_064"), SubResource("game_065"), SubResource("game_066"), SubResource("game_067"), SubResource("game_068"), SubResource("game_069"), SubResource("game_070"), SubResource("game_071"), SubResource("game_072"), SubResource("game_073"), SubResource("game_074"), SubResource("game_075"), SubResource("game_076"), SubResource("game_077"), SubResource("game_078"), SubResource("game_079"), SubResource("game_080"), SubResource("game_081"), SubResource("game_082"), SubResource("game_083"), SubResource("game_084"), SubResource("game_085"), SubResource("game_086"), SubResource("game_087"), SubResource("game_088"), SubResource("game_089"), SubResource("game_090"), SubResource("game_091"), SubResource("game_092"), SubResource("game_093"), SubResource("game_094"), SubResource("game_095"), SubResource("game_096"), SubResource("game_097"), SubResource("game_098"), SubResource("game_099"), SubResource("game_100"), SubResource("game_101"), SubResource("game_102"), SubResource("game_103"), SubResource("game_104"), SubResource("game_105"), SubResource("game_106"), SubResource("game_107"), SubResource("game_108"), SubResource("game_109"), SubResource("game_110"), SubResource("game_111"), SubResource("game_112"), SubResource("game_113"), SubResource("game_114"), SubResource("game_115"), SubResource("game_116"), SubResource("game_117"), SubResource("game_118"), SubResource("game_119"), SubResource("game_120"), SubResource("game_121"), SubResource("game_122"), SubResource("game_123"), SubResource("game_124"), SubResource("game_125"), SubResource("game_126"), SubResource("game_127"), SubResource("game_128"), SubResource("game_129"), SubResource("game_130"), SubResource("game_131"), SubResource("game_132"), SubResource("game_133"), SubResource("game_134"), SubResource("game_135"), SubResource("game_136"), SubResource("game_137"), SubResource("game_138"), SubResource("game_139"), SubResource("game_140"), SubResource("game_141"), SubResource("game_142"), SubResource("game_143"), SubResource("game_144"), SubResource("game_145"), SubResource("game_146"), SubResource("game_147"), SubResource("game_148"), SubResource("game_149"), SubResource("game_150"), SubResource("game_151"), SubResource("game_152"), SubResource("game_153"), SubResource("game_154"), SubResource("game_155"), SubResource("game_156"), SubResource("game_157"), SubResource("game_158"), SubResource("game_159"), SubResource("game_160"), SubResource("game_161"), SubResource("game_162"), SubResource("game_163"), SubResource("game_164"), SubResource("game_165"), SubResource("game_166"), SubResource("game_167"), SubResource("game_168"), SubResource("game_169"), SubResource("game_170"), SubResource("game_171"), SubResource("game_172"), SubResource("game_173"), SubResource("game_174"), SubResource("game_175"), SubResource("game_176"), SubResource("game_177"), SubResource("game_178"), SubResource("game_179"), SubResource("game_180"), SubResource("game_181"), SubResource("game_182"), SubResource("game_183"), SubResource("game_184"), SubResource("game_185"), SubResource("game_186"), SubResource("game_187"), SubResource("game_188"), SubResource("game_189"), SubResource("game_190"), SubResource("game_191"), SubResource("game_192"), SubResource("game_193"), SubResource("game_194"), SubResource("game_195"), SubResource("game_196"), SubResource("game_197"), SubResource("game_198"), SubResource("game_199"), SubResource("game_200"), SubResource("game_201"), SubResource("game_202"), SubResource("game_203"), SubResource("game_204")])
