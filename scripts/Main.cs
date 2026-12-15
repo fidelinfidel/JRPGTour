@@ -22,8 +22,6 @@ public partial class Main : Node
     CanvasModulate _tint = null!;
     ColorRect _brightness = null!, _transferFade = null!, _flash = null!;
     Player _player = null!;
-    Interpreter _interpreter = null!;
-    readonly Dictionary<int, Interpreter> _commonParallel = new();
     TitleScreen? _title;
     MapNameBox _mapName = null!;
     bool _transferring;
@@ -34,7 +32,7 @@ public partial class Main : Node
     int _shakePower, _shakeSpeed, _shakeDuration, _shakeDirection = 1;
 
     /// <summary>True while the player must not act: event running, message open, transfer, menu or title.</summary>
-    public bool IsBusy => _interpreter.Running || GameApi.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _title != null;
+    public bool IsBusy => GameApi.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _title != null;
 
     public SignalAwaiter NextFrame() => ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
@@ -67,7 +65,6 @@ public partial class Main : Node
         _transferFade = MakeOverlay(fadeLayer, new Color(0, 0, 0, 0));
 
         _player = new Player { Name = "Player", Main = this };
-        _interpreter = new Interpreter(this);
         GameApi.Attach(this);
 
         ShowTitle();
@@ -147,9 +144,8 @@ public partial class Main : Node
         {
             GameState.I.NeedRefresh = false;
             Map.Refresh();
-            RefreshCommonParallel();
         }
-        if (!_interpreter.Running && !GameApi.SceneRunning && !Message.IsOpen) SetupStartingEvent();
+        if (!GameApi.SceneRunning && !Message.IsOpen) SetupStartingEvent();
         Map.UpdateFrame();
         UpdateShake();
         UpdateCamera();
@@ -161,26 +157,15 @@ public partial class Main : Node
     void SetupStartingEvent()
     {
         var e = Map!.Events.FirstOrDefault(ev => ev.Starting);
-        if (e != null)
-        {
-            e.Starting = false;
-            if (SceneReference(e.List) is { } scene) RunEventScene(e, scene.file, scene.title);
-            else _interpreter.Start(e.List, e.Id);
-            return;
-        }
-        foreach (var ce in Database.I.CommonEvents.Items())
-        {
-            if (ce.Int("trigger") == 1 && GameState.I.GetSwitch(ce.Int("switch_id")))
-            {
-                _interpreter.Start(ce["list"]!.AsArray(), 0);
-                return;
-            }
-        }
+        if (e == null) return;
+        e.Starting = false;
+        if (e.Scene is { } scene) RunEventScene(e, scene.file, scene.title);
     }
 
     /// <summary>
-    /// An event page whose first command is a comment "scene: file ~ title" runs that Dialogue Manager
-    /// scene (res://dialogue/file.dialogue) instead of RPG Maker commands. The rest of the page is ignored.
+    /// An event page runs a Dialogue Manager scene (res://dialogue/file.dialogue) named by its first
+    /// command, a comment "scene: file ~ title". Pages are nothing else now: the RPG Maker event command
+    /// runner is gone.
     /// </summary>
     internal static (string file, string title)? SceneReference(System.Text.Json.Nodes.JsonArray list)
     {
@@ -196,29 +181,6 @@ public partial class Main : Node
         int mapId = Map!.MapId;
         await GameApi.Run(file, title, e.Id);
         if (Map != null && Map.MapId == mapId) Map.Event(e.Id)?.Unlock();
-    }
-
-    void RefreshCommonParallel()
-    {
-        foreach (var ce in Database.I.CommonEvents.Items())
-        {
-            int id = ce.Int("id");
-            bool active = ce.Int("trigger") == 2 && GameState.I.GetSwitch(ce.Int("switch_id"));
-            if (active && !_commonParallel.ContainsKey(id))
-            {
-                var interp = new Interpreter(this, isParallel: true);
-                _commonParallel[id] = interp;
-                RunCommonParallel(id, interp, ce["list"]!.AsArray());
-            }
-            else if (!active && _commonParallel.Remove(id, out var old))
-                old.Stop();
-        }
-    }
-
-    async void RunCommonParallel(int id, Interpreter interp, System.Text.Json.Nodes.JsonArray list)
-    {
-        while (_commonParallel.TryGetValue(id, out var current) && current == interp)
-            await interp.RunAsync(list, 0);
     }
 
     void UpdateCamera()
@@ -244,7 +206,6 @@ public partial class Main : Node
     void UnloadMap()
     {
         if (Map == null) return;
-        foreach (var e in Map.Events) e.ParallelInterpreter?.Stop();
         Map.Characters.RemoveChild(_player);
         _world.RemoveChild(Map);
         Map.QueueFree();
@@ -457,9 +418,6 @@ public partial class Main : Node
         _transferFade.Color = new Color(0, 0, 0, 0);
         AudioManager.I.FadeBgm(0.4f);
         await FadeRect(_transferFade, 1f, 24);
-        _interpreter.Stop();
-        foreach (var interp in _commonParallel.Values) interp.Stop();
-        _commonParallel.Clear();
         Message.Close();
         _mapName.ShowName("");
         UnloadMap();

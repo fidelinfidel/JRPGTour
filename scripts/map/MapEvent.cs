@@ -15,7 +15,8 @@ public partial class MapEvent : Character
     public int Trigger = -1;
     public JsonArray List = new();
     public bool Starting, Erased;
-    public Interpreter? ParallelInterpreter;
+    /// <summary>The scene this page runs ("scene: file ~ title"), or null for a page with nothing to run.</summary>
+    public (string file, string title)? Scene { get; private set; }
     int _moveType;
     int _originalDirection = 2;
 
@@ -57,9 +58,7 @@ public partial class MapEvent : Character
     void SetupPage(JsonNode? page)
     {
         _page = page;
-        ParallelInterpreter?.Stop();
-        ParallelInterpreter = null;
-        _parallelScene = null;
+        Scene = null;
         OwnRoute = null;
         if (page == null)
         {
@@ -98,16 +97,16 @@ public partial class MapEvent : Character
         PriorityType = page.Int("priority_type");
         Trigger = page.Int("trigger");
         List = page["list"]!.AsArray();
-        _parallelScene = Trigger == 4 ? Main.SceneReference(List) : null;
-        if (Trigger == 4 && _parallelScene == null)
-            ParallelInterpreter = new Interpreter(Map.Main, isParallel: true);
+        Scene = Main.SceneReference(List);
+        if (Scene == null && List.Count > 1)
+            GD.PushWarning($"Map {Map.MapId} event {Id} ({Name}) has RPG Maker commands but no scene; it won't run.");
         RefreshGraphic();
     }
 
     /// <summary>Marks the event to run. Returns true if it has commands to run.</summary>
     public bool Start()
     {
-        if (List.Count <= 1) return false;
+        if (Scene == null) return false;
         Starting = true;
         if (Trigger is 0 or 1 or 2) Lock();
         return true;
@@ -150,13 +149,10 @@ public partial class MapEvent : Character
     {
         base.UpdateFrame();
         if (Trigger == 3 && HasPage) Start();
-        if (ParallelInterpreter != null && !ParallelInterpreter.Running)
-            ParallelInterpreter.Start(List, Id);
-        if (_parallelScene is { } scene && !_parallelSceneRunning)
+        if (Trigger == 4 && Scene is { } scene && !_parallelSceneRunning)
             RunParallelScene(scene.file, scene.title);
     }
 
-    (string file, string title)? _parallelScene;
     bool _parallelSceneRunning;
 
     /// <summary>A parallel-process page that runs a scene: it restarts each time it ends, while the page

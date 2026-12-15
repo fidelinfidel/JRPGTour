@@ -18,7 +18,6 @@ public partial class Database : Node
     public JsonNode States { get; private set; } = null!;
     public JsonNode Enemies { get; private set; } = null!;
     public JsonNode Troops { get; private set; } = null!;
-    public JsonNode CommonEvents { get; private set; } = null!;
     public JsonNode MapInfos { get; private set; } = null!;
 
     public override void _EnterTree()
@@ -35,7 +34,6 @@ public partial class Database : Node
         States = Load("States");
         Enemies = Load("Enemies");
         Troops = Load("Troops");
-        CommonEvents = Load("CommonEvents");
         MapInfos = Load("MapInfos");
     }
 
