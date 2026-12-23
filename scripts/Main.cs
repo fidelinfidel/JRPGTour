@@ -423,6 +423,34 @@ public partial class Main : Node
         return ok;
     }
 
+    /// <summary>The dinner served at the last inn stay.</summary>
+    public string LastMeal { get; private set; } = "";
+    static readonly Random InnRng = new();
+
+    /// <summary>A night at Fidel's inn (doc: Items and economy): pay, fade out to the inn music, a random dinner
+    /// (a full or half heal, maybe a buff for the next battle), fade back in. False if the party can't pay.</summary>
+    public async Task<bool> StayAtInn()
+    {
+        var inn = Database.I.Inn;
+        var s = GameState.I;
+        if (s.Gold < inn.Price || inn.Meals.Count == 0) return false;
+        s.GainGold(-inn.Price);
+        await FadeTo(1f, 30);
+        AudioManager.I.PlayMe(inn.Music?.ToJson()); // pauses the town music, which picks up again after
+        for (int i = 0; i < 180; i++) await NextFrame();
+        var meal = inn.Meals[InnRng.Next(inn.Meals.Count)];
+        LastMeal = meal.Name;
+        foreach (var a in s.Members)
+        {
+            if (meal.Heal == InnMeal.Heals.Full) a.RecoverAll();
+            else { a.Hp = Math.Min(a.Mhp, a.Hp + a.Mhp / 2); a.Mp = Math.Min(a.Mmp, a.Mp + a.Mmp / 2); }
+        }
+        if (meal.Buff == InnMeal.Buffs.Atk) s.NextBattleBuffs.Add(Stat.Atk);
+        else if (meal.Buff == InnMeal.Buffs.RandomStat) s.NextBattleBuffs.Add((Stat)InnRng.Next((int)Stat.Atk, (int)Stat.Luk + 1));
+        await FadeTo(0f, 30);
+        return true;
+    }
+
     /// <summary>Opens a shop (data/database/shops/name.tres) over the map until the player leaves it.</summary>
     public async Task OpenShop(string name)
     {

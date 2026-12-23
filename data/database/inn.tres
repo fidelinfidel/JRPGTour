@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="InnData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/InnData.cs" id="1_inn"]
+[ext_resource type="Script" path="res://scripts/data/AudioCue.cs" id="2_cue"]
+[ext_resource type="Script" path="res://scripts/data/InnMeal.cs" id="3_meal"]
+
+[sub_resource type="Resource" id="Cue_inn"]
+script = ExtResource("2_cue")
+Name = "Inn"
+
+[sub_resource type="Resource" id="Meal_pizza"]
+script = ExtResource("3_meal")
+Name = "Pizza"
+
+[sub_resource type="Resource" id="Meal_stew"]
+script = ExtResource("3_meal")
+Name = "Mystery Stew"
+Buff = 1
+
+[sub_resource type="Resource" id="Meal_toast"]
+script = ExtResource("3_meal")
+Name = "Burnt Toast"
+Heal = 1
+
+[sub_resource type="Resource" id="Meal_wings"]
+script = ExtResource("3_meal")
+Name = "Spicy Wings"
+Buff = 2
+
+[sub_resource type="Resource" id="Meal_leftovers"]
+script = ExtResource("3_meal")
+Name = "Leftovers"
+
+[resource]
+script = ExtResource("1_inn")
+Price = 20
+Music = SubResource("Cue_inn")
+Meals = Array[ExtResource("3_meal")]([SubResource("Meal_pizza"), SubResource("Meal_stew"), SubResource("Meal_toast"), SubResource("Meal_wings"), SubResource("Meal_leftovers")])

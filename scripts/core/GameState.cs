@@ -101,6 +101,8 @@ public partial class GameState : Node
     public HashSet<int> Dex { get; } = new();
     /// <summary>Gag items already shown on a shop's gag shelf, by item file name.</summary>
     public HashSet<string> GagsSeen { get; } = new();
+    /// <summary>Stat buffs waiting for the next battle (from Fidel's Mystery Stew and Spicy Wings); battles use them up.</summary>
+    public List<Stat> NextBattleBuffs { get; } = new();
     public int Steps { get; set; }
     public int SaveCount { get; set; }
     public bool SaveDisabled { get; set; }
@@ -128,6 +130,7 @@ public partial class GameState : Node
         LoveOfJrpgs = 0;
         Dex.Clear();
         GagsSeen.Clear();
+        NextBattleBuffs.Clear();
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
@@ -206,6 +209,7 @@ public partial class GameState : Node
         d.LoveOfJrpgs = LoveOfJrpgs;
         d.Dex = Dex.Order().ToList();
         d.GagsSeen = GagsSeen.Order().ToList();
+        d.NextBattleBuffs = NextBattleBuffs.ToList();
         d.Steps = Steps;
         d.SaveCount = SaveCount;
         d.SaveDisabled = SaveDisabled;
@@ -230,6 +234,7 @@ public partial class GameState : Node
         LoveOfJrpgs = d.LoveOfJrpgs;
         Dex.UnionWith(d.Dex);
         GagsSeen.UnionWith(d.GagsSeen);
+        NextBattleBuffs.AddRange(d.NextBattleBuffs);
         Steps = d.Steps;
         SaveCount = d.SaveCount;
         SaveDisabled = d.SaveDisabled;

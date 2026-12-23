@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c40xt4sdpbe0j"
+path="res://.godot/imported/onett_inn.dialogue-cac76ebe8f83a9e59fc3021fe06faf8b.tres"
+
+[deps]
+
+source_file="res://dialogue/onett_inn.dialogue"
+dest_files=["res://.godot/imported/onett_inn.dialogue-cac76ebe8f83a9e59fc3021fe06faf8b.tres"]
+
+[params]
+
+defaults=true

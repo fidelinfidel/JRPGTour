@@ -426,6 +426,13 @@ public partial class GameApi : Node
     public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }
     /// <summary>Opens a shop by its file name in data/database/shops ("nakuri") and waits until the player leaves.</summary>
     public Task Shop(string shop) { Cmd(); return M.OpenShop(shop); }
+    /// <summary>What a night at Fidel's inn costs.</summary>
+    public int InnPrice() { Cmd(); return Database.I.Inn.Price; }
+    /// <summary>A night at Fidel's inn: pays, fades out to the inn music, serves a random dinner and fades back in.
+    /// Returns false (and does nothing) if the party can't pay. LastMeal() then names the dinner.</summary>
+    public Task<bool> Inn() { Cmd(); return M.StayAtInn(); }
+    /// <summary>The dinner served at the last inn stay ("Pizza", "Mystery Stew", ...), for lines like {{LastMeal()}}.</summary>
+    public string LastMeal() { Cmd(); return M.LastMeal; }
     public Task GameOver() { Cmd(); return M.GameOver(); }
     public Task ReturnToTitle() { Cmd(); return M.ReturnToTitle(); }
     public void SetMenuEnabled(bool enabled) { Cmd(); GameState.I.MenuDisabled = !enabled; }

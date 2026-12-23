@@ -11,6 +11,7 @@ namespace JRPGTour;
 ///   system.tres   title screen, new game start, money, system sounds, story flag names, map names
 ///   actors/       party members (ActorData); skills/ their skills (SkillData); items/ everything carried (ItemData)
 ///   shops/        what each shop sells (ShopData), by file name
+///   inn.tres      Fidel's inn: the price of a night and the dinner roll
 /// Items are known by their file name ("hi_potion"), which saves use; scenes can also use the item's name.
 /// </summary>
 public partial class Database : Node
@@ -23,6 +24,7 @@ public partial class Database : Node
     public IReadOnlyDictionary<string, ItemData> Items { get; private set; } = null!;
     public IReadOnlyDictionary<string, ShopData> Shops { get; private set; } = null!;
     public TourList Tour { get; private set; } = null!;
+    public InnData Inn { get; private set; } = null!;
 
     public override void _EnterTree()
     {
@@ -33,6 +35,7 @@ public partial class Database : Node
         Items = LoadAll<ItemData>("items");
         Shops = LoadAll<ShopData>("shops");
         Tour = GD.Load<TourList>($"{Folder}/tour_list.tres");
+        Inn = GD.Load<InnData>($"{Folder}/inn.tres");
     }
 
     /// <summary>Every resource in a folder, by file name without extension.</summary>

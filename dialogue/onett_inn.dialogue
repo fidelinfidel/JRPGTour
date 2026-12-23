@@ -1,0 +1,30 @@
+# Fidel's inn in Onett (map 16, OnettInn), in the building that would be EarthBound's burger shop.
+# A night costs InnPrice() Bits (data/database/inn.tres). Dinner is a random roll; LastMeal() is what he served.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+
+~ OnettInn_Fidel_p0
+# Placeholder (you write this): Fidel's greeting and his offer of a night's stay, with the price.
+# Tone: a laid-back friend running an inn out of a burger joint, cooking whatever he has lying around.
+Fidel: (Placeholder: Fidel offers a night and dinner for {{InnPrice()}} Bits.) [#cancel=2]
+- Yes
+	if Bits() < InnPrice()
+		# Placeholder (you write this): you can't afford it.
+		Fidel: (Placeholder: not enough Bits.)
+	else
+		do Inn()
+		if LastMeal() == "Leftovers"
+			# Placeholder (you write this): the doc's line, "Hurray, you didn't get food poisoning!"
+			Fidel: (Placeholder: Leftovers. Fidel's food-poisoning catchphrase.)
+		else
+			# Placeholder (you write this): Fidel names what he served and jokes he hopes it doesn't give you food poisoning.
+			# What he served is {{LastMeal()}}: Pizza, Mystery Stew, Burnt Toast or Spicy Wings.
+			Fidel: (Placeholder: Fidel served {{LastMeal()}} and hopes it doesn't give you food poisoning.)
+- No
+	# Placeholder (you write this): Fidel when you say no.
+	Fidel: (Placeholder: you turn the stay down.)
+=> END
+
+~ OnettInn_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 26, 10, "down")
+=> END

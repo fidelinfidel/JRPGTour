@@ -35,3 +35,8 @@ Professor Oak's Lab: Hey you found me! Hopefully\nit wasn't very hard.
 do PlaySound("Move", 80)
 do GoTo("OnettDrugstore", 10, 15, "up")
 => END
+
+~ JRPGTown_2_Onett_Inn_p0
+do PlaySound("Move", 80)
+do GoTo("OnettInn", 10, 13, "up")
+=> END
