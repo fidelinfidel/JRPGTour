@@ -422,7 +422,7 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Actor5",
+      "character_name": "$Fidel",
       "character_index": 0,
       "direction": 2,
       "pattern": 1
