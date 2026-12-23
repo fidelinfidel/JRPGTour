@@ -76,7 +76,7 @@ Crono: {{" "}}Hello! [#face=Crono:1]
 Crono was added to your party!
 do PlayFanfare("Victory1")
 do Wait(1)
-do PlaySound("Cat", 80)
+do PlaySound("Crono_Meow2", 80)
 do JoinParty("Crono", false)
 do AddCounter("CronoAcq")
 Crono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
@@ -188,7 +188,7 @@ Crono: {{" "}}Hello! [#face=Crono:1]
 Crono was added to your party!
 do PlayFanfare("Victory1")
 do Wait(1)
-do PlaySound("Cat", 80)
+do PlaySound("Crono_Meow2", 80)
 do JoinParty("Crono", false)
 do AddCounter("CronoAcq")
 Crono: {{" "}}Oh you want to come with me \nbuddy?  Okay!
