@@ -6,4 +6,5 @@
 script = ExtResource("1_d4agg")
 Name = "Pun-ishment"
 DesignNote = "Hits all enemies."
+MpCost = 12
 Target = 1

@@ -50,6 +50,9 @@ public partial class ItemData : Resource
     /// <summary>Added to MaxHP, MaxMP, ATK, DEF, MAT, MDF, AGI, LUK while worn.</summary>
     [Export] public int[] StatBonus { get; set; } = new int[8];
 
+    /// <summary>A battle skill the wearer has while it's on (Miza_Waltz's hats).</summary>
+    [Export] public SkillData? GrantsSkill { get; set; }
+
     public int Bonus(Stat stat) => (int)stat < StatBonus.Length ? StatBonus[(int)stat] : 0;
     public bool CanEquip(int actorId, EquipSlot slot) => Kind == Kinds.Equip && Slot == slot && (EquipFor == 0 || EquipFor == actorId);
 

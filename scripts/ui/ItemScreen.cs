@@ -190,7 +190,7 @@ public partial class ItemScreen : CanvasLayer
     }
 
     /// <summary>Applies an item to one party member. False if it would do nothing.</summary>
-    static bool Use(ItemData item, GameActor a)
+    internal static bool Use(ItemData item, GameActor a)
     {
         bool down = a.Hp <= 0;
         if (down && !item.Revives) return false;

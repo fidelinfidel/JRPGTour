@@ -12,6 +12,8 @@ public class GameActor
     public int Id;
     public string Name = "";
     public int Level;
+    /// <summary>EXP earned towards the next level.</summary>
+    public int Exp;
     public int Hp, Mp;
     public string CharacterName = "";
     public int CharacterIndex;
@@ -55,6 +57,11 @@ public class GameActor
 
     public string? Equipped(EquipSlot slot) => Equips.GetValueOrDefault(slot.ToString());
 
+    /// <summary>The actor's own skills, then any that what they're wearing gives them.</summary>
+    [JsonIgnore]
+    public List<SkillData> Skills => (Database.I.Actor(Id)?.Skills ?? new())
+        .Concat(Equips.Values.Select(k => Database.I.Item(k)?.GrantsSkill).OfType<SkillData>()).ToList();
+
     /// <summary>Wears an item from the bag in its slot (null = take the slot off), putting what was there back in the bag.</summary>
     public void Equip(EquipSlot slot, string? key)
     {
@@ -72,6 +79,23 @@ public class GameActor
     [JsonIgnore] public int Mhp => Math.Max(1, Param(Stat.MaxHp));
     [JsonIgnore] public int Mmp => Math.Max(0, Param(Stat.MaxMp));
     public void RecoverAll() { Hp = Mhp; Mp = Mmp; }
+
+    /// <summary>Earns EXP and grows as many levels as it pays for, gaining the new HP and MP. True on a level up.</summary>
+    public bool GainExp(int amount)
+    {
+        int before = Level, max = Database.I.Actor(Id)?.MaxLevel ?? 1;
+        Exp += amount;
+        while (Level < max && Exp >= BattleRules.ExpToNext(Level))
+        {
+            int hp = Mhp, mp = Mmp;
+            Exp -= BattleRules.ExpToNext(Level);
+            Level++;
+            Hp += Mhp - hp;
+            Mp += Mmp - mp;
+        }
+        if (Level >= max) Exp = 0;
+        return Level > before;
+    }
 }
 
 /// <summary>

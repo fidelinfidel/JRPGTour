@@ -170,5 +170,9 @@ Maps = Dictionary[int, String]({
 13: "CracenHouse2F",
 14: "JRPGTown#2 Onett",
 15: "OnettDrugstore",
-16: "OnettInn"
+16: "OnettInn",
+17: "PersonaCaveEntrance",
+18: "PersonaCavePalaceHall",
+19: "PersonaCaveSideRoom",
+20: "PersonaCaveThroneRoom"
 })

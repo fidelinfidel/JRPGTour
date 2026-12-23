@@ -6,8 +6,8 @@ namespace JRPGTour;
 
 /// <summary>
 /// The Skills menu (VX Ace's Scene_Skill): a description box, the member's name, level, HP and MP, and their
-/// skills with MP costs. Left/Right switches party member. Skills only work in battle until the battle phase
-/// gives them effects, so every one is listed greyed out.
+/// skills with MP costs. Left/Right switches party member. Skills only work in battle, so every one is
+/// listed greyed out.
 /// </summary>
 public partial class SkillScreen : CanvasLayer
 {
@@ -30,7 +30,7 @@ public partial class SkillScreen : CanvasLayer
     }
 
     GameActor Actor => _members[_member];
-    Godot.Collections.Array<SkillData> Skills => Database.I.Actor(Actor.Id)?.Skills ?? new();
+    System.Collections.Generic.List<SkillData> Skills => Actor.Skills;
 
     public override void _Ready()
     {
@@ -91,7 +91,7 @@ public partial class SkillScreen : CanvasLayer
         Caption(_statusRows, "MP", new Vector2(P + 236, P + Line - 2));
         Text(_statusRows, $"{Actor.Mp} / {Actor.Mmp}", new Vector2(P + 272, P + Line - 2), 160, HorizontalAlignment.Right);
 
-        // Skills, greyed out: none can be used outside battle yet.
+        // Skills, greyed out: none can be used outside battle.
         var skills = Skills;
         for (int i = 0; i < skills.Count; i++)
         {

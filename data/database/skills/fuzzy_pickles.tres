@@ -6,4 +6,5 @@
 script = ExtResource("1_mmvqv")
 Name = "Fuzzy Pickles"
 DesignNote = "A camera flash blinds every enemy."
+MpCost = 12
 Target = 1

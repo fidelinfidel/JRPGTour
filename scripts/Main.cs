@@ -26,13 +26,15 @@ public partial class Main : Node
     MapNameBox _mapName = null!;
     bool _transferring;
     bool _menuOpen;
+    bool _inBattle;
+    int _stepsToBattle;
     ulong _menuClosedFrame;
 
     float _shake;
     int _shakePower, _shakeSpeed, _shakeDuration, _shakeDirection = 1;
 
     /// <summary>True while the player must not act: event running, message open, transfer, menu or title.</summary>
-    public bool IsBusy => GameApi.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _title != null;
+    public bool IsBusy => GameApi.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _inBattle || _title != null;
 
     public SignalAwaiter NextFrame() => ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
@@ -138,7 +140,7 @@ public partial class Main : Node
     {
         if (Map == null) return;
         GameState.I.PlaytimeFrames++;
-        if (_transferring || _menuOpen) return;
+        if (_transferring || _menuOpen || _inBattle) return;
         if (GameState.I.NeedRefresh)
         {
             GameState.I.NeedRefresh = false;
@@ -148,6 +150,7 @@ public partial class Main : Node
         Map.UpdateFrame();
         UpdateShake();
         UpdateCamera();
+        if (TryRandomBattle()) return;
         if (!IsBusy && !_player.IsMoving && !GameState.I.MenuDisabled && Input.IsActionJustPressed(Controls.Cancel)
             && Engine.GetPhysicsFrames() != _menuClosedFrame) // the press that closed the menu must not reopen it
             OpenMenu();
@@ -235,6 +238,95 @@ public partial class Main : Node
         if (Map.Data.Bool("autoplay_bgs")) AudioManager.I.PlayBgs(Map.Data["bgs"]);
         _mapName.ShowName(Map.DisplayName);
         GameState.I.NeedRefresh = true;
+        ResetEncounter();
+    }
+
+    // ------------------------------------------------------------------ battles
+
+    /// <summary>DEBUG: tests turn random battles off to walk around in peace.</summary>
+    internal bool DebugNoEncounters;
+    /// <summary>DEBUG: the next step on region 1 starts a random battle.</summary>
+    internal void DebugBattleSoon() => _stepsToBattle = 1;
+    internal BattleScreen? Battle { get; private set; }
+
+    /// <summary>The tour games this room can still throw at the party (dex_games in its map file).</summary>
+    List<TourGame> EncounterPool(out int total)
+    {
+        var numbers = Map!.Data["dex_games"].Items().Select(n => n.Int()).ToList();
+        total = numbers.Count;
+        return BattleRules.Pool(numbers);
+    }
+
+    void ResetEncounter()
+    {
+        int left = EncounterPool(out int total).Count;
+        _stepsToBattle = BattleRules.StepsToBattle(Map!.Data.Int("encounter_step"), left, total);
+    }
+
+    /// <summary>Counts the player's steps on region 1, the tiles where random battles happen.</summary>
+    internal void EncounterStep()
+    {
+        if (Map != null && !GameApi.SceneRunning && Map.RegionId(_player.X, _player.Y) == 1) _stepsToBattle--;
+    }
+
+    /// <summary>Starts a random battle once the steps have run out and nothing else is going on.</summary>
+    bool TryRandomBattle()
+    {
+        if (_stepsToBattle > 0 || DebugNoEncounters || IsBusy || _player.IsMoving || Map!.Events.Any(e => e.Starting)
+            || Map.RegionId(_player.X, _player.Y) != 1) return false;
+        var pool = EncounterPool(out _);
+        if (pool.Count == 0) { _stepsToBattle = int.MaxValue; return false; } // this room is done
+        _ = RunBattle(new[] { pool[BattleRules.Rng.Next(pool.Count)] }, canEscape: true, canLose: false);
+        return true;
+    }
+
+    /// <summary>Fights over the map. Losing goes to the game over screen unless canLose is on.</summary>
+    public async Task<BattleResult> RunBattle(IReadOnlyList<TourGame> games, bool canEscape, bool canLose)
+    {
+        _inBattle = true;
+        var music = AudioManager.I.CurrentBgm?.DeepClone();
+        // A picture of the map for the backdrop, once the scene's message window is off the screen.
+        Image? shot = null;
+        if (DisplayServer.GetName() != "headless")
+        {
+            await NextFrame();
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            shot = GetViewport().GetTexture()?.GetImage();
+        }
+        AudioManager.I.StopBgm();
+        AudioManager.I.PlaySystemSe(7);
+        for (int i = 0; i < 2; i++)
+        {
+            FlashScreen(new Color(1, 1, 1, 0.8f), 10);
+            for (int f = 0; f < 10; f++) await NextFrame();
+        }
+        _transferFade.Color = new Color(0, 0, 0, 0);
+        await FadeRect(_transferFade, 1f, 16);
+
+        var theme = Database.I.System.BattleMusic?.ToJson();
+        if (theme != null && games.Any(BattleRules.IsBoss)) theme["name"] = "Battle3"; // until bosses have their own themes
+        AudioManager.I.PlayBgm(theme);
+        Battle = new BattleScreen(this, games, canEscape, shot != null ? ImageTexture.CreateFromImage(shot) : null);
+        AddChild(Battle);
+        var result = await Battle.Run();
+        Battle.QueueFree();
+        Battle = null;
+
+        if (result == BattleResult.Lost && !canLose)
+        {
+            _ = GameOver(); // takes the screen over at once
+            _inBattle = false;
+            return result;
+        }
+        if (result == BattleResult.Lost) foreach (var a in GameState.I.Members) a.Hp = Math.Max(1, a.Hp);
+        AudioManager.I.PlayBgm(music);
+        GameState.I.NeedRefresh = true;
+        ResetEncounter();
+        await FadeRect(_transferFade, 0f, 16);
+        _inBattle = false;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
+        return result;
     }
 
     /// <summary>Transfer Player. fadeType: 0 black, 1 white, 2 none.</summary>
@@ -356,7 +448,7 @@ public partial class Main : Node
                 }
                 if (command == "Debug") // DEBUG: remove with scripts/debug
                 {
-                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex", "Nakuri's shop", "Give 100,000 Bits", "Clear dungeon 1" }, 220);
+                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex", "Nakuri's shop", "Give 100,000 Bits", "Clear dungeon 1", "Random battle", "Chrono Trigger battle", "Heal everyone", "Everyone joins", "Persona 5 battle" }, 220);
                     tools.Position = new Vector2(160, 0);
                     layer.AddChild(tools);
                     int t = await tools.Select(this);
@@ -373,6 +465,16 @@ public partial class Main : Node
                     }
                     if (t == 4) { GameState.I.GainGold(100_000); goldLabel.Text = $"{GameState.I.Gold} {Database.I.Currency}"; AudioManager.I.PlaySystemSe(21); continue; }
                     if (t == 5) { GameState.I.SetFlag("Dungeon1Cleared", true); AudioManager.I.PlaySystemSe(22); continue; } // Coffee goes on sale
+                    if (t == 6 || t == 7 || t == 10)
+                    {
+                        var games = Database.I.Tour.Games;
+                        var foe = t == 6 ? games[BattleRules.Rng.Next(games.Count)] : games.First(g => g.Name == (t == 7 ? "Chrono Trigger" : "Persona 5"));
+                        layer.Visible = false;
+                        await RunBattle(new[] { foe }, canEscape: true, canLose: false);
+                        return;
+                    }
+                    if (t == 8) { foreach (var m in GameState.I.Members) m.RecoverAll(); AudioManager.I.PlaySystemSe(16); continue; }
+                    if (t == 9) { foreach (var n in new[] { "Crono", "Deformed", "MisterJRPG", "ManaDryad" }) GameApi.I.JoinParty(n); AudioManager.I.PlaySystemSe(16); continue; } // to try every skill
                     if (t < 0) continue;
                     var areas = new CommandWindow(DebugMenu.Names, 260);
                     areas.Position = new Vector2(160, 0);

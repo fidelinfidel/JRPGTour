@@ -6,4 +6,5 @@
 script = ExtResource("1_4xtcg")
 Name = "Ring Fit Workout"
 DesignNote = "Party ATK and DEF up."
+MpCost = 12
 Target = 3

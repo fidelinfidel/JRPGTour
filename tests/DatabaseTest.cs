@@ -31,7 +31,7 @@ public partial class DatabaseTest : Node
 
         Check(db.Actors.Count == 5, "five party members");
         Check(new[] { "Cracen", "Crono", "Deformed", "MisterJRPG", "ManaDryad" }.Select(db.FindActor).SequenceEqual(new[] { 1, 2, 3, 4, 5 }), "party members by name");
-        Check(db.Actors.Values.All(a => a.Skills.Count == 3 && a.Skills.All(s => s != null && s.Name != "")), "everyone has three skills");
+        Check(db.Actors.Values.All(a => a.Skills.Count == (a == db.Actor(2) ? 1 : 3) && a.Skills.All(s => s != null && s.Name != "")) && db.Actor(2)!.Skills[0].Name == "Meow", "everyone has three skills, Crono only Meow");
         Check(db.Actor(1)!.MaxLevel == 1 && db.Actor(2)!.MaxLevel == 30, "Cracen stays level 1; others reach 30");
         Check(db.Actors.Values.All(a => a.StatsAtLevel1.Length == 8 && a.StatsAtMaxLevel.Length == 8 && a.StatAt(Stat.MaxHp, 1) > 0), "stats are set");
 

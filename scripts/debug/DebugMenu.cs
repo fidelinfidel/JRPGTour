@@ -33,6 +33,9 @@ public static class DebugMenu
         new("JRPG Town #2 (Onett)", 14, 49, 69, 0, Onett),
         new("Onett drugstore", 15, 10, 15, 0, Onett),
         new("Onett inn", 16, 10, 13, 0, Onett),
+        new("Persona 5 cave", 17, 13, 24, 8, Onett),
+        new("Persona 5 cave: palace hall", 18, 14, 23, 8, Onett),
+        new("Persona 5 cave: throne room", 20, 10, 19, 8, Onett),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).

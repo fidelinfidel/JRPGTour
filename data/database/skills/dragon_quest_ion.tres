@@ -6,3 +6,4 @@
 script = ExtResource("1_43uq5")
 Name = "Dragon Quest-ion"
 DesignNote = "Confuses one."
+MpCost = 8

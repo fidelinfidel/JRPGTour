@@ -6,3 +6,4 @@
 script = ExtResource("1_j1k06")
 Name = "Interrupt"
 DesignNote = "50% chance to cancel a charging attack."
+MpCost = 5

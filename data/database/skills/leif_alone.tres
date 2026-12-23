@@ -6,3 +6,4 @@
 script = ExtResource("1_ydgmb")
 Name = "Leif Alone"
 DesignNote = "Strong single hit."
+MpCost = 8

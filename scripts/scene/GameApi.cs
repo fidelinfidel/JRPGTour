@@ -414,13 +414,20 @@ public partial class GameApi : Node
         return M.Transfer(id, x, y, Keys.Direction(facing), fadeType);
     }
 
-    /// <summary>Starts a battle and returns true on a win. Battles arrive in phase 2: until then every
-    /// battle counts as a win, as the old event interpreter does.</summary>
-    public Task<bool> StartBattle(string enemies, bool canEscape = true, bool canLose = false)
+    /// <summary>Fights tour games by name ("Quest 64", or several with ; between them). True on a win, false if the
+    /// party escapes. Losing is a game over, unless canLose is on: then the scene carries on with false.</summary>
+    public async Task<bool> StartBattle(string enemies, bool canEscape = true, bool canLose = false)
     {
         Cmd();
-        GD.PushWarning($"Scene: battle \"{enemies}\" skipped (battles are not built yet) - counted as a win.");
-        return Task.FromResult(true);
+        var games = new List<TourGame>();
+        foreach (var name in enemies.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            var game = Database.I.Tour.Games.FirstOrDefault(g => Keys.Normalize(g.Name) == Keys.Normalize(name));
+            if (game != null) games.Add(game);
+            else GD.PushWarning($"Scene: no tour game called \"{name}\" to fight.");
+        }
+        if (games.Count == 0) return true; // nobody to fight counts as a win
+        return await M.RunBattle(games, canEscape, canLose) == BattleResult.Won;
     }
 
     public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }

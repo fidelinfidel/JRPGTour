@@ -6,4 +6,5 @@
 script = ExtResource("1_tst3y")
 Name = "Hype"
 DesignNote = "More followers for this battle."
+MpCost = 10
 Target = 5

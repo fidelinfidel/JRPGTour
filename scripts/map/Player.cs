@@ -42,6 +42,7 @@ public partial class Player : Character
     {
         base.IncreaseSteps();
         GameState.I.Steps++;
+        Main.EncounterStep();
     }
 
     bool CheckTouchEvent() => StartMapEvents(X, Y, new[] { 1, 2 }, false);

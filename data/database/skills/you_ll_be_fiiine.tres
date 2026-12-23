@@ -6,4 +6,5 @@
 script = ExtResource("1_6vf47")
 Name = "You'll be fiiine"
 DesignNote = "Revives at 1 HP."
+MpCost = 20
 Target = 2

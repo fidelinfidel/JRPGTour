@@ -6,4 +6,5 @@
 script = ExtResource("1_f67gk")
 Name = "Water Glass"
 DesignNote = "Rare: confuses every enemy."
+MpCost = 12
 Target = 1

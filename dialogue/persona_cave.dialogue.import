@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://lgcma05jblxj"
+path="res://.godot/imported/persona_cave.dialogue-ebe4b1e0decefc5c2bc1dd4a0b4550eb.tres"
+
+[deps]
+
+source_file="res://dialogue/persona_cave.dialogue"
+dest_files=["res://.godot/imported/persona_cave.dialogue-ebe4b1e0decefc5c2bc1dd4a0b4550eb.tres"]
+
+[params]
+
+defaults=true

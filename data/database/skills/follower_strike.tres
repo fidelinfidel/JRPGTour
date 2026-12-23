@@ -6,3 +6,4 @@
 script = ExtResource("1_wrxyd")
 Name = "Follower Strike"
 DesignNote = "ATK x 4 x (1 + followers / 250): about x6 once every viewer is found."
+MpCost = 8

@@ -6,4 +6,5 @@
 script = ExtResource("1_mnvy8")
 Name = "Coffee"
 DesignNote = "Heals one."
+MpCost = 8
 Target = 2
