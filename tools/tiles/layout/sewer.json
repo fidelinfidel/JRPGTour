@@ -1,0 +1,224 @@
+{
+"floor grate": [
+0,
+0,
+1,
+1
+],
+"round drain": [
+1,
+0,
+1,
+1
+],
+"green footprints": [
+2,
+0,
+1,
+1
+],
+"puddle": [
+3,
+0,
+1,
+1
+],
+"fish bones": [
+4,
+0,
+1,
+1
+],
+"plank bridge upright": [
+5,
+0,
+1,
+3
+],
+"plank bridge": [
+6,
+0,
+3,
+1
+],
+"brick wall": [
+9,
+0,
+3,
+2
+],
+"mossy wall": [
+12,
+0,
+3,
+2
+],
+"sludge outflow": [
+0,
+1,
+3,
+3
+],
+"barred pipe": [
+6,
+1,
+3,
+2
+],
+"tunnel arch": [
+9,
+2,
+3,
+3
+],
+"copper pipe": [
+12,
+2,
+3,
+1
+],
+"dripping pipe": [
+15,
+0,
+1,
+2
+],
+"sluice gate": [
+3,
+1,
+2,
+2
+],
+"lever": [
+15,
+2,
+1,
+1
+],
+"wall lamp": [
+3,
+3,
+1,
+2
+],
+"rusty ladder": [
+4,
+3,
+1,
+3
+],
+"manhole light": [
+5,
+3,
+2,
+4
+],
+"poop small": [
+7,
+3,
+1,
+1
+],
+"poop": [
+8,
+3,
+1,
+1
+],
+"poop heap": [
+12,
+3,
+2,
+2
+],
+"toilet": [
+14,
+3,
+1,
+2
+],
+"golden toilet": [
+15,
+3,
+1,
+2
+],
+"toilet paper": [
+0,
+4,
+1,
+1
+],
+"plunger": [
+1,
+4,
+1,
+1
+],
+"rubber duck": [
+2,
+4,
+1,
+1
+],
+"poop throne": [
+0,
+5,
+3,
+4
+],
+"sludge fountain": [
+7,
+5,
+3,
+4
+],
+"warning sign": [
+3,
+5,
+1,
+2
+],
+"barrel": [
+7,
+4,
+1,
+1
+],
+"crate": [
+8,
+4,
+1,
+1
+],
+"leaking drum": [
+10,
+5,
+1,
+1
+],
+"sewer mushrooms": [
+11,
+5,
+1,
+1
+],
+"sludge mounds": [
+12,
+5,
+2,
+1
+],
+"boss door": [
+10,
+6,
+4,
+4
+],
+"dinner table": [
+14,
+5,
+2,
+2
+]
+}

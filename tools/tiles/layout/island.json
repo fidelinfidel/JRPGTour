@@ -1,0 +1,230 @@
+{
+"petals": [
+0,
+0,
+1,
+1
+],
+"aisle runner": [
+1,
+0,
+1,
+1
+],
+"shells": [
+2,
+0,
+1,
+1
+],
+"dock planks": [
+3,
+0,
+1,
+1
+],
+"chapel tiles": [
+4,
+0,
+1,
+1
+],
+"tally marks": [
+5,
+0,
+1,
+1
+],
+"whitewash wall": [
+6,
+0,
+3,
+2
+],
+"chapel wall": [
+9,
+0,
+3,
+2
+],
+"white house": [
+0,
+1,
+5,
+5
+],
+"dome house": [
+5,
+2,
+5,
+5
+],
+"chapel": [
+0,
+7,
+7,
+8
+],
+"bell tower": [
+12,
+0,
+3,
+7
+],
+"palm tree": [
+7,
+7,
+3,
+4
+],
+"mooring post": [
+15,
+0,
+1,
+2
+],
+"rowboat": [
+10,
+7,
+3,
+2
+],
+"parasol": [
+13,
+7,
+3,
+3
+],
+"amphora": [
+5,
+1,
+1,
+1
+],
+"fruit stall": [
+10,
+9,
+3,
+3
+],
+"fountain": [
+7,
+12,
+4,
+4
+],
+"low wall": [
+0,
+6,
+3,
+1
+],
+"rose hedge": [
+13,
+10,
+3,
+1
+],
+"wedding arch": [
+11,
+12,
+4,
+4
+],
+"altar": [
+0,
+15,
+3,
+2
+],
+"pew": [
+3,
+15,
+3,
+2
+],
+"wedding cake": [
+10,
+2,
+2,
+3
+],
+"banquet table": [
+6,
+16,
+5,
+2
+],
+"banquet chair": [
+15,
+2,
+1,
+2
+],
+"lantern string": [
+11,
+16,
+4,
+2
+],
+"guitar on a stand": [
+15,
+4,
+1,
+2
+],
+"double bed": [
+0,
+17,
+3,
+3
+],
+"five-day sundial": [
+10,
+5,
+2,
+2
+],
+"day stone unlit": [
+15,
+11,
+1,
+2
+],
+"day stone lit": [
+15,
+13,
+1,
+2
+],
+"melting clock": [
+3,
+17,
+2,
+2
+],
+"staring flower": [
+15,
+15,
+1,
+2
+],
+"dream mushroom": [
+5,
+17,
+1,
+2
+],
+"barrel": [
+3,
+6,
+1,
+1
+],
+"crate": [
+4,
+6,
+1,
+1
+]
+}

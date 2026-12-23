@@ -1,0 +1,230 @@
+{
+"cable run": [
+0,
+0,
+1,
+1
+],
+"queue arrow": [
+1,
+0,
+1,
+1
+],
+"loose papers": [
+2,
+0,
+1,
+1
+],
+"floor light": [
+3,
+0,
+1,
+1
+],
+"studio wall": [
+4,
+0,
+3,
+2
+],
+"office wall": [
+7,
+0,
+3,
+2
+],
+"city window": [
+10,
+0,
+3,
+2
+],
+"server rack": [
+13,
+0,
+1,
+2
+],
+"server bank": [
+0,
+1,
+3,
+2
+],
+"live screen": [
+3,
+2,
+4,
+3
+],
+"chat screen": [
+14,
+0,
+2,
+3
+],
+"streaming desk": [
+7,
+2,
+3,
+2
+],
+"gaming chair": [
+10,
+2,
+1,
+2
+],
+"ring light": [
+11,
+2,
+1,
+2
+],
+"broadcast camera": [
+12,
+2,
+1,
+2
+],
+"cubicle desk": [
+0,
+3,
+2,
+2
+],
+"cubicle wall": [
+13,
+3,
+3,
+1
+],
+"government counter": [
+7,
+4,
+4,
+3
+],
+"ticket machine": [
+2,
+3,
+1,
+2
+],
+"queue barrier": [
+11,
+4,
+3,
+1
+],
+"filing cabinet": [
+14,
+4,
+1,
+2
+],
+"paperwork stack": [
+0,
+5,
+2,
+3
+],
+"water cooler": [
+15,
+4,
+1,
+2
+],
+"coffee machine": [
+2,
+5,
+1,
+2
+],
+"office plant": [
+3,
+5,
+1,
+2
+],
+"elevator": [
+4,
+5,
+3,
+3
+],
+"lounge sofa": [
+11,
+5,
+3,
+2
+],
+"meeting table": [
+7,
+7,
+4,
+2
+],
+"holo heart": [
+14,
+6,
+1,
+2
+],
+"holo laugh": [
+15,
+6,
+1,
+2
+],
+"holo cry": [
+2,
+7,
+1,
+2
+],
+"satellite dish": [
+11,
+7,
+2,
+2
+],
+"scanner gate": [
+3,
+8,
+3,
+3
+],
+"trophy": [
+13,
+7,
+1,
+2
+],
+"speech podium": [
+0,
+9,
+3,
+3
+],
+"tower front": [
+6,
+9,
+6,
+8
+],
+"barrel": [
+3,
+1,
+1,
+1
+],
+"crate": [
+13,
+2,
+1,
+1
+]
+}
