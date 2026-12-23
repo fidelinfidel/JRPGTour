@@ -6,8 +6,8 @@ namespace JRPGTour;
 
 /// <summary>
 /// The Miza_Waltz quit gag (doc: Menus and screens). Every way of quitting from inside the game (Game End's
-/// To Title and Shutdown, the title screen's Shutdown) shows one of her requests, picked at random but never
-/// the one shown last time, with Yes / No under it. Neither answer quits: the player goes back to the menu.
+/// To Title and Shutdown, the title screen's Shutdown) shows Miza_Waltz's request to wear the Mimikyu
+/// hat, with Yes / No under it. Neither answer quits: the player goes back to the menu.
 /// Only closing the window ends the game.
 /// </summary>
 public partial class QuitPrompt : CanvasLayer

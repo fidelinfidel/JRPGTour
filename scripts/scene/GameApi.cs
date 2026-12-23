@@ -433,6 +433,9 @@ public partial class GameApi : Node
     public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }
     /// <summary>Opens a shop by its file name in data/database/shops ("nakuri") and waits until the player leaves.</summary>
     public Task Shop(string shop) { Cmd(); return M.OpenShop(shop); }
+    /// <summary>Opens a picture-dial safe and waits. answer: the right pictures from left to right, out of ship, king
+    /// and mask ("ship, king, mask"). 1 if it opened, 0 for a wrong try, -1 if the player walked away.</summary>
+    public Task<int> OpenSafe(string answer) { Cmd(); return M.OpenSafe(answer); }
     /// <summary>What a night at Fidel's inn costs.</summary>
     public int InnPrice() { Cmd(); return Database.I.Inn.Price; }
     /// <summary>A night at Fidel's inn: pays, fades out to the inn music, serves a random dinner and fades back in.

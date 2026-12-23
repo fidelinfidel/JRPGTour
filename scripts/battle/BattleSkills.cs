@@ -125,6 +125,12 @@ public partial class BattleScreen
         var skill = c.Skill!;
         who.Actor!.Mp = Math.Max(0, who.Actor.Mp - skill.MpCost);
         RefreshHp();
+        if (Key(skill) == "splash") // the Magikarp hat's: it does nothing, in its own words
+        {
+            await Say($"{who.Name} used splash", 45);
+            await Say("but nothing happened", 45);
+            return;
+        }
         await Say($"{who.Name} uses {skill.Name}!", 30);
         switch (Key(skill))
         {

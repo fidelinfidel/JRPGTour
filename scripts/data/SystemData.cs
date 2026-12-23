@@ -24,8 +24,8 @@ public partial class SystemData : Resource
     [Export] public string Currency { get; set; } = "Bits";
 
     [ExportGroup("Quitting")]
-    /// <summary>Miza_Waltz's requests: every quit prompt shows one at random (never the same one twice in a
-    /// row) in place of "Are you sure you want to quit?", and neither answer quits.</summary>
+    /// <summary>Miza_Waltz's request (to wear the Mimikyu hat), shown by every quit prompt in place of
+    /// "Are you sure you want to quit?", and neither answer quits.</summary>
     [Export] public string[] QuitRequests { get; set; } = { };
 
     [ExportGroup("Sounds")]

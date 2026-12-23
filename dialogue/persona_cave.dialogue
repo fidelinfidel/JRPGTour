@@ -63,6 +63,32 @@ do PlaySound("Move", 80)
 do GoTo("PersonaCaveSideRoom", 9, 12, "up")
 => END
 
+~ PersonaCavePalaceHall_Miza_p0
+# Placeholder (you write this): meeting Miza_Waltz. He sits reading by the safe, stuck: the material he needs is inside.
+# Tone: puzzled and distracted, glad of the help. It should send the player to look at the safe.
+(Placeholder) Miza_Waltz is stuck on the safe.
+=> END
+
+~ PersonaCavePalaceHall_Safe_p0
+# The answer is the order of the hall's three paintings, left to right: ship, king, mask.
+match OpenSafe("ship, king, mask")
+	when 1
+		do PlaySound("Open1")
+		do GiveItem("Fish Scale")
+		# Placeholder (you write this): the safe opens and Cracen gets the Fish Scale.
+		# Tone: Miza goes from puzzled to shocked to happy, then vanishes to Nakuri's shop. A hint to follow him there.
+		do Balloon("Miza_Waltz", "exclamation")
+		(Placeholder) The safe opens. Miza_Waltz is off to Nakuri's shop.
+		do PlaySound("Teleport")
+		do Flash("white", 0.5)
+		do SetFlag("MizaSafeOpened")
+	when 0
+		# Placeholder (you write this): a wrong try. The dials go back to the start.
+		# Tone: light and encouraging, maybe a nudge to look around the room.
+		do Balloon("Miza_Waltz", "question")
+		(Placeholder) Wrong pictures. The dials reset.
+=> END
+
 ~ PersonaCaveSideRoom_Exit1_p0
 do PlaySound("Move", 80)
 do GoTo("PersonaCavePalaceHall", 22, 4, "down")

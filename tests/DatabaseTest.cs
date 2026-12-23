@@ -41,7 +41,7 @@ public partial class DatabaseTest : Node
         Check(gags.Count == 58, $"58 gag items ({gags.Count})");
         Check(gags.All(g => g.FromGame != "" && g.Description != "" && g.Price > 0), "gag items have a game, description and price");
         Check(gags.Select(g => g.FromGame).Distinct().Count() == gags.Count, "one gag item per game");
-        Check(db.Items.Values.Count(i => i.Kind == ItemData.Kinds.Equip && i.EquipFor > 0) == 6, "six equipment items made for party members");
+        Check(db.Items.Values.Count(i => i.Kind == ItemData.Kinds.Equip && i.Slot == EquipSlot.Special && i.EquipFor > 0) == 6, "six equipment items made for party members");
 
         // Menu description boxes show two lines, 512 px wide.
         foreach (var it in db.Items.Values)

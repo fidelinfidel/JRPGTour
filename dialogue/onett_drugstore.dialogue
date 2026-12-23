@@ -7,6 +7,22 @@
 do Shop("nakuri")
 => END
 
+~ OnettDrugstore_Miza_p0
+# Miza_Waltz comes here once the painting safe in the Persona 5 cave is open.
+if Flag("MizaMagikarpHat")
+	# Placeholder (you write this): talking to Miza_Waltz again after the trade.
+	# Tone: content. Maybe a hint that he'll turn up in the next dungeon.
+	(Placeholder) Miza_Waltz has nothing to trade right now.
+else
+	# Placeholder (you write this): the trade, the Fish Scale for the Magikarp Hat.
+	# Tone: delighted and very proud of a hat that does nothing. (His dance goes here once he has his own sprite.)
+	(Placeholder) Miza_Waltz trades the Magikarp Hat for the Fish Scale.
+	do TakeItem("Fish Scale")
+	do GiveItem("Magikarp Hat")
+	do SetFlag("MizaMagikarpHat")
+	do PlaySound("Item3")
+=> END
+
 ~ OnettDrugstore_Payphone_p0
 # Placeholder (you write this): the call before saving. In EarthBound, Ness phones his dad, who saves the game.
 # Tone: a quick, warm phone call home.

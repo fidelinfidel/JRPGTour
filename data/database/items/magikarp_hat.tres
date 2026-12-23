@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_mkhat"]
+[ext_resource type="Resource" path="res://data/database/skills/splash.tres" id="2_mkhat"]
+
+[resource]
+script = ExtResource("1_mkhat")
+Name = "Magikarp Hat"
+Kind = 3
+DesignNote = "Miza_Waltz's first hat. Gives Cracen Splash while he wears it."
+EquipFor = 1
+Slot = 2
+GrantsSkill = ExtResource("2_mkhat")

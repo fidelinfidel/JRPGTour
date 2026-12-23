@@ -107,7 +107,7 @@ public partial class Main : Node
                 case TitleScreen.ControlsCommand:
                     await ControlsScreen.Open(this);
                     break;
-                default: // Shutdown: one of Miza_Waltz's requests, then back to the title commands
+                default: // Shutdown: Miza_Waltz's request, then back to the title commands
                     await QuitPrompt.Ask(this);
                     break;
             }
@@ -501,7 +501,7 @@ public partial class Main : Node
                 layer.AddChild(end);
                 int e = await end.Select(this);
                 end.QueueFree();
-                // To Title and Shutdown both get one of Miza_Waltz's requests instead, then it's back to the menu.
+                // To Title and Shutdown both get Miza_Waltz's request instead, then it's back to the menu.
                 if (e == 0 || e == 1) await QuitPrompt.Ask(this);
             }
         }
@@ -579,6 +579,20 @@ public partial class Main : Node
         screen.QueueFree();
         _menuOpen = wasOpen;
         _menuClosedFrame = Engine.GetPhysicsFrames();
+    }
+
+    /// <summary>One try at a picture-dial safe (see GameApi.OpenSafe).</summary>
+    public async Task<int> OpenSafe(string answer)
+    {
+        bool wasOpen = _menuOpen;
+        _menuOpen = true;
+        var screen = new SafeScreen(this, answer);
+        AddChild(screen);
+        int result = await screen.Run();
+        screen.QueueFree();
+        _menuOpen = wasOpen;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
+        return result;
     }
 
     SaveData BuildSaveData()

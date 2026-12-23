@@ -6,8 +6,8 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// The Miza_Waltz quit gag: random requests never repeat back to back, and the title's Shutdown and Game End's
-/// To Title / Shutdown all show one and then carry on instead of quitting. Screenshots go to user://game_end_N.png.
+/// The Miza_Waltz quit gag: the only request is the Mimikyu hat, and the title's Shutdown and Game End's
+/// To Title / Shutdown all show it and then carry on instead of quitting. Screenshots go to user://game_end_N.png.
 /// Run with a window: Godot --path . res://tests/game_end_test.tscn
 /// </summary>
 public partial class GameEndTest : Node
@@ -21,19 +21,10 @@ public partial class GameEndTest : Node
         AddChild(_main);
         await Wait(60);
 
-        // The picker: 29 requests, 3000 picks, never the same twice in a row, every one shows up.
-        int n = Database.I.System.QuitRequests.Length, last = -1;
-        var seen = new System.Collections.Generic.HashSet<int>();
-        bool repeats = false;
-        for (int k = 0; k < 3000; k++)
-        {
-            int i = QuitPrompt.NextIndex(n);
-            repeats |= i == last;
-            seen.Add(i);
-            last = i;
-        }
-        bool picker = n == 29 && !repeats && seen.Count == n;
-        GD.Print($"picker requests={n} repeats={repeats} seen={seen.Count}");
+        // The request: only the Mimikyu hat, however many times the player tries to quit.
+        var requests = Database.I.System.QuitRequests;
+        bool request = requests.Length == 1 && requests[0].Contains("Mimikyu hat")
+            && Enumerable.Range(0, 100).All(_ => QuitPrompt.NextIndex(requests.Length) == 0);
 
         // Title: Shutdown asks, Yes leaves the title up.
         var title = (TitleScreen)typeof(Main).GetField("_title", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(_main)!;
@@ -60,8 +51,8 @@ public partial class GameEndTest : Node
         await Press(Controls.Cancel); await Wait(10);
         bool closed = !_main.IsBusy;
 
-        GD.Print($"RESULT picker={picker} title={titleStays} toTitle={toTitle} shutdown={shutdown} menuClosed={closed}");
-        GetTree().Quit(picker && titleStays && toTitle && shutdown && closed ? 0 : 1);
+        GD.Print($"RESULT request={request} title={titleStays} toTitle={toTitle} shutdown={shutdown} menuClosed={closed}");
+        GetTree().Quit(request && titleStays && toTitle && shutdown && closed ? 0 : 1);
     }
 
     bool Prompts() => _main.GetChildren().OfType<QuitPrompt>().Any(p => !p.IsQueuedForDeletion());
