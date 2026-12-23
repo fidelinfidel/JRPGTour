@@ -81,7 +81,7 @@ public partial class MessageBox : CanvasLayer
             AutowrapMode = TextServer.AutowrapMode.Off,
             ClipContents = false,
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            Position = new Vector2(RmWindow.Padding, RmWindow.Padding - 2),
+            Position = new Vector2(RmWindow.Padding, RmWindow.Padding),
             Size = new Vector2(Width, LineHeight + 4),
         };
         _nameLabel.AddThemeFontOverride("normal_font", RmWindow.Font);

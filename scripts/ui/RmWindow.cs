@@ -12,7 +12,11 @@ public partial class RmWindow : Control
     public static Texture2D Skin => Assets.Graphic("System", "Window")!;
 
     public static Font Font => _font ??= GD.Load<FontFile>("res://assets/fonts/VL-Gothic-Regular.ttf");
-    public const int FontSize = 24;
+    /// <summary>Height of a row of window text, which is what RPG Maker calls font size 24.</summary>
+    const int RowHeight = 24;
+    /// <summary>The menu font's Godot size: the largest whose line height (23) fits a 24 px row. At 24 its lines
+    /// are 31 px tall, so letters hang through the cursor and out of the window.</summary>
+    public const int FontSize = 18;
 
     static Font? _messageFont;
     static int _messageFontSize;
@@ -37,8 +41,8 @@ public partial class RmWindow : Control
         {
             if (_messageFontSize == 0)
             {
-                _messageFontSize = FontSize;
-                while (_messageFontSize > 8 && MessageFont.GetHeight(_messageFontSize) > FontSize + 0.5f) _messageFontSize--;
+                _messageFontSize = RowHeight;
+                while (_messageFontSize > 8 && MessageFont.GetHeight(_messageFontSize) > RowHeight + 0.5f) _messageFontSize--;
             }
             return _messageFontSize;
         }
@@ -92,11 +96,15 @@ public partial class RmWindow : Control
         frame.SetAnchorsPreset(LayoutPreset.FullRect);
     }
 
-    public static Label MakeLabel(string text = "")
+    // Menus place labels 2 px above their row; this brings row-sized text back down to the row's middle.
+    static readonly StyleBoxEmpty RowInset = new() { ContentMarginTop = 2 };
+
+    public static Label MakeLabel(string text = "", int size = FontSize)
     {
         var l = new Label { Text = text, MouseFilter = MouseFilterEnum.Ignore };
         l.AddThemeFontOverride("font", Font);
-        l.AddThemeFontSizeOverride("font_size", FontSize);
+        l.AddThemeFontSizeOverride("font_size", size);
+        if (size == FontSize) l.AddThemeStyleboxOverride("normal", RowInset);
         l.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.5f));
         l.AddThemeConstantOverride("shadow_offset_x", 1);
         l.AddThemeConstantOverride("shadow_offset_y", 1);

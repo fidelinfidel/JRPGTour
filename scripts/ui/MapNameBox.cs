@@ -23,7 +23,8 @@ public partial class MapNameBox : CanvasLayer
         });
         _label = RmWindow.MakeLabel();
         _label.HorizontalAlignment = HorizontalAlignment.Center;
-        _label.Position = new Vector2(0, 8);
+        _label.VerticalAlignment = VerticalAlignment.Center;
+        _label.Position = new Vector2(0, 7);
         _label.Size = new Vector2(240, 32);
         _root.AddChild(_label);
     }

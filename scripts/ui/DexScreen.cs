@@ -299,9 +299,7 @@ public partial class DexScreen : CanvasLayer
 
     static Label Small(string text, int size)
     {
-        var l = RmWindow.MakeLabel(text);
-        l.AddThemeFontSizeOverride("font_size", size);
-        return l;
+        return RmWindow.MakeLabel(text, size);
     }
 
     static Label Text(Control parent, string text, Vector2 at)

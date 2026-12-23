@@ -22,8 +22,7 @@ public partial class TitleScreen : CanvasLayer
 
         if (sys.DrawTitle)
         {
-            var title = RmWindow.MakeLabel(sys.GameTitle.Trim());
-            title.AddThemeFontSizeOverride("font_size", 32);
+            var title = RmWindow.MakeLabel(sys.GameTitle.Trim(), 32);
             title.AddThemeColorOverride("font_outline_color", Colors.Black);
             title.AddThemeConstantOverride("outline_size", 8);
             title.HorizontalAlignment = HorizontalAlignment.Center;
@@ -37,8 +36,7 @@ public partial class TitleScreen : CanvasLayer
         // Runs from the editor add "+dev": they're ahead of the last numbered build.
         var version = ProjectSettings.GetSetting("application/config/version", "").AsString();
         if (version == "") version = "0.0.0";
-        var ver = RmWindow.MakeLabel($"v{version}{(OS.HasFeature("template") ? "" : "+dev")}");
-        ver.AddThemeFontSizeOverride("font_size", 16);
+        var ver = RmWindow.MakeLabel($"v{version}{(OS.HasFeature("template") ? "" : "+dev")}", 16);
         ver.AddThemeColorOverride("font_outline_color", Colors.Black);
         ver.AddThemeConstantOverride("outline_size", 4);
         ver.HorizontalAlignment = HorizontalAlignment.Right;
