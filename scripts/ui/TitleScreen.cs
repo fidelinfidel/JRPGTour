@@ -6,7 +6,7 @@ namespace JRPGTour;
 /// <see cref="Main"/> drives the command selection.</summary>
 public partial class TitleScreen : CanvasLayer
 {
-    public const int NewGame = 0, Continue = 1, Shutdown = 2;
+    public const int NewGame = 0, Continue = 1, ControlsCommand = 2, Shutdown = 3;
     public CommandWindow Commands { get; private set; } = null!;
 
     public override void _Ready()
@@ -46,7 +46,7 @@ public partial class TitleScreen : CanvasLayer
         AddChild(ver);
 
         bool canContinue = SaveSystem.AnyExists();
-        Commands = new CommandWindow(new[] { "New Game", "Continue", "Shutdown" }, 175, new[] { true, canContinue, true })
+        Commands = new CommandWindow(new[] { "New Game", "Continue", "Controls", "Shutdown" }, 175, new[] { true, canContinue, true, true })
         {
             Index = canContinue ? Continue : NewGame,
         };

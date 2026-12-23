@@ -104,6 +104,9 @@ public partial class Main : Node
                         return;
                     }
                     break;
+                case TitleScreen.ControlsCommand:
+                    await ControlsScreen.Open(this);
+                    break;
                 default: // Shutdown: one of Miza_Waltz's requests, then back to the title commands
                     await QuitPrompt.Ask(this);
                     break;
@@ -370,7 +373,7 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Game End" };
+        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Controls", "Game End" };
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -443,6 +446,13 @@ public partial class Main : Node
                 {
                     layer.Visible = false;
                     await OpenSaveScreen();
+                    layer.Visible = true;
+                    continue;
+                }
+                if (command == "Controls")
+                {
+                    layer.Visible = false;
+                    await ControlsScreen.Open(this);
                     layer.Visible = true;
                     continue;
                 }
