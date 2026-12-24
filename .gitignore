@@ -7,3 +7,8 @@ __pycache__/
 *.pyc
 Build/
 *.pck
+
+# Real games' battle music: bought tracks stay on this computer (see battle_music/HOW TO ADD MUSIC.md).
+battle_music/*
+!battle_music/.gdignore
+!battle_music/HOW TO ADD MUSIC.md

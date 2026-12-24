@@ -4,6 +4,7 @@
     python tools/build.py minor      # 0.1.1 -> 0.2.0
     python tools/build.py major      # 0.2.0 -> 1.0.0
     python tools/build.py 0.3.0      # an exact version
+    python tools/build.py --with-battle-music   # also puts in the real games' music (see below)
 
 What it does, in order:
   1. Refuses to run if there are uncommitted changes to tracked files, so every build matches a commit.
@@ -14,6 +15,9 @@ What it does, in order:
   4. Commits the version bump as "Release v<version>", tags it v<version>, and zips the folder to
      Build/JRPGTour-v<version>.zip, ready to send to playtesters.
 If the export fails, the version files are put back and nothing is committed or tagged.
+The real games' battle tracks (the battle_music folder) are left out, so every fight plays the stock or cleared
+music. --with-battle-music copies them in next to the exe, and marks the build's name with "-with-real-music" so it
+isn't handed out by mistake.
 Nothing is pushed: run `git push --follow-tags` to share the release commit and tag.
 
 Set GODOT to the Godot console exe if it isn't at the default path below.
@@ -30,6 +34,8 @@ GODOT = os.environ.get(
 PRESET = "Windows Desktop"
 EXE_NAME = "JRPG Tour - Cracen's Bizarre Adventure.exe"
 VERSIONED_FILES = ["project.godot", "export_presets.cfg"]
+MUSIC_FLAG = "--with-battle-music"
+MUSIC_TYPES = (".ogg", ".mp3", ".wav")
 
 
 def git(*args, check=True):
@@ -87,8 +93,26 @@ def changes_since_last_build():
     return last, lines
 
 
+def add_battle_music(out_dir, include):
+    """Copies the real games' tracks into the build if asked to. Returns a line saying what it did."""
+    folder = os.path.join(ROOT, "battle_music")
+    tracks = [f for f in sorted(os.listdir(folder)) if f.lower().endswith(MUSIC_TYPES)] if os.path.isdir(folder) else []
+    if not include:
+        return f"Real battle music: LEFT OUT ({len(tracks)} on this computer). Use {MUSIC_FLAG} to include it."
+    if tracks:
+        os.makedirs(os.path.join(out_dir, "battle_music"), exist_ok=True)
+    for f in tracks:
+        shutil.copy2(os.path.join(folder, f), os.path.join(out_dir, "battle_music", f))
+    return f"Real battle music: INCLUDED ({len(tracks)} tracks). Don't share this build publicly."
+
+
 def main():
-    arg = sys.argv[1] if len(sys.argv) > 1 else "patch"
+    args = [a for a in sys.argv[1:] if a != MUSIC_FLAG]
+    with_music = MUSIC_FLAG in sys.argv[1:]
+    unknown = [a for a in args if a.startswith("-")]
+    if unknown:
+        sys.exit(f"Unknown option {unknown[0]}: the only one is {MUSIC_FLAG}")
+    arg = args[0] if args else "patch"
     if git("status", "--porcelain", "--untracked-files=no"):
         sys.exit("There are uncommitted changes. Commit or stash them first so the build matches a commit.")
     old = current_version()
@@ -97,7 +121,7 @@ def main():
     if git("tag", "--list", tag):
         sys.exit(f"Tag {tag} already exists.")
 
-    out_dir = os.path.join(ROOT, "Build", f"JRPGTour-{tag}")
+    out_dir = os.path.join(ROOT, "Build", f"JRPGTour-{tag}" + ("-with-real-music" if with_music else ""))
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
@@ -113,6 +137,8 @@ def main():
         print(result.stdout[-3000:], result.stderr[-3000:], sep="\n")
         sys.exit(f"Export failed (exit {result.returncode}). Version files put back; nothing committed.")
 
+    music = add_battle_music(out_dir, with_music)
+
     with open(os.path.join(out_dir, "CHANGES.txt"), "w", encoding="utf-8") as f:
         f.write(f"JRPG Tour {tag}\n")
         f.write(f"Changes since {last}:\n" if last else "Everything so far:\n")
@@ -124,6 +150,7 @@ def main():
     zip_path = shutil.make_archive(out_dir, "zip", os.path.dirname(out_dir), os.path.basename(out_dir))
     size = os.path.getsize(zip_path) / 1024 / 1024
     print(f"Built {tag}: {zip_path} ({size:.0f} MB)")
+    print(music)
     print("Tagged locally. To share the release commit and tag: git push --follow-tags")
 
 

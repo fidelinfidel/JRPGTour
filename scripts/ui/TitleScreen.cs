@@ -46,7 +46,7 @@ public partial class TitleScreen : CanvasLayer
         AddChild(ver);
 
         bool canContinue = SaveSystem.AnyExists();
-        Commands = new CommandWindow(new[] { "New Game", "Continue", "Controls", "Shutdown" }, 175, new[] { true, canContinue, true, true })
+        Commands = new CommandWindow(new[] { "New Game", "Continue", "Options", "Shutdown" }, 175, new[] { true, canContinue, true, true })
         {
             Index = canContinue ? Continue : NewGame,
         };

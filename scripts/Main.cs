@@ -309,7 +309,8 @@ public partial class Main : Node
 
         var theme = Database.I.System.BattleMusic?.ToJson();
         if (theme != null && games.Any(BattleRules.IsBoss)) theme["name"] = "Battle3"; // until bosses have their own themes
-        AudioManager.I.PlayBgm(theme);
+        if (BattleMusic.For(games) is { } own) AudioManager.I.PlayBattleTrack(own.track, own.stream);
+        else AudioManager.I.PlayBgm(theme);
         Battle = new BattleScreen(this, games, canEscape, shot != null ? ImageTexture.CreateFromImage(shot) : null);
         AddChild(Battle);
         var result = await Battle.Run();
@@ -373,7 +374,7 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Controls", "Game End" };
+        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Options", "Game End" };
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -449,7 +450,7 @@ public partial class Main : Node
                     layer.Visible = true;
                     continue;
                 }
-                if (command == "Controls")
+                if (command == "Options")
                 {
                     layer.Visible = false;
                     await ControlsScreen.Open(this);
@@ -458,7 +459,7 @@ public partial class Main : Node
                 }
                 if (command == "Debug") // DEBUG: remove with scripts/debug
                 {
-                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex", "Nakuri's shop", "Give 100,000 Bits", "Clear dungeon 1", "Random battle", "Chrono Trigger battle", "Heal everyone", "Everyone joins", "Persona 5 battle" }, 220);
+                    var tools = new CommandWindow(new[] { "Teleport", "Give every item", "Fill half the Dex", "Nakuri's shop", "Give 100,000 Bits", "Clear dungeon 1", "Random battle", "Chrono Trigger battle", "Heal everyone", "Everyone joins", "Persona 5 battle", "Battle music" }, 220);
                     tools.Position = new Vector2(160, 0);
                     layer.AddChild(tools);
                     int t = await tools.Select(this);
@@ -485,6 +486,21 @@ public partial class Main : Node
                     }
                     if (t == 8) { foreach (var m in GameState.I.Members) m.RecoverAll(); AudioManager.I.PlaySystemSe(16); continue; }
                     if (t == 9) { foreach (var n in new[] { "Crono", "Deformed", "MisterJRPG", "ManaDryad" }) GameApi.I.JoinParty(n); AudioManager.I.PlaySystemSe(16); continue; } // to try every skill
+                    if (t == 11) // every track in the list and whether it would play: pick one to hear it in a battle
+                    {
+                        var tracks = BattleMusic.List();
+                        var rows = tracks.Select(x => x.Game.Name + (BattleMusic.Find(x) == null ? " (no file)" : BattleMusic.Allowed(x) ? "" : " (stream-safe is on)")).ToList();
+                        if (rows.Count == 0) { AudioManager.I.PlaySystemSe(3); continue; }
+                        var list = new CommandWindow(rows.Take(16).ToArray(), 384);
+                        list.Position = new Vector2(160, 0);
+                        layer.AddChild(list);
+                        int m = await list.Select(this);
+                        list.QueueFree();
+                        if (m < 0) continue;
+                        layer.Visible = false;
+                        await RunBattle(new[] { tracks[m].Game }, canEscape: true, canLose: false);
+                        return;
+                    }
                     if (t < 0) continue;
                     var areas = new CommandWindow(DebugMenu.Names, 260);
                     areas.Position = new Vector2(160, 0);

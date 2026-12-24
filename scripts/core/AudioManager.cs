@@ -62,7 +62,17 @@ public partial class AudioManager : Node
         p.PitchScale = Mathf.Max(audio.Int("pitch"), 50) / 100f;
     }
 
-    public void PlayBgm(JsonNode? audio)
+    /// <summary>For tests: what the music player is doing.</summary>
+    internal string BgmName => _bgmName;
+    internal AudioStreamPlayer BgmPlayer => _bgm;
+
+    public void PlayBgm(JsonNode? audio) => PlayBgm(audio, null);
+
+    /// <summary>A game's own battle track. Its name only labels it: the music is already loaded.</summary>
+    public void PlayBattleTrack(BattleMusic.Track track, AudioStream stream) =>
+        PlayBgm(new JsonObject { ["name"] = "battle_music/" + track.File, ["volume"] = track.Volume, ["pitch"] = 100 }, stream);
+
+    void PlayBgm(JsonNode? audio, AudioStream? loaded)
     {
         var name = audio?.Str("name") ?? "";
         if (name == "") { StopBgm(); return; }
@@ -72,7 +82,7 @@ public partial class AudioManager : Node
         Apply(_bgm, audio!);
         if (name == _bgmName && _bgm.Playing) return;
         _bgmName = name;
-        _bgm.Stream = LoadStream("BGM", name, true);
+        _bgm.Stream = loaded ?? LoadStream("BGM", name, true);
         if (!_me.Playing) _bgm.Play();
     }
 

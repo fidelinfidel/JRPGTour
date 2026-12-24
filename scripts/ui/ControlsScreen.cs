@@ -4,17 +4,17 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// The Controls screen, from the title and the menu: each action's key, alternate key and gamepad button. Confirm
-/// on one waits for the new key or button; one already used elsewhere swaps places. The last row puts the
-/// defaults back.
+/// The Options screen, from the title and the menu: each action's key, alternate key and gamepad button. Confirm
+/// on one waits for the new key or button; one already used elsewhere swaps places. Under them are
+/// Stream-safe music (see <see cref="Settings"/>) and putting the default controls back.
 /// </summary>
 public partial class ControlsScreen : CanvasLayer
 {
     const int W = 544, H = 416, Line = 24, P = RmWindow.Padding, HelpH = 72;
-    const int NameW = 136, ColW = (W - P * 2 - NameW) / Controls.SlotCount;
+    const int NameW = 136, ColW = (W - P * 2 - NameW) / Controls.SlotCount, WideW = 252;
     const int WaitFrames = 5 * 60; // how long it listens for a new key before giving up
     static readonly string[] Headers = { "Key", "Alternate", "Gamepad" };
-    static readonly int ResetRow = Controls.Actions.Length;
+    static readonly int MusicRow = Controls.Actions.Length, ResetRow = MusicRow + 1;
 
     readonly Main _main;
     TextBox _help = null!;
@@ -65,8 +65,10 @@ public partial class ControlsScreen : CanvasLayer
             int rows = ResetRow + 1;
             if (Input.IsActionJustPressed(Controls.Down)) _row = (_row + 1) % rows;
             else if (Input.IsActionJustPressed(Controls.Up)) _row = (_row + rows - 1) % rows;
-            else if (_row < ResetRow && Input.IsActionJustPressed(Controls.Right)) _col = (_col + 1) % Controls.SlotCount;
-            else if (_row < ResetRow && Input.IsActionJustPressed(Controls.Left)) _col = (_col + Controls.SlotCount - 1) % Controls.SlotCount;
+            else if (_row == MusicRow && (Input.IsActionJustPressed(Controls.Right) || Input.IsActionJustPressed(Controls.Left) || Input.IsActionJustPressed(Controls.Confirm)))
+                Settings.StreamSafeMusic = !Settings.StreamSafeMusic;
+            else if (_row < MusicRow && Input.IsActionJustPressed(Controls.Right)) _col = (_col + 1) % Controls.SlotCount;
+            else if (_row < MusicRow && Input.IsActionJustPressed(Controls.Left)) _col = (_col + Controls.SlotCount - 1) % Controls.SlotCount;
             else if (Input.IsActionJustPressed(Controls.Cancel)) { AudioManager.I.PlaySystemSe(2); return; }
             else if (Input.IsActionJustPressed(Controls.Confirm))
             {
@@ -137,25 +139,29 @@ public partial class ControlsScreen : CanvasLayer
 
     // ------------------------------------------------------------------ drawing
 
-    static float RowY(int row) => P + (row + 1) * Line + (row == ResetRow ? Line : 0); // a gap above the reset row
+    static float RowY(int row) => P + (row + 1) * Line + (row >= MusicRow ? Line : 0); // a gap under the controls
 
     void Refresh()
     {
         foreach (var c in _rows.GetChildren()) { _rows.RemoveChild(c); c.QueueFree(); }
         for (int c = 0; c < Headers.Length; c++)
             Text(Headers[c], c, P).Modulate = RmWindow.TextColor(16);
-        for (int r = 0; r < ResetRow; r++)
+        for (int r = 0; r < MusicRow; r++)
         {
             string action = Controls.Actions[r];
             Text(Controls.ActionName(action), -1, RowY(r)).Modulate = RmWindow.TextColor(16);
             for (int c = 0; c < Controls.SlotCount; c++) Text(Controls.SlotName(action, c), c, RowY(r));
         }
-        Text("Reset to defaults", -1, RowY(ResetRow));
+        Text("Stream-safe music", -1, RowY(MusicRow)).Modulate = RmWindow.TextColor(16);
+        var state = Text(Settings.StreamSafeMusic ? "On" : "Off", -1, RowY(MusicRow));
+        state.Position += new Vector2(WideW - 40, 0);
+        Text("Reset controls to defaults", -1, RowY(ResetRow));
 
-        bool reset = _row == ResetRow;
-        _cursor.Position = new Vector2(P + (reset ? 0 : NameW + _col * ColW), RowY(_row));
-        _cursor.Size = new Vector2(reset ? 172 : ColW, Line);
-        _help.Text = reset ? "Puts every control back to how it was at first."
+        bool wide = _row >= MusicRow;
+        _cursor.Position = new Vector2(P + (wide ? 0 : NameW + _col * ColW), RowY(_row));
+        _cursor.Size = new Vector2(wide ? WideW : ColW, Line);
+        _help.Text = _row == MusicRow ? (Settings.StreamSafeMusic ? "On: battles only play music that's safe to stream." : "Off: battles can play the real games' music.\nDon't stream or record with this off.")
+            : _row == ResetRow ? "Puts every control back to how it was at first."
             : "Pick one to change it.\nOne that's already in use swaps places.";
     }
 
