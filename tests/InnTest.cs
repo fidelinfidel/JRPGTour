@@ -32,7 +32,8 @@ public partial class InnTest : Node
         await Walk(Controls.Up, 1);
         await Wait(60);
         bool entered = _main.Map!.MapId == 16 && P.X == 10 && P.Y == 13;
-        await Shot();                                                     // 0: just inside
+        await Shot();                                                     // 0: just inside, Crono out of the party's pocket
+        bool checkedBowl = await BowlScene(shots: true);                  // 1-2: at the bowl, on his way back
 
         // Up to row 8, along to the counter in front of Fidel.
         await Walk(Controls.Up, 5); await Walk(Controls.Right, 4); await Face(Controls.Up);
@@ -77,10 +78,53 @@ public partial class InnTest : Node
         await Walk(Controls.Left, 4); await Walk(Controls.Down, 8);
         await Wait(60);
         bool left = _main.Map!.MapId == 14 && P.X == 26 && P.Y == 10;
-        await Shot();                                                     // 3: back in Onett
+        await Shot();                                                     // 5: back in Onett
 
-        GD.Print($"RESULT entered={entered} atCounter={atCounter} tooPoor={tooPoor} paid={paid} healed={healed} meal={meal} declined={declined} everyMeal={everyMeal} ({string.Join(", ", seen)}) left={left} at={_main.Map!.MapId}:{P.X},{P.Y}");
-        GetTree().Quit(entered && atCounter && tooPoor && paid && healed && declined && everyMeal && left ? 0 : 1);
+        // In again, still holding up: Crono checks the bowl again and Cracen stays put until he's done.
+        P.Direction = 8;
+        Input.ActionPress(Controls.Up);
+        for (int i = 0; i < 200 && _main.Map!.MapId != 16; i++) await Wait(1);
+        if (_main.Map!.MapId != 16) // say where he got stuck: the checks below need the inn's Crono
+        {
+            GD.Print($"RESULT FAIL: never got back into the inn. at={_main.Map.MapId}:{P.X},{P.Y} facing={P.Direction} left={left} holdingUp={Input.IsActionPressed(Controls.Up)} busy={_main.IsBusy} scene={GameApi.SceneRunning} message={_main.Message.IsOpen} focused={GetWindow().HasFocus()}");
+            Input.ActionRelease(Controls.Up);
+            GetTree().Quit(1);
+            return;
+        }
+        for (int i = 0; i < 100 && !Crono.IsMoving && !Crono.IsJumping; i++) await Wait(1);
+        bool held = P.X == 10 && P.Y == 13;
+        Input.ActionRelease(Controls.Up);
+        bool again = held && await BowlScene();
+
+        // Without Crono in the party nothing plays.
+        S.RemoveActor(2);
+        await _main.Transfer(14, 26, 10, 8, 2);
+        await _main.Transfer(16, 10, 13, 8, 2);
+        await Wait(10);
+        bool alone = !_main.IsBusy && !Crono.HasPage;
+
+        GD.Print($"RESULT entered={entered} checkedBowl={checkedBowl} again={again} alone={alone} atCounter={atCounter} tooPoor={tooPoor} paid={paid} healed={healed} meal={meal} declined={declined} everyMeal={everyMeal} ({string.Join(", ", seen)}) left={left} at={_main.Map!.MapId}:{P.X},{P.Y}");
+        GetTree().Quit(entered && checkedBowl && again && alone && atCounter && tooPoor && paid && healed && declined && everyMeal && left ? 0 : 1);
+    }
+
+    MapEvent Crono => _main.Map!.Events.First(e => e.EventName == "Crono");
+
+    /// Watches Crono's trip to Filly's bowl. True if he got to it, came back and was put away.
+    async Task<bool> BowlScene(bool shots = false)
+    {
+        bool reached = false, back = false;
+        for (int i = 0; i < 900 && _main.IsBusy; i++)
+        {
+            await Wait(1);
+            if (!reached && Crono.X == 6 && Crono.Y == 12 && !Crono.IsMoving)
+            {
+                reached = true;
+                if (shots) { await Wait(50); await Shot(); }
+            }
+            if (reached && !back && Crono.X == 8 && Crono.Direction == 6) { back = true; if (shots) await Shot(); }
+        }
+        await Wait(5);
+        return reached && back && !_main.IsBusy && Crono.Erased && P.X == 10 && P.Y == 13;
     }
 
     /// Talks to Fidel, picks Yes or No, and clicks through to the end.
@@ -88,12 +132,12 @@ public partial class InnTest : Node
     {
         await Press(Controls.Confirm); await Wait(30);
         await Wait(90); // the offer types out and its Yes/No comes up
-        if (shots) await Shot();                                          // 1: the offer
+        if (shots) await Shot();                                          // 3: the offer
         if (!yes) await Press(Controls.Down);
         await Press(Controls.Confirm);
         for (int i = 0; i < 400 && _main.IsBusy; i++)
         {
-            if (_main.Message.IsOpen) { if (shots) { await Wait(10); await Shot(); shots = false; } await Press(Controls.Confirm); } // 2: after dinner
+            if (_main.Message.IsOpen) { if (shots) { await Wait(10); await Shot(); shots = false; } await Press(Controls.Confirm); } // 4: after dinner
             await Wait(2);
         }
         await Wait(10);

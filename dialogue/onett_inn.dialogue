@@ -24,6 +24,19 @@ Fidel: (Placeholder: Fidel offers a night and dinner for {{InnPrice()}} Bits.) [
 	Fidel: (Placeholder: you turn the stay down.)
 => END
 
+# Plays each time you walk in with Crono in the party: he pops out, checks the food bowl of Filly
+# (Fidel's cat), meows and runs back. No lines. Remove() stops it looping until the next visit.
+~ OnettInn_Crono_p0
+do Move("this", "graphic $Crono, speed 5, jump 0 -1, left 4")
+do Face("Filly", "right")
+do PlaySound("Crono_Meow2", 80)
+do Balloon("this", "question")
+do Balloon("Filly", "silence", false)
+do Move("this", "right 4, down")
+do Remove("this")
+do Face("Filly", "down")
+=> END
+
 ~ OnettInn_Exit_p0
 do PlaySound("Move", 80)
 do GoTo("JRPGTown#2 Onett", 26, 10, "down")

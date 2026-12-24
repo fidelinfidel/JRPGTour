@@ -101,6 +101,7 @@ public partial class MapEvent : Character
         if (Scene == null && List.Count > 1)
             GD.PushWarning($"Map {Map.MapId} event {Id} ({Name}) has RPG Maker commands but no scene; it won't run.");
         RefreshGraphic();
+        if (Trigger == 3) Start(); // before the player gets a frame to walk off in
     }
 
     /// <summary>Marks the event to run. Returns true if it has commands to run.</summary>
