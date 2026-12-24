@@ -17,6 +17,12 @@ public partial class Player : Character
         SetGraphic(leader?.CharacterName ?? "", leader?.CharacterIndex ?? 0);
     }
 
+    public override void MoveTo(int x, int y)
+    {
+        base.MoveTo(x, y);
+        Map.GatherFollowers();
+    }
+
     bool CanMove => !Main.IsBusy && !IsRouteForced;
 
     public override void UpdateFrame()

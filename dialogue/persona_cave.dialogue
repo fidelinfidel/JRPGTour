@@ -3,24 +3,23 @@
 # StartBattle is true on a win. Losing is a game over; Persona 5 can't be escaped from.
 
 ~ PersonaCaveEntrance_Exit1_p0
-# Temporary: the way in from the world map or town isn't made yet, so the cave lets out at the edge of Onett.
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 27, 82, "down")
 => END
 
 ~ PersonaCaveEntrance_Exit2_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 27, 82, "down")
 => END
 
 ~ PersonaCaveEntrance_Exit3_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 27, 82, "down")
 => END
 
 ~ PersonaCaveEntrance_Exit4_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 27, 82, "down")
 => END
 
 ~ PersonaCaveEntrance_PalaceDoor_p0
@@ -145,4 +144,6 @@ if StartBattle("Persona 5", false)
 	# Placeholder (you write this): Cracen's verdict on Persona 5.
 	(Placeholder) Persona 5 defeat line.
 	do SetSelfFlag("A")
+	# Dungeon 1 is done: coffee goes on sale and the road to the big city opens.
+	do SetFlag("Dungeon1Cleared")
 => END

@@ -68,7 +68,7 @@ public partial class CityTest : Node
         await Go(16, 7); await Shot();
         await Go(16, 1); await Through(Controls.Up); At("north to the market", 22, 27, 32); await Shot();
         await Through(Controls.Down); At("back to the gate", 21, 16, 1);
-        await Go(16, 24); await Through(Controls.Down); At("out to Onett for now", 14, 49, 69);
+        await Go(16, 24); await Through(Controls.Down); At("out to the world map", 1, 14, 66);
     }
 
     async Task Market()

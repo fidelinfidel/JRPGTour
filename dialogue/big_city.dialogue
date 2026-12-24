@@ -59,21 +59,18 @@ else
 => END
 
 ~ BigCityGate_Exit1_p0
-# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 14, 66, "down")
 => END
 
 ~ BigCityGate_Exit2_p0
-# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 14, 66, "down")
 => END
 
 ~ BigCityGate_Exit3_p0
-# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+do GoTo("JRPGWorld", 14, 66, "down")
 => END
 
 ~ BigCityGate_North1_p0

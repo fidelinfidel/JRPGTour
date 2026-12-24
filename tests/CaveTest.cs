@@ -64,7 +64,7 @@ public partial class CaveTest : Node
         await Fight("Persona5", Controls.Up);
         await Go(10, 19); await Through(Controls.Down); At("out of the throne room", 18, 14, 4);
         await Go(14, 23); await Through(Controls.Down); At("out of the hall", 17, 13, 4);
-        await Go(13, 24); await Through(Controls.Down); At("out of the cave", 14, 49, 69);
+        await Go(13, 24); await Through(Controls.Down); At("out of the cave", 1, 27, 82);
     }
 
     void CheckData()

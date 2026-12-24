@@ -1,0 +1,71 @@
+# The world map (map 1) and the ways onto it from JRPG Town and Onett. The other ways are in big_city and persona_cave.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+
+~ JRPGTown_South_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGWorld", 64, 83, "down")
+=> END
+
+~ Onett_World_p0
+# TEMPORARY: the Persona 5 cave opens as soon as the party leaves Onett. Evil McEvil Face is meant to point them to it:
+# move this line to that scene once it is made.
+do SetFlag("PersonaCaveOpen")
+do PlaySound("Move", 80)
+do GoTo("JRPGWorld", 35, 59, "down")
+=> END
+
+~ JRPGWorld_JRPGTown1_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 10, 18, "up")
+=> END
+
+~ JRPGWorld_JRPGTown2_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown", 11, 18, "up")
+=> END
+
+~ JRPGWorld_LostWoods1_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 33, 6, "")
+=> END
+
+~ JRPGWorld_LostWoods2_p0
+do PlaySound("Move", 80)
+do GoTo("Route1LostWoods", 33, 6, "")
+=> END
+
+~ JRPGWorld_Onett1_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 31, 1, "down")
+=> END
+
+~ JRPGWorld_Onett2_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 32, 1, "down")
+=> END
+
+~ JRPGWorld_PersonaCave1_p0
+if Flag("PersonaCaveOpen")
+	do PlaySound("Move", 80)
+	do GoTo("PersonaCaveEntrance", 13, 24, "up")
+else
+	# Placeholder (you write this): the cave in the dragon's mouth, before Evil McEvil Face has pointed Cracen to it.
+	# Tone: it looks like bad news, and like the plot has not got here yet.
+	(Placeholder) There is no reason to go in here yet.
+=> END
+
+~ JRPGWorld_BigCity1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 24, "up")
+=> END
+
+~ JRPGWorld_BigCity2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 24, "up")
+=> END
+
+~ JRPGWorld_CityRocks_p0
+# Placeholder (you write this): rocks block the road to the big city until dungeon 1 is beaten.
+# Tone: a very convenient rockslide, the kind every JRPG has.
+(Placeholder) Rocks block the road.
+=> END

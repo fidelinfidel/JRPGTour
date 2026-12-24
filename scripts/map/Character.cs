@@ -59,7 +59,7 @@ public partial class Character : Node2D
     public virtual int RealMoveSpeed => MoveSpeed;
     float Distance => MathF.Pow(2, RealMoveSpeed) / 256f;
 
-    public void MoveTo(int x, int y)
+    public virtual void MoveTo(int x, int y)
     {
         X = x; Y = y;
         RealX = x; RealY = y;

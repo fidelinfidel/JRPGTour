@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://fgqhyn6i20ry"
+path="res://.godot/imported/world_map.dialogue-b3e88afb46b8731535e30fbe19de8a7f.tres"
+
+[deps]
+
+source_file="res://dialogue/world_map.dialogue"
+dest_files=["res://.godot/imported/world_map.dialogue-b3e88afb46b8731535e30fbe19de8a7f.tres"]
+
+[params]
+
+defaults=true

@@ -71,7 +71,7 @@ public partial class ShopScreenTest : Node
             visit.Free();
         }
         bool everyGag = shelf.Distinct().Count() == gags - 1 && !shelf.Contains("buster_sword") && s.GagsSeen.Count == gags - 1;
-        s.SetFlag("Dungeon1Cleared", true);
+        GameApi.I.SetFlag("Dungeon1Cleared");
         shop = new ShopScreen(_main, nakuri);
         _main.AddChild(shop);
         run = shop.Run();

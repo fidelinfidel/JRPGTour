@@ -20,11 +20,15 @@ public partial class GameMap : Node2D
     public Player Player = null!;
     public readonly List<MapEvent> Events = new();
     public Node2D Characters = null!;
+    /// <summary>The rest of the party, nearest to the leader first. Empty on maps without "party_follows".</summary>
+    public readonly List<PartyFollower> Followers = new();
+    Vector2I _leaderWas;
 
     TileMapLayer[] _layers = null!; // top to bottom: Upper, Ground2, Ground
     int[] _regions = System.Array.Empty<int>();
 
     public bool DisableDashing => Data.Bool("disable_dashing");
+    public bool PartyFollows => Data.Bool("party_follows");
     public string DisplayName => Data.Str("display_name");
 
     public void Setup(Main main, Player player)
@@ -61,7 +65,63 @@ public partial class GameMap : Node2D
     public void UpdateFrame()
     {
         Player.UpdateFrame();
+        UpdateFollowers();
         foreach (var e in Events) e.UpdateFrame();
+    }
+
+    void UpdateFollowers()
+    {
+        if (!PartyFollows) return;
+        RefreshFollowers();
+        var now = new Vector2I(Player.X, Player.Y);
+        if (now != _leaderWas)
+        {
+            var step = (now - _leaderWas).Abs();
+            if (Mathf.Max(step.X, step.Y) > 1) GatherFollowers();
+            else
+            {
+                var to = _leaderWas;
+                foreach (var f in Followers)
+                {
+                    var from = new Vector2I(f.X, f.Y);
+                    f.StepTo(to.X, to.Y);
+                    to = from;
+                }
+            }
+            _leaderWas = now;
+        }
+        foreach (var f in Followers) f.UpdateFrame();
+    }
+
+    /// <summary>One follower for each party member after the leader, looking like them.</summary>
+    void RefreshFollowers()
+    {
+        var members = GameState.I.Members.Skip(1).ToList();
+        while (Followers.Count > members.Count)
+        {
+            Followers[^1].QueueFree();
+            Followers.RemoveAt(Followers.Count - 1);
+        }
+        while (Followers.Count < members.Count)
+        {
+            Character ahead = Followers.Count > 0 ? Followers[^1] : Player;
+            var f = new PartyFollower { Map = this, Ahead = ahead, Through = true };
+            Followers.Add(f);
+            Characters.AddChild(f);
+            Characters.MoveChild(f, 0); // behind the ones ahead when they share a row
+            f.Gather();
+            f.MoveTo(ahead.X, ahead.Y);
+        }
+        for (int i = 0; i < members.Count; i++)
+            if (Followers[i].CharacterName != members[i].CharacterName || Followers[i].CharacterIndex != members[i].CharacterIndex)
+                Followers[i].SetGraphic(members[i].CharacterName, members[i].CharacterIndex);
+    }
+
+    /// <summary>Everyone back onto the leader's tile, after a teleport, a transfer or a load.</summary>
+    public void GatherFollowers()
+    {
+        _leaderWas = new Vector2I(Player.X, Player.Y);
+        foreach (var f in Followers) f.Gather();
     }
 
     public MapEvent? Event(int id) => Events.FirstOrDefault(e => e.Id == id);

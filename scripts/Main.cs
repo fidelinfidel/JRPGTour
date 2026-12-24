@@ -240,6 +240,7 @@ public partial class Main : Node
         if (Map.Data.Bool("autoplay_bgm")) AudioManager.I.PlayBgm(Map.Data["bgm"]);
         if (Map.Data.Bool("autoplay_bgs")) AudioManager.I.PlayBgs(Map.Data["bgs"]);
         _mapName.ShowName(Map.DisplayName);
+        WorldMapScreen.Arrived(mapId);
         GameState.I.NeedRefresh = true;
         ResetEncounter();
     }
@@ -375,6 +376,7 @@ public partial class Main : Node
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
         var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Options", "Game End" };
+        if (WorldMapScreen.Available) names.Insert(5, "World Map");
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -443,6 +445,22 @@ public partial class Main : Node
                     dex.QueueFree();
                     continue;
                 }
+                if (command == "World Map")
+                {
+                    var world = new WorldMapScreen(this);
+                    AddChild(world);
+                    layer.Visible = false;
+                    var town = await world.Run();
+                    world.QueueFree();
+                    if (town != null)
+                    {
+                        AudioManager.I.PlaySe(new AudioCue { Name = "Move", Volume = 80 }.ToJson());
+                        await Transfer(town.MapId, town.X, town.Y, town.Direction, 0);
+                        return;
+                    }
+                    layer.Visible = true;
+                    continue;
+                }
                 if (command == "Save")
                 {
                     layer.Visible = false;
@@ -475,7 +493,7 @@ public partial class Main : Node
                         continue;
                     }
                     if (t == 4) { GameState.I.GainGold(100_000); goldLabel.Text = $"{GameState.I.Gold} {Database.I.Currency}"; AudioManager.I.PlaySystemSe(21); continue; }
-                    if (t == 5) { GameState.I.SetFlag("Dungeon1Cleared", true); AudioManager.I.PlaySystemSe(22); continue; } // Coffee goes on sale
+                    if (t == 5) { GameApi.I.SetFlag("Dungeon1Cleared"); AudioManager.I.PlaySystemSe(22); continue; } // Coffee goes on sale
                     if (t == 6 || t == 7 || t == 10)
                     {
                         var games = Database.I.Tour.Games;

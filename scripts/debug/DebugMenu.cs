@@ -33,6 +33,7 @@ public static class DebugMenu
         new("JRPG Town #2 (Onett)", 14, 49, 69, 0, Onett),
         new("Onett drugstore", 15, 10, 15, 0, Onett),
         new("Onett inn", 16, 10, 13, 0, Onett),
+        new("World map", 1, 35, 59, 2, World),
         new("Persona 5 cave", 17, 13, 24, 8, Onett),
         new("Persona 5 cave: palace hall", 18, 14, 23, 8, Onett),
         new("Persona 5 cave: throne room", 20, 10, 19, 8, Onett),
@@ -78,8 +79,11 @@ public static class DebugMenu
     // Through the Lost Woods.
     static void Onett() { Town(); G.SetFlag("LostWoodsComplete"); }
 
+    // Out of Onett by the north road; the cave is open.
+    static void World() { Onett(); G.SetFlag("PersonaCaveOpen"); }
+
     // The Persona 5 cave beaten; on to the big city.
-    static void City() { Onett(); G.SetFlag("Dungeon1Cleared"); }
+    static void City() { World(); G.SetFlag("Dungeon1Cleared"); }
 
     // BGG met in the temple; the way to The Works is open.
     static void Works() { City(); G.SetFlag("WorksOpen"); }
