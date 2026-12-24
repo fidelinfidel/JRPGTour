@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dxve8s7pydi38"
+path="res://.godot/imported/big_city.dialogue-749f6c3a8a5d7aa152b7a5c7db0626fd.tres"
+
+[deps]
+
+source_file="res://dialogue/big_city.dialogue"
+dest_files=["res://.godot/imported/big_city.dialogue-749f6c3a8a5d7aa152b7a5c7db0626fd.tres"]
+
+[params]
+
+defaults=true

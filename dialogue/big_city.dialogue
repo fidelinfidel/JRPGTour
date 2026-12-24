@@ -1,0 +1,978 @@
+# The big city (maps 21-31): the South Gate, Market Street, Nakuri's branch, Fidel's inn, Temple Square, the temple, The Works,
+# Tin Row, the bar, Kolthor's forge and a tenement flat.
+# No lines are written here: "(Placeholder) ..." shows in game until you replace it. The tone notes are only suggestions.
+# The city has no name yet, so nothing below uses one.
+
+# ---- South Gate (map 21)
+
+~ BigCityGate_GuardLeft_p0
+# Placeholder (you write this): the left gate guard, on your way in.
+# Tone: bored, has let in far worse than you today.
+(Placeholder) The left gate guard, on your way in.
+=> END
+
+~ BigCityGate_GuardRight_p0
+# Placeholder (you write this): the right gate guard, about the state of the streets.
+# Tone: embarrassed; it is somebody else's job to clean up.
+(Placeholder) The right gate guard, about the state of the streets.
+=> END
+
+~ BigCityGate_Driver_p0
+# Placeholder (you write this): the train driver beside the engine.
+# Tone: proud of the engine, vague about when it leaves.
+(Placeholder) The train driver beside the engine.
+=> END
+
+~ BigCityGate_Passenger_p0
+# Placeholder (you write this): a passenger waiting on the platform.
+# Tone: has been waiting a very long time and is still hopeful.
+(Placeholder) A passenger waiting on the platform.
+=> END
+
+~ BigCityGate_Billboard_p0
+# Placeholder (you write this): what the coffee billboard says.
+# Tone: a loud advert that promises far too much.
+(Placeholder) What the coffee billboard says.
+=> END
+
+~ BigCityGate_PoopSign_p0
+# Placeholder (you write this): what the crossed-out poop sign says.
+# Tone: an official notice that everyone has ignored.
+(Placeholder) What the crossed-out poop sign says.
+=> END
+
+~ BigCityGate_StationHouse_p0
+# Placeholder (you write this): the station house is locked.
+# Tone: brisk; closed for the usual reasons.
+(Placeholder) The station house is locked.
+=> END
+
+~ BigCityGate_House_p0
+# Placeholder (you write this): the house by the gate is locked.
+# Tone: someone is in and is not answering.
+(Placeholder) The house by the gate is locked.
+=> END
+
+~ BigCityGate_Exit1_p0
+# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+=> END
+
+~ BigCityGate_Exit2_p0
+# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+=> END
+
+~ BigCityGate_Exit3_p0
+# TEMPORARY: the city is meant to be reached by the road from Onett, which isn't built. This puts you at Onett's south edge.
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 49, 69, "up")
+=> END
+
+~ BigCityGate_North1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 27, 32, "up")
+=> END
+
+~ BigCityGate_North2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 27, 32, "up")
+=> END
+
+~ BigCityGate_North3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 27, 32, "up")
+=> END
+
+# ---- Market Street (map 22)
+
+~ BigCityMarket_Inn_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityInn", 10, 13, "up")
+=> END
+
+~ BigCityMarket_NakuriShop_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityNakuri", 10, 15, "up")
+=> END
+
+~ BigCityMarket_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 1, "down")
+=> END
+
+~ BigCityMarket_Exit2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 1, "down")
+=> END
+
+~ BigCityMarket_Exit3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 1, "down")
+=> END
+
+~ BigCityMarket_Exit4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityGate", 16, 1, "down")
+=> END
+
+~ BigCityMarket_North1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 20, 36, "up")
+=> END
+
+~ BigCityMarket_North2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 21, 36, "up")
+=> END
+
+~ BigCityMarket_North3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 22, 36, "up")
+=> END
+
+~ BigCityMarket_North4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 23, 36, "up")
+=> END
+
+~ BigCityMarket_Tavern_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityBar", 9, 12, "up")
+=> END
+
+~ BigCityMarket_Forge_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityForge", 8, 12, "up")
+=> END
+
+~ BigCityMarket_West1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 42, 14, "left")
+=> END
+
+~ BigCityMarket_West2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 42, 15, "left")
+=> END
+
+~ BigCityMarket_West3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 42, 16, "left")
+=> END
+
+~ BigCityMarket_West4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 42, 17, "left")
+=> END
+
+~ BigCityMarket_West5_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 42, 18, "left")
+=> END
+
+# These doors stay shut.
+~ BigCityMarket_TenementWest_p0
+# Placeholder (you write this): the west tenement is locked.
+# Tone: neighbours arguing through a wall.
+(Placeholder) The west tenement is locked.
+=> END
+
+~ BigCityMarket_TenementEast_p0
+# Placeholder (you write this): the east tenement is locked.
+# Tone: a door that has been kicked before.
+(Placeholder) The east tenement is locked.
+=> END
+
+~ BigCityMarket_TenementSouth_p0
+# Placeholder (you write this): the south tenement is locked.
+# Tone: washing day, nobody will come down.
+(Placeholder) The south tenement is locked.
+=> END
+
+~ BigCityMarket_TenementSouthEast_p0
+# Placeholder (you write this): the south-east tenement is locked.
+# Tone: a strict list of house rules.
+(Placeholder) The south-east tenement is locked.
+=> END
+
+~ BigCityMarket_HouseMoss_p0
+# Placeholder (you write this): the green-roofed house is locked.
+# Tone: tidy people who dislike visitors.
+(Placeholder) The green-roofed house is locked.
+=> END
+
+~ BigCityMarket_HouseSlate_p0
+# Placeholder (you write this): the blue-roofed house is locked.
+# Tone: a cat is watching you from the window.
+(Placeholder) The blue-roofed house is locked.
+=> END
+
+~ BigCityMarket_HouseClay_p0
+# Placeholder (you write this): the stone house is locked.
+# Tone: smells of dinner, none of it for you.
+(Placeholder) The stone house is locked.
+=> END
+
+~ BigCityMarket_HouseSouth_p0
+# Placeholder (you write this): the little stone house is locked.
+# Tone: quiet, too quiet.
+(Placeholder) The little stone house is locked.
+=> END
+
+~ BigCityMarket_HouseSouthEast_p0
+# Placeholder (you write this): the green-roofed south house is locked.
+# Tone: a salesman was here earlier.
+(Placeholder) The green-roofed south house is locked.
+=> END
+
+~ BigCityMarket_HouseCorner_p0
+# Placeholder (you write this): the corner house is locked.
+# Tone: moved out, or hiding.
+(Placeholder) The corner house is locked.
+=> END
+
+# The people and signs.
+~ BigCityMarket_Complainer_p0
+# Placeholder (you write this): someone standing over the big heap in the middle of the market.
+# Tone: outraged, has written several letters about it.
+(Placeholder) Someone standing over the big heap in the middle of the market.
+=> END
+
+~ BigCityMarket_StallRed_p0
+# Placeholder (you write this): the fruit seller at the red stall.
+# Tone: a hard sell for ordinary fruit.
+(Placeholder) The fruit seller at the red stall.
+=> END
+
+~ BigCityMarket_StallBlue_p0
+# Placeholder (you write this): the seller at the blue stall.
+# Tone: is in a price war with the red stall.
+(Placeholder) The seller at the blue stall.
+=> END
+
+~ BigCityMarket_CartPusher_p0
+# Placeholder (you write this): someone beside a loaded cart.
+# Tone: exhausted, stuck, blames the cobbles.
+(Placeholder) Someone beside a loaded cart.
+=> END
+
+~ BigCityMarket_TavernRegular_p0
+# Placeholder (you write this): a regular outside the tavern.
+# Tone: cheerful and slightly unsteady.
+(Placeholder) A regular outside the tavern.
+=> END
+
+~ BigCityMarket_WellWatcher_p0
+# Placeholder (you write this): someone looking into the green well.
+# Tone: would not drink it, has drunk it.
+(Placeholder) Someone looking into the green well.
+=> END
+
+~ BigCityMarket_Wanderer_p0
+# Placeholder (you write this): someone wandering the south-west street.
+# Tone: lost, too proud to admit it.
+(Placeholder) Someone wandering the south-west street.
+=> END
+
+~ BigCityMarket_WandererEast_p0
+# Placeholder (you write this): someone wandering the south-east street.
+# Tone: gossip about the temple up north.
+(Placeholder) Someone wandering the south-east street.
+=> END
+
+~ BigCityMarket_NoticeBoard_p0
+# Placeholder (you write this): what is pinned to the notice board.
+# Tone: petty complaints and odd jobs.
+(Placeholder) What is pinned to the notice board.
+=> END
+
+# Talking to the stallholders across their stalls.
+~ BigCityMarket_StallRed1_p0
+=> BigCityMarket_StallRed_p0
+
+~ BigCityMarket_StallRed2_p0
+=> BigCityMarket_StallRed_p0
+
+~ BigCityMarket_StallRed3_p0
+=> BigCityMarket_StallRed_p0
+
+~ BigCityMarket_StallBlue1_p0
+=> BigCityMarket_StallBlue_p0
+
+~ BigCityMarket_StallBlue2_p0
+=> BigCityMarket_StallBlue_p0
+
+~ BigCityMarket_StallBlue3_p0
+=> BigCityMarket_StallBlue_p0
+
+# ---- Nakuri's branch (map 23)
+
+~ BigCityNakuri_Nakuri_p0
+# Placeholder (you write this): Nakuri's greeting in his city shop, and maybe a line when you leave.
+# Tone: the same cheerful pride as in Onett, now with a bigger room to rearrange.
+do Shop("nakuri_city")
+=> END
+
+~ BigCityNakuri_SwordDisplay_p0
+# Placeholder (you write this): the enormous sword on its stand, which is always for sale and never affordable.
+# Tone: reverent; the price tag spoils it.
+(Placeholder) The enormous sword on its stand, which is always for sale and never affordable.
+=> END
+
+~ BigCityNakuri_SwordDisplay2_p0
+=> BigCityNakuri_SwordDisplay_p0
+
+~ BigCityNakuri_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 37, 14, "down")
+=> END
+
+# ---- Fidel's inn (map 24)
+# The poisoned meal (after the temple) belongs here and isn't built yet: for now it is an ordinary stay.
+
+~ BigCityInn_Fidel_p0
+# Placeholder (you write this): Fidel's greeting at his city inn and his offer of a night's stay, with the price.
+# Tone: the same laid-back friend, somehow running this one too.
+Fidel: (Placeholder: Fidel offers a night and dinner for {{InnPrice()}} Bits.) [#cancel=2]
+- Yes
+	if Bits() < InnPrice()
+		# Placeholder (you write this): you can't afford it.
+		Fidel: (Placeholder: not enough Bits.)
+	else
+		do Inn()
+		# Placeholder (you write this): the morning after. What he served is {{LastMeal()}}.
+		Fidel: (Placeholder: Fidel served {{LastMeal()}}.)
+- No
+	# Placeholder (you write this): Fidel when you say no.
+	Fidel: (Placeholder: you turn the stay down.)
+=> END
+
+~ BigCityInn_Guest_p0
+# Placeholder (you write this): a guest at the far table.
+# Tone: regrets dinner, is ordering it again.
+(Placeholder) A guest at the far table.
+=> END
+
+~ BigCityInn_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 9, 14, "down")
+=> END
+
+# ---- Temple Square (map 25)
+
+~ BigCitySquare_Temple_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTemple", 11, 23, "up")
+=> END
+
+~ BigCitySquare_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 26, 1, "down")
+=> END
+
+~ BigCitySquare_Exit2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 27, 1, "down")
+=> END
+
+~ BigCitySquare_Exit3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 28, 1, "down")
+=> END
+
+~ BigCitySquare_Exit4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 29, 1, "down")
+=> END
+
+~ BigCitySquare_North1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityWorks", 16, 26, "up")
+=> END
+
+~ BigCitySquare_North2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityWorks", 17, 26, "up")
+=> END
+
+~ BigCitySquare_North3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityWorks", 18, 26, "up")
+=> END
+
+~ BigCitySquare_North4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityWorks", 19, 26, "up")
+=> END
+
+# The barrier before The Works. It goes once the temple scene has set WorksOpen.
+~ BigCitySquare_Barrier1_p0
+# Placeholder (you write this): the road to The Works is barricaded.
+# Tone: official, no explanation given.
+(Placeholder) The road to The Works is barricaded.
+=> END
+
+~ BigCitySquare_Barrier1Side_p0
+=> BigCitySquare_Barrier1_p0
+
+~ BigCitySquare_Barrier2_p0
+=> BigCitySquare_Barrier1_p0
+
+~ BigCitySquare_Barrier2Side_p0
+=> BigCitySquare_Barrier1_p0
+
+~ BigCitySquare_WorksGuard_p0
+if Flag("WorksOpen")
+	# Placeholder (you write this): the road guard, now that the way to The Works is open.
+	# Tone: was told to stop guarding it and nobody said why.
+	(Placeholder) The road guard, now that the way is open.
+else
+	# Placeholder (you write this): the road guard, turning you back and hinting at the temple.
+	# Tone: rules are rules; only the mayor can open it, and the mayor is at the temple.
+	(Placeholder) The road guard turns you back and mentions the temple.
+=> END
+
+# The doc: NPCs arguing about which Final Fantasy is best. (Axelrod's ban of the whole group isn't built.)
+~ BigCitySquare_Arguer1_p0
+# Placeholder (you write this): the first of three arguing about which Final Fantasy is best.
+# Tone: completely certain, has not played the others.
+(Placeholder) The first of three arguing about which Final Fantasy is best.
+=> END
+
+~ BigCitySquare_Arguer2_p0
+# Placeholder (you write this): the second of three arguing about which Final Fantasy is best.
+# Tone: takes the opposite side of whatever was just said.
+(Placeholder) The second of three arguing about which Final Fantasy is best.
+=> END
+
+~ BigCitySquare_Arguer3_p0
+# Placeholder (you write this): the third of three arguing about which Final Fantasy is best.
+# Tone: only here to defend the one nobody mentions.
+(Placeholder) The third of three arguing about which Final Fantasy is best.
+=> END
+
+~ BigCitySquare_Preacher_p0
+# Placeholder (you write this): someone preaching outside the temple.
+# Tone: fervent about the Twitch gods, reads it like a sponsor message.
+(Placeholder) Someone preaching outside the temple.
+=> END
+
+~ BigCitySquare_Pilgrim_p0
+# Placeholder (you write this): a pilgrim gazing at the temple.
+# Tone: came a very long way and expected it to smell better.
+(Placeholder) A pilgrim gazing at the temple.
+=> END
+
+~ BigCitySquare_DungCollector_p0
+# Placeholder (you write this): someone loading the dung cart.
+# Tone: philosophical; the cart is never empty.
+(Placeholder) Someone loading the dung cart.
+=> END
+
+~ BigCitySquare_StallKeeper_p0
+# Placeholder (you write this): the souvenir seller on the square.
+# Tone: sells the smell as local character.
+(Placeholder) The souvenir seller on the square.
+=> END
+
+~ BigCitySquare_Child_p0
+# Placeholder (you write this): a child running round the square.
+# Tone: delighted by all the poop.
+(Placeholder) A child running round the square.
+=> END
+
+~ BigCitySquare_Statue_p0
+# Placeholder (you write this): the plaque on the mayor's statue.
+# Tone: flattering beyond reason, clearly written by the mayor.
+(Placeholder) The plaque on the mayor's statue.
+=> END
+
+~ BigCitySquare_Fountain_p0
+# Placeholder (you write this): the fountain, which runs green.
+# Tone: do not make a wish here.
+(Placeholder) The fountain, which runs green.
+=> END
+
+~ BigCitySquare_NoticeBoard_p0
+# Placeholder (you write this): what is pinned to the temple's notice board.
+# Tone: petty rules and one alarming one.
+(Placeholder) What is pinned to the temple's notice board.
+=> END
+
+~ BigCitySquare_Statue2_p0
+=> BigCitySquare_Statue_p0
+
+~ BigCitySquare_Fountain2_p0
+=> BigCitySquare_Fountain_p0
+
+~ BigCitySquare_StallKeeper1_p0
+=> BigCitySquare_StallKeeper_p0
+
+~ BigCitySquare_StallKeeper2_p0
+=> BigCitySquare_StallKeeper_p0
+
+~ BigCitySquare_StallKeeper3_p0
+=> BigCitySquare_StallKeeper_p0
+
+# These doors stay shut.
+~ BigCitySquare_TenementWest_p0
+# Placeholder (you write this): the west tenement is locked.
+# Tone: a baby, a trumpet and an argument, all at once.
+(Placeholder) The west tenement is locked.
+=> END
+
+~ BigCitySquare_HouseWest_p0
+# Placeholder (you write this): the little west house is locked.
+# Tone: curtains twitch.
+(Placeholder) The little west house is locked.
+=> END
+
+~ BigCitySquare_TenementMid_p0
+# Placeholder (you write this): the brick tenement by the temple is locked.
+# Tone: complaints about the bells.
+(Placeholder) The brick tenement by the temple is locked.
+=> END
+
+~ BigCitySquare_HouseEast_p0
+# Placeholder (you write this): the stone house by the temple is locked.
+# Tone: very holy people who are not in.
+(Placeholder) The stone house by the temple is locked.
+=> END
+
+~ BigCitySquare_TenementEast_p0
+# Placeholder (you write this): the east tenement is locked.
+# Tone: moving boxes against the door.
+(Placeholder) The east tenement is locked.
+=> END
+
+~ BigCitySquare_HouseSouthWest_p0
+# Placeholder (you write this): the green-roofed house is locked.
+# Tone: the sludge has reached the back door.
+(Placeholder) The green-roofed house is locked.
+=> END
+
+~ BigCitySquare_TenementSouthWest_p0
+# Placeholder (you write this): the south-west tenement is locked.
+# Tone: a landlord who won't fix anything.
+(Placeholder) The south-west tenement is locked.
+=> END
+
+~ BigCitySquare_HouseSouth_p0
+# Placeholder (you write this): the small stone house is locked.
+# Tone: someone is pretending to be a dog.
+(Placeholder) The small stone house is locked.
+=> END
+
+~ BigCitySquare_HouseSouthMid_p0
+# Placeholder (you write this): the blue-roofed house is locked.
+# Tone: band practice.
+(Placeholder) The blue-roofed house is locked.
+=> END
+
+~ BigCitySquare_TenementSouthEast_p0
+# Placeholder (you write this): the south-east tenement is locked.
+# Tone: a queue on the stairs.
+(Placeholder) The south-east tenement is locked.
+=> END
+
+~ BigCitySquare_HouseSouthEast_p0
+# Placeholder (you write this): the last house is locked.
+# Tone: nobody has lived here for years, probably.
+(Placeholder) The last house is locked.
+=> END
+
+# ---- The temple (map 26)
+
+# Scene B2: BGG talks to the Twitch gods, seems to be losing it, and argues that Cracen's ratings are wrong.
+# Afterwards he is gone, and the way to The Works is open.
+~ BigCityTemple_BGG_p0
+# Placeholder (you write this): BGG at the altar, talking to the Twitch gods, before he notices you.
+# Tone: one side of a conversation that is going badly for him.
+BGG: (Placeholder: BGG talks to the Twitch gods.)
+do Face("this", "down")
+do Balloon("this", "exclamation")
+# Placeholder (you write this): he notices Cracen and argues that Cracen's ratings are wrong, using a real game where
+# chat's rating and Cracen's differ (pick one from the tour sheet).
+# Tone: wild-eyed and very sure of his numbers.
+BGG: (Placeholder: BGG argues that Cracen's ratings are wrong.)
+# Placeholder (you write this): Cracen's answer.
+# Tone: unbothered; he stands by the score.
+Cracen: (Placeholder: Cracen stands by his rating.)
+# Placeholder (you write this): BGG storms off, having let slip that the sewers are the problem.
+# Tone: a mayor who has just made it worse.
+BGG: (Placeholder: BGG storms off. The way to The Works is open.)
+do FadeOut(0.5)
+do SetFlag("WorksOpen")
+do Wait(0.5)
+do FadeIn(0.5)
+=> END
+
+~ BigCityTemple_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 21, 13, "down")
+=> END
+
+~ BigCityTemple_Altar_p0
+# Placeholder (you write this): the altar and its glowing orb.
+# Tone: it seems to be watching you back, and buffering.
+(Placeholder) The altar and its glowing orb.
+=> END
+
+~ BigCityTemple_Lift_p0
+# Placeholder (you write this): the lift up to Topside, which isn't running yet.
+# Tone: an out-of-order sign that looks permanent.
+(Placeholder) The lift up to Topside, which isn't running yet.
+=> END
+
+~ BigCityTemple_Acolyte_p0
+# Placeholder (you write this): an acolyte tidying the hall.
+# Tone: worried about the mayor and trying not to say so.
+(Placeholder) An acolyte tidying the hall.
+=> END
+
+~ BigCityTemple_Worshipper_p0
+# Placeholder (you write this): someone praying in the pews.
+# Tone: asking for something very small and specific.
+(Placeholder) Someone praying in the pews.
+=> END
+
+# ---- The Works (map 27)
+
+~ BigCityWorks_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 36, 1, "down")
+=> END
+
+~ BigCityWorks_Exit2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 37, 1, "down")
+=> END
+
+~ BigCityWorks_Exit3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 38, 1, "down")
+=> END
+
+~ BigCityWorks_Exit4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 39, 1, "down")
+=> END
+
+# The way into dungeon 2, the sewers, which isn't built yet.
+~ BigCityWorks_SewerMouth_p0
+# Placeholder (you write this): the way down to the sewers, which can't be entered yet.
+# Tone: the smell alone is a barrier.
+(Placeholder) The way down to the sewers, which can't be entered yet.
+=> END
+
+~ BigCityWorks_SewerGuard_p0
+# Placeholder (you write this): the worker beside the sewer mouth.
+# Tone: went down once and will not talk about it.
+(Placeholder) The worker beside the sewer mouth.
+=> END
+
+~ BigCityWorks_PowerPlant_p0
+# Placeholder (you write this): the power plant is locked.
+# Tone: humming, glowing, perfectly safe.
+(Placeholder) The power plant is locked.
+=> END
+
+~ BigCityWorks_Foreman_p0
+# Placeholder (you write this): the foreman.
+# Tone: behind schedule, blames the sewers.
+(Placeholder) The foreman.
+=> END
+
+~ BigCityWorks_Stoker_p0
+# Placeholder (you write this): the stoker by the coal.
+# Tone: counts shovelfuls for fun.
+(Placeholder) The stoker by the coal.
+=> END
+
+~ BigCityWorks_Engineer_p0
+# Placeholder (you write this): the engineer at the gauges.
+# Tone: all of them are in the red and that is normal.
+(Placeholder) The engineer at the gauges.
+=> END
+
+~ BigCityWorks_GaugeConsole_p0
+# Placeholder (you write this): what the gauges read.
+# Tone: every needle disagrees with the others.
+(Placeholder) What the gauges read.
+=> END
+
+# ---- Tin Row, the poor end of the city (map 28)
+
+~ BigCityTinRow_East1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 1, 14, "right")
+=> END
+
+~ BigCityTinRow_East2_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 1, 15, "right")
+=> END
+
+~ BigCityTinRow_East3_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 1, 16, "right")
+=> END
+
+~ BigCityTinRow_East4_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 1, 17, "right")
+=> END
+
+~ BigCityTinRow_East5_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 1, 18, "right")
+=> END
+
+~ BigCityTinRow_TenementFlat_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityFlat", 8, 12, "up")
+=> END
+
+~ BigCityTinRow_ScrapPicker_p0
+# Placeholder (you write this): someone sorting through the scrap.
+# Tone: an expert; everything is worth something to someone.
+(Placeholder) Someone sorting through the scrap.
+=> END
+
+~ BigCityTinRow_FireWarmer_p0
+# Placeholder (you write this): one of two people warming up at the burning drum.
+# Tone: has a theory about what the mayor is up to.
+(Placeholder) One of two people warming up at the burning drum.
+=> END
+
+~ BigCityTinRow_FireWarmer2_p0
+# Placeholder (you write this): the other person at the burning drum.
+# Tone: has heard the theory many times.
+(Placeholder) The other person at the burning drum.
+=> END
+
+~ BigCityTinRow_Washer_p0
+# Placeholder (you write this): someone hanging out the washing.
+# Tone: it comes off the line dirtier than it went on.
+(Placeholder) Someone hanging out the washing.
+=> END
+
+~ BigCityTinRow_BridgeSitter_p0
+# Placeholder (you write this): someone sitting by the planks over the sludge.
+# Tone: claims to be fishing.
+(Placeholder) Someone sitting by the planks over the sludge.
+=> END
+
+~ BigCityTinRow_StallKeeper_p0
+# Placeholder (you write this): the seller at the Tin Row stall.
+# Tone: honest about how old the fruit is.
+(Placeholder) The seller at the Tin Row stall.
+=> END
+
+~ BigCityTinRow_Runner_p0
+# Placeholder (you write this): a child running laps.
+# Tone: training for something, won't say what.
+(Placeholder) A child running laps.
+=> END
+
+~ BigCityTinRow_Collector_p0
+# Placeholder (you write this): someone sent down here to collect money.
+# Tone: has not collected any.
+(Placeholder) Someone sent down here to collect money.
+=> END
+
+~ BigCityTinRow_StallKeeper1_p0
+=> BigCityTinRow_StallKeeper_p0
+
+~ BigCityTinRow_StallKeeper2_p0
+=> BigCityTinRow_StallKeeper_p0
+
+~ BigCityTinRow_StallKeeper3_p0
+=> BigCityTinRow_StallKeeper_p0
+
+# These doors stay shut.
+~ BigCityTinRow_TenementWest_p0
+# Placeholder (you write this): the west tenement is locked.
+# Tone: a queue for one bathroom.
+(Placeholder) The west tenement is locked.
+=> END
+
+~ BigCityTinRow_ShackWest_p0
+# Placeholder (you write this): the first tin shack is shut.
+# Tone: knocking makes the wall wobble.
+(Placeholder) The first tin shack is shut.
+=> END
+
+~ BigCityTinRow_LeanTo_p0
+# Placeholder (you write this): the lean-to is shut.
+# Tone: two people somehow live here.
+(Placeholder) The lean-to is shut.
+=> END
+
+~ BigCityTinRow_ShackRust_p0
+# Placeholder (you write this): the rusty shack is shut.
+# Tone: a sign warns about a dog that isn't there.
+(Placeholder) The rusty shack is shut.
+=> END
+
+~ BigCityTinRow_ShackMid_p0
+# Placeholder (you write this): the shack beside the tenement is shut.
+# Tone: smells of soup.
+(Placeholder) The shack beside the tenement is shut.
+=> END
+
+~ BigCityTinRow_TenementEast_p0
+# Placeholder (you write this): the east tenement is locked.
+# Tone: the lights are on and someone turns them off.
+(Placeholder) The east tenement is locked.
+=> END
+
+~ BigCityTinRow_LeanToEast_p0
+# Placeholder (you write this): the lean-to by the road is shut.
+# Tone: rented out by the hour.
+(Placeholder) The lean-to by the road is shut.
+=> END
+
+~ BigCityTinRow_ShackEast_p0
+# Placeholder (you write this): the shack by the road is shut.
+# Tone: someone is hammering another piece of tin on.
+(Placeholder) The shack by the road is shut.
+=> END
+
+~ BigCityTinRow_ShackSouth_p0
+# Placeholder (you write this): the south-west shack is shut.
+# Tone: very polite, will not open.
+(Placeholder) The south-west shack is shut.
+=> END
+
+~ BigCityTinRow_LeanToSouth_p0
+# Placeholder (you write this): the south lean-to is shut.
+# Tone: snoring.
+(Placeholder) The south lean-to is shut.
+=> END
+
+~ BigCityTinRow_ShackSouthMid_p0
+# Placeholder (you write this): the shack by the scrap heap is shut.
+# Tone: a lot of cats.
+(Placeholder) The shack by the scrap heap is shut.
+=> END
+
+~ BigCityTinRow_ShackSouthRust_p0
+# Placeholder (you write this): the rusty south shack is shut.
+# Tone: out picking scrap.
+(Placeholder) The rusty south shack is shut.
+=> END
+
+~ BigCityTinRow_ShackCorner_p0
+# Placeholder (you write this): the corner shack is shut.
+# Tone: the best view in Tin Row, apparently.
+(Placeholder) The corner shack is shut.
+=> END
+
+# ---- The bar on Market Street (map 29)
+
+~ BigCityBar_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 16, 14, "down")
+=> END
+
+~ BigCityBar_Barkeeper_p0
+# Placeholder (you write this): the barkeeper.
+# Tone: has heard every complaint about the sewers twice.
+(Placeholder) The barkeeper.
+=> END
+
+~ BigCityBar_Regular_p0
+# Placeholder (you write this): a regular at the bar.
+# Tone: tells a long story and forgets the end.
+(Placeholder) A regular at the bar.
+=> END
+
+~ BigCityBar_CardPlayer_p0
+# Placeholder (you write this): a card player.
+# Tone: losing badly and calling it a strategy.
+(Placeholder) A card player.
+=> END
+
+~ BigCityBar_CardPlayer2_p0
+# Placeholder (you write this): the other card player.
+# Tone: cheating, and not hiding it well.
+(Placeholder) The other card player.
+=> END
+
+~ BigCityBar_Pianist_p0
+# Placeholder (you write this): the pianist.
+# Tone: knows exactly one tune.
+(Placeholder) The pianist.
+=> END
+
+~ BigCityBar_Sleeper_p0
+# Placeholder (you write this): someone asleep at a table.
+# Tone: talks in their sleep.
+(Placeholder) Someone asleep at a table.
+=> END
+
+~ BigCityBar_Dartboard_p0
+# Placeholder (you write this): the dartboard.
+# Tone: most of the holes are in the wall.
+(Placeholder) The dartboard.
+=> END
+
+# ---- Kolthor's forge (map 30)
+# The doc: Cracen's axe keeps breaking, and every time he brings it back Kolthor makes it bigger. No axe upgrade is built
+# yet, so for now Kolthor only talks.
+
+~ BigCityForge_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 5, 28, "down")
+=> END
+
+~ BigCityForge_Kolthor_p0
+# Placeholder (you write this): Kolthor greets Cracen and looks at his axe. The doc has his line, "Size does matter, after all."
+# Tone: a cheerful barbarian with one answer to every problem: make it bigger.
+Kolthor: (Placeholder: Kolthor looks at Cracen's axe and wants to make it bigger.)
+=> END
+
+# From the front, over the anvil.
+~ BigCityForge_Anvil_p0
+=> BigCityForge_Kolthor_p0
+
+~ BigCityForge_Axes_p0
+# Placeholder (you write this): the row of axes, each bigger than the last.
+# Tone: there is a space left at the end.
+(Placeholder) The row of axes, each bigger than the last.
+=> END
+
+~ BigCityForge_ForgeFire_p0
+# Placeholder (you write this): the forge fire.
+# Tone: far hotter than anyone needs.
+(Placeholder) The forge fire.
+=> END
+
+# ---- The tenement flat in Tin Row (map 31)
+
+~ BigCityFlat_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 22, 13, "down")
+=> END
+
+~ BigCityFlat_Parent_p0
+# Placeholder (you write this): the parent at the stove.
+# Tone: tired, kind, offers you a dinner they can't spare.
+(Placeholder) The parent at the stove.
+=> END
+
+~ BigCityFlat_Grandparent_p0
+# Placeholder (you write this): the grandparent at the table.
+# Tone: remembers the city before the plate, or says so.
+(Placeholder) The grandparent at the table.
+=> END
+
+~ BigCityFlat_Kid_p0
+# Placeholder (you write this): the kid.
+# Tone: wants to be a streamer.
+(Placeholder) The kid.
+=> END

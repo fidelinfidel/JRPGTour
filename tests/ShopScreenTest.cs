@@ -7,8 +7,8 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// Nakuri's shop: buys, a sold-out Coffee, an unaffordable gag item, selling at half price, the first gag shelf
-/// being the Buster Sword, and every gag item turning up once before any repeats. Screenshots go to
+/// Nakuri's shop: buys, a sold-out Coffee, an unaffordable gag item, selling at half price, the Buster Sword
+/// always on show in the big city's branch and never in Onett's, and every gag item turning up once before any repeats. Screenshots go to
 /// user://shop_screen_N.png. Run with a window: Godot --path . res://tests/shop_screen_test.tscn
 /// </summary>
 public partial class ShopScreenTest : Node
@@ -28,13 +28,14 @@ public partial class ShopScreenTest : Node
         var s = GameState.I;
         s.GainGold(1000);
         var nakuri = Database.I.Shops["nakuri"];
+        var city = Database.I.Shops["nakuri_city"];
 
-        // First visit: the six goods (shuffled) and the Buster Sword on the gag shelf.
-        var shop = new ShopScreen(_main, nakuri);
+        // The city branch: the six goods (shuffled), the Buster Sword on show, then a gag item.
+        var shop = new ShopScreen(_main, city);
         _main.AddChild(shop);
         var run = shop.Run();
         var goods = (List<string>)typeof(ShopScreen).GetField("_goods", Private)!.GetValue(shop)!;
-        bool stock = goods.Count == 7 && goods.Last() == "buster_sword" && goods.Take(6).Order().SequenceEqual(nakuri.Goods.Order());
+        bool stock = goods.Count == 8 && goods[6] == "buster_sword" && goods[7] != "buster_sword" && goods.Take(6).Order().SequenceEqual(city.Goods.Order());
         await Wait(10); await Shot();                                           // 0: Buy / Sell / Cancel
         await Press(Controls.Confirm); await Shot();                            // 1: the goods
         await MoveTo(goods.IndexOf("potion"));
@@ -60,16 +61,16 @@ public partial class ShopScreenTest : Node
         bool closed = run.IsCompleted;
         shop.QueueFree();
 
-        // Gag shelf: every gag item shows once before any comes back; Coffee goes on sale after dungeon 1.
+        // Onett's gag shelf: every other gag item shows once before any comes back, and never the Buster Sword; Coffee goes on sale after dungeon 1.
         int gags = Database.I.Items.Values.Count(i => i.Kind == ItemData.Kinds.Gag);
-        var shelf = new List<string>();
-        for (int v = 0; v < gags - 1; v++)
+        var shelf = new List<string> { goods[7] };
+        for (int v = 0; v < gags - 2; v++)
         {
             var visit = new ShopScreen(_main, nakuri);
             shelf.Add(((List<string>)typeof(ShopScreen).GetField("_goods", Private)!.GetValue(visit)!).Last());
             visit.Free();
         }
-        bool everyGag = shelf.Distinct().Count() == gags - 1 && !shelf.Contains("buster_sword") && s.GagsSeen.Count == gags;
+        bool everyGag = shelf.Distinct().Count() == gags - 1 && !shelf.Contains("buster_sword") && s.GagsSeen.Count == gags - 1;
         s.SetFlag("Dungeon1Cleared", true);
         shop = new ShopScreen(_main, nakuri);
         _main.AddChild(shop);

@@ -13,8 +13,9 @@ public partial class ShopData : Resource
     /// <summary>Add one gag item to the shelf each visit, picked at random from those not seen in a shop yet
     /// (any gag item once all have been seen).</summary>
     [Export] public bool GagShelf { get; set; }
-    /// <summary>The gag item on the shelf the first time any gag shelf is seen.</summary>
-    [Export] public string FirstGag { get; set; } = "";
+    /// <summary>Gag items always on show in this shop, listed after the goods (the Buster Sword in the big city).
+    /// They never turn up on any gag shelf.</summary>
+    [Export] public string[] Display { get; set; } = { };
     /// <summary>Goods listed as sold out until a story flag is set: item file name -> flag name.</summary>
     [Export] public Godot.Collections.Dictionary<string, string> SoldOutUntil { get; set; } = new();
 }

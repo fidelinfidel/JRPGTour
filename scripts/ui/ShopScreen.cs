@@ -39,7 +39,7 @@ public partial class ShopScreen : CanvasLayer
         _goods = StockForThisVisit(shop);
     }
 
-    /// <summary>This visit's goods: the shop's list (shuffled if it rearranges), then the gag shelf.</summary>
+    /// <summary>This visit's goods: the shop's list (shuffled if it rearranges), then what is always on show, then the gag shelf.</summary>
     static List<string> StockForThisVisit(ShopData shop)
     {
         var goods = shop.Goods.Where(k => Database.I.Item(k) != null).ToList();
@@ -49,25 +49,22 @@ public partial class ShopScreen : CanvasLayer
                 int j = Rng.Next(i + 1);
                 (goods[i], goods[j]) = (goods[j], goods[i]);
             }
-        if (shop.GagShelf && PickGag(shop) is { } gag) goods.Add(gag);
+        goods.AddRange(shop.Display.Where(k => Database.I.Item(k) != null));
+        if (shop.GagShelf && PickGag() is { } gag) goods.Add(gag);
         return goods;
     }
 
-    /// <summary>The gag item for this visit: the shop's first gag the very first time, then one not seen
-    /// yet, then (once all have been seen) any. Marks it seen.</summary>
-    static string? PickGag(ShopData shop)
+    /// <summary>The gag item for this visit: one not seen yet, then (once all have been seen) any. Gags on
+    /// permanent show in some shop are left out. Marks it seen.</summary>
+    static string? PickGag()
     {
-        var all = Database.I.Items.Where(kv => kv.Value.Kind == ItemData.Kinds.Gag).Select(kv => kv.Key).Order().ToList();
+        var onShow = Database.I.Shops.Values.SelectMany(s => s.Display).ToHashSet();
+        var all = Database.I.Items.Where(kv => kv.Value.Kind == ItemData.Kinds.Gag && !onShow.Contains(kv.Key)).Select(kv => kv.Key).Order().ToList();
         if (all.Count == 0) return null;
         var seen = GameState.I.GagsSeen;
-        string pick;
-        if (seen.Count == 0 && all.Contains(shop.FirstGag)) pick = shop.FirstGag;
-        else
-        {
-            var unseen = all.Where(k => !seen.Contains(k)).ToList();
-            var pool = unseen.Count > 0 ? unseen : all;
-            pick = pool[Rng.Next(pool.Count)];
-        }
+        var unseen = all.Where(k => !seen.Contains(k)).ToList();
+        var pool = unseen.Count > 0 ? unseen : all;
+        string pick = pool[Rng.Next(pool.Count)];
         seen.Add(pick);
         return pick;
     }

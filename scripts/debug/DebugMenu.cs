@@ -36,6 +36,18 @@ public static class DebugMenu
         new("Persona 5 cave", 17, 13, 24, 8, Onett),
         new("Persona 5 cave: palace hall", 18, 14, 23, 8, Onett),
         new("Persona 5 cave: throne room", 20, 10, 19, 8, Onett),
+        new("Big city: South Gate", 21, 16, 24, 8, City),
+        new("Big city: Market Street", 22, 27, 32, 8, City),
+        new("Big city: Nakuri's shop", 23, 10, 15, 8, City),
+        new("Big city: inn", 24, 10, 13, 8, City),
+        new("Big city: Market Street after dungeon 2", 22, 27, 32, 8, CityClean),
+        new("Big city: Temple Square", 25, 21, 36, 8, City),
+        new("Big city: temple", 26, 11, 23, 8, City),
+        new("Big city: The Works", 27, 17, 26, 8, Works),
+        new("Big city: Tin Row", 28, 42, 16, 4, City),
+        new("Big city: bar", 29, 9, 12, 8, City),
+        new("Big city: Kolthor's forge", 30, 8, 12, 8, City),
+        new("Big city: tenement flat", 31, 8, 12, 8, City),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -62,6 +74,15 @@ public static class DebugMenu
 
     // Through the Lost Woods.
     static void Onett() { Town(); G.SetFlag("LostWoodsComplete"); }
+
+    // The Persona 5 cave beaten; on to the big city.
+    static void City() { Onett(); G.SetFlag("Dungeon1Cleared"); }
+
+    // BGG met in the temple; the way to The Works is open.
+    static void Works() { City(); G.SetFlag("WorksOpen"); }
+
+    // Its sewers beaten too: the streets are clean, except for one heap.
+    static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }
 
     /// <summary>Three of every item in the database, and everyone hurt to half HP so healing items can be tried.</summary>
     public static void GiveEveryItem()

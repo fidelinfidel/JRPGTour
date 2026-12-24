@@ -7,121 +7,17 @@ Region 1 marks tiles where random battles can happen. "dex_games" in a map's JSO
 that room; nothing reads either yet, they are there for the battle system.
 """
 import argparse
-import json
-import os
-import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-TILES = os.path.join(HERE, "..", "tiles")
-for p in (TILES, os.path.join(TILES, "areas"), os.path.join(HERE, "..", "sprites")):
-    sys.path.insert(0, p)
-from build_tiles import Area, Demo, ROOT, write  # noqa: E402
-import heist  # noqa: E402
-from PIL import Image  # noqa: E402
+from mapkit import Room as BaseRoom, load_area, save
+import heist
 
-AREA, _ = heist.build(Area)
-AREA.pos = json.load(open(os.path.join(TILES, "layout", "heist.json")))     # read only: the tileset stays as it is
-FLAGS = {(x + i, y + j): AREA.cell_flag(AREA.objects[n], j)
-         for n, (x, y, w, h) in AREA.pos.items() for j in range(h) for i in range(w)}
+AREA = load_area(heist)
 TITLES = {17: "PersonaCaveEntrance", 18: "PersonaCavePalaceHall", 19: "PersonaCaveSideRoom", 20: "PersonaCaveThroneRoom"}
 
 
-class Room(Demo):
+class Room(BaseRoom):
     def __init__(self, map_id, w, h, floor):
-        super().__init__(AREA, w, h)
-        self.id, self.events, self.regions = map_id, [], {}
-        self.floor = {(x + i, y + j) for x, y, fw, fh in floor for i in range(fw) for j in range(fh)}
-
-    def cells(self, name, cells, layer="Ground"):
-        """Paint a terrain on a set of cells."""
-        self.terrain(name, [(x, y, 1, 1) for x, y in cells], layer)
-
-    def walls(self, name):
-        """A two-tile wall face above every top edge of the floor."""
-        tops = {(x, y - 1) for x, y in self.floor if (x, y - 1) not in self.floor}
-        px, py, _, h = AREA.pos[name]
-        for x, y in tops:
-            c = 0 if (x - 1, y) not in tops else 2 if (x + 1, y) not in tops else 1
-            for j in range(h):
-                assert (x, y - j) not in self.floor, f"map {self.id}: wall over floor at {x},{y - j}"
-                self.layers["Ground2"][(x, y - j)] = (1, px + c, py + h - 1 - j)
-
-    def zone(self, x, y, w, h):
-        self.regions.update({(x + i, y + j): 1 for i in range(w) for j in range(h) if (x + i, y + j) in self.floor})
-
-    def event(self, name, x, y, touch=False, solid=True, sprite=("", 0), once=False):
-        def page(cond, sprite, run):
-            lst = [cmd(108, [f"scene: persona_cave ~ {TITLES[self.id]}_{name}_p0"])] if run else []
-            return {"_class": "RPG::Event::Page",
-                    "condition": {"_class": "RPG::Event::Page::Condition", "switch1_valid": False, "switch2_valid": False,
-                                  "variable_valid": False, "self_switch_valid": cond, "item_valid": False, "actor_valid": False,
-                                  "switch1_id": 1, "switch2_id": 1, "variable_id": 1, "variable_value": 0,
-                                  "self_switch_ch": "A", "item_id": 1, "actor_id": 1},
-                    "graphic": {"_class": "RPG::Event::Page::Graphic", "tile_id": 0, "character_name": sprite[0],
-                                "character_index": sprite[1], "direction": 2, "pattern": 1},
-                    "move_type": 0, "move_speed": 3, "move_frequency": 3,
-                    "move_route": {"_class": "RPG::MoveRoute", "repeat": True, "skippable": False, "wait": False,
-                                   "list": [{"_class": "RPG::MoveCommand", "code": c, "parameters": []} for c in (25, 0)]},
-                    "walk_anime": True, "step_anime": bool(sprite[0]), "direction_fix": False, "through": not run,
-                    "priority_type": 1 if solid and run else 0, "trigger": 1 if touch else 0, "list": lst + [cmd(0, [])]}
-        pages = [page(False, sprite, True)] + ([page(True, ("", 0), False)] if once else [])
-        self.events.append({"_class": "RPG::Event", "id": len(self.events) + 1, "name": name, "x": x, "y": y, "pages": pages})
-
-    # -- checks --
-    def passable(self, x, y):
-        for layer in ("Upper", "Ground2", "Ground"):
-            c = self.layers[layer].get((x, y))
-            if c is None:
-                continue
-            f = AREA.terrains[c[2]]["flag"] if c[0] == 0 else FLAGS[c[1:]]
-            if not f & 0x10:
-                return not f & 0x0F
-        return False
-
-    def check(self, start):
-        block = {(e["x"], e["y"]) for e in self.events if e["pages"][0]["priority_type"] == 1}
-        seen, todo = {start}, [start]
-        assert self.passable(*start), f"map {self.id}: start {start} is blocked"
-        while todo:
-            x, y = todo.pop()
-            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if n not in seen and n not in block and self.passable(*n):
-                    seen.add(n)
-                    todo.append(n)
-        for e in self.events:
-            x, y = e["x"], e["y"]
-            near = {(x, y)} if (x, y) not in block else {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
-            assert near & seen, f"map {self.id}: {e['name']} can't be reached"
-        lost = {c for c in self.floor if self.passable(*c)} - seen - block
-        print(f"map {self.id}: {len(seen)} tiles reachable, cut off: {sorted(lost)}")
-        assert all(0 <= x < self.w and 0 <= y < self.h for x, y in seen)
-
-    # -- output --
-    def scene(self):
-        text = super().scene()
-        text = text.replace(f'[ext_resource type="TileSet" path="res://resources/tilesets/area_{AREA.name}.tres" id="1"]',
-                            f'[ext_resource type="Script" path="res://scripts/map/GameMap.cs" id="2"]\n'
-                            f'[ext_resource type="TileSet" path="res://resources/tilesets/area_{AREA.name}.tres" id="1"]')
-        text = text.replace("load_steps=2", "load_steps=3")
-        text = text.replace(f'[node name="Demo_{AREA.name}" type="Node2D"]\n',
-                            f'[node name="Map{self.id:03}" type="Node2D"]\nscript = ExtResource("2")\nMapId = {self.id}\n')
-        shadows = '[node name="Shadows" type="TileMapLayer" parent="."]\ntile_set = ExtResource("1")\n\n'
-        text = text.replace('[node name="Upper"', shadows + '[node name="Upper"')
-        return text + '[node name="Characters" type="Node2D" parent="."]\ny_sort_enabled = true\n'
-
-    def data(self, games, parent):
-        return {"parallax_name": "", "height": self.h, "parallax_sx": 0,
-                "bgm": {"_class": "RPG::BGM", "name": "", "volume": 100, "pitch": 100}, "tileset_id": 0, "encounter_step": 30,
-                "width": self.w, "bgs": {"_class": "RPG::BGS", "name": "", "volume": 80, "pitch": 100},
-                "parallax_loop_y": False, "autoplay_bgm": False, "encounter_list": [], "autoplay_bgs": False,
-                "parallax_show": False, "scroll_type": 0, "parallax_loop_x": False, "disable_dashing": False, "parallax_sy": 0,
-                "display_name": "", "specify_battleback": False, "note": "", "battleback1_name": "", "battleback2_name": "",
-                "id": self.id, "name": TITLES[self.id], "parent_id": parent, "dex_games": games,
-                "regions": [self.regions.get((x, y), 0) for y in range(self.h) for x in range(self.w)], "events": self.events}
-
-
-def cmd(code, params):
-    return {"_class": "RPG::EventCommand", "indent": 0, "code": code, "parameters": params}
+        super().__init__(AREA, map_id, TITLES[map_id], "persona_cave", w, h, floor)
 
 
 def entrance():
@@ -218,14 +114,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview")
     a = ap.parse_args()
-    rooms = [f() for f in (entrance, hall, side, throne)]
-    for r, games, parent in rooms:
-        write(f"scenes/maps/Map{r.id:03}.tscn", r.scene())
-        write(f"data/maps/Map{r.id:03}.json", json.dumps(r.data(games, parent), indent=1))
-        if a.preview:
-            terr, objs = (Image.open(os.path.join(ROOT, f"assets/tilesets/areas/heist_{k}.png")).convert("RGBA") for k in ("terrain", "objects"))
-            p = r.picture(terr, objs)
-            p.resize((p.width * 2, p.height * 2), Image.NEAREST).convert("RGB").save(f"{a.preview}/map{r.id:03}.png")
+    save([(r, r.data(games, parent)) for r, games, parent in (f() for f in (entrance, hall, side, throne))], a.preview)
 
 
 if __name__ == "__main__":

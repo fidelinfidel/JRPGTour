@@ -1,331 +1,607 @@
 {
-"deck": [
-0,
-0,
-1,
-1
-],
-"tread deck": [
-1,
-0,
-1,
-1
-],
 "grate": [
-2,
 0,
-1,
-1
-],
-"hazard strip": [
-3,
 0,
 1,
 1
 ],
 "manhole": [
-4,
+1,
 0,
 1,
 1
 ],
 "cracks": [
+2,
+0,
+1,
+1
+],
+"loose stones": [
+3,
+0,
+1,
+1
+],
+"rail track": [
+4,
+0,
+1,
+1
+],
+"rail buffer": [
 5,
 0,
 1,
 1
 ],
-"road line": [
+"poop splats": [
 6,
 0,
 1,
 1
 ],
-"floor cables": [
+"stone wall": [
 7,
 0,
-1,
-1
+3,
+2
 ],
-"litter": [
-8,
-0,
-1,
-1
-],
-"plate wall": [
-9,
+"timber wall": [
+10,
 0,
 3,
 2
 ],
-"tin wall": [
-12,
+"iron wall": [
+13,
 0,
 3,
 2
 ],
-"concrete wall": [
+"brick wall": [
 0,
 1,
 3,
 2
 ],
-"rusty pipe": [
+"copper pipe": [
 3,
 1,
 3,
 1
 ],
-"rusty pipe upright": [
-15,
-0,
+"copper pipe upright": [
+6,
+1,
 1,
 3
 ],
 "main pipe": [
-6,
-1,
+3,
+2,
 3,
 2
 ],
 "valve": [
-3,
+7,
 2,
 1,
 2
 ],
 "steam vent": [
-4,
+8,
 2,
 1,
 2
 ],
-"shack rust": [
+"boiler": [
 9,
 2,
-4,
-4
+2,
+3
 ],
-"shack teal": [
-5,
-3,
+"house slate": [
+11,
+2,
 4,
-4
+5
 ],
-"neon bar": [
+"house clay": [
 0,
 4,
-5,
+4,
 5
+],
+"house moss": [
+4,
+4,
+4,
+5
+],
+"tavern": [
+8,
+7,
+5,
+6
 ],
 "item shop": [
-9,
-6,
-5,
-5
-],
-"gear shop": [
 0,
 9,
 5,
-5
+6
+],
+"inn": [
+5,
+13,
+6,
+7
+],
+"forge": [
+11,
+13,
+5,
+6
 ],
 "tenement": [
-5,
-7,
+0,
+15,
 4,
-6
+8
 ],
-"tenement rust": [
-9,
+"tenement brick": [
 11,
+19,
 4,
-6
+8
 ],
-"reactor tank": [
-5,
-13,
+"power plant": [
 4,
-6
-],
-"support pillar": [
-13,
-11,
-3,
-6
-],
-"temple front": [
-9,
-17,
+20,
 7,
 7
 ],
-"street lamp": [
+"factory chimney": [
 13,
+7,
+2,
+6
+],
+"support pillar": [
+0,
+23,
+3,
+6
+],
+"temple": [
+3,
+27,
+9,
+9
+],
+"gate tower": [
+12,
+27,
+2,
+5
+],
+"gate arch": [
+5,
+9,
+3,
+3
+],
+"steam engine": [
+0,
+36,
+6,
+3
+],
+"train carriage": [
+6,
+36,
+5,
+3
+],
+"gas lamp": [
+15,
 2,
 1,
 3
 ],
-"vending machine": [
-14,
-2,
-1,
-2
-],
-"dumpster": [
-14,
-4,
-2,
-2
-],
 "barrel": [
-5,
-2,
+0,
+3,
 1,
 1
 ],
 "crate": [
-0,
-3,
-1,
-1
-],
-"oil drum": [
 1,
 3,
 1,
 1
 ],
-"bin bags": [
+"sacks": [
 2,
 3,
 1,
 1
+],
+"copper drum": [
+8,
+4,
+1,
+1
+],
+"dung cart": [
+8,
+5,
+3,
+2
 ],
 "scrap heap": [
 0,
-14,
+29,
 3,
 2
 ],
-"chain fence": [
+"iron fence": [
 0,
-16,
+31,
 3,
 2
 ],
-"billboard": [
+"market stall red": [
+12,
+32,
+3,
+3
+],
+"market stall blue": [
 0,
-18,
+33,
+3,
+3
+],
+"notice board": [
+12,
+35,
+3,
+3
+],
+"coffee billboard": [
+11,
+38,
 4,
 3
 ],
-"train car": [
-4,
-19,
-5,
-3
-],
-"steel ladder": [
-14,
-6,
-1,
-3
-],
-"steel stairs": [
-0,
-21,
-3,
-2
-],
-"neon sign bar": [
+"iron ladder": [
 15,
-6,
+5,
 1,
+3
+],
+"stone stairs": [
+0,
+39,
+3,
 2
 ],
-"neon sign inn": [
+"sign tavern": [
 15,
 8,
 1,
-2
+1
 ],
-"poop small": [
+"sign shop": [
 15,
-3,
-1,
-1
-],
-"poop": [
-13,
-5,
-1,
-1
-],
-"poop heap": [
-3,
-14,
-2,
-2
-],
-"no poop sign": [
-14,
 9,
 1,
-2
+1
 ],
-"bar counter": [
-3,
-22,
-3,
-2
-],
-"bottle shelf": [
-6,
-22,
-3,
-2
-],
-"bar stool": [
+"sign forge": [
 15,
 10,
 1,
 1
 ],
-"round table": [
+"sign inn": [
+15,
+11,
+1,
+1
+],
+"poop small": [
+5,
+12,
+1,
+1
+],
+"poop": [
+6,
+12,
+1,
+1
+],
+"poop heap": [
+14,
+27,
+2,
+2
+],
+"no poop sign": [
+4,
+15,
+1,
+2
+],
+"well": [
+14,
+29,
+2,
+2
+],
+"counter": [
 3,
-16,
+39,
+3,
+2
+],
+"bottle shelf": [
+6,
+39,
+3,
+2
+],
+"goods shelf": [
+0,
+41,
+3,
+2
+],
+"bookshelf": [
+3,
+41,
+3,
+2
+],
+"stool": [
+7,
+12,
+1,
+1
+],
+"round table": [
+9,
+39,
 2,
 2
 ],
 "couch": [
-0,
-23,
+6,
+41,
 3,
 2
 ],
-"cot": [
-3,
-24,
+"bed": [
+4,
+17,
 1,
 2
 ],
-"control console": [
-4,
-24,
+"wardrobe": [
+9,
+41,
+2,
+2
+],
+"fireplace": [
+11,
+41,
 3,
 3
 ],
 "stove": [
-7,
-24,
+14,
+41,
 2,
 2
 ],
-"worn rug": [
+"gauge console": [
+0,
+43,
+3,
+3
+],
+"rug": [
+3,
+43,
+3,
+2
+],
+"anvil": [
+15,
+12,
+1,
+1
+],
+"weapon rack": [
+6,
+43,
+3,
+2
+],
+"pew": [
 9,
-24,
+44,
+3,
+1
+],
+"altar": [
+12,
+44,
+3,
+3
+],
+"low counter": [
+3,
+45,
+3,
+1
+],
+"sword display": [
+6,
+45,
+2,
+3
+],
+"barricade": [
+8,
+45,
+2,
+2
+],
+"doormat": [
+4,
+19,
+1,
+1
+],
+"foul fountain": [
+0,
+46,
+4,
+4
+],
+"mayor statue": [
+10,
+45,
+2,
+4
+],
+"temple pillar": [
+15,
+19,
+1,
+4
+],
+"stained window": [
+4,
+46,
+2,
+3
+],
+"candelabra": [
+3,
+23,
+1,
+2
+],
+"aisle carpet": [
+12,
+47,
+3,
+1
+],
+"cage lift": [
+6,
+48,
+3,
+4
+],
+"sewer mouth": [
+12,
+48,
+3,
+4
+],
+"coal heap": [
+9,
+49,
+3,
+2
+],
+"great cog": [
+4,
+49,
+2,
+2
+],
+"tin shack": [
+0,
+50,
+4,
+4
+],
+"rust shack": [
+4,
+52,
+4,
+4
+],
+"tin lean-to": [
+9,
+51,
+3,
+4
+],
+"washing line": [
+12,
+52,
+4,
+2
+],
+"fire drum": [
+15,
+23,
+1,
+2
+],
+"old mattress": [
+3,
+25,
+1,
+2
+],
+"forge fire": [
+0,
+54,
+4,
+4
+],
+"bellows": [
+12,
+54,
+2,
+2
+],
+"quench trough": [
+14,
+54,
+2,
+2
+],
+"big axe": [
+15,
+25,
+1,
+2
+],
+"beer barrels": [
+8,
+55,
+3,
+3
+],
+"dartboard": [
+14,
+31,
+1,
+1
+],
+"piano": [
+4,
+56,
 3,
 2
 ]

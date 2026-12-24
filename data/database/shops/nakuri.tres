@@ -7,7 +7,6 @@ script = ExtResource("1_shop")
 Goods = PackedStringArray("potion", "hi_potion", "coffee", "antidote", "phoenix_down", "tent")
 ShuffleEachVisit = true
 GagShelf = true
-FirstGag = "buster_sword"
 SoldOutUntil = Dictionary[String, String]({
 "coffee": "Dungeon1Cleared"
 })
