@@ -1,5 +1,6 @@
-"""Builds the big city (maps 21-31) from the city tileset, once: South Gate, Market Street, Nakuri's branch shop,
-Fidel's inn, Temple Square, the temple, The Works, Tin Row, the bar, Kolthor's forge and the tenement flat.
+"""Builds the big city (maps 21-33) from the city tileset, once: South Gate, Market Street, Nakuri's branch shop,
+Fidel's inn, Temple Square, the temple, The Works, Tin Row, the bar, Kolthor's forge,
+the tenement flat, Topside and the mayor's office.
 
     python tools/maps/build_city.py [--preview DIR]
 
@@ -20,7 +21,8 @@ CLEARED = 12        # Dungeon2Cleared in data/database/system.tres
 WORKS_OPEN = 13     # WorksOpen in the same list
 POOP = "$!City_Poop"
 BARRIER = "$!City_Barrier"
-ROW = {"small": 2, "swirl": 4, "heap": 6}     # a sprite sheet's rows are facings, so each row is another size
+FOUNTAIN = "$!City_Fountain"
+ROW = {"small": 2, "swirl": 4, "heap": 6, "splats": 8}     # a sprite sheet's rows are facings, so each row is another size
 
 
 def poop_sheet():
@@ -29,6 +31,8 @@ def poop_sheet():
         im = Image.fromarray(np.clip(poop(i).px, 0, 255).astype(np.uint8), "RGBA")
         for k in range(3):      # a heap covers its own tile and the one to its right
             out.alpha_composite(im, (96 * k + 32, 64 * j + 64 - im.height))
+    im = Image.fromarray(np.clip(AREA.objects["poop splats"]["tile"].px, 0, 255).astype(np.uint8), "RGBA")
+    for k in range(3): out.alpha_composite(im, (96 * k + 32, 224))
     return out
 
 
@@ -38,6 +42,15 @@ def barrier_sheet():
     im = Image.fromarray(np.clip(AREA.objects["barricade"]["tile"].px, 0, 255).astype(np.uint8), "RGBA")
     for j in range(4):
         for k in range(3): out.alpha_composite(im, (96 * k + 32, 64 * j))
+    return out
+
+
+def fountain_sheet():
+    """The square's fountain running clean, to stand over the foul one: its own tile, one to the left and two to the right."""
+    out = Image.new("RGBA", (480, 512))
+    im = Image.fromarray(np.clip(AREA.objects["clean fountain"]["tile"].px, 0, 255).astype(np.uint8), "RGBA")
+    for j in range(4):
+        for k in range(3): out.alpha_composite(im, (160 * k + 32, 128 * j))
     return out
 
 
@@ -54,7 +67,7 @@ class Street(Room):
 
     def mess(self, kind, x, y, stays=False):
         n = sum(e["name"].startswith("Poop") for e in self.events) + 1
-        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], scene=False, fixed=True, gone=0 if stays else CLEARED)
+        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], solid=kind != "splats", scene=False, fixed=True, gone=0 if stays else CLEARED)
         if kind == "heap":
             self.event(f"Poop{n}Side", x + 1, y, scene=False, fixed=True, gone=0 if stays else CLEARED)
 
@@ -62,7 +75,9 @@ class Street(Room):
         for i, x in enumerate(xs): self.event(f"Exit{i + 1}", x, y, touch=True, solid=False)
 
     def scatter(self, name, *spots, layer="Upper"):
-        for x, y in spots: self.put(name, x, y, layer)
+        for x, y in spots:
+            if name == "poop splats": self.mess("splats", x, y); continue
+            self.put(name, x, y, layer)
 
 
 def gate():
@@ -200,7 +215,7 @@ def square():
     r.event("StallKeeper", 10, 20, sprite=("Actor4", 5))
     for i in range(3): r.event(f"StallKeeper{i + 1}", 9 + i, 23)
     r.event("Child", 14, 20, sprite=("Actor4", 1), walk="RRRDLLLU"); r.event("WorksGuard", 35, 14, sprite=("Actor4", 6))
-    r.event("Statue", 12, 18); r.event("Statue2", 13, 18); r.event("Fountain", 21, 21); r.event("Fountain2", 22, 21); r.event("NoticeBoard", 35, 22)
+    r.event("Statue", 12, 18); r.event("Statue2", 13, 18); r.event("Fountain", 21, 21, later=(CLEARED, (FOUNTAIN, 0))); r.event("Fountain2", 22, 21); r.event("NoticeBoard", 35, 22)
     r.exits((20, 21, 22, 23), 37)
     r.check((21, 36), opened="Barrier")
     return r, 22
@@ -315,13 +330,55 @@ def flat():
     return r, 28
 
 
+def topside():
+    r = Street(32, "BigCityTopside", 44, 28)
+    r.terrain("Open air", [(0, 0, 44, 28)])
+    r.terrain("Pale paving", [(1, 7, 42, 5), (1, 12, 30, 12)])
+    r.terrain("Floorboards", [(31, 19, 2, 2)])
+    r.wall("iron wall", 1, 24, 30); r.wall("iron wall", 31, 12, 12)     # the plate, seen from the side
+    for x in range(1, 31, 3): r.put("brass railing", x, 24)
+    for x in range(31, 43, 3): r.put("brass railing", x, 12)
+    r.building("villa blue", 1, 10, 2, "VillaWest"); r.building("villa rose", 6, 10, 2, "VillaRose"); r.building("town hall", 12, 10, 4, "TownHall")
+    r.building("villa rose", 22, 10, 2, "VillaMid"); r.building("villa blue", 28, 10, 2, "VillaBlue"); r.building("villa rose", 35, 10, 2, "VillaEast")
+    r.scatter("topiary", (11, 9), (21, 9), (27, 9), (33, 9), (34, 9), (40, 9), (13, 18), (18, 18), (41, 9))
+    # the gardens
+    r.terrain("Lawn", [(2, 13, 9, 5), (21, 13, 9, 8)], "Ground2")
+    r.scatter("hedge", *[(x, 13) for x in (2, 3, 4, 8, 9, 10, 21, 22, 23, 27, 28, 29)], *[(21, y) for y in (14, 19, 20)], *[(29, y) for y in (14, 19, 20)], (2, 14), (10, 14), (2, 17), (10, 17))
+    r.scatter("flower bed", (4, 15), (7, 15), (23, 15), (26, 15), (23, 18), (26, 18))
+    r.put("clean fountain", 14, 13); r.put("mayor statue", 24, 19); r.scatter("pew", (4, 17), (12, 20), (17, 20))
+    r.scatter("gas lamp", (12, 11), (19, 11), (12, 16), (19, 16), (8, 21), (22, 21), (30, 15))
+    r.put("cage lift", 3, 19); r.put("telescope", 15, 22)
+    r.put("airship", 32, 14)
+    r.scatter("cloud", (36, 25), (2, 26), (20, 26), (2, 2), (39, 2), layer="Ground2"); r.scatter("small cloud", (32, 23), (41, 22), (12, 27), (9, 1), (24, 2), (33, 0), layer="Ground2")
+    r.event("Lift", 4, 22); r.event("Telescope", 15, 23)
+    r.event("HallGuard", 14, 11, sprite=("Actor4", 0)); r.event("HallGuard2", 18, 11, sprite=("Actor4", 4))
+    r.event("Gardener", 25, 16, sprite=("Actor5", 0)); r.event("Noble", 9, 19, sprite=("Actor5", 7), facing=6); r.event("Noble2", 11, 19, sprite=("Actor4", 2), facing=4)
+    r.event("Butler", 28, 12, sprite=("Actor5", 5)); r.event("Stroller", 14, 19, sprite=("Actor5", 6), walk="RRRLLL"); r.event("Captain", 30, 18, sprite=("Actor5", 2), facing=2)
+    r.event("Airship", 33, 19); r.event("Airship2", 33, 20); r.event("Fountain", 15, 16); r.event("Fountain2", 16, 16); r.event("Statue", 24, 22); r.event("Statue2", 25, 22)
+    r.check((4, 23))
+    return r, 26
+
+
+def office():
+    r = Street(33, "BigCityOffice", 17, 13, [(3, 5, 11, 6), (8, 11, 1, 1)])
+    r.cells("Floorboards", r.floor); r.walls("timber wall")
+    r.put("trophy case", 3, 4); r.put("mayor portrait", 7, 3); r.put("tall clock", 10, 3); r.put("city map", 11, 3)
+    r.put("rug", 7, 8, "Ground2"); r.put("mayor desk", 6, 6); r.put("doormat", 8, 10, "Ground2")
+    r.put("bookshelf", 11, 7); r.put("couch", 3, 8); r.scatter("candelabra", (3, 6), (13, 5))
+    r.event("Secretary", 10, 8, sprite=("Actor4", 5)); r.event("Desk", 7, 7); r.event("Desk2", 8, 7)
+    r.event("Trophies", 4, 5); r.event("Portrait", 7, 4); r.event("CityMap", 12, 4)
+    r.exits((8,), 11); r.check((8, 10))
+    return r, 32
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview")
     a = ap.parse_args()
     write(f"assets/graphics/Characters/{POOP}.png", poop_sheet())
     write(f"assets/graphics/Characters/{BARRIER}.png", barrier_sheet())
-    save([(r, r.data([], parent)) for r, parent in (f() for f in (gate, market, shop, inn, square, temple, works, tin_row, bar, forge, flat))], a.preview)
+    write(f"assets/graphics/Characters/{FOUNTAIN}.png", fountain_sheet())
+    save([(r, r.data([], parent)) for r, parent in (f() for f in (gate, market, shop, inn, square, temple, works, tin_row, bar, forge, flat, topside, office))], a.preview)
 
 
 if __name__ == "__main__":

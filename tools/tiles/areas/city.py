@@ -23,6 +23,11 @@ SLUDGE = ramp("#141c1c", "#5a6c2c", "#c4cc64", 7)
 MAKO = ramp("#0c2a30", "#2c9080", "#c8ffd8", 7)
 CLOTH = ramp("#2c0c1c", "#8c2c34", "#d87858", 7)
 NAVY = ramp("#12142c", "#38487c", "#8ca4c8", 7)
+IVORY = ramp("#4a4250", "#a8a098", "#f0e8d4", 7)
+LAWN = ramp("#1c3428", "#4c7c44", "#a4c874", 7)
+SKY = ramp("#3c5c94", "#7ca8d0", "#dcecf4", 9)
+AZURE = ramp("#1c3468", "#4888c0", "#c8f0f8", 7)
+ROSE = ramp("#3c1428", "#b0485c", "#f4b0a4", 7)
 LAMP, EMBER, GREENLIT = "#ffcc68", "#ff8038", "#8cf0b0"
 
 
@@ -230,6 +235,11 @@ def build(Area):
     a.terrain("Sludge", liquid(SLUDGE), cut=2, bands=((2, "#141c18", .85), (4, "#c4cc64", .35)), wob=1.5, radius=10, solid=True)
     a.terrain("Shaft", tex(lambda t: t.put(t.r(0, 0, T, T), ramp("#050509", "#0c0a16", "#18141f"), .4, .3)),
               bank=(IRON, 16), bands=((2, "#a87830", .95), (3, "#0a0a10", 1)), radius=3, solid=True)
+
+    # Topside, above the plate: pale paving, lawns and nothing but air past the edge
+    a.terrain("Pale paving", tex(lambda t: t.bricks(0, 0, T, T, IVORY, 16, 16, .6, .06, .3)), bands=((1, "#4c4450", .8), (3, "#f4ecd8", .35)), radius=3)
+    a.terrain("Lawn", ground(LAWN, 21, .5, 0, 9), wob=1, cut=1, bands=((2, "#24402c", .6), (4, "#a8c878", .25)), radius=8)
+    a.terrain("Open air", tex(lambda t: t.put(t.r(0, 0, T, T), SKY, .5 + .035 * np.sin((t.X + 2 * t.Y) * np.pi / 16) * np.sin(t.Y * np.pi / 16))), solid=True)
 
     # -- floor pieces --
     def fl(name, fn, w=1, h=1):
@@ -525,11 +535,14 @@ def build(Area):
     fl("doormat", mat)
 
     # -- added for Temple Square, the temple and The Works --
-    t = Tile(4, 4, 6); cells(t, 5, 78, 118, 44, STONE, 12, .47); t.put(t.e(63.5, 80, 59, 20), STONE, .7 - .002 * t.X); t.put(t.e(63.5, 80, 51, 15), SLUDGE, .4 + .05 * np.sin(t.X * .5 + t.Y))      # a fountain gone foul
-    cells(t, 54, 44, 20, 40, STONE, 9, .5); t.put(t.e(63.5, 46, 31, 9), STONE, .66); t.put(t.e(63.5, 45, 25, 6), SLUDGE, .5); t.panel(58, 16, 12, 28, STONE, .6); t.ball(63.5, 12, 8, 8, GOLD, .55)
-    for x in (36, 46, 80, 90): t.put(t.r(x, 47, 3, 30 + (x % 4) * 2), SLUDGE, .62, .08)
-    for x, y in ((28, 82), (52, 88), (100, 80), (84, 89)): t.put(t.e(x, y, 5, 2), SLUDGE, .85)
-    a.add("foul fountain", t.done(), solid=3)
+    def fountain(water, stone):
+        t = Tile(4, 4, 6); cells(t, 5, 78, 118, 44, stone, 12, .47); t.put(t.e(63.5, 80, 59, 20), stone, .7 - .002 * t.X); t.put(t.e(63.5, 80, 51, 15), water, .4 + .05 * np.sin(t.X * .5 + t.Y))
+        cells(t, 54, 44, 20, 40, stone, 9, .5); t.put(t.e(63.5, 46, 31, 9), stone, .66); t.put(t.e(63.5, 45, 25, 6), water, .5); t.panel(58, 16, 12, 28, stone, .6); t.ball(63.5, 12, 8, 8, GOLD, .55)
+        for x in (36, 46, 80, 90): t.put(t.r(x, 47, 3, 30 + (x % 4) * 2), water, .62, .08)
+        for x, y in ((28, 82), (52, 88), (100, 80), (84, 89)): t.put(t.e(x, y, 5, 2), water, .85)
+        return t.done()
+    a.add("foul fountain", fountain(SLUDGE, STONE), solid=3)
+    a.add("clean fountain", fountain(AZURE, STONE), solid=3)      # the same one after dungeon 2 (build_city.py makes a sprite of it)
     t = Tile(2, 4, 3); cells(t, 6, 88, 52, 36, STONE, 11, .48); t.panel(3, 84, 58, 7, STONE, .68); t.panel(18, 99, 28, 13, GOLD, .5); [t.flat(t.r(22, y, 20, 1), "#50381c") for y in (103, 107)]     # a statue of the mayor
     t.put(t.poly([(22, 38), (42, 38), (49, 85), (15, 85)]), COPPER, .5 - .012 * (t.X - 30), .05); [t.put(t.line(x, 46, x + (x - 32) * .5, 83, 1.4), COPPER, .25) for x in (26, 32, 38)]
     t.put(t.line(40, 42, 52, 22, 6), COPPER, .5); t.ball(53, 15, 7, 7, MAKO, .6); t.put(t.line(24, 42, 16, 60, 6), COPPER, .62); t.ball(32, 28, 8, 10, COPPER, .56); t.put(t.poly([(23, 22), (26, 13), (30, 19), (32, 11), (35, 19), (39, 13), (41, 22)]), GOLD, .7)
@@ -602,6 +615,59 @@ def build(Area):
     t.panel(2, 88, 92, 5, BEAM, .5); a.add("beer barrels", t.done(), solid=2)
     t = Tile(1, 1); t.ball(15.5, 15.5, 13, 13, UMBER, .4); [t.put(t.e(15.5, 15.5, k, k), rp, L) for k, rp, L in ((11, BLACK, .2), (9, PLASTER, .75), (7, CLOTH, .5), (4.6, PLASTER, .75), (2.4, CLOTH, .6))]; t.put(t.line(17, 13, 26, 6, 1.6), GOLD, .8); a.add("dartboard", t.done(shadow=False))
     t = Tile(3, 2, 6); t.box(3, 4, 90, 7, 50, UMBER, .42); t.panel(8, 15, 80, 12, BEAM, .3); t.panel(3, 32, 90, 9, UMBER, .55); t.put(t.r(8, 33, 80, 6), PLASTER, .9); [t.put(t.r(x, 33, 1, 6), PLASTER, .3) for x in range(12, 88, 5)]; [t.put(t.r(x, 33, 3, 3), BLACK, .15) for i, x in enumerate(range(11, 86, 5)) if i % 7 not in (2, 6)]; [candle(t, x, 14, 7) for x in (14, 80)]; t.panel(36, 14, 23, 13, PLASTER, .75); a.add("piano", t.done())
+
+    # -- added for Topside and the mayor's office --
+    def villa(w, h, roof, sd, door_x=None, clock=False):
+        """A rich house: ivory walls with pilasters, gold trim and tall lit windows."""
+        t = Tile(w, h, sd); W, H = t.w, t.h; top = 18 + (56 if clock else 0); rh = 46; wy = top + rh
+        t.put(t.r(8, wy, W - 17, H - wy - 3), IVORY, .66 - .14 * (t.Y - wy) / (H - wy), .03)
+        if clock:
+            t.panel(W // 2 - 30, 26, 60, top + 14, IVORY, .62); t.put(t.poly([(W // 2 - 36, 30), (W // 2, 2), (W // 2 + 36, 30)]), roof, .5 - .1 * ((t.Y // 5) % 2)); t.panel(W // 2 - 34, 29, 68, 5, GOLD, .6)
+        eave_roof(t, 2, top, W - 5, rh, roof, 12, sd, GOLD)
+        if clock:
+            t.panel(W // 2 - 30, 34, 60, top + 4, IVORY, .62); t.ball(W / 2 - .5, 62, 20, 20, GOLD, .55); t.put(t.e(W / 2 - .5, 62, 16, 16), IVORY, .95); t.put(t.line(W // 2, 62, W // 2, 50, 2) | t.line(W // 2, 62, W // 2 + 9, 66, 2), BLACK, .2)
+            [t.put(t.e(W / 2 - .5 + 13 * np.cos(k * np.pi / 6), 62 + 13 * np.sin(k * np.pi / 6), 1.2, 1.2), BLACK, .2) for k in range(12)]
+            [t.panel(x, 88, 10, 18, NAVY, .5) for x in (W // 2 - 20, W // 2 + 10)]
+        t.panel(6, wy, W - 13, 5, GOLD, .55); t.panel(6, H - 12, W - 13, 9, IVORY, .5)
+        for k in range(0, w + 1): x = int(8 + k * (W - 26) / w); t.panel(x, wy + 5, 9, H - wy - 16, IVORY, .8); t.panel(x - 1, wy + 5, 11, 4, GOLD, .6)
+        dx = door_x if door_x is not None else 32 * (w // 2) + 3
+        rows = range(wy + 16, H - 40, 46) if H - wy > 100 else [wy + 18]
+        for y in rows:
+            for k in range(w):
+                x = int(8 + k * (W - 26) / w) + 13
+                if y > H - 76 and dx - 22 < x < dx + 30: continue
+                m = arch(t, x, y, 13, 28); t.put(arch(t, x - 2, y - 2, 17, 32), GOLD, .5); t.put(m, NAVY, .6 - .01 * (t.Y - y)); t.flat(m & (t.Y > y + 12), LAMP, .75); t.flat(m & (t.X == x + 6), "#6c5040")
+        t.put(arch(t, dx - 5, H - 54, 36, 51), GOLD, .55); m = arch(t, dx, H - 48, 26, 45); t.planks_v(dx, H - 48, 26, 45, CLOTH, 6, .45, m=m); t.flat(m & (t.X == dx + 13), "#2c0c1c"); [t.ball(x, H - 24, 1.8, 1.8, GOLD, .85) for x in (dx + 10, dx + 16)]
+        t.panel(dx - 9, H - 5, 44, 4, IVORY, .75, fall=0)
+        return t.done()
+    a.add("villa blue", villa(5, 6, NAVY, 3), solid=3); a.add("villa rose", villa(5, 6, ROSE, 4), solid=3); a.add("town hall", villa(9, 9, SLATE, 5, clock=True), solid=4)
+    t = Tile(1, 1, 3); t.box(0, 2, 32, 12, 17, LAWN, .42, .09); a.add("hedge", t.done(shadow=False))
+    t = Tile(1, 2, 3); t.drum(15.5, 48, 9, 9, CLAY, .5); t.pipe_v(14, 38, 10, 4, BEAM, .5); [t.ball(15.5, y, k, k * .85, LAWN, .45, .08) for y, k in ((34, 12), (19, 9), (8, 6))]; a.add("topiary", t.done())
+    t = Tile(2, 1, 5); t.put(t.r(1, 8, 62, 22), LAWN, .35, .12); r = np.random.RandomState(8)
+    for i in range(26): t.ball(4 + r.randint(0, 56), 10 + r.randint(0, 18), 2.6, 2.4, [ROSE, GOLD, IVORY, NAVY][r.randint(4)], .7)
+    a.add("flower bed", t.done(shadow=False))
+    t = Tile(3, 1); [t.pipe_v(x, 6, 25, 3, GOLD, .5) for x in range(3, 96, 12)]; t.pipe_h(0, 5, 96, 4, GOLD, .62); t.pipe_h(0, 24, 96, 3, GOLD, .5); a.add("brass railing", t.done(outline=False, shadow=False))
+    t = Tile(1, 2, 2); [t.put(t.line(15, 34, x, 60, 3), BEAM, .6) for x in (5, 15, 26)]; t.pipe_h(3, 20, 25, 9, GOLD, .55, (4, 14, 24)); t.ball(29, 24, 2.5, 5, AZURE, .7); t.drum(15, 30, 3, 5, IRON, .5); a.add("telescope", t.done())
+    t = Tile(10, 7, 4); W = 320                                            # a small airship at its mooring
+    t.ball(160, 62, 146, 56, IVORY, .5, .02, .45); [t.put(t.e(160, 62, 146, 56) & (abs(((t.X - 160) / np.sqrt(np.maximum(1 - ((t.Y - 62) / 57) ** 2, .02))) - k) < 1.6), GOLD, .5) for k in range(-120, 121, 40)]
+    t.put(t.e(160, 62, 146, 56) & (abs(t.Y - 66) < 7), ROSE, .55); t.put(t.poly([(6, 30), (44, 56), (44, 74), (6, 100)]), ROSE, .5 - .1 * ((t.Y // 9) % 2)); t.put(t.line(6, 65, 40, 65, 3), GOLD, .6)
+    [t.put(t.line(x, 110, x + (160 - x) * .12, 160, 1.6), BEAM, .55) for x in (84, 120, 200, 236)]
+    hull = t.poly([(74, 158), (262, 150), (238, 202), (104, 202)]); t.put(hull, UMBER, .56 - .16 * ((t.Y - 150) % 8 == 7) - .004 * (t.Y - 150), .04); t.put(t.line(74, 158, 262, 150, 5), GOLD, .6); t.put(t.line(100, 200, 240, 200, 3), GOLD, .5)
+    for x in (112, 142, 172, 202): t.ball(x, 176, 7, 7, GOLD, .55); t.put(t.e(x, 176, 4.6, 4.6), AZURE, .7)
+    t.pipe_h(48, 172, 30, 8, IRON, .5); t.put(t.e(48, 176, 4, 24), COPPER, .6); t.put(t.e(48, 176, 4, 4), GOLD, .7); a.add("airship", t.done(shadow=False), solid=2)
+    for i, (w, h) in enumerate(((3, 1), (2, 1))):
+        t = Tile(w, h, i + 3); [t.put(t.e(x * w * 32, y, rx * w * 32, ry), SKY, .88 - .012 * (t.Y - 6), .03) for x, y, rx, ry in ((.5, 20, .44, 8), (.36, 14, .2, 9), (.62, 13, .16, 8))]; a.add(("cloud", "small cloud")[i], t, solid=h)
+
+    t = Tile(4, 2, 4); t.planks_h(2, 10, 124, 16, UMBER, 8, .68, joints=False); t.panel(4, 26, 120, 33, BEAM, .45); t.put(t.r(2, 25, 124, 2), GOLD, .7); [t.panel(x, 31, 34, 22, UMBER, .38) for x in (9, 47, 85)]; [t.put(t.r(x + 15, 41, 5, 2), GOLD, .8) for x in (9, 47, 85)]     # the mayor's desk
+    [t.panel(x, y, 16, 11, PLASTER, L) for x, y, L in ((18, 11, .85), (24, 8, .95), (88, 9, .9))]; t.drum(62, 5, 4, 7, NAVY, .5); t.put(t.line(62, 6, 70, -4, 1.6), IVORY, .9); candle(t, 114, 14, 9); a.add("mayor desk", t.done())
+    t = Tile(2, 2, 4); t.panel(4, 2, 56, 58, GOLD, .55); t.panel(9, 7, 46, 48, NAVY, .35); t.put(t.poly([(18, 55), (24, 38), (40, 38), (46, 55)]), CLOTH, .5); t.ball(31.5, 28, 9, 11, PLASTER, .55); t.put(t.poly([(22, 20), (24, 11), (28, 17), (31.5, 9), (35, 17), (39, 11), (41, 20)]), GOLD, .8); t.put(t.r(26, 33, 12, 6), BEAM, .4); a.add("mayor portrait", t.done(), solid=2)
+    t = Tile(3, 2, 5); t.panel(1, 2, 94, 60, BEAM, .4)
+    for y in (8, 35):
+        t.flat(t.r(5, y, 86, 22), "#241828"); t.put(t.r(3, y + 21, 90, 4), GOLD, .6)
+        for i, x in enumerate(range(16, 90, 21)): rp = (GOLD, IRON, COPPER, GOLD)[(i + y) % 4]; t.drum(x, y + 4, 6, 7, rp, .6); t.put(t.r(x - 1, y + 11, 3, 6), rp, .6); t.panel(x - 5, y + 17, 11, 4, BEAM, .7)
+    a.add("trophy case", t.done(), solid=2)
+    t = Tile(1, 3, 3); t.panel(3, 14, 26, 78, UMBER, .42); t.put(t.poly([(2, 16), (15.5, 2), (30, 16)]), UMBER, .55); t.ball(15.5, 28, 9, 9, GOLD, .6); t.put(t.e(15.5, 28, 7, 7), IVORY, .95); t.put(t.line(15, 28, 15, 23, 1.4) | t.line(15, 28, 19, 30, 1.4), BLACK, .2); t.flat(t.r(8, 42, 16, 38), "#1c1018"); t.put(t.r(15, 42, 2, 26), GOLD, .6); t.ball(15.5, 69, 4, 4, GOLD, .7); a.add("tall clock", t.done(), solid=2)
+    t = Tile(3, 2, 3); t.panel(2, 4, 92, 56, BEAM, .5); t.panel(6, 8, 84, 48, PLASTER, .75); t.put(t.e(48, 32, 30, 18) & ~t.e(48, 32, 28, 16), BEAM, .5); [t.put(t.line(48, 32, x, y, 1.4), BEAM, .6) for x, y in ((48, 14), (77, 28), (62, 48), (33, 47), (19, 27))]; [t.panel(x, y, 7, 5, rp, .55) for x, y, rp in ((30, 20, CLAY), (56, 20, SLATE), (62, 36, MOSS), (36, 38, CLAY), (22, 32, SLATE))]; t.ball(48, 32, 4, 4, GOLD, .7); t.put(t.line(12, 14, 20, 20, 2) | t.line(20, 14, 12, 20, 2), CLOTH, .6); a.add("city map", t.done(), solid=2)
 
     def demo(Demo):
         d = Demo(a, 36, 26)

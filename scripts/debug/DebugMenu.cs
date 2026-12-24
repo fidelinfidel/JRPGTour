@@ -48,6 +48,9 @@ public static class DebugMenu
         new("Big city: bar", 29, 9, 12, 8, City),
         new("Big city: Kolthor's forge", 30, 8, 12, 8, City),
         new("Big city: tenement flat", 31, 8, 12, 8, City),
+        new("Big city: Temple Square after dungeon 2", 25, 21, 36, 8, CityClean),
+        new("Big city: Topside", 32, 4, 23, 2, CityClean),
+        new("Big city: mayor's office", 33, 8, 10, 8, CityClean),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).

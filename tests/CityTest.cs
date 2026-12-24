@@ -6,11 +6,12 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// The big city's streets and buildings (maps 21-31), played with real key presses. Nine parts that can run at the same time:
+/// The big city's streets and buildings (maps 21-33), played with real key presses. Ten parts that can run at the same time:
 /// --part=1 the South Gate and the way up to Market Street and back, --part=2 Market Street's doors, people and signs,
 /// --part=3 Nakuri's shop and the inn, --part=4 the streets after dungeon 2 (clean, but for one heap),
 /// --part=5 Temple Square before the temple scene, --part=6 the temple scene and through to The Works, --part=7 The Works,
-/// --part=8 Tin Row, --part=9 the bar, the forge and the flat.
+/// --part=8 Tin Row, --part=9 the bar, the forge and the flat,
+/// --part=10 after dungeon 2: the clean square, the temple lift, Topside and the mayor's office.
 /// Screenshots go to user://city_PART_N.png. Run with a window: Godot --path . res://tests/city_test.tscn -- --part=1
 /// </summary>
 public partial class CityTest : Node
@@ -31,10 +32,10 @@ public partial class CityTest : Node
         await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, _part switch
         {
             1 => "Big city: South Gate", 4 => "Big city: Market Street after dungeon 2",
-            5 => "Big city: Temple Square", 6 => "Big city: temple", 7 => "Big city: The Works", 8 => "Big city: Tin Row", _ => "Big city: Market Street",
+            5 => "Big city: Temple Square", 6 => "Big city: temple", 7 => "Big city: The Works", 8 => "Big city: Tin Row", 10 => "Big city: Temple Square after dungeon 2", _ => "Big city: Market Street",
         }));
         await Wait(30);
-        await (_part switch { 1 => Gate(), 2 => Market(), 3 => ShopAndInn(), 4 => Clean(), 5 => Square(), 6 => Temple(), 7 => Works(), 8 => TinRow(), _ => Indoors() });
+        await (_part switch { 1 => Gate(), 2 => Market(), 3 => ShopAndInn(), 4 => Clean(), 5 => Square(), 6 => Temple(), 7 => Works(), 8 => TinRow(), 9 => Indoors(), _ => Topside() });
         GD.Print($"RESULT part {_part} " + (_bad.Count == 0 ? "PASS" : "FAIL " + string.Join("; ", _bad)));
         GetTree().Quit(_bad.Count);
     }
@@ -90,8 +91,8 @@ public partial class CityTest : Node
     async Task Clean()
     {
         await Go(27, 24); await Shot();
-        var left = _main.Map!.Events.Where(e => e.CharacterName.Contains("Poop")).Select(e => e.EventName).ToList();
-        if (left.Count != 1 || left[0] != "Poop1") _bad.Add("left on the clean street: " + string.Join(",", left));
+        var left = _main.Map!.Events.Where(e => e.CharacterName.Contains("Poop")).Select(e => $"{e.X},{e.Y}").ToList();
+        if (left.Count != 1 || left[0] != "27,21") _bad.Add("left on the clean street: " + string.Join(",", left));
         await Go(32, 16);                                            // where a heap stood before
         await Shot();
     }
@@ -164,6 +165,26 @@ public partial class CityTest : Node
         await Go(8, 12); await Through(Controls.Down); At("out of the forge", 22, 5, 28);
     }
 
+    async Task Topside()
+    {
+        await Go(21, 24); await Shot();
+        if (Poops() != 0) _bad.Add("poop left on the square");
+        if (!_main.Map!.Events.First(e => e.EventName == "Fountain").CharacterName.Contains("Fountain")) _bad.Add("the fountain still runs foul");
+        foreach (var n in new[] { "Fountain", "Child", "DungCollector" }) await TalkTo(n);
+        await Go(21, 13); await Through(Controls.Up); At("into the temple", 26, 11, 23);
+        await Go(18, 8); await Face(Controls.Up); await Press(Controls.Confirm); await Wait(70); At("up the lift", 32, 4, 23); await Shot();
+        await Strolls("Stroller", 4);
+        foreach (var e in _main.Map!.Events.Where(e => e.EventName is not ("Lift" or "TownHall")).ToList())
+        {
+            await TalkTo(e.EventName);
+            if (e.EventName is "VillaWest" or "VillaMid" or "VillaEast" or "Airship" or "Telescope" or "Gardener" or "Statue" or "Noble") await Shot();
+        }
+        await Go(16, 11); await Shot(); await Through(Controls.Up); At("into the office", 33, 8, 10); await Shot();
+        foreach (var n in new[] { "Secretary", "Desk", "Trophies", "Portrait", "CityMap" }) await TalkTo(n);
+        await Go(8, 10); await Through(Controls.Down); At("out of the office", 32, 16, 11);
+        await Go(4, 23); await Face(Controls.Up); await Press(Controls.Confirm); await Wait(70); At("down the lift", 26, 18, 8);
+    }
+
     /// Someone on a set walk visits every tile of it.
     async Task Strolls(string name, int tiles)
     {
@@ -228,7 +249,7 @@ public partial class CityTest : Node
             {
                 var n = (x + (d == 6 ? 1 : d == 4 ? -1 : 0), y + (d == 2 ? 1 : d == 8 ? -1 : 0));
                 if (from.ContainsKey(n) || !_main.Map!.IsPassable(x, y, d) || !_main.Map.IsPassable(n.Item1, n.Item2, 10 - d)) continue;
-                if (_main.Map.EventsAt(n.Item1, n.Item2).Any(e => e.HasPage && !e.Through)) continue;
+                if (_main.Map.EventsAt(n.Item1, n.Item2).Any(e => e.HasPage && !e.Through && (e.PriorityType == 1 || !e.CharacterName.Contains("Poop")))) continue;
                 from[n] = ((x, y), d); todo.Enqueue(n);
             }
         }

@@ -1,5 +1,5 @@
-# The big city (maps 21-31): the South Gate, Market Street, Nakuri's branch, Fidel's inn, Temple Square, the temple, The Works,
-# Tin Row, the bar, Kolthor's forge and a tenement flat.
+# The big city (maps 21-33): the South Gate, Market Street, Nakuri's branch, Fidel's inn, Temple Square, the temple, The Works,
+# Tin Row, the bar, Kolthor's forge, a tenement flat, Topside and the mayor's office.
 # No lines are written here: "(Placeholder) ..." shows in game until you replace it. The tone notes are only suggestions.
 # The city has no name yet, so nothing below uses one.
 
@@ -12,9 +12,14 @@
 => END
 
 ~ BigCityGate_GuardRight_p0
-# Placeholder (you write this): the right gate guard, about the state of the streets.
-# Tone: embarrassed; it is somebody else's job to clean up.
-(Placeholder) The right gate guard, about the state of the streets.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the right gate guard, now that the streets are clean.
+	# Tone: taking full credit.
+	(Placeholder) The right gate guard, now that the streets are clean.
+else
+	# Placeholder (you write this): the right gate guard, about the state of the streets.
+	# Tone: embarrassed; it is somebody else's job to clean up.
+	(Placeholder) The right gate guard, about the state of the streets.
 => END
 
 ~ BigCityGate_Driver_p0
@@ -236,9 +241,14 @@ do GoTo("BigCityTinRow", 42, 18, "left")
 
 # The people and signs.
 ~ BigCityMarket_Complainer_p0
-# Placeholder (you write this): someone standing over the big heap in the middle of the market.
-# Tone: outraged, has written several letters about it.
-(Placeholder) Someone standing over the big heap in the middle of the market.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the complainer, now that only one heap is left.
+	# Tone: furious that it is this one.
+	(Placeholder) The complainer, now that only one heap is left.
+else
+	# Placeholder (you write this): someone standing over the big heap in the middle of the market.
+	# Tone: outraged, has written several letters about it.
+	(Placeholder) Someone standing over the big heap in the middle of the market.
 => END
 
 ~ BigCityMarket_StallRed_p0
@@ -467,9 +477,14 @@ else
 => END
 
 ~ BigCitySquare_DungCollector_p0
-# Placeholder (you write this): someone loading the dung cart.
-# Tone: philosophical; the cart is never empty.
-(Placeholder) Someone loading the dung cart.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the dung collector, now that there is nothing to collect.
+	# Tone: proud and a little lost.
+	(Placeholder) The dung collector, now that there is nothing to collect.
+else
+	# Placeholder (you write this): someone loading the dung cart.
+	# Tone: philosophical; the cart is never empty.
+	(Placeholder) Someone loading the dung cart.
 => END
 
 ~ BigCitySquare_StallKeeper_p0
@@ -479,9 +494,14 @@ else
 => END
 
 ~ BigCitySquare_Child_p0
-# Placeholder (you write this): a child running round the square.
-# Tone: delighted by all the poop.
-(Placeholder) A child running round the square.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the child, now that the poop is gone.
+	# Tone: heartbroken.
+	(Placeholder) The child, now that the poop is gone.
+else
+	# Placeholder (you write this): a child running round the square.
+	# Tone: delighted by all the poop.
+	(Placeholder) A child running round the square.
 => END
 
 ~ BigCitySquare_Statue_p0
@@ -491,9 +511,14 @@ else
 => END
 
 ~ BigCitySquare_Fountain_p0
-# Placeholder (you write this): the fountain, which runs green.
-# Tone: do not make a wish here.
-(Placeholder) The fountain, which runs green.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the fountain, which runs clean again.
+	# Tone: still would not drink it.
+	(Placeholder) The fountain, which runs clean again.
+else
+	# Placeholder (you write this): the fountain, which runs green.
+	# Tone: do not make a wish here.
+	(Placeholder) The fountain, which runs green.
 => END
 
 ~ BigCitySquare_NoticeBoard_p0
@@ -622,9 +647,14 @@ do GoTo("BigCitySquare", 21, 13, "down")
 => END
 
 ~ BigCityTemple_Lift_p0
-# Placeholder (you write this): the lift up to Topside, which isn't running yet.
-# Tone: an out-of-order sign that looks permanent.
-(Placeholder) The lift up to Topside, which isn't running yet.
+# Runs once dungeon 2 is beaten.
+if Flag("Dungeon2Cleared")
+	do PlaySound("Move", 80)
+	do GoTo("BigCityTopside", 4, 23, "down")
+else
+	# Placeholder (you write this): the lift up to Topside, which isn't running.
+	# Tone: an out-of-order sign that looks permanent.
+	(Placeholder) The lift up to Topside, which isn't running.
 => END
 
 ~ BigCityTemple_Acolyte_p0
@@ -669,9 +699,14 @@ do GoTo("BigCitySquare", 39, 1, "down")
 => END
 
 ~ BigCityWorks_SewerGuard_p0
-# Placeholder (you write this): the worker beside the sewer mouth.
-# Tone: went down once and will not talk about it.
-(Placeholder) The worker beside the sewer mouth.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the worker by the sewer mouth, after the sewers are cleared.
+	# Tone: asks what was down there, then asks you to stop.
+	(Placeholder) The worker by the sewer mouth, after the sewers are cleared.
+else
+	# Placeholder (you write this): the worker beside the sewer mouth.
+	# Tone: went down once and will not talk about it.
+	(Placeholder) The worker beside the sewer mouth.
 => END
 
 ~ BigCityWorks_PowerPlant_p0
@@ -681,9 +716,14 @@ do GoTo("BigCitySquare", 39, 1, "down")
 => END
 
 ~ BigCityWorks_Foreman_p0
-# Placeholder (you write this): the foreman.
-# Tone: behind schedule, blames the sewers.
-(Placeholder) The foreman.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the foreman, after the sewers are cleared.
+	# Tone: still behind schedule, needs something new to blame.
+	(Placeholder) The foreman, after the sewers are cleared.
+else
+	# Placeholder (you write this): the foreman.
+	# Tone: behind schedule, blames the sewers.
+	(Placeholder) The foreman.
 => END
 
 ~ BigCityWorks_Stoker_p0
@@ -976,3 +1016,167 @@ do GoTo("BigCityTinRow", 22, 13, "down")
 # Tone: wants to be a streamer.
 (Placeholder) The kid.
 => END
+
+# ---- Topside, the rich streets on top of the plate (map 32). Reached by the temple lift after dungeon 2.
+
+~ BigCityTopside_Lift_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTemple", 18, 8, "down")
+=> END
+
+~ BigCityTopside_TownHall_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityOffice", 8, 10, "up")
+=> END
+
+~ BigCityTopside_Telescope_p0
+# Placeholder (you write this): the telescope, pointed down at the city.
+# Tone: it costs a Bit and shows mostly smoke.
+(Placeholder) The telescope, pointed down at the city.
+=> END
+
+~ BigCityTopside_HallGuard_p0
+# Placeholder (you write this): the left town hall guard.
+# Tone: polite, looks at Cracen's shoes.
+(Placeholder) The left town hall guard.
+=> END
+
+~ BigCityTopside_HallGuard2_p0
+# Placeholder (you write this): the right town hall guard.
+# Tone: would like to be told what happens downstairs.
+(Placeholder) The right town hall guard.
+=> END
+
+~ BigCityTopside_Gardener_p0
+# Placeholder (you write this): the gardener.
+# Tone: comes up from Tin Row every morning.
+(Placeholder) The gardener.
+=> END
+
+~ BigCityTopside_Noble_p0
+# Placeholder (you write this): a rich resident.
+# Tone: has never been below and has opinions about it.
+(Placeholder) A rich resident.
+=> END
+
+~ BigCityTopside_Noble2_p0
+# Placeholder (you write this): another rich resident.
+# Tone: thinks the sewers were a rumour.
+(Placeholder) Another rich resident.
+=> END
+
+~ BigCityTopside_Butler_p0
+# Placeholder (you write this): a butler on an errand.
+# Tone: knows everything and lets you know it.
+(Placeholder) A butler on an errand.
+=> END
+
+~ BigCityTopside_Stroller_p0
+# Placeholder (you write this): someone out for a stroll.
+# Tone: walks up and down so people can see the outfit.
+(Placeholder) Someone out for a stroll.
+=> END
+
+~ BigCityTopside_Captain_p0
+# Placeholder (you write this): the airship's captain.
+# Tone: ready to leave the moment someone pays for the repairs.
+(Placeholder) The airship's captain.
+=> END
+
+~ BigCityTopside_Airship_p0
+# Placeholder (you write this): the airship at its mooring.
+# Tone: splendid, and not going anywhere yet.
+(Placeholder) The airship at its mooring.
+=> END
+
+~ BigCityTopside_Fountain_p0
+# Placeholder (you write this): the Topside fountain.
+# Tone: this one was never dirty.
+(Placeholder) The Topside fountain.
+=> END
+
+~ BigCityTopside_Statue_p0
+# Placeholder (you write this): the plaque on the second mayor's statue.
+# Tone: even more flattering than the first.
+(Placeholder) The plaque on the second mayor's statue.
+=> END
+
+~ BigCityTopside_Airship2_p0
+=> BigCityTopside_Airship_p0
+
+~ BigCityTopside_Fountain2_p0
+=> BigCityTopside_Fountain_p0
+
+~ BigCityTopside_Statue2_p0
+=> BigCityTopside_Statue_p0
+
+# These doors stay shut.
+~ BigCityTopside_VillaWest_p0
+# Placeholder (you write this): the first villa is locked.
+# Tone: by appointment only.
+(Placeholder) The first villa is locked.
+=> END
+
+~ BigCityTopside_VillaRose_p0
+# Placeholder (you write this): the rose-roofed villa is locked.
+# Tone: a party you are not invited to.
+(Placeholder) The rose-roofed villa is locked.
+=> END
+
+~ BigCityTopside_VillaMid_p0
+# Placeholder (you write this): the villa by the town hall is locked.
+# Tone: the bell plays a whole tune.
+(Placeholder) The villa by the town hall is locked.
+=> END
+
+~ BigCityTopside_VillaBlue_p0
+# Placeholder (you write this): the blue-roofed villa is locked.
+# Tone: someone asks for your references.
+(Placeholder) The blue-roofed villa is locked.
+=> END
+
+~ BigCityTopside_VillaEast_p0
+# Placeholder (you write this): the last villa is locked.
+# Tone: for sale, at a gag item's price.
+(Placeholder) The last villa is locked.
+=> END
+
+# ---- The mayor's office (map 33). The mayor (BGG) isn't in; what he is doing here is yours to decide.
+
+~ BigCityOffice_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTopside", 16, 11, "down")
+=> END
+
+~ BigCityOffice_Secretary_p0
+# Placeholder (you write this): the mayor's secretary.
+# Tone: covering for a boss who talks to himself.
+(Placeholder) The mayor's secretary.
+=> END
+
+~ BigCityOffice_Desk_p0
+# Placeholder (you write this): the papers on the mayor's desk.
+# Tone: notes about Cracen's ratings, heavily underlined.
+(Placeholder) The papers on the mayor's desk.
+=> END
+
+~ BigCityOffice_Trophies_p0
+# Placeholder (you write this): the mayor's trophy case.
+# Tone: a nod to his end-of-year Final Fantasy speedruns.
+(Placeholder) The mayor's trophy case.
+=> END
+
+~ BigCityOffice_Portrait_p0
+# Placeholder (you write this): the mayor's portrait.
+# Tone: he was clearly not standing still for it.
+(Placeholder) The mayor's portrait.
+=> END
+
+~ BigCityOffice_CityMap_p0
+# Placeholder (you write this): the map of the city on the wall.
+# Tone: somebody has crossed out the sewers.
+(Placeholder) The map of the city on the wall.
+=> END
+
+~ BigCityOffice_Desk2_p0
+=> BigCityOffice_Desk_p0

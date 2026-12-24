@@ -185,5 +185,7 @@ Maps = Dictionary[int, String]({
 28: "BigCityTinRow",
 29: "BigCityBar",
 30: "BigCityForge",
-31: "BigCityFlat"
+31: "BigCityFlat",
+32: "BigCityTopside",
+33: "BigCityOffice"
 })

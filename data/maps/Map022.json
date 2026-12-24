@@ -3051,6 +3051,671 @@
   {
    "_class": "RPG::Event",
    "id": 15,
+   "name": "Poop1",
+   "x": 10,
+   "y": 17,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!City_Poop",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 16,
+   "name": "Poop2",
+   "x": 24,
+   "y": 15,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!City_Poop",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 17,
+   "name": "Poop3",
+   "x": 37,
+   "y": 16,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!City_Poop",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 18,
+   "name": "Poop4",
+   "x": 31,
+   "y": 28,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!City_Poop",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 19,
+   "name": "Poop5",
+   "x": 19,
+   "y": 24,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!City_Poop",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 20,
    "name": "North1",
    "x": 26,
    "y": 0,
@@ -3129,7 +3794,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 16,
+   "id": 21,
    "name": "North2",
    "x": 27,
    "y": 0,
@@ -3208,7 +3873,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 17,
+   "id": 22,
    "name": "North3",
    "x": 28,
    "y": 0,
@@ -3287,7 +3952,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 18,
+   "id": 23,
    "name": "North4",
    "x": 29,
    "y": 0,
@@ -3366,7 +4031,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 19,
+   "id": 24,
    "name": "West1",
    "x": 0,
    "y": 14,
@@ -3445,7 +4110,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 20,
+   "id": 25,
    "name": "West2",
    "x": 0,
    "y": 15,
@@ -3524,7 +4189,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 21,
+   "id": 26,
    "name": "West3",
    "x": 0,
    "y": 16,
@@ -3603,7 +4268,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 22,
+   "id": 27,
    "name": "West4",
    "x": 0,
    "y": 17,
@@ -3682,7 +4347,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 23,
+   "id": 28,
    "name": "West5",
    "x": 0,
    "y": 18,
@@ -3761,8 +4426,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 24,
-   "name": "Poop1",
+   "id": 29,
+   "name": "Poop6",
    "x": 27,
    "y": 21,
    "pages": [
@@ -3832,8 +4497,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 25,
-   "name": "Poop1Side",
+   "id": 30,
+   "name": "Poop6Side",
    "x": 28,
    "y": 21,
    "pages": [
@@ -3903,8 +4568,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 26,
-   "name": "Poop3",
+   "id": 31,
+   "name": "Poop8",
    "x": 32,
    "y": 16,
    "pages": [
@@ -4036,8 +4701,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 27,
-   "name": "Poop3Side",
+   "id": 32,
+   "name": "Poop8Side",
    "x": 33,
    "y": 16,
    "pages": [
@@ -4169,8 +4834,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 28,
-   "name": "Poop5",
+   "id": 33,
+   "name": "Poop10",
    "x": 6,
    "y": 17,
    "pages": [
@@ -4302,8 +4967,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 29,
-   "name": "Poop5Side",
+   "id": 34,
+   "name": "Poop10Side",
    "x": 7,
    "y": 17,
    "pages": [
@@ -4435,8 +5100,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 30,
-   "name": "Poop7",
+   "id": 35,
+   "name": "Poop12",
    "x": 18,
    "y": 15,
    "pages": [
@@ -4568,8 +5233,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 31,
-   "name": "Poop8",
+   "id": 36,
+   "name": "Poop13",
    "x": 40,
    "y": 28,
    "pages": [
@@ -4701,8 +5366,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 32,
-   "name": "Poop9",
+   "id": 37,
+   "name": "Poop14",
    "x": 23,
    "y": 28,
    "pages": [
@@ -4834,8 +5499,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 33,
-   "name": "Poop10",
+   "id": 38,
+   "name": "Poop15",
    "x": 50,
    "y": 16,
    "pages": [
@@ -4967,8 +5632,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 34,
-   "name": "Poop11",
+   "id": 39,
+   "name": "Poop16",
    "x": 12,
    "y": 16,
    "pages": [
@@ -5100,8 +5765,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 35,
-   "name": "Poop12",
+   "id": 40,
+   "name": "Poop17",
    "x": 36,
    "y": 18,
    "pages": [
@@ -5233,8 +5898,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 36,
-   "name": "Poop13",
+   "id": 41,
+   "name": "Poop18",
    "x": 46,
    "y": 15,
    "pages": [
@@ -5366,8 +6031,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 37,
-   "name": "Poop14",
+   "id": 42,
+   "name": "Poop19",
    "x": 28,
    "y": 10,
    "pages": [
@@ -5499,8 +6164,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 38,
-   "name": "Poop15",
+   "id": 43,
+   "name": "Poop20",
    "x": 19,
    "y": 24,
    "pages": [
@@ -5632,8 +6297,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 39,
-   "name": "Poop16",
+   "id": 44,
+   "name": "Poop21",
    "x": 11,
    "y": 29,
    "pages": [
@@ -5765,8 +6430,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 40,
-   "name": "Poop17",
+   "id": 45,
+   "name": "Poop22",
    "x": 29,
    "y": 31,
    "pages": [
@@ -5898,8 +6563,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 41,
-   "name": "Poop18",
+   "id": 46,
+   "name": "Poop23",
    "x": 34,
    "y": 27,
    "pages": [
@@ -6031,8 +6696,8 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 42,
-   "name": "Poop19",
+   "id": 47,
+   "name": "Poop24",
    "x": 17,
    "y": 4,
    "pages": [
@@ -6164,7 +6829,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 43,
+   "id": 48,
    "name": "Complainer",
    "x": 29,
    "y": 19,
@@ -6243,7 +6908,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 44,
+   "id": 49,
    "name": "StallRed",
    "x": 21,
    "y": 19,
@@ -6322,7 +6987,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 45,
+   "id": 50,
    "name": "StallBlue",
    "x": 32,
    "y": 19,
@@ -6401,7 +7066,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 46,
+   "id": 51,
    "name": "CartPusher",
    "x": 43,
    "y": 17,
@@ -6480,7 +7145,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 47,
+   "id": 52,
    "name": "TavernRegular",
    "x": 18,
    "y": 14,
@@ -6559,7 +7224,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 48,
+   "id": 53,
    "name": "WellWatcher",
    "x": 23,
    "y": 26,
@@ -6638,7 +7303,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 49,
+   "id": 54,
    "name": "Wanderer",
    "x": 8,
    "y": 29,
@@ -6760,7 +7425,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 50,
+   "id": 55,
    "name": "WandererEast",
    "x": 36,
    "y": 23,
@@ -6930,7 +7595,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 51,
+   "id": 56,
    "name": "NoticeBoard",
    "x": 34,
    "y": 26,
@@ -7009,7 +7674,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 52,
+   "id": 57,
    "name": "StallRed1",
    "x": 20,
    "y": 22,
@@ -7088,7 +7753,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 53,
+   "id": 58,
    "name": "StallBlue1",
    "x": 31,
    "y": 22,
@@ -7167,7 +7832,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 54,
+   "id": 59,
    "name": "StallRed2",
    "x": 21,
    "y": 22,
@@ -7246,7 +7911,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 55,
+   "id": 60,
    "name": "StallBlue2",
    "x": 32,
    "y": 22,
@@ -7325,7 +7990,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 56,
+   "id": 61,
    "name": "StallRed3",
    "x": 22,
    "y": 22,
@@ -7404,7 +8069,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 57,
+   "id": 62,
    "name": "StallBlue3",
    "x": 33,
    "y": 22,
@@ -7483,7 +8148,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 58,
+   "id": 63,
    "name": "Exit1",
    "x": 26,
    "y": 33,
@@ -7562,7 +8227,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 59,
+   "id": 64,
    "name": "Exit2",
    "x": 27,
    "y": 33,
@@ -7641,7 +8306,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 60,
+   "id": 65,
    "name": "Exit3",
    "x": 28,
    "y": 33,
@@ -7720,7 +8385,7 @@
   },
   {
    "_class": "RPG::Event",
-   "id": 61,
+   "id": 66,
    "name": "Exit4",
    "x": 29,
    "y": 33,
