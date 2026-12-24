@@ -1,0 +1,110 @@
+# The viewers' homes: six in Onett (maps 34-39) and six in the big city (maps 40-45). No lines here, only the doors.
+# The city's way in is in big_city.dialogue, with its other doors. Who lives where is in tools/maps/viewers.csv.
+
+~ OnettHomeWest_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomeWest", 10, 13, "up")
+=> END
+
+~ OnettHomeWest_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 5, 23, "down")
+=> END
+
+~ OnettHomeBrown_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomeBrown", 9, 13, "up")
+=> END
+
+~ OnettHomeBrown_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 2, 27, "down")
+=> END
+
+~ OnettHomeStone_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomeStone", 10, 14, "up")
+=> END
+
+~ OnettHomeStone_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 48, 28, "down")
+=> END
+
+~ OnettHomeEast_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomeEast", 9, 13, "up")
+=> END
+
+~ OnettHomeEast_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 52, 27, "down")
+=> END
+
+~ OnettHomePink_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomePink", 10, 14, "up")
+=> END
+
+~ OnettHomePink_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 33, 54, "down")
+=> END
+
+~ OnettHomeYellow_Door
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettHomeYellow", 9, 13, "up")
+=> END
+
+~ OnettHomeYellow_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 55, 52, "down")
+=> END
+
+~ CityHomeMoss_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 21, 14, "down")
+=> END
+
+~ CityHomeEast_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityMarket", 42, 14, "down")
+=> END
+
+~ CityHomeChapel_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 29, 13, "down")
+=> END
+
+~ CityHomeStairs_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCitySquare", 33, 35, "down")
+=> END
+
+~ CityHomeShack_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTinRow", 27, 13, "down")
+=> END
+
+~ CityHomeVilla_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityTopside", 8, 11, "down")
+=> END

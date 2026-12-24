@@ -57,6 +57,10 @@ public partial class CityTest : Node
         }
     }
 
+    /// The viewers and the doors of their homes: the viewers test visits those.
+    bool Homes(MapEvent e) => e.EventName.StartsWith("Viewer ") || (_main.Map!.MapId, e.EventName) is (22, "HouseMoss" or "TenementEast")
+        or (25, "HouseEast" or "TenementSouthEast") or (28, "ShackMid") or (32, "VillaRose");
+
     async Task Gate()
     {
         At("start", 21, 16, 24); await Shot();
@@ -77,7 +81,7 @@ public partial class CityTest : Node
         await Strolls("Wanderer", 3); await Strolls("WandererEast", 5);
         if (!_strode) _bad.Add("the wanderers slide without walking");
         // Everyone and everything with something to say, but not the doors and exits that lead somewhere.
-        foreach (var e in _main.Map!.Events.Where(e => !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("Exit") && !e.EventName.StartsWith("North")
+        foreach (var e in _main.Map!.Events.Where(e => !Homes(e) && !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("Exit") && !e.EventName.StartsWith("North")
                  && e.EventName is not ("Inn" or "NakuriShop" or "Tavern" or "Forge") && !e.EventName.StartsWith("West")).ToList())
         {
             await TalkTo(e.EventName);
@@ -121,7 +125,7 @@ public partial class CityTest : Node
         await Go(21, 24); await Shot();
         await Strolls("Child", 8);
         for (int x = 36; x < 40; x++) if (Route(x, 0) != null) _bad.Add("a way past the barrier");
-        foreach (var e in _main.Map!.Events.Where(e => !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("Exit") && !e.EventName.StartsWith("North")
+        foreach (var e in _main.Map!.Events.Where(e => !Homes(e) && !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("Exit") && !e.EventName.StartsWith("North")
                  && e.EventName != "Temple").ToList())
         {
             await TalkTo(e.EventName);
@@ -159,7 +163,7 @@ public partial class CityTest : Node
     {
         At("start", 28, 42, 16); await Shot();
         await Strolls("Runner", 10);
-        foreach (var e in _main.Map!.Events.Where(e => !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("East") && e.EventName != "TenementFlat").ToList())
+        foreach (var e in _main.Map!.Events.Where(e => !Homes(e) && !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("East") && e.EventName != "TenementFlat").ToList())
         {
             await TalkTo(e.EventName);
             if (e.EventName is "TenementWest" or "ShackRust" or "TenementEast" or "ShackEast" or "LeanToSouth" or "ShackSouthMid" or "ShackCorner" or "FireWarmer" or "BridgeSitter" or "Runner") await Shot();
@@ -192,7 +196,7 @@ public partial class CityTest : Node
         await Go(21, 13); await Through(Controls.Up); At("into the temple", 26, 11, 23);
         await Go(18, 8); await Face(Controls.Up); await Press(Controls.Confirm); await Wait(70); At("up the lift", 32, 4, 23); await Shot();
         await Strolls("Stroller", 4);
-        foreach (var e in _main.Map!.Events.Where(e => e.EventName is not ("Lift" or "TownHall")).ToList())
+        foreach (var e in _main.Map!.Events.Where(e => !Homes(e) && e.EventName is not ("Lift" or "TownHall")).ToList())
         {
             await TalkTo(e.EventName);
             if (e.EventName is "VillaWest" or "VillaMid" or "VillaEast" or "Airship" or "Telescope" or "Gardener" or "Statue" or "Noble") await Shot();

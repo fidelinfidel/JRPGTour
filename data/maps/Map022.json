@@ -8461,6 +8461,480 @@
      ]
     }
    ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 67,
+   "name": "Viewer Seth_K20",
+   "x": 49,
+   "y": 30,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People8",
+      "character_index": 4,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Seth_K20"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 68,
+   "name": "Viewer Frankgrizz",
+   "x": 54,
+   "y": 22,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People6",
+      "character_index": 6,
+      "direction": 4,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Frankgrizz"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 69,
+   "name": "Viewer Diova01",
+   "x": 15,
+   "y": 17,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "Actor3",
+      "character_index": 2,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Diova01"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 70,
+   "name": "Viewer Dayicide",
+   "x": 28,
+   "y": 29,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People7",
+      "character_index": 7,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Dayicide"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 71,
+   "name": "Viewer Rheal_",
+   "x": 45,
+   "y": 6,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People4",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Rheal_"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 72,
+   "name": "Viewer Ryoshiin",
+   "x": 21,
+   "y": 29,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People4",
+      "character_index": 1,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: viewers ~ Ryoshiin"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }

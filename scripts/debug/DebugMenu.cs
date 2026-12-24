@@ -52,6 +52,8 @@ public static class DebugMenu
         new("Big city: Temple Square after dungeon 2", 25, 21, 36, 8, CityClean),
         new("Big city: Topside", 32, 4, 23, 2, CityClean),
         new("Big city: mayor's office", 33, 8, 10, 8, CityClean),
+        new("Onett: a viewers' home", 34, 10, 13, 8, Onett),
+        new("Big city: a viewers' home", 45, 9, 11, 8, CityClean),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).

@@ -30,7 +30,8 @@ public partial class InnTest : Node
         P.MoveTo(26, 10); P.Direction = 8;
         await Wait(5);
         await Walk(Controls.Up, 1);
-        await Wait(60);
+        for (int i = 0; i < 300 && _main.Map!.MapId != 16; i++) await Wait(1); // the door swings open first
+        for (int i = 0; i < 100 && !Crono.IsMoving && !Crono.IsJumping; i++) await Wait(1);
         bool entered = _main.Map!.MapId == 16 && P.X == 10 && P.Y == 13;
         await Shot();                                                     // 0: just inside, Crono out of the party's pocket
         bool checkedBowl = await BowlScene(shots: true);                  // 1-2: at the bowl, on his way back

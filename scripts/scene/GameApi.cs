@@ -144,6 +144,17 @@ public partial class GameApi : Node
     public int Followers() { Cmd(); return GameState.I.Followers; }
     public void GiveFollowers(int amount) { Cmd(); GameState.I.Followers = Math.Max(0, GameState.I.Followers + amount); }
 
+    // The viewers who picked the tour's games (dialogue/viewers.dialogue), by their name on the tour sheet.
+    /// <summary>How many of a viewer's picks are in the Dex that they haven't followed Cracen for yet.</summary>
+    public int NewPicks(string viewer) { Cmd(); return Viewers.New(viewer).Count; }
+    /// <summary>The name of the latest of those games, for lines like {{NewPick("Psychorider")}}.</summary>
+    public string NewPick(string viewer) { Cmd(); return Viewers.New(viewer).LastOrDefault()?.Name ?? ""; }
+    public bool Following(string viewer) { Cmd(); return Viewers.Following(viewer); }
+    /// <summary>The viewer follows Cracen for each new pick. FollowersGained() then says how many followers that was.</summary>
+    public void Follow(string viewer) { Cmd(); _gained = Viewers.Follow(viewer); }
+    public int FollowersGained() { Cmd(); return _gained; }
+    int _gained;
+
     /// <summary>Marks a tour game (by number or name) beaten in the JRPGRPG List Dex.</summary>
     public void AddToDex(string game)
     {

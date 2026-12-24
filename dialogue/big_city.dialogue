@@ -183,9 +183,8 @@ do GoTo("BigCityTinRow", 42, 18, "left")
 => END
 
 ~ BigCityMarket_TenementEast_p0
-# Placeholder (you write this): the east tenement is locked.
-# Tone: a door that has been kicked before.
-(Placeholder) The east tenement is locked.
+do PlaySound("Move", 80)
+do GoTo("CityHomeEast", 9, 11, "up")
 => END
 
 ~ BigCityMarket_TenementSouth_p0
@@ -201,9 +200,8 @@ do GoTo("BigCityTinRow", 42, 18, "left")
 => END
 
 ~ BigCityMarket_HouseMoss_p0
-# Placeholder (you write this): the green-roofed house is locked.
-# Tone: tidy people who dislike visitors.
-(Placeholder) The green-roofed house is locked.
+do PlaySound("Move", 80)
+do GoTo("CityHomeMoss", 8, 11, "up")
 => END
 
 ~ BigCityMarket_HouseSlate_p0
@@ -559,9 +557,8 @@ else
 => END
 
 ~ BigCitySquare_HouseEast_p0
-# Placeholder (you write this): the stone house by the temple is locked.
-# Tone: very holy people who are not in.
-(Placeholder) The stone house by the temple is locked.
+do PlaySound("Move", 80)
+do GoTo("CityHomeChapel", 8, 11, "up")
 => END
 
 ~ BigCitySquare_TenementEast_p0
@@ -595,9 +592,8 @@ else
 => END
 
 ~ BigCitySquare_TenementSouthEast_p0
-# Placeholder (you write this): the south-east tenement is locked.
-# Tone: a queue on the stairs.
-(Placeholder) The south-east tenement is locked.
+do PlaySound("Move", 80)
+do GoTo("CityHomeStairs", 9, 11, "up")
 => END
 
 ~ BigCitySquare_HouseSouthEast_p0
@@ -856,9 +852,8 @@ do GoTo("BigCityFlat", 8, 12, "up")
 => END
 
 ~ BigCityTinRow_ShackMid_p0
-# Placeholder (you write this): the shack beside the tenement is shut.
-# Tone: smells of soup.
-(Placeholder) The shack beside the tenement is shut.
+do PlaySound("Move", 80)
+do GoTo("CityHomeShack", 8, 10, "up")
 => END
 
 ~ BigCityTinRow_TenementEast_p0
@@ -1115,9 +1110,8 @@ do GoTo("BigCityOffice", 8, 10, "up")
 => END
 
 ~ BigCityTopside_VillaRose_p0
-# Placeholder (you write this): the rose-roofed villa is locked.
-# Tone: a party you are not invited to.
-(Placeholder) The rose-roofed villa is locked.
+do PlaySound("Move", 80)
+do GoTo("CityHomeVilla", 9, 11, "up")
 => END
 
 ~ BigCityTopside_VillaMid_p0

@@ -1,0 +1,1648 @@
+# The viewers who picked the tour's games, in tour order: one scene each. Where they stand and what they look like is in
+# tools/maps/viewers.csv. A viewer becomes a follower once a game they picked is in the Dex and Cracen talks to them;
+# those with more picks can be visited again after each new one.
+# Lines starting "(Placeholder" show in game until you replace them: every line is yours to write.
+# NewPick("name") is the game they are excited about, FollowersGained() what they just brought.
+
+~ Audiogarden
+# Picked #1 Suikoden, rated 6: "No I would not replay"
+if NewPicks("Audiogarden") > 0
+	# Placeholder (you write this): Audiogarden, thrilled that you've beaten a game they picked.
+	Audiogarden: (Placeholder: hey, I picked that game!\n{{NewPick("Audiogarden")}})
+	do Follow("Audiogarden")
+	do PlaySound("Item3", 80)
+	(Placeholder) Audiogarden is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Audiogarden")
+	# Placeholder (you write this): Audiogarden, already following, with nothing new to say about their picks.
+	Audiogarden: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Audiogarden, before you've beaten any game they picked.
+	Audiogarden: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Spleeniop22
+# Picked #3 Saga Frontier, rated 7: "Yes maybe one character"
+if NewPicks("Spleeniop22") > 0
+	# Placeholder (you write this): Spleeniop22, thrilled that you've beaten a game they picked.
+	Spleeniop22: (Placeholder: hey, I picked that game!\n{{NewPick("Spleeniop22")}})
+	do Follow("Spleeniop22")
+	do PlaySound("Item3", 80)
+	(Placeholder) Spleeniop22 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Spleeniop22")
+	# Placeholder (you write this): Spleeniop22, already following, with nothing new to say about their picks.
+	Spleeniop22: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Spleeniop22, before you've beaten any game they picked.
+	Spleeniop22: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ WatashiMachine
+# Picked #5 Granstream Saga, rated 5: "No I would not replay"
+if NewPicks("WatashiMachine") > 0
+	# Placeholder (you write this): WatashiMachine, thrilled that you've beaten a game they picked.
+	WatashiMachine: (Placeholder: hey, I picked that game!\n{{NewPick("WatashiMachine")}})
+	do Follow("WatashiMachine")
+	do PlaySound("Item3", 80)
+	(Placeholder) WatashiMachine is following you!\nFollowers +{{FollowersGained()}}
+elif Following("WatashiMachine")
+	# Placeholder (you write this): WatashiMachine, already following, with nothing new to say about their picks.
+	WatashiMachine: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): WatashiMachine, before you've beaten any game they picked.
+	WatashiMachine: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Xephelion
+# Picked #6 Skies of Arcadia, rated 9: "No, but would watch playthroughs"
+if NewPicks("Xephelion") > 0
+	# Placeholder (you write this): Xephelion, thrilled that you've beaten a game they picked.
+	Xephelion: (Placeholder: hey, I picked that game!\n{{NewPick("Xephelion")}})
+	do Follow("Xephelion")
+	do PlaySound("Item3", 80)
+	(Placeholder) Xephelion is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Xephelion")
+	# Placeholder (you write this): Xephelion, already following, with nothing new to say about their picks.
+	Xephelion: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Xephelion, before you've beaten any game they picked.
+	Xephelion: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ BackgroundGuy02
+# Picked #8 Xenoblade Chronicles, rated 9: "Yes, but not for awhile"
+if NewPicks("BackgroundGuy02") > 0
+	# Placeholder (you write this): BackgroundGuy02, thrilled that you've beaten a game they picked.
+	BackgroundGuy02: (Placeholder: hey, I picked that game!\n{{NewPick("BackgroundGuy02")}})
+	do Follow("BackgroundGuy02")
+	do PlaySound("Item3", 80)
+	(Placeholder) BackgroundGuy02 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("BackgroundGuy02")
+	# Placeholder (you write this): BackgroundGuy02, already following, with nothing new to say about their picks.
+	BackgroundGuy02: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): BackgroundGuy02, before you've beaten any game they picked.
+	BackgroundGuy02: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Holdenian
+# Picked #9 Blue Dragon, rated 7: "No, but would be excited for a sequel"
+if NewPicks("Holdenian") > 0
+	# Placeholder (you write this): Holdenian, thrilled that you've beaten a game they picked.
+	Holdenian: (Placeholder: hey, I picked that game!\n{{NewPick("Holdenian")}})
+	do Follow("Holdenian")
+	do PlaySound("Item3", 80)
+	(Placeholder) Holdenian is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Holdenian")
+	# Placeholder (you write this): Holdenian, already following, with nothing new to say about their picks.
+	Holdenian: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Holdenian, before you've beaten any game they picked.
+	Holdenian: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Ajax556
+# Picked #10 Xenogears, rated 9: "Yes, but after some time has passed"
+# Picked #70 Ephemeral Fantasia, rated 2: "Nope NOPE nope NOPE nope NOPE nope NOPE"
+if NewPicks("Ajax556") > 0
+	if Following("Ajax556")
+		# Placeholder (you write this): Ajax556, a follower already, about another of their picks.
+		Ajax556: (Placeholder: that's another one of mine!\n{{NewPick("Ajax556")}})
+	else
+		# Placeholder (you write this): Ajax556, thrilled that you've beaten a game they picked.
+		Ajax556: (Placeholder: hey, I picked that game!\n{{NewPick("Ajax556")}})
+	do Follow("Ajax556")
+	do PlaySound("Item3", 80)
+	(Placeholder) Ajax556 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Ajax556")
+	# Placeholder (you write this): Ajax556, already following, with nothing new to say about their picks.
+	Ajax556: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Ajax556, before you've beaten any game they picked.
+	Ajax556: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ z0mbie_m0use
+# Picked #11 Arc the Lad II, rated 6: "No"
+if NewPicks("z0mbie_m0use") > 0
+	# Placeholder (you write this): z0mbie_m0use, thrilled that you've beaten a game they picked.
+	z0mbie_m0use: (Placeholder: hey, I picked that game!\n{{NewPick("z0mbie_m0use")}})
+	do Follow("z0mbie_m0use")
+	do PlaySound("Item3", 80)
+	(Placeholder) z0mbie_m0use is following you!\nFollowers +{{FollowersGained()}}
+elif Following("z0mbie_m0use")
+	# Placeholder (you write this): z0mbie_m0use, already following, with nothing new to say about their picks.
+	z0mbie_m0use: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): z0mbie_m0use, before you've beaten any game they picked.
+	z0mbie_m0use: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Aran97A7
+# Picked #14 Dark Cloud, rated 6: "Not likely, but interested to see 2"
+# Picked #26 Magna Carta 2, rated 6: "No"
+if NewPicks("Aran97A7") > 0
+	if Following("Aran97A7")
+		# Placeholder (you write this): Aran97A7, a follower already, about another of their picks.
+		Aran97A7: (Placeholder: that's another one of mine!\n{{NewPick("Aran97A7")}})
+	else
+		# Placeholder (you write this): Aran97A7, thrilled that you've beaten a game they picked.
+		Aran97A7: (Placeholder: hey, I picked that game!\n{{NewPick("Aran97A7")}})
+	do Follow("Aran97A7")
+	do PlaySound("Item3", 80)
+	(Placeholder) Aran97A7 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Aran97A7")
+	# Placeholder (you write this): Aran97A7, already following, with nothing new to say about their picks.
+	Aran97A7: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Aran97A7, before you've beaten any game they picked.
+	Aran97A7: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Zmac808
+# Picked #15 Disgaea 4: A Promise Unforgotten, rated 7: "Most likely not, but interested in rest of story"
+if NewPicks("Zmac808") > 0
+	# Placeholder (you write this): Zmac808, thrilled that you've beaten a game they picked.
+	Zmac808: (Placeholder: hey, I picked that game!\n{{NewPick("Zmac808")}})
+	do Follow("Zmac808")
+	do PlaySound("Item3", 80)
+	(Placeholder) Zmac808 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Zmac808")
+	# Placeholder (you write this): Zmac808, already following, with nothing new to say about their picks.
+	Zmac808: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Zmac808, before you've beaten any game they picked.
+	Zmac808: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Snakenabox
+# Picked #16 Dark Cloud 2, rated 6: "No"
+if NewPicks("Snakenabox") > 0
+	# Placeholder (you write this): Snakenabox, thrilled that you've beaten a game they picked.
+	Snakenabox: (Placeholder: hey, I picked that game!\n{{NewPick("Snakenabox")}})
+	do Follow("Snakenabox")
+	do PlaySound("Item3", 80)
+	(Placeholder) Snakenabox is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Snakenabox")
+	# Placeholder (you write this): Snakenabox, already following, with nothing new to say about their picks.
+	Snakenabox: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Snakenabox, before you've beaten any game they picked.
+	Snakenabox: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Eltanin_Z
+# Picked #19 Baten Kaitos: Eternal Wings and the Lost Ocean, rated 6: "No"
+# Picked #23 Fragile Dreams: Farewell Ruins of the Moon, rated 6: "No (will check out manga if it exist)"
+# Picked #29 The Legend of Heroes: Trails in the Sky, rated 7: "No"
+# Picked #39 Tales of Phantasia, rated 7: "Yeah (probably the playstation version)"
+# Picked #48 The Legend of Heroes: Trails in the Sky Second Chapter, rated 7: "Not likely, probably look at some videos"
+# Picked #143 Live a Live, rated 9: "Yes a Yes"
+if NewPicks("Eltanin_Z") > 0
+	if Following("Eltanin_Z")
+		# Placeholder (you write this): Eltanin_Z, a follower already, about another of their picks.
+		Eltanin_Z: (Placeholder: that's another one of mine!\n{{NewPick("Eltanin_Z")}})
+	else
+		# Placeholder (you write this): Eltanin_Z, thrilled that you've beaten a game they picked.
+		Eltanin_Z: (Placeholder: hey, I picked that game!\n{{NewPick("Eltanin_Z")}})
+	do Follow("Eltanin_Z")
+	do PlaySound("Item3", 80)
+	(Placeholder) Eltanin_Z is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Eltanin_Z")
+	# Placeholder (you write this): Eltanin_Z, already following, with nothing new to say about their picks.
+	Eltanin_Z: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Eltanin_Z, before you've beaten any game they picked.
+	Eltanin_Z: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ BuddyJesus10
+# Picked #21 Wild Arms 3, rated 7: "No"
+# Picked #30 Phantasy Star IV: The End of the Millennium, rated 7: "Yes"
+if NewPicks("BuddyJesus10") > 0
+	if Following("BuddyJesus10")
+		# Placeholder (you write this): BuddyJesus10, a follower already, about another of their picks.
+		BuddyJesus10: (Placeholder: that's another one of mine!\n{{NewPick("BuddyJesus10")}})
+	else
+		# Placeholder (you write this): BuddyJesus10, thrilled that you've beaten a game they picked.
+		BuddyJesus10: (Placeholder: hey, I picked that game!\n{{NewPick("BuddyJesus10")}})
+	do Follow("BuddyJesus10")
+	do PlaySound("Item3", 80)
+	(Placeholder) BuddyJesus10 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("BuddyJesus10")
+	# Placeholder (you write this): BuddyJesus10, already following, with nothing new to say about their picks.
+	BuddyJesus10: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): BuddyJesus10, before you've beaten any game they picked.
+	BuddyJesus10: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ DesirexNoel
+# Picked #24 Eternal Sonata, rated 8: "Yes (but only 2 players)"
+if NewPicks("DesirexNoel") > 0
+	# Placeholder (you write this): DesirexNoel, thrilled that you've beaten a game they picked.
+	DesirexNoel: (Placeholder: hey, I picked that game!\n{{NewPick("DesirexNoel")}})
+	do Follow("DesirexNoel")
+	do PlaySound("Item3", 80)
+	(Placeholder) DesirexNoel is following you!\nFollowers +{{FollowersGained()}}
+elif Following("DesirexNoel")
+	# Placeholder (you write this): DesirexNoel, already following, with nothing new to say about their picks.
+	DesirexNoel: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): DesirexNoel, before you've beaten any game they picked.
+	DesirexNoel: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ WhitemageRufia
+# Picked #25 Persona 5, rated 9: "No (A bit to long for me but will watch videos)"
+# Picked #109 Atelier Sophie: The Alchemist of the Mysterious Book, rated 6: "No, I will resort Ablation Alchemy"
+if NewPicks("WhitemageRufia") > 0
+	if Following("WhitemageRufia")
+		# Placeholder (you write this): WhitemageRufia, a follower already, about another of their picks.
+		WhitemageRufia: (Placeholder: that's another one of mine!\n{{NewPick("WhitemageRufia")}})
+	else
+		# Placeholder (you write this): WhitemageRufia, thrilled that you've beaten a game they picked.
+		WhitemageRufia: (Placeholder: hey, I picked that game!\n{{NewPick("WhitemageRufia")}})
+	do Follow("WhitemageRufia")
+	do PlaySound("Item3", 80)
+	(Placeholder) WhitemageRufia is following you!\nFollowers +{{FollowersGained()}}
+elif Following("WhitemageRufia")
+	# Placeholder (you write this): WhitemageRufia, already following, with nothing new to say about their picks.
+	WhitemageRufia: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): WhitemageRufia, before you've beaten any game they picked.
+	WhitemageRufia: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Matthewcarter50
+# Picked #27 Yggdra Union: We'll Never Fight Alone, rated 3: "NO!!!!!!!!!!!!!!"
+if NewPicks("Matthewcarter50") > 0
+	# Placeholder (you write this): Matthewcarter50, thrilled that you've beaten a game they picked.
+	Matthewcarter50: (Placeholder: hey, I picked that game!\n{{NewPick("Matthewcarter50")}})
+	do Follow("Matthewcarter50")
+	do PlaySound("Item3", 80)
+	(Placeholder) Matthewcarter50 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Matthewcarter50")
+	# Placeholder (you write this): Matthewcarter50, already following, with nothing new to say about their picks.
+	Matthewcarter50: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Matthewcarter50, before you've beaten any game they picked.
+	Matthewcarter50: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Deformedarse
+# Picked #28 Koudelka, rated 7: "No (but will watch other endings)"
+if NewPicks("Deformedarse") > 0
+	# Placeholder (you write this): Deformedarse, thrilled that you've beaten a game they picked.
+	Deformedarse: (Placeholder: hey, I picked that game!\n{{NewPick("Deformedarse")}})
+	do Follow("Deformedarse")
+	do PlaySound("Item3", 80)
+	(Placeholder) Deformedarse is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Deformedarse")
+	# Placeholder (you write this): Deformedarse, already following, with nothing new to say about their picks.
+	Deformedarse: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Deformedarse, before you've beaten any game they picked.
+	Deformedarse: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ eceshocker
+# Picked #31 Shin Megami Tensei: Persona 4, rated 8: "Not for a long time"
+if NewPicks("eceshocker") > 0
+	# Placeholder (you write this): eceshocker, thrilled that you've beaten a game they picked.
+	eceshocker: (Placeholder: hey, I picked that game!\n{{NewPick("eceshocker")}})
+	do Follow("eceshocker")
+	do PlaySound("Item3", 80)
+	(Placeholder) eceshocker is following you!\nFollowers +{{FollowersGained()}}
+elif Following("eceshocker")
+	# Placeholder (you write this): eceshocker, already following, with nothing new to say about their picks.
+	eceshocker: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): eceshocker, before you've beaten any game they picked.
+	eceshocker: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Psolokratoras
+# Picked #33 Final Fantasy XV, rated 7: "Not likely"
+# Picked #35 Shin Megami Tensei: Strange Journey, rated 6: "No (watch other endings)"
+if NewPicks("Psolokratoras") > 0
+	if Following("Psolokratoras")
+		# Placeholder (you write this): Psolokratoras, a follower already, about another of their picks.
+		Psolokratoras: (Placeholder: that's another one of mine!\n{{NewPick("Psolokratoras")}})
+	else
+		# Placeholder (you write this): Psolokratoras, thrilled that you've beaten a game they picked.
+		Psolokratoras: (Placeholder: hey, I picked that game!\n{{NewPick("Psolokratoras")}})
+	do Follow("Psolokratoras")
+	do PlaySound("Item3", 80)
+	(Placeholder) Psolokratoras is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Psolokratoras")
+	# Placeholder (you write this): Psolokratoras, already following, with nothing new to say about their picks.
+	Psolokratoras: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Psolokratoras, before you've beaten any game they picked.
+	Psolokratoras: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Cerein
+# Picked #34 Quest 64, rated 5: "Nope"
+if NewPicks("Cerein") > 0
+	# Placeholder (you write this): Cerein, thrilled that you've beaten a game they picked.
+	Cerein: (Placeholder: hey, I picked that game!\n{{NewPick("Cerein")}})
+	do Follow("Cerein")
+	do PlaySound("Item3", 80)
+	(Placeholder) Cerein is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Cerein")
+	# Placeholder (you write this): Cerein, already following, with nothing new to say about their picks.
+	Cerein: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Cerein, before you've beaten any game they picked.
+	Cerein: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Lordtyr01
+# Picked #36 Etrian Odyssey III: The Drowned City, rated 5: "No (watch other endings)"
+if NewPicks("Lordtyr01") > 0
+	# Placeholder (you write this): Lordtyr01, thrilled that you've beaten a game they picked.
+	Lordtyr01: (Placeholder: hey, I picked that game!\n{{NewPick("Lordtyr01")}})
+	do Follow("Lordtyr01")
+	do PlaySound("Item3", 80)
+	(Placeholder) Lordtyr01 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Lordtyr01")
+	# Placeholder (you write this): Lordtyr01, already following, with nothing new to say about their picks.
+	Lordtyr01: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Lordtyr01, before you've beaten any game they picked.
+	Lordtyr01: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Lord_Krelian
+# Picked #37 Xenoblade Chronicles X, rated 7: "No (but this game has alot of extra content for others)"
+# Picked #41 Tales of the Abyss, rated 8: "Sure, with another person though"
+if NewPicks("Lord_Krelian") > 0
+	if Following("Lord_Krelian")
+		# Placeholder (you write this): Lord_Krelian, a follower already, about another of their picks.
+		Lord_Krelian: (Placeholder: that's another one of mine!\n{{NewPick("Lord_Krelian")}})
+	else
+		# Placeholder (you write this): Lord_Krelian, thrilled that you've beaten a game they picked.
+		Lord_Krelian: (Placeholder: hey, I picked that game!\n{{NewPick("Lord_Krelian")}})
+	do Follow("Lord_Krelian")
+	do PlaySound("Item3", 80)
+	(Placeholder) Lord_Krelian is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Lord_Krelian")
+	# Placeholder (you write this): Lord_Krelian, already following, with nothing new to say about their picks.
+	Lord_Krelian: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Lord_Krelian, before you've beaten any game they picked.
+	Lord_Krelian: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Toon_lonk1
+# Picked #38 Dragon Quest VI: Realms of Revelation, rated 6: "Not likely (maybe the DS version)"
+# Picked #52 Pier Solar and the Great Architects, rated 5: "NOPE"
+# Picked #55 Dragon Quest VII: Fragments of the Forgotten Past, rated 7: "Nope not going to replay any time soon"
+if NewPicks("Toon_lonk1") > 0
+	if Following("Toon_lonk1")
+		# Placeholder (you write this): Toon_lonk1, a follower already, about another of their picks.
+		Toon_lonk1: (Placeholder: that's another one of mine!\n{{NewPick("Toon_lonk1")}})
+	else
+		# Placeholder (you write this): Toon_lonk1, thrilled that you've beaten a game they picked.
+		Toon_lonk1: (Placeholder: hey, I picked that game!\n{{NewPick("Toon_lonk1")}})
+	do Follow("Toon_lonk1")
+	do PlaySound("Item3", 80)
+	(Placeholder) Toon_lonk1 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Toon_lonk1")
+	# Placeholder (you write this): Toon_lonk1, already following, with nothing new to say about their picks.
+	Toon_lonk1: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Toon_lonk1, before you've beaten any game they picked.
+	Toon_lonk1: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Johntonne
+# Picked #42 Mana Khemia: Alchemists of Al-Revis, rated 5: "Not likely"
+# Picked #112 Super Robot Wars A, rated 4: "HELL NO WE WONT GO"
+if NewPicks("Johntonne") > 0
+	if Following("Johntonne")
+		# Placeholder (you write this): Johntonne, a follower already, about another of their picks.
+		Johntonne: (Placeholder: that's another one of mine!\n{{NewPick("Johntonne")}})
+	else
+		# Placeholder (you write this): Johntonne, thrilled that you've beaten a game they picked.
+		Johntonne: (Placeholder: hey, I picked that game!\n{{NewPick("Johntonne")}})
+	do Follow("Johntonne")
+	do PlaySound("Item3", 80)
+	(Placeholder) Johntonne is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Johntonne")
+	# Placeholder (you write this): Johntonne, already following, with nothing new to say about their picks.
+	Johntonne: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Johntonne, before you've beaten any game they picked.
+	Johntonne: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Zandock
+# Picked #44 Fire Emblem (7), rated 7: "Not likely, but still interested in the characters"
+if NewPicks("Zandock") > 0
+	# Placeholder (you write this): Zandock, thrilled that you've beaten a game they picked.
+	Zandock: (Placeholder: hey, I picked that game!\n{{NewPick("Zandock")}})
+	do Follow("Zandock")
+	do PlaySound("Item3", 80)
+	(Placeholder) Zandock is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Zandock")
+	# Placeholder (you write this): Zandock, already following, with nothing new to say about their picks.
+	Zandock: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Zandock, before you've beaten any game they picked.
+	Zandock: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Tyr_Dherab
+# Picked #45 Digimon World 2, rated 2: "Never, you couldnt pay me enough to replay it"
+if NewPicks("Tyr_Dherab") > 0
+	# Placeholder (you write this): Tyr_Dherab, thrilled that you've beaten a game they picked.
+	Tyr_Dherab: (Placeholder: hey, I picked that game!\n{{NewPick("Tyr_Dherab")}})
+	do Follow("Tyr_Dherab")
+	do PlaySound("Item3", 80)
+	(Placeholder) Tyr_Dherab is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Tyr_Dherab")
+	# Placeholder (you write this): Tyr_Dherab, already following, with nothing new to say about their picks.
+	Tyr_Dherab: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Tyr_Dherab, before you've beaten any game they picked.
+	Tyr_Dherab: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Shinodogood
+# Picked #46 Super Robot Taisen OG Saga: Endless Frontier, rated 6: "Not likely"
+if NewPicks("Shinodogood") > 0
+	# Placeholder (you write this): Shinodogood, thrilled that you've beaten a game they picked.
+	Shinodogood: (Placeholder: hey, I picked that game!\n{{NewPick("Shinodogood")}})
+	do Follow("Shinodogood")
+	do PlaySound("Item3", 80)
+	(Placeholder) Shinodogood is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Shinodogood")
+	# Placeholder (you write this): Shinodogood, already following, with nothing new to say about their picks.
+	Shinodogood: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Shinodogood, before you've beaten any game they picked.
+	Shinodogood: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Overhunter1
+# Picked #47 Xenosaga Episode 1: Der Wille Zur Macht, rated 6: "Not likely but would watch the movie"
+# Picked #57 Tales of Graces F, rated 7: "No plans to"
+if NewPicks("Overhunter1") > 0
+	if Following("Overhunter1")
+		# Placeholder (you write this): Overhunter1, a follower already, about another of their picks.
+		Overhunter1: (Placeholder: that's another one of mine!\n{{NewPick("Overhunter1")}})
+	else
+		# Placeholder (you write this): Overhunter1, thrilled that you've beaten a game they picked.
+		Overhunter1: (Placeholder: hey, I picked that game!\n{{NewPick("Overhunter1")}})
+	do Follow("Overhunter1")
+	do PlaySound("Item3", 80)
+	(Placeholder) Overhunter1 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Overhunter1")
+	# Placeholder (you write this): Overhunter1, already following, with nothing new to say about their picks.
+	Overhunter1: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Overhunter1, before you've beaten any game they picked.
+	Overhunter1: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ UltraOtaku
+# Picked #49 Legend of Legaia, rated 6: "No very unlikely, but I will watch the other endings"
+if NewPicks("UltraOtaku") > 0
+	# Placeholder (you write this): UltraOtaku, thrilled that you've beaten a game they picked.
+	UltraOtaku: (Placeholder: hey, I picked that game!\n{{NewPick("UltraOtaku")}})
+	do Follow("UltraOtaku")
+	do PlaySound("Item3", 80)
+	(Placeholder) UltraOtaku is following you!\nFollowers +{{FollowersGained()}}
+elif Following("UltraOtaku")
+	# Placeholder (you write this): UltraOtaku, already following, with nothing new to say about their picks.
+	UltraOtaku: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): UltraOtaku, before you've beaten any game they picked.
+	UltraOtaku: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Atheistman4
+# Picked #50 Atelier Iris: Eternal Mana, rated 6: "No, but will watch extra endings"
+# Picked #103 Grandia, rated 10: "Absolutely"
+if NewPicks("Atheistman4") > 0
+	if Following("Atheistman4")
+		# Placeholder (you write this): Atheistman4, a follower already, about another of their picks.
+		Atheistman4: (Placeholder: that's another one of mine!\n{{NewPick("Atheistman4")}})
+	else
+		# Placeholder (you write this): Atheistman4, thrilled that you've beaten a game they picked.
+		Atheistman4: (Placeholder: hey, I picked that game!\n{{NewPick("Atheistman4")}})
+	do Follow("Atheistman4")
+	do PlaySound("Item3", 80)
+	(Placeholder) Atheistman4 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Atheistman4")
+	# Placeholder (you write this): Atheistman4, already following, with nothing new to say about their picks.
+	Atheistman4: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Atheistman4, before you've beaten any game they picked.
+	Atheistman4: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ FitzBits
+# Picked #53 Final Fantasy Tactics Advance, rated 7: "Sure, just not for awhile"
+if NewPicks("FitzBits") > 0
+	# Placeholder (you write this): FitzBits, thrilled that you've beaten a game they picked.
+	FitzBits: (Placeholder: hey, I picked that game!\n{{NewPick("FitzBits")}})
+	do Follow("FitzBits")
+	do PlaySound("Item3", 80)
+	(Placeholder) FitzBits is following you!\nFollowers +{{FollowersGained()}}
+elif Following("FitzBits")
+	# Placeholder (you write this): FitzBits, already following, with nothing new to say about their picks.
+	FitzBits: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): FitzBits, before you've beaten any game they picked.
+	FitzBits: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ RedBlueFire
+# Picked #54 The Legend of Heroes: Trails in the Sky The 3rd, rated 8: "Nope, but I will watch Ryo play all 3 like he promised"
+# Picked #81 Tecmo Secret of the Stars, rated 6: "Yeah in a few years"
+# Picked #154 Wild Arms, rated 8: "I will replay when the Earth Golem wakes up from its slumber"
+if NewPicks("RedBlueFire") > 0
+	if Following("RedBlueFire")
+		# Placeholder (you write this): RedBlueFire, a follower already, about another of their picks.
+		RedBlueFire: (Placeholder: that's another one of mine!\n{{NewPick("RedBlueFire")}})
+	else
+		# Placeholder (you write this): RedBlueFire, thrilled that you've beaten a game they picked.
+		RedBlueFire: (Placeholder: hey, I picked that game!\n{{NewPick("RedBlueFire")}})
+	do Follow("RedBlueFire")
+	do PlaySound("Item3", 80)
+	(Placeholder) RedBlueFire is following you!\nFollowers +{{FollowersGained()}}
+elif Following("RedBlueFire")
+	# Placeholder (you write this): RedBlueFire, already following, with nothing new to say about their picks.
+	RedBlueFire: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): RedBlueFire, before you've beaten any game they picked.
+	RedBlueFire: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ mademelul
+# Picked #56 Ogre Battle 64: Person of Lordly Caliber, rated 6: "Nope, I will watch the other endings"
+if NewPicks("mademelul") > 0
+	# Placeholder (you write this): mademelul, thrilled that you've beaten a game they picked.
+	mademelul: (Placeholder: hey, I picked that game!\n{{NewPick("mademelul")}})
+	do Follow("mademelul")
+	do PlaySound("Item3", 80)
+	(Placeholder) mademelul is following you!\nFollowers +{{FollowersGained()}}
+elif Following("mademelul")
+	# Placeholder (you write this): mademelul, already following, with nothing new to say about their picks.
+	mademelul: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): mademelul, before you've beaten any game they picked.
+	mademelul: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Psychorider
+# Picked #58 Valkyria Chronicles, rated 10: "Not for awhile, watch some youtube videos on story"
+# Picked #64 Ar Tonelico: Melody of Elemia, rated 6: "No, but will watch extra endings"
+# Picked #77 Bahamut Lagoon, rated 6: "Not likely, curious to see what other dragons look like"
+# Picked #99 Soul Nomad & The World Eaters, rated 6: "No, but will watch other endings"
+# Picked #111 Ar Tonelico II: Melody of Metafalica, rated 4: "Absolutely freaking not"
+# Picked #132 Front Mission, rated 8: "Not likely unless I play the DS version"
+# Picked #148 Wild Arms XF, rated 6: "When my arms fall off (Nope)"
+# Picked #165 Arcana, rated 4: "The cards say no"
+# Picked #184 The Legend of Heroes: Trails from Zero, rated 7: "Zero Chance. Ok maybe a Zeit chance. Nah..."
+# Picked #186 Disgaea, rated 7: "Etna way anytime soon. Will likely watch endings."
+# Picked #188 The Legend of Heroes: Trails to Azure, rated 7: "Rest Azured that I won't get back to this any time soon"
+# Picked #196 Tales of Destiny, rated 6: "Tales of nope couldn't stahn another playthrough"
+# Picked #202 Dragon Quest 2, rated 6: "Thou shalt play the remake"
+if NewPicks("Psychorider") > 0
+	if Following("Psychorider")
+		# Placeholder (you write this): Psychorider, a follower already, about another of their picks.
+		Psychorider: (Placeholder: that's another one of mine!\n{{NewPick("Psychorider")}})
+	else
+		# Placeholder (you write this): Psychorider, thrilled that you've beaten a game they picked.
+		Psychorider: (Placeholder: hey, I picked that game!\n{{NewPick("Psychorider")}})
+	do Follow("Psychorider")
+	do PlaySound("Item3", 80)
+	(Placeholder) Psychorider is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Psychorider")
+	# Placeholder (you write this): Psychorider, already following, with nothing new to say about their picks.
+	Psychorider: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Psychorider, before you've beaten any game they picked.
+	Psychorider: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Lotothelegendaryhero88
+# Picked #60 Dragon Quest, rated 4: "Not for awhile"
+# Picked #65 Dragon Quest XI, rated 9: "Not for awhile, will look up extra side stuff"
+# Picked #74 Shin Megami Tensei: Persona 3, rated 7: "No, but will watch answer videos for story (may play the answer at some point)"
+if NewPicks("Lotothelegendaryhero88") > 0
+	if Following("Lotothelegendaryhero88")
+		# Placeholder (you write this): Lotothelegendaryhero88, a follower already, about another of their picks.
+		Lotothelegendaryhero88: (Placeholder: that's another one of mine!\n{{NewPick("Lotothelegendaryhero88")}})
+	else
+		# Placeholder (you write this): Lotothelegendaryhero88, thrilled that you've beaten a game they picked.
+		Lotothelegendaryhero88: (Placeholder: hey, I picked that game!\n{{NewPick("Lotothelegendaryhero88")}})
+	do Follow("Lotothelegendaryhero88")
+	do PlaySound("Item3", 80)
+	(Placeholder) Lotothelegendaryhero88 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Lotothelegendaryhero88")
+	# Placeholder (you write this): Lotothelegendaryhero88, already following, with nothing new to say about their picks.
+	Lotothelegendaryhero88: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Lotothelegendaryhero88, before you've beaten any game they picked.
+	Lotothelegendaryhero88: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ FonMasterKrelian
+# Picked #61 Mega Man X: Command Mission, rated 5: "No"
+# Picked #93 Mario & Luigi: Superstar Saga, rated 7: "Maybe some day"
+# Picked #105 Final Fantasy VI, rated 10: "Absolutely"
+if NewPicks("FonMasterKrelian") > 0
+	if Following("FonMasterKrelian")
+		# Placeholder (you write this): FonMasterKrelian, a follower already, about another of their picks.
+		FonMasterKrelian: (Placeholder: that's another one of mine!\n{{NewPick("FonMasterKrelian")}})
+	else
+		# Placeholder (you write this): FonMasterKrelian, thrilled that you've beaten a game they picked.
+		FonMasterKrelian: (Placeholder: hey, I picked that game!\n{{NewPick("FonMasterKrelian")}})
+	do Follow("FonMasterKrelian")
+	do PlaySound("Item3", 80)
+	(Placeholder) FonMasterKrelian is following you!\nFollowers +{{FollowersGained()}}
+elif Following("FonMasterKrelian")
+	# Placeholder (you write this): FonMasterKrelian, already following, with nothing new to say about their picks.
+	FonMasterKrelian: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): FonMasterKrelian, before you've beaten any game they picked.
+	FonMasterKrelian: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Erroratu
+# Picked #62 Shin Megami Tensei: Digital Devil Saga, rated 6: "Nope curious about the second game"
+# Picked #124 Shin Megami Tensei: Digital Devil Saga 2, rated 7: "Not likely"
+if NewPicks("Erroratu") > 0
+	if Following("Erroratu")
+		# Placeholder (you write this): Erroratu, a follower already, about another of their picks.
+		Erroratu: (Placeholder: that's another one of mine!\n{{NewPick("Erroratu")}})
+	else
+		# Placeholder (you write this): Erroratu, thrilled that you've beaten a game they picked.
+		Erroratu: (Placeholder: hey, I picked that game!\n{{NewPick("Erroratu")}})
+	do Follow("Erroratu")
+	do PlaySound("Item3", 80)
+	(Placeholder) Erroratu is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Erroratu")
+	# Placeholder (you write this): Erroratu, already following, with nothing new to say about their picks.
+	Erroratu: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Erroratu, before you've beaten any game they picked.
+	Erroratu: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ EdenValkyrie
+# Picked #66 Stella Glow, rated 8: "Not for awhile, will watch all endings"
+if NewPicks("EdenValkyrie") > 0
+	# Placeholder (you write this): EdenValkyrie, thrilled that you've beaten a game they picked.
+	EdenValkyrie: (Placeholder: hey, I picked that game!\n{{NewPick("EdenValkyrie")}})
+	do Follow("EdenValkyrie")
+	do PlaySound("Item3", 80)
+	(Placeholder) EdenValkyrie is following you!\nFollowers +{{FollowersGained()}}
+elif Following("EdenValkyrie")
+	# Placeholder (you write this): EdenValkyrie, already following, with nothing new to say about their picks.
+	EdenValkyrie: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): EdenValkyrie, before you've beaten any game they picked.
+	EdenValkyrie: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ DocKobryn
+# Picked #67 Threads of Fate, rated 6: "No"
+# Picked #69 Saga Frontier 2, rated 6: "Nope"
+if NewPicks("DocKobryn") > 0
+	if Following("DocKobryn")
+		# Placeholder (you write this): DocKobryn, a follower already, about another of their picks.
+		DocKobryn: (Placeholder: that's another one of mine!\n{{NewPick("DocKobryn")}})
+	else
+		# Placeholder (you write this): DocKobryn, thrilled that you've beaten a game they picked.
+		DocKobryn: (Placeholder: hey, I picked that game!\n{{NewPick("DocKobryn")}})
+	do Follow("DocKobryn")
+	do PlaySound("Item3", 80)
+	(Placeholder) DocKobryn is following you!\nFollowers +{{FollowersGained()}}
+elif Following("DocKobryn")
+	# Placeholder (you write this): DocKobryn, already following, with nothing new to say about their picks.
+	DocKobryn: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): DocKobryn, before you've beaten any game they picked.
+	DocKobryn: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Boomcannon
+# Picked #68 The World Ends With You, rated 7: "Probably, but curious to check out the switch version"
+# Picked #79 Rhapsody: A Musical Adventure, rated 7: "Not likely, def watch some videos on different decisions"
+# Picked #86 Sakura Wars: So Long, My Love, rated 6: "Nope"
+if NewPicks("Boomcannon") > 0
+	if Following("Boomcannon")
+		# Placeholder (you write this): Boomcannon, a follower already, about another of their picks.
+		Boomcannon: (Placeholder: that's another one of mine!\n{{NewPick("Boomcannon")}})
+	else
+		# Placeholder (you write this): Boomcannon, thrilled that you've beaten a game they picked.
+		Boomcannon: (Placeholder: hey, I picked that game!\n{{NewPick("Boomcannon")}})
+	do Follow("Boomcannon")
+	do PlaySound("Item3", 80)
+	(Placeholder) Boomcannon is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Boomcannon")
+	# Placeholder (you write this): Boomcannon, already following, with nothing new to say about their picks.
+	Boomcannon: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Boomcannon, before you've beaten any game they picked.
+	Boomcannon: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Glikkzy
+# Picked #72 Kingdom Hearts, rated 7: "Maybe some day I still enjoy the game"
+# Picked #114 Sweet Home, rated 7: "Maybe at some point (will watch movie)"
+# Picked #141 Metal Saga, rated 5: "Tanks but no Tanks"
+# Picked #163 Brigandine, rated 3: "Brigandont"
+if NewPicks("Glikkzy") > 0
+	if Following("Glikkzy")
+		# Placeholder (you write this): Glikkzy, a follower already, about another of their picks.
+		Glikkzy: (Placeholder: that's another one of mine!\n{{NewPick("Glikkzy")}})
+	else
+		# Placeholder (you write this): Glikkzy, thrilled that you've beaten a game they picked.
+		Glikkzy: (Placeholder: hey, I picked that game!\n{{NewPick("Glikkzy")}})
+	do Follow("Glikkzy")
+	do PlaySound("Item3", 80)
+	(Placeholder) Glikkzy is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Glikkzy")
+	# Placeholder (you write this): Glikkzy, already following, with nothing new to say about their picks.
+	Glikkzy: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Glikkzy, before you've beaten any game they picked.
+	Glikkzy: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Deuzim
+# Picked #73 Persona Q: Shadow of the Labyrinth, rated 7: "Nope, but will see if the P4 playthrough has different endings"
+if NewPicks("Deuzim") > 0
+	# Placeholder (you write this): Deuzim, thrilled that you've beaten a game they picked.
+	Deuzim: (Placeholder: hey, I picked that game!\n{{NewPick("Deuzim")}})
+	do Follow("Deuzim")
+	do PlaySound("Item3", 80)
+	(Placeholder) Deuzim is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Deuzim")
+	# Placeholder (you write this): Deuzim, already following, with nothing new to say about their picks.
+	Deuzim: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Deuzim, before you've beaten any game they picked.
+	Deuzim: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Rubenyny
+# Picked #75 Kingdom Hearts: Re:Chain of Memories, rated 6: "Not likely"
+if NewPicks("Rubenyny") > 0
+	# Placeholder (you write this): Rubenyny, thrilled that you've beaten a game they picked.
+	Rubenyny: (Placeholder: hey, I picked that game!\n{{NewPick("Rubenyny")}})
+	do Follow("Rubenyny")
+	do PlaySound("Item3", 80)
+	(Placeholder) Rubenyny is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Rubenyny")
+	# Placeholder (you write this): Rubenyny, already following, with nothing new to say about their picks.
+	Rubenyny: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Rubenyny, before you've beaten any game they picked.
+	Rubenyny: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Limebiscuit
+# Picked #76 Vagrant Story, rated 6: "Not likely, I will watch a speedrun and additional story"
+if NewPicks("Limebiscuit") > 0
+	# Placeholder (you write this): Limebiscuit, thrilled that you've beaten a game they picked.
+	Limebiscuit: (Placeholder: hey, I picked that game!\n{{NewPick("Limebiscuit")}})
+	do Follow("Limebiscuit")
+	do PlaySound("Item3", 80)
+	(Placeholder) Limebiscuit is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Limebiscuit")
+	# Placeholder (you write this): Limebiscuit, already following, with nothing new to say about their picks.
+	Limebiscuit: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Limebiscuit, before you've beaten any game they picked.
+	Limebiscuit: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Strak88
+# Picked #78 Dragon Quest VIII: Journey of the Cursed King, rated 8: "Not for awhile, but maybe to experience the 3ds version in a few years"
+if NewPicks("Strak88") > 0
+	# Placeholder (you write this): Strak88, thrilled that you've beaten a game they picked.
+	Strak88: (Placeholder: hey, I picked that game!\n{{NewPick("Strak88")}})
+	do Follow("Strak88")
+	do PlaySound("Item3", 80)
+	(Placeholder) Strak88 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Strak88")
+	# Placeholder (you write this): Strak88, already following, with nothing new to say about their picks.
+	Strak88: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Strak88, before you've beaten any game they picked.
+	Strak88: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Rbsm77
+# Picked #80 Hyperdimension Neptunia, rated 3: "Absolutely Not"
+if NewPicks("Rbsm77") > 0
+	# Placeholder (you write this): Rbsm77, thrilled that you've beaten a game they picked.
+	Rbsm77: (Placeholder: hey, I picked that game!\n{{NewPick("Rbsm77")}})
+	do Follow("Rbsm77")
+	do PlaySound("Item3", 80)
+	(Placeholder) Rbsm77 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Rbsm77")
+	# Placeholder (you write this): Rbsm77, already following, with nothing new to say about their picks.
+	Rbsm77: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Rbsm77, before you've beaten any game they picked.
+	Rbsm77: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Jullemasa
+# Picked #82 Digimon World, rated 4: "No, but I will watch a speedrun, and probably a few streams"
+# Picked #101 Rogue Galaxy, rated 6: "NAAAARRRRP"
+# Picked #142 Digimon World 4, rated 5: "Not likely, would have been fun to play with friends"
+if NewPicks("Jullemasa") > 0
+	if Following("Jullemasa")
+		# Placeholder (you write this): Jullemasa, a follower already, about another of their picks.
+		Jullemasa: (Placeholder: that's another one of mine!\n{{NewPick("Jullemasa")}})
+	else
+		# Placeholder (you write this): Jullemasa, thrilled that you've beaten a game they picked.
+		Jullemasa: (Placeholder: hey, I picked that game!\n{{NewPick("Jullemasa")}})
+	do Follow("Jullemasa")
+	do PlaySound("Item3", 80)
+	(Placeholder) Jullemasa is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Jullemasa")
+	# Placeholder (you write this): Jullemasa, already following, with nothing new to say about their picks.
+	Jullemasa: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Jullemasa, before you've beaten any game they picked.
+	Jullemasa: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Seth_K20
+# Picked #83 Digimon World 3, rated 5: "Not likely, curious what is different about the PAL version"
+# Picked #85 Eternal Eyes, rated 4: "Nope"
+# Picked #91 DemiKids: Light Version, rated 4: "No, Nope, Never, Until Seth_K20 strikes again"
+# Picked #162 Pokémon XD: Gale of Darkness, rated 6: "Nah this game already been completely de-ciphered"
+if NewPicks("Seth_K20") > 0
+	if Following("Seth_K20")
+		# Placeholder (you write this): Seth_K20, a follower already, about another of their picks.
+		Seth_K20: (Placeholder: that's another one of mine!\n{{NewPick("Seth_K20")}})
+	else
+		# Placeholder (you write this): Seth_K20, thrilled that you've beaten a game they picked.
+		Seth_K20: (Placeholder: hey, I picked that game!\n{{NewPick("Seth_K20")}})
+	do Follow("Seth_K20")
+	do PlaySound("Item3", 80)
+	(Placeholder) Seth_K20 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Seth_K20")
+	# Placeholder (you write this): Seth_K20, already following, with nothing new to say about their picks.
+	Seth_K20: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Seth_K20, before you've beaten any game they picked.
+	Seth_K20: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Frankgrizz
+# Picked #84 Shadow Hearts: Covenant, rated 8: "No, but I want to see if there are multiple endings"
+if NewPicks("Frankgrizz") > 0
+	# Placeholder (you write this): Frankgrizz, thrilled that you've beaten a game they picked.
+	Frankgrizz: (Placeholder: hey, I picked that game!\n{{NewPick("Frankgrizz")}})
+	do Follow("Frankgrizz")
+	do PlaySound("Item3", 80)
+	(Placeholder) Frankgrizz is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Frankgrizz")
+	# Placeholder (you write this): Frankgrizz, already following, with nothing new to say about their picks.
+	Frankgrizz: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Frankgrizz, before you've beaten any game they picked.
+	Frankgrizz: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Diova01
+# Picked #87 Tales of Berseria, rated 8: "No, but will watch videos"
+if NewPicks("Diova01") > 0
+	# Placeholder (you write this): Diova01, thrilled that you've beaten a game they picked.
+	Diova01: (Placeholder: hey, I picked that game!\n{{NewPick("Diova01")}})
+	do Follow("Diova01")
+	do PlaySound("Item3", 80)
+	(Placeholder) Diova01 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Diova01")
+	# Placeholder (you write this): Diova01, already following, with nothing new to say about their picks.
+	Diova01: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Diova01, before you've beaten any game they picked.
+	Diova01: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Dayicide
+# Picked #88 Kingdom Hearts 3, rated 9: "Yes, not for a bit, will rewatch some things I missed"
+# Picked #90 Xenoblade Chronicles 2, rated 8: "No, but I will look up blades and interesting quest lines"
+if NewPicks("Dayicide") > 0
+	if Following("Dayicide")
+		# Placeholder (you write this): Dayicide, a follower already, about another of their picks.
+		Dayicide: (Placeholder: that's another one of mine!\n{{NewPick("Dayicide")}})
+	else
+		# Placeholder (you write this): Dayicide, thrilled that you've beaten a game they picked.
+		Dayicide: (Placeholder: hey, I picked that game!\n{{NewPick("Dayicide")}})
+	do Follow("Dayicide")
+	do PlaySound("Item3", 80)
+	(Placeholder) Dayicide is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Dayicide")
+	# Placeholder (you write this): Dayicide, already following, with nothing new to say about their picks.
+	Dayicide: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Dayicide, before you've beaten any game they picked.
+	Dayicide: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Rheal_
+# Picked #92 Nier, rated 8: "Not any time soon"
+if NewPicks("Rheal_") > 0
+	# Placeholder (you write this): Rheal_, thrilled that you've beaten a game they picked.
+	Rheal_: (Placeholder: hey, I picked that game!\n{{NewPick("Rheal_")}})
+	do Follow("Rheal_")
+	do PlaySound("Item3", 80)
+	(Placeholder) Rheal_ is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Rheal_")
+	# Placeholder (you write this): Rheal_, already following, with nothing new to say about their picks.
+	Rheal_: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Rheal_, before you've beaten any game they picked.
+	Rheal_: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Ryoshiin
+# Picked #94 The Legend of Heroes: Trails of Cold Steel, rated 7: "No"
+# Picked #133 Ys VIII: Lacrimosa Of Dana, rated 8: "No, due to not wanting to do raids"
+if NewPicks("Ryoshiin") > 0
+	if Following("Ryoshiin")
+		# Placeholder (you write this): Ryoshiin, a follower already, about another of their picks.
+		Ryoshiin: (Placeholder: that's another one of mine!\n{{NewPick("Ryoshiin")}})
+	else
+		# Placeholder (you write this): Ryoshiin, thrilled that you've beaten a game they picked.
+		Ryoshiin: (Placeholder: hey, I picked that game!\n{{NewPick("Ryoshiin")}})
+	do Follow("Ryoshiin")
+	do PlaySound("Item3", 80)
+	(Placeholder) Ryoshiin is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Ryoshiin")
+	# Placeholder (you write this): Ryoshiin, already following, with nothing new to say about their picks.
+	Ryoshiin: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Ryoshiin, before you've beaten any game they picked.
+	Ryoshiin: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Nightbot
+# Picked #95 Alcahest, rated 7: "Not likely any time soon"
+if NewPicks("Nightbot") > 0
+	# Placeholder (you write this): Nightbot, thrilled that you've beaten a game they picked.
+	Nightbot: (Placeholder: hey, I picked that game!\n{{NewPick("Nightbot")}})
+	do Follow("Nightbot")
+	do PlaySound("Item3", 80)
+	(Placeholder) Nightbot is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Nightbot")
+	# Placeholder (you write this): Nightbot, already following, with nothing new to say about their picks.
+	Nightbot: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Nightbot, before you've beaten any game they picked.
+	Nightbot: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ bienjet
+# Picked #96 Summon Night: Swordcraft Story, rated 7: "Not likely"
+if NewPicks("bienjet") > 0
+	# Placeholder (you write this): bienjet, thrilled that you've beaten a game they picked.
+	bienjet: (Placeholder: hey, I picked that game!\n{{NewPick("bienjet")}})
+	do Follow("bienjet")
+	do PlaySound("Item3", 80)
+	(Placeholder) bienjet is following you!\nFollowers +{{FollowersGained()}}
+elif Following("bienjet")
+	# Placeholder (you write this): bienjet, already following, with nothing new to say about their picks.
+	bienjet: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): bienjet, before you've beaten any game they picked.
+	bienjet: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Muckdile
+# Picked #97 Etrian Odyssey IV: Legends of the Titan, rated 7: "Not likely"
+if NewPicks("Muckdile") > 0
+	# Placeholder (you write this): Muckdile, thrilled that you've beaten a game they picked.
+	Muckdile: (Placeholder: hey, I picked that game!\n{{NewPick("Muckdile")}})
+	do Follow("Muckdile")
+	do PlaySound("Item3", 80)
+	(Placeholder) Muckdile is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Muckdile")
+	# Placeholder (you write this): Muckdile, already following, with nothing new to say about their picks.
+	Muckdile: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Muckdile, before you've beaten any game they picked.
+	Muckdile: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ VioletSilver
+# Picked #98 Final Fantasy VII, rated 8: "Probably, but during the remakes most likely"
+if NewPicks("VioletSilver") > 0
+	# Placeholder (you write this): VioletSilver, thrilled that you've beaten a game they picked.
+	VioletSilver: (Placeholder: hey, I picked that game!\n{{NewPick("VioletSilver")}})
+	do Follow("VioletSilver")
+	do PlaySound("Item3", 80)
+	(Placeholder) VioletSilver is following you!\nFollowers +{{FollowersGained()}}
+elif Following("VioletSilver")
+	# Placeholder (you write this): VioletSilver, already following, with nothing new to say about their picks.
+	VioletSilver: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): VioletSilver, before you've beaten any game they picked.
+	VioletSilver: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ wgarrison
+# Picked #100 Chrono Trigger, rated 10: "Hell YEAH"
+# Picked #106 Phantasy Star II, rated 4: "HELP"
+# Picked #107 Fire Emblem: Three Houses, rated 9: "I will do the other playthroughs at some point"
+# Picked #115 Soul Blazer, rated 7: "Absolutely"
+if NewPicks("wgarrison") > 0
+	if Following("wgarrison")
+		# Placeholder (you write this): wgarrison, a follower already, about another of their picks.
+		wgarrison: (Placeholder: that's another one of mine!\n{{NewPick("wgarrison")}})
+	else
+		# Placeholder (you write this): wgarrison, thrilled that you've beaten a game they picked.
+		wgarrison: (Placeholder: hey, I picked that game!\n{{NewPick("wgarrison")}})
+	do Follow("wgarrison")
+	do PlaySound("Item3", 80)
+	(Placeholder) wgarrison is following you!\nFollowers +{{FollowersGained()}}
+elif Following("wgarrison")
+	# Placeholder (you write this): wgarrison, already following, with nothing new to say about their picks.
+	wgarrison: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): wgarrison, before you've beaten any game they picked.
+	wgarrison: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Pallandoii
+# Picked #102 E.V.O.: The Search for Eden, rated 6: "Not likely, but will look up additional content"
+if NewPicks("Pallandoii") > 0
+	# Placeholder (you write this): Pallandoii, thrilled that you've beaten a game they picked.
+	Pallandoii: (Placeholder: hey, I picked that game!\n{{NewPick("Pallandoii")}})
+	do Follow("Pallandoii")
+	do PlaySound("Item3", 80)
+	(Placeholder) Pallandoii is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Pallandoii")
+	# Placeholder (you write this): Pallandoii, already following, with nothing new to say about their picks.
+	Pallandoii: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Pallandoii, before you've beaten any game they picked.
+	Pallandoii: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Ensatzuken
+# Picked #104 Atelier Iris 2: The Azoth of Destiny, rated 6: "Nope"
+if NewPicks("Ensatzuken") > 0
+	# Placeholder (you write this): Ensatzuken, thrilled that you've beaten a game they picked.
+	Ensatzuken: (Placeholder: hey, I picked that game!\n{{NewPick("Ensatzuken")}})
+	do Follow("Ensatzuken")
+	do PlaySound("Item3", 80)
+	(Placeholder) Ensatzuken is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Ensatzuken")
+	# Placeholder (you write this): Ensatzuken, already following, with nothing new to say about their picks.
+	Ensatzuken: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Ensatzuken, before you've beaten any game they picked.
+	Ensatzuken: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Knuxxie
+# Picked #110 Final Fantasy X, rated 9: "At some point"
+if NewPicks("Knuxxie") > 0
+	# Placeholder (you write this): Knuxxie, thrilled that you've beaten a game they picked.
+	Knuxxie: (Placeholder: hey, I picked that game!\n{{NewPick("Knuxxie")}})
+	do Follow("Knuxxie")
+	do PlaySound("Item3", 80)
+	(Placeholder) Knuxxie is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Knuxxie")
+	# Placeholder (you write this): Knuxxie, already following, with nothing new to say about their picks.
+	Knuxxie: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Knuxxie, before you've beaten any game they picked.
+	Knuxxie: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Catareachkon
+# Picked #116 Digimon Story: Cyber Sleuth Hackers Memory, rated 7: "Nope"
+# Picked #125 Fire Emblem Awakening, rated 9: "Probably at some point"
+if NewPicks("Catareachkon") > 0
+	if Following("Catareachkon")
+		# Placeholder (you write this): Catareachkon, a follower already, about another of their picks.
+		Catareachkon: (Placeholder: that's another one of mine!\n{{NewPick("Catareachkon")}})
+	else
+		# Placeholder (you write this): Catareachkon, thrilled that you've beaten a game they picked.
+		Catareachkon: (Placeholder: hey, I picked that game!\n{{NewPick("Catareachkon")}})
+	do Follow("Catareachkon")
+	do PlaySound("Item3", 80)
+	(Placeholder) Catareachkon is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Catareachkon")
+	# Placeholder (you write this): Catareachkon, already following, with nothing new to say about their picks.
+	Catareachkon: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Catareachkon, before you've beaten any game they picked.
+	Catareachkon: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Softcore_Gamer
+# Picked #117 Arc Rise Fantasia, rated 6: "Nope, may look to see if any additional plot from endgame"
+# Picked #146 Mystic Ark, rated 8: "Nope........!"
+# Picked #151 The Last Story, rated 6: "The Last Time I will ever play this"
+# Picked #152 Dragon Warrior Monsters, rated 6: "Nate anytime soon. No...."
+# Picked #159 Final Fantasy: The 4 Heroes of Light, rated 7: "Got my money's worth"
+# Picked #172 Odin Sphere, rated 8: "Maybe some day"
+# Picked #178 Shin Megami Tensei: Persona, rated 8: "Persona-lly not anytime soon. But will watch other route"
+# Picked #187 Shin Megami Tensei: Persona 2: Innocent Sin, rated 7: "You're JOKING, right? Looking bad joker."
+# Picked #194 Wild Arms 4, rated 5: "Maybe I will play it when im older - Not Gawn Happen"
+if NewPicks("Softcore_Gamer") > 0
+	if Following("Softcore_Gamer")
+		# Placeholder (you write this): Softcore_Gamer, a follower already, about another of their picks.
+		Softcore_Gamer: (Placeholder: that's another one of mine!\n{{NewPick("Softcore_Gamer")}})
+	else
+		# Placeholder (you write this): Softcore_Gamer, thrilled that you've beaten a game they picked.
+		Softcore_Gamer: (Placeholder: hey, I picked that game!\n{{NewPick("Softcore_Gamer")}})
+	do Follow("Softcore_Gamer")
+	do PlaySound("Item3", 80)
+	(Placeholder) Softcore_Gamer is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Softcore_Gamer")
+	# Placeholder (you write this): Softcore_Gamer, already following, with nothing new to say about their picks.
+	Softcore_Gamer: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Softcore_Gamer, before you've beaten any game they picked.
+	Softcore_Gamer: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Honeyfuggler
+# Picked #122 Infinite Undiscovery, rated 6: "Nope, but bear"
+if NewPicks("Honeyfuggler") > 0
+	# Placeholder (you write this): Honeyfuggler, thrilled that you've beaten a game they picked.
+	Honeyfuggler: (Placeholder: hey, I picked that game!\n{{NewPick("Honeyfuggler")}})
+	do Follow("Honeyfuggler")
+	do PlaySound("Item3", 80)
+	(Placeholder) Honeyfuggler is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Honeyfuggler")
+	# Placeholder (you write this): Honeyfuggler, already following, with nothing new to say about their picks.
+	Honeyfuggler: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Honeyfuggler, before you've beaten any game they picked.
+	Honeyfuggler: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Sumyana
+# Picked #123 Valkyrie Profile, rated 8: "Not likely at least for a few years"
+# Picked #173 Valkyrie Profile 2, rated 6: "Nibelnope Valblehsti"
+if NewPicks("Sumyana") > 0
+	if Following("Sumyana")
+		# Placeholder (you write this): Sumyana, a follower already, about another of their picks.
+		Sumyana: (Placeholder: that's another one of mine!\n{{NewPick("Sumyana")}})
+	else
+		# Placeholder (you write this): Sumyana, thrilled that you've beaten a game they picked.
+		Sumyana: (Placeholder: hey, I picked that game!\n{{NewPick("Sumyana")}})
+	do Follow("Sumyana")
+	do PlaySound("Item3", 80)
+	(Placeholder) Sumyana is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Sumyana")
+	# Placeholder (you write this): Sumyana, already following, with nothing new to say about their picks.
+	Sumyana: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Sumyana, before you've beaten any game they picked.
+	Sumyana: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Kirbymumu
+# Picked #126 Natural Doctrine, rated 3: "Natural NOPE!"
+if NewPicks("Kirbymumu") > 0
+	# Placeholder (you write this): Kirbymumu, thrilled that you've beaten a game they picked.
+	Kirbymumu: (Placeholder: hey, I picked that game!\n{{NewPick("Kirbymumu")}})
+	do Follow("Kirbymumu")
+	do PlaySound("Item3", 80)
+	(Placeholder) Kirbymumu is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Kirbymumu")
+	# Placeholder (you write this): Kirbymumu, already following, with nothing new to say about their picks.
+	Kirbymumu: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Kirbymumu, before you've beaten any game they picked.
+	Kirbymumu: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Chrono75
+# Picked #127 Suikoden II, rated 8: "No but I will watch aspects of story I missed"
+# Picked #128 Lufia & The Fortress of Doom, rated 6: "Not for awhile"
+# Picked #164 Lost Odyssey, rated 8: "Already found the odyssey, maybe when its lost again"
+# Picked #176 Ys Seven, rated 6: "Ys? How about no"
+if NewPicks("Chrono75") > 0
+	if Following("Chrono75")
+		# Placeholder (you write this): Chrono75, a follower already, about another of their picks.
+		Chrono75: (Placeholder: that's another one of mine!\n{{NewPick("Chrono75")}})
+	else
+		# Placeholder (you write this): Chrono75, thrilled that you've beaten a game they picked.
+		Chrono75: (Placeholder: hey, I picked that game!\n{{NewPick("Chrono75")}})
+	do Follow("Chrono75")
+	do PlaySound("Item3", 80)
+	(Placeholder) Chrono75 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Chrono75")
+	# Placeholder (you write this): Chrono75, already following, with nothing new to say about their picks.
+	Chrono75: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Chrono75, before you've beaten any game they picked.
+	Chrono75: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ JindraAG
+# Picked #130 Phantom Brave, rated 6: "Nope"
+# Picked #144 Sands of Destruction, rated 6: "No and its Probably Kyrie's fault"
+# Picked #160 Atelier Firis: The Alchemist and the Mysterious Journey, rated 3: "I am gonna synthesize a giant NOPE"
+if NewPicks("JindraAG") > 0
+	if Following("JindraAG")
+		# Placeholder (you write this): JindraAG, a follower already, about another of their picks.
+		JindraAG: (Placeholder: that's another one of mine!\n{{NewPick("JindraAG")}})
+	else
+		# Placeholder (you write this): JindraAG, thrilled that you've beaten a game they picked.
+		JindraAG: (Placeholder: hey, I picked that game!\n{{NewPick("JindraAG")}})
+	do Follow("JindraAG")
+	do PlaySound("Item3", 80)
+	(Placeholder) JindraAG is following you!\nFollowers +{{FollowersGained()}}
+elif Following("JindraAG")
+	# Placeholder (you write this): JindraAG, already following, with nothing new to say about their picks.
+	JindraAG: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): JindraAG, before you've beaten any game they picked.
+	JindraAG: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ TranceQuina
+# Picked #131 Tales of Xillia, rated 7: "Not likely, but may watch some Jude story"
+if NewPicks("TranceQuina") > 0
+	# Placeholder (you write this): TranceQuina, thrilled that you've beaten a game they picked.
+	TranceQuina: (Placeholder: hey, I picked that game!\n{{NewPick("TranceQuina")}})
+	do Follow("TranceQuina")
+	do PlaySound("Item3", 80)
+	(Placeholder) TranceQuina is following you!\nFollowers +{{FollowersGained()}}
+elif Following("TranceQuina")
+	# Placeholder (you write this): TranceQuina, already following, with nothing new to say about their picks.
+	TranceQuina: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): TranceQuina, before you've beaten any game they picked.
+	TranceQuina: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ s0ccer13
+# Picked #136 Suikoden III, rated 6: "Absoultely not"
+if NewPicks("s0ccer13") > 0
+	# Placeholder (you write this): s0ccer13, thrilled that you've beaten a game they picked.
+	s0ccer13: (Placeholder: hey, I picked that game!\n{{NewPick("s0ccer13")}})
+	do Follow("s0ccer13")
+	do PlaySound("Item3", 80)
+	(Placeholder) s0ccer13 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("s0ccer13")
+	# Placeholder (you write this): s0ccer13, already following, with nothing new to say about their picks.
+	s0ccer13: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): s0ccer13, before you've beaten any game they picked.
+	s0ccer13: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ brispit
+# Picked #138 Tactics Ogre: Let Us Cling Together, rated 8: "Yeah might replay again and go for different plot or continue"
+# Picked #199 Opoona, rated 7: "The 8 ball says not any time soon"
+if NewPicks("brispit") > 0
+	if Following("brispit")
+		# Placeholder (you write this): brispit, a follower already, about another of their picks.
+		brispit: (Placeholder: that's another one of mine!\n{{NewPick("brispit")}})
+	else
+		# Placeholder (you write this): brispit, thrilled that you've beaten a game they picked.
+		brispit: (Placeholder: hey, I picked that game!\n{{NewPick("brispit")}})
+	do Follow("brispit")
+	do PlaySound("Item3", 80)
+	(Placeholder) brispit is following you!\nFollowers +{{FollowersGained()}}
+elif Following("brispit")
+	# Placeholder (you write this): brispit, already following, with nothing new to say about their picks.
+	brispit: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): brispit, before you've beaten any game they picked.
+	brispit: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ KuroiTsubasaTenshi
+# Picked #145 Front Mission 3, rated 7: "ROFUNOPEY"
+if NewPicks("KuroiTsubasaTenshi") > 0
+	# Placeholder (you write this): KuroiTsubasaTenshi, thrilled that you've beaten a game they picked.
+	KuroiTsubasaTenshi: (Placeholder: hey, I picked that game!\n{{NewPick("KuroiTsubasaTenshi")}})
+	do Follow("KuroiTsubasaTenshi")
+	do PlaySound("Item3", 80)
+	(Placeholder) KuroiTsubasaTenshi is following you!\nFollowers +{{FollowersGained()}}
+elif Following("KuroiTsubasaTenshi")
+	# Placeholder (you write this): KuroiTsubasaTenshi, already following, with nothing new to say about their picks.
+	KuroiTsubasaTenshi: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): KuroiTsubasaTenshi, before you've beaten any game they picked.
+	KuroiTsubasaTenshi: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ MassiveAttK
+# Picked #147 Chrono Cross, rated 8: "Not for awhile"
+if NewPicks("MassiveAttK") > 0
+	# Placeholder (you write this): MassiveAttK, thrilled that you've beaten a game they picked.
+	MassiveAttK: (Placeholder: hey, I picked that game!\n{{NewPick("MassiveAttK")}})
+	do Follow("MassiveAttK")
+	do PlaySound("Item3", 80)
+	(Placeholder) MassiveAttK is following you!\nFollowers +{{FollowersGained()}}
+elif Following("MassiveAttK")
+	# Placeholder (you write this): MassiveAttK, already following, with nothing new to say about their picks.
+	MassiveAttK: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): MassiveAttK, before you've beaten any game they picked.
+	MassiveAttK: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ GaltierTheFallen
+# Picked #149 Star Ocean, rated 7: "I Fear not. But will likely watch a speedrun and other charcter plots"
+if NewPicks("GaltierTheFallen") > 0
+	# Placeholder (you write this): GaltierTheFallen, thrilled that you've beaten a game they picked.
+	GaltierTheFallen: (Placeholder: hey, I picked that game!\n{{NewPick("GaltierTheFallen")}})
+	do Follow("GaltierTheFallen")
+	do PlaySound("Item3", 80)
+	(Placeholder) GaltierTheFallen is following you!\nFollowers +{{FollowersGained()}}
+elif Following("GaltierTheFallen")
+	# Placeholder (you write this): GaltierTheFallen, already following, with nothing new to say about their picks.
+	GaltierTheFallen: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): GaltierTheFallen, before you've beaten any game they picked.
+	GaltierTheFallen: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ LancetJades
+# Picked #150 Breath of Fire: Dragon Quarter, rated 6: "cracenDERP UUUHHHNNNNN"
+if NewPicks("LancetJades") > 0
+	# Placeholder (you write this): LancetJades, thrilled that you've beaten a game they picked.
+	LancetJades: (Placeholder: hey, I picked that game!\n{{NewPick("LancetJades")}})
+	do Follow("LancetJades")
+	do PlaySound("Item3", 80)
+	(Placeholder) LancetJades is following you!\nFollowers +{{FollowersGained()}}
+elif Following("LancetJades")
+	# Placeholder (you write this): LancetJades, already following, with nothing new to say about their picks.
+	LancetJades: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): LancetJades, before you've beaten any game they picked.
+	LancetJades: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Kingtrojan
+# Picked #153 Romancing SaGa 2, rated 4: "My descendant can take over... I am not touching this"
+if NewPicks("Kingtrojan") > 0
+	# Placeholder (you write this): Kingtrojan, thrilled that you've beaten a game they picked.
+	Kingtrojan: (Placeholder: hey, I picked that game!\n{{NewPick("Kingtrojan")}})
+	do Follow("Kingtrojan")
+	do PlaySound("Item3", 80)
+	(Placeholder) Kingtrojan is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Kingtrojan")
+	# Placeholder (you write this): Kingtrojan, already following, with nothing new to say about their picks.
+	Kingtrojan: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Kingtrojan, before you've beaten any game they picked.
+	Kingtrojan: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ DefinitelyDante
+# Picked #156 The Last Remnant, rated 2: "Won't be RUSHing to replay it anytime soon"
+if NewPicks("DefinitelyDante") > 0
+	# Placeholder (you write this): DefinitelyDante, thrilled that you've beaten a game they picked.
+	DefinitelyDante: (Placeholder: hey, I picked that game!\n{{NewPick("DefinitelyDante")}})
+	do Follow("DefinitelyDante")
+	do PlaySound("Item3", 80)
+	(Placeholder) DefinitelyDante is following you!\nFollowers +{{FollowersGained()}}
+elif Following("DefinitelyDante")
+	# Placeholder (you write this): DefinitelyDante, already following, with nothing new to say about their picks.
+	DefinitelyDante: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): DefinitelyDante, before you've beaten any game they picked.
+	DefinitelyDante: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ thehappychocobo
+# Picked #157 Shin Megami Tensei V, rated 6: "Magat-see you never"
+if NewPicks("thehappychocobo") > 0
+	# Placeholder (you write this): thehappychocobo, thrilled that you've beaten a game they picked.
+	thehappychocobo: (Placeholder: hey, I picked that game!\n{{NewPick("thehappychocobo")}})
+	do Follow("thehappychocobo")
+	do PlaySound("Item3", 80)
+	(Placeholder) thehappychocobo is following you!\nFollowers +{{FollowersGained()}}
+elif Following("thehappychocobo")
+	# Placeholder (you write this): thehappychocobo, already following, with nothing new to say about their picks.
+	thehappychocobo: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): thehappychocobo, before you've beaten any game they picked.
+	thehappychocobo: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ von_brandt
+# Picked #158 Arc The Lad: Twilight of the Spirits, rated 5: "Twilight of the Nope"
+if NewPicks("von_brandt") > 0
+	# Placeholder (you write this): von_brandt, thrilled that you've beaten a game they picked.
+	von_brandt: (Placeholder: hey, I picked that game!\n{{NewPick("von_brandt")}})
+	do Follow("von_brandt")
+	do PlaySound("Item3", 80)
+	(Placeholder) von_brandt is following you!\nFollowers +{{FollowersGained()}}
+elif Following("von_brandt")
+	# Placeholder (you write this): von_brandt, already following, with nothing new to say about their picks.
+	von_brandt: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): von_brandt, before you've beaten any game they picked.
+	von_brandt: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Anathdra
+# Picked #166 Breath of Fire III, rated 9: "This game can take my breath away anytime"
+if NewPicks("Anathdra") > 0
+	# Placeholder (you write this): Anathdra, thrilled that you've beaten a game they picked.
+	Anathdra: (Placeholder: hey, I picked that game!\n{{NewPick("Anathdra")}})
+	do Follow("Anathdra")
+	do PlaySound("Item3", 80)
+	(Placeholder) Anathdra is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Anathdra")
+	# Placeholder (you write this): Anathdra, already following, with nothing new to say about their picks.
+	Anathdra: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Anathdra, before you've beaten any game they picked.
+	Anathdra: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ empresschronikle
+# Picked #168 Star Ocean: Till the End of Time, rated 5: "Side kicking this game away until the end of time"
+if NewPicks("empresschronikle") > 0
+	# Placeholder (you write this): empresschronikle, thrilled that you've beaten a game they picked.
+	empresschronikle: (Placeholder: hey, I picked that game!\n{{NewPick("empresschronikle")}})
+	do Follow("empresschronikle")
+	do PlaySound("Item3", 80)
+	(Placeholder) empresschronikle is following you!\nFollowers +{{FollowersGained()}}
+elif Following("empresschronikle")
+	# Placeholder (you write this): empresschronikle, already following, with nothing new to say about their picks.
+	empresschronikle: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): empresschronikle, before you've beaten any game they picked.
+	empresschronikle: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Finalhana
+# Picked #169 Crisis Core: Final Fantasy VII, rated 4: "Conflict Resolved.... forever"
+# Picked #171 Lightning Returns: Final Fantasy XIII, rated 6: "Lightning will not be back"
+if NewPicks("Finalhana") > 0
+	if Following("Finalhana")
+		# Placeholder (you write this): Finalhana, a follower already, about another of their picks.
+		Finalhana: (Placeholder: that's another one of mine!\n{{NewPick("Finalhana")}})
+	else
+		# Placeholder (you write this): Finalhana, thrilled that you've beaten a game they picked.
+		Finalhana: (Placeholder: hey, I picked that game!\n{{NewPick("Finalhana")}})
+	do Follow("Finalhana")
+	do PlaySound("Item3", 80)
+	(Placeholder) Finalhana is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Finalhana")
+	# Placeholder (you write this): Finalhana, already following, with nothing new to say about their picks.
+	Finalhana: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Finalhana, before you've beaten any game they picked.
+	Finalhana: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ happychocobo1
+# Picked #175 Mother 3, rated 8: "Absolutely *hop*"
+if NewPicks("happychocobo1") > 0
+	# Placeholder (you write this): happychocobo1, thrilled that you've beaten a game they picked.
+	happychocobo1: (Placeholder: hey, I picked that game!\n{{NewPick("happychocobo1")}})
+	do Follow("happychocobo1")
+	do PlaySound("Item3", 80)
+	(Placeholder) happychocobo1 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("happychocobo1")
+	# Placeholder (you write this): happychocobo1, already following, with nothing new to say about their picks.
+	happychocobo1: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): happychocobo1, before you've beaten any game they picked.
+	happychocobo1: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Madaggar
+# Picked #177 Crimson Gem Saga, rated 4: "Nah Were done here"
+# Picked #189 Ragnarok DS, rated 3: "Ragnarok more like ragnanot"
+if NewPicks("Madaggar") > 0
+	if Following("Madaggar")
+		# Placeholder (you write this): Madaggar, a follower already, about another of their picks.
+		Madaggar: (Placeholder: that's another one of mine!\n{{NewPick("Madaggar")}})
+	else
+		# Placeholder (you write this): Madaggar, thrilled that you've beaten a game they picked.
+		Madaggar: (Placeholder: hey, I picked that game!\n{{NewPick("Madaggar")}})
+	do Follow("Madaggar")
+	do PlaySound("Item3", 80)
+	(Placeholder) Madaggar is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Madaggar")
+	# Placeholder (you write this): Madaggar, already following, with nothing new to say about their picks.
+	Madaggar: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Madaggar, before you've beaten any game they picked.
+	Madaggar: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Andy_Lurker
+# Picked #179 Resonance of Fate, rated 3: "Nope did not resonate with me at all"
+if NewPicks("Andy_Lurker") > 0
+	# Placeholder (you write this): Andy_Lurker, thrilled that you've beaten a game they picked.
+	Andy_Lurker: (Placeholder: hey, I picked that game!\n{{NewPick("Andy_Lurker")}})
+	do Follow("Andy_Lurker")
+	do PlaySound("Item3", 80)
+	(Placeholder) Andy_Lurker is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Andy_Lurker")
+	# Placeholder (you write this): Andy_Lurker, already following, with nothing new to say about their picks.
+	Andy_Lurker: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Andy_Lurker, before you've beaten any game they picked.
+	Andy_Lurker: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Shadowflame33
+# Picked #180 Final Fantasy XII, rated 8: "Yeah probably when the leading man returns"
+if NewPicks("Shadowflame33") > 0
+	# Placeholder (you write this): Shadowflame33, thrilled that you've beaten a game they picked.
+	Shadowflame33: (Placeholder: hey, I picked that game!\n{{NewPick("Shadowflame33")}})
+	do Follow("Shadowflame33")
+	do PlaySound("Item3", 80)
+	(Placeholder) Shadowflame33 is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Shadowflame33")
+	# Placeholder (you write this): Shadowflame33, already following, with nothing new to say about their picks.
+	Shadowflame33: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Shadowflame33, before you've beaten any game they picked.
+	Shadowflame33: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ BillyTheCop
+# Picked #181 Lunar 2: Eternal Blue Complete, rated 8: "Yes but not until Althena returns again"
+# Picked #183 Paladin's Quest, rated 5: "Nvr Ag (Never Again)"
+# Picked #185 Terranigma, rated 9: "The answer is Crysta clear... Yes"
+if NewPicks("BillyTheCop") > 0
+	if Following("BillyTheCop")
+		# Placeholder (you write this): BillyTheCop, a follower already, about another of their picks.
+		BillyTheCop: (Placeholder: that's another one of mine!\n{{NewPick("BillyTheCop")}})
+	else
+		# Placeholder (you write this): BillyTheCop, thrilled that you've beaten a game they picked.
+		BillyTheCop: (Placeholder: hey, I picked that game!\n{{NewPick("BillyTheCop")}})
+	do Follow("BillyTheCop")
+	do PlaySound("Item3", 80)
+	(Placeholder) BillyTheCop is following you!\nFollowers +{{FollowersGained()}}
+elif Following("BillyTheCop")
+	# Placeholder (you write this): BillyTheCop, already following, with nothing new to say about their picks.
+	BillyTheCop: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): BillyTheCop, before you've beaten any game they picked.
+	BillyTheCop: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ JimPanzeeEsq
+# Picked #182 Shadow Hearts: From the New World, rated 7: "Hilda no! Well at least not any time soon."
+if NewPicks("JimPanzeeEsq") > 0
+	# Placeholder (you write this): JimPanzeeEsq, thrilled that you've beaten a game they picked.
+	JimPanzeeEsq: (Placeholder: hey, I picked that game!\n{{NewPick("JimPanzeeEsq")}})
+	do Follow("JimPanzeeEsq")
+	do PlaySound("Item3", 80)
+	(Placeholder) JimPanzeeEsq is following you!\nFollowers +{{FollowersGained()}}
+elif Following("JimPanzeeEsq")
+	# Placeholder (you write this): JimPanzeeEsq, already following, with nothing new to say about their picks.
+	JimPanzeeEsq: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): JimPanzeeEsq, before you've beaten any game they picked.
+	JimPanzeeEsq: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Thirsty4Chicken
+# Picked #190 Okage Shadow King, rated 5: "A won't without a shadow of a doubt"
+if NewPicks("Thirsty4Chicken") > 0
+	# Placeholder (you write this): Thirsty4Chicken, thrilled that you've beaten a game they picked.
+	Thirsty4Chicken: (Placeholder: hey, I picked that game!\n{{NewPick("Thirsty4Chicken")}})
+	do Follow("Thirsty4Chicken")
+	do PlaySound("Item3", 80)
+	(Placeholder) Thirsty4Chicken is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Thirsty4Chicken")
+	# Placeholder (you write this): Thirsty4Chicken, already following, with nothing new to say about their picks.
+	Thirsty4Chicken: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Thirsty4Chicken, before you've beaten any game they picked.
+	Thirsty4Chicken: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END
+
+~ Quarterling
+# Picked #193 Final Fantasy Tactics, rated 9: "I doth request another playthrough"
+if NewPicks("Quarterling") > 0
+	# Placeholder (you write this): Quarterling, thrilled that you've beaten a game they picked.
+	Quarterling: (Placeholder: hey, I picked that game!\n{{NewPick("Quarterling")}})
+	do Follow("Quarterling")
+	do PlaySound("Item3", 80)
+	(Placeholder) Quarterling is following you!\nFollowers +{{FollowersGained()}}
+elif Following("Quarterling")
+	# Placeholder (you write this): Quarterling, already following, with nothing new to say about their picks.
+	Quarterling: (Placeholder: already a follower.)
+else
+	# Placeholder (you write this): Quarterling, before you've beaten any game they picked.
+	Quarterling: (Placeholder: small talk, before you've\nbeaten a game they picked.)
+=> END

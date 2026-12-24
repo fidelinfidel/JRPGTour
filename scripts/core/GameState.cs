@@ -126,7 +126,7 @@ public partial class GameState : Node
     /// <summary>Items carried, by item key (the file name in data/database/items).</summary>
     public Dictionary<string, int> Items { get; } = new();
     public int Gold { get; set; }
-    /// <summary>Cracen's follower count: raids from viewer NPCs and BGG, plus 1 per battle (doc: Battle system).</summary>
+    /// <summary>Cracen's follower count: viewers he has found, plus 1 per battle (doc: Battle system).</summary>
     public int Followers { get; set; }
     /// <summary>Cracen's Love of JRPGs: +1 per themed monster, +5 per List Dex game beaten.</summary>
     public int LoveOfJrpgs { get; set; }

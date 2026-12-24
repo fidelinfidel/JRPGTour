@@ -85,6 +85,8 @@ public static class BattleRules
     public static int Bits(TourGame g) => (int)MathF.Round((11 - (g.Rating > 0 ? g.Rating : 5)) * 10);
     public static int Exp(TourGame g) => EnemyHp(g) / 4;
     public const int LovePerGame = 5, FollowersPerBattle = 1;
+    /// <summary>What a viewer brings for each game they picked, once it is in the Dex and Cracen has talked to them.</summary>
+    public const int FollowersPerPick = 5;
     /// <summary>EXP needed to go from this level to the next.</summary>
     public static int ExpToNext(int level) => 60 * level;
 

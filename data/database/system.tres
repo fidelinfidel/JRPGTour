@@ -187,5 +187,17 @@ Maps = Dictionary[int, String]({
 30: "BigCityForge",
 31: "BigCityFlat",
 32: "BigCityTopside",
-33: "BigCityOffice"
+33: "BigCityOffice",
+34: "OnettHomeWest",
+35: "OnettHomeBrown",
+36: "OnettHomeStone",
+37: "OnettHomeEast",
+38: "OnettHomePink",
+39: "OnettHomeYellow",
+40: "CityHomeMoss",
+41: "CityHomeEast",
+42: "CityHomeChapel",
+43: "CityHomeStairs",
+44: "CityHomeShack",
+45: "CityHomeVilla"
 })

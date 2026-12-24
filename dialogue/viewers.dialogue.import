@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ctngheehpahcg"
+path="res://.godot/imported/viewers.dialogue-88db1d0a39be424c88e57ffd562dc21e.tres"
+
+[deps]
+
+source_file="res://dialogue/viewers.dialogue"
+dest_files=["res://.godot/imported/viewers.dialogue-88db1d0a39be424c88e57ffd562dc21e.tres"]
+
+[params]
+
+defaults=true

@@ -28,7 +28,9 @@ public partial class DrugstoreTest : Node
         P.MoveTo(21, 10); P.Direction = 8;
         await Wait(5);
         await Walk(Controls.Up, 1);
-        await Wait(60);
+        for (int i = 0; i < 300 && _main.Map!.MapId != 15; i++) await Wait(1); // the door swings open first
+        for (int i = 0; i < 100 && _main.IsBusy; i++) await Wait(1);
+        await Wait(10);
         bool entered = _main.Map!.MapId == 15 && P.X == 10 && P.Y == 15;
         await Shot();                                                     // 0: just inside
 
