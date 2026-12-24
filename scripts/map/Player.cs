@@ -7,6 +7,7 @@ public partial class Player : Character
 {
     public Main Main = null!;
     bool _dashing;
+    int _bumpDirection; // the way the player is pushing into a wall, so holding the key counts as one bump
 
     public override int RealMoveSpeed => MoveSpeed + (_dashing ? 1 : 0);
 
@@ -25,10 +26,21 @@ public partial class Player : Character
         {
             _dashing = Input.IsActionPressed(Controls.Dash) && !Map.DisableDashing;
             int d = Controls.Dir4();
-            if (d > 0) MoveStraight(d);
+            if (d == 0 || MoveStraight(d)) _bumpDirection = 0;
+            else CountWallBump(d);
         }
         base.UpdateFrame();
         if (!IsMoving) UpdateNonmoving(lastMoving);
+    }
+
+    /// <summary>For Axelrod's useless stats. Walking into people, doors and other events isn't a wall.</summary>
+    void CountWallBump(int d)
+    {
+        if (d == _bumpDirection) return;
+        _bumpDirection = d;
+        foreach (var e in Map.EventsAt(XWith(X, d), YWith(Y, d)))
+            if (e.HasPage && e.IsNormalPriority) return;
+        PlaythroughStats.Add(PlaythroughStats.Walls);
     }
 
     void UpdateNonmoving(bool lastMoving)

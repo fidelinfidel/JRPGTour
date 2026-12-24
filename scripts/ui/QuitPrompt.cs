@@ -36,6 +36,7 @@ public partial class QuitPrompt : CanvasLayer
     /// <summary>Shows a request and waits for Yes or No (or Cancel). Returns the answer: 0 Yes, 1 No, -1 Cancel.</summary>
     public static async Task<int> Ask(Main main)
     {
+        PlaythroughStats.Add(PlaythroughStats.Quits);
         var requests = Database.I.System.QuitRequests;
         int i = NextIndex(requests.Length);
         var prompt = new QuitPrompt(i >= 0 ? requests[i] : "");

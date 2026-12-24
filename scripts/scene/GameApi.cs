@@ -345,6 +345,106 @@ public partial class GameApi : Node
         return new JsonObject { ["list"] = list, ["repeat"] = false, ["skippable"] = skippable, ["wait"] = true };
     }
 
+    // ================================================================== Axelrod: useless stats and backseating
+
+    string _pickedStat = "";
+
+    /// <summary>A number from this playthrough or a pointless fact, ready to show in a line: {{Stat("steps")}}.
+    /// The names are listed in PlaythroughStats.</summary>
+    public string Stat(string name) { Cmd(); return PlaythroughStats.Get(name, _main?.Map); }
+
+    /// <summary>Picks one of a comma-separated list of stats at random, without repeats until all of them have come
+    /// up (saved per who). PickedStat() is then its name.</summary>
+    public void PickStat(string who, string names)
+    {
+        Cmd();
+        _pickedStat = PlaythroughStats.Pick(who, names.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+    }
+
+    public string PickedStat() { Cmd(); return _pickedStat; }
+
+    /// <summary>How many times an NPC has been timed out or banned so far (0 = never).</summary>
+    public int Offences(string who = "this")
+    {
+        Cmd();
+        return Who(who) is MapEvent e && GameState.I.Moderated.TryGetValue(GameState.EventKey(e.Map.MapId, e.Id), out var r) ? r.Offences : 0;
+    }
+
+    /// <summary>Times an NPC out, or bans them for good on their second offence, and makes them vanish. A timed-out
+    /// NPC is back once that many minutes of playtime have passed and the player enters the map again. Returns true
+    /// for a ban. Only use it on NPCs whose tip the player can also get somewhere else.</summary>
+    public async Task<bool> Moderate(string who = "this", float minutes = 10)
+    {
+        Cmd();
+        if (Who(who) is not MapEvent e) return false;
+        var s = GameState.I;
+        string key = GameState.EventKey(e.Map.MapId, e.Id);
+        if (!s.Moderated.TryGetValue(key, out var r)) s.Moderated[key] = r = new ModRecord();
+        r.Offences++;
+        r.Banned = r.Offences >= 2;
+        r.BackAtFrames = s.PlaytimeFrames + (long)(minutes * 3600);
+        PlaythroughStats.Add(r.Banned ? PlaythroughStats.Bans : PlaythroughStats.Timeouts);
+        for (int i = 20; i >= 0; i--)
+        {
+            e.Opacity = 255 * i / 20;
+            await M.NextFrame();
+        }
+        e.Erase();
+        return r.Banned;
+    }
+
+    readonly Dictionary<string, (int x, int y, int direction, int speed)> _arrivedFrom = new();
+
+    /// <summary>A character hurries over to stand next to another one: from where they are if that's on screen,
+    /// otherwise from just off screen. They must be an event on this map. Leave sends them back.</summary>
+    public async Task Arrive(string who, string to = "this")
+    {
+        Cmd();
+        if (Who(who) is not { } c || Who(to) is not { } target) return;
+        var map = M.Map!;
+        _arrivedFrom[Keys.Normalize(who)] = (c.X, c.Y, c.Direction, c.MoveSpeed);
+        // Searched outwards from the target, so the walk is the path found, backwards.
+        var path = PathInView(map, c, target.X, target.Y, c.X, c.Y);
+        if (path.Count > 1)
+        {
+            path.Reverse();
+            path.RemoveAt(path.Count - 1); // the last tile is the target's own
+            c.MoveTo(path[0].X, path[0].Y);
+            await Walk(who, path, 5);
+        }
+        c.TurnToward(target);
+    }
+
+    /// <summary>Sends a character who came with Arrive back to where they were, walking off screen if that's where it is.</summary>
+    public async Task Leave(string who)
+    {
+        Cmd();
+        if (Who(who) is not { } c || !_arrivedFrom.Remove(Keys.Normalize(who), out var home)) return;
+        var map = M.Map!;
+        await Walk(who, PathInView(map, c, c.X, c.Y, home.x, home.y), 4);
+        c.MoveTo(home.x, home.y);
+        c.SetDirection(home.direction);
+        c.MoveSpeed = home.speed;
+    }
+
+    /// <summary>The way from one tile towards another, as far as the first tile off screen. If there's no way there,
+    /// the way to the nearest tile off screen.</summary>
+    static List<Vector2I> PathInView(GameMap map, Character c, int x, int y, int toX, int toY)
+    {
+        var path = map.FindPath(c, x, y, (px, py) => px == toX && py == toY);
+        if (path[^1] != new Vector2I(toX, toY)) path = map.FindPath(c, x, y, (px, py) => !map.IsOnScreen(px, py));
+        int edge = path.FindIndex(t => !map.IsOnScreen(t.X, t.Y));
+        return edge < 0 ? path : path.Take(edge + 1).ToList();
+    }
+
+    async Task Walk(string who, List<Vector2I> path, int speed)
+    {
+        if (path.Count < 2) return;
+        var steps = path.Zip(path.Skip(1), (a, b) => b.X > a.X ? "right" : b.X < a.X ? "left" : b.Y > a.Y ? "down" : "up");
+        // Through, so nobody wandering into the way can hold the scene up.
+        await Move(who, $"through on, speed {speed}, {string.Join(", ", steps)}, through off");
+    }
+
     // ================================================================== timing and screen
 
     public async Task Wait(float seconds)
@@ -440,7 +540,13 @@ public partial class GameApi : Node
     public int InnPrice() { Cmd(); return Database.I.Inn.Price; }
     /// <summary>A night at Fidel's inn: pays, fades out to the inn music, serves a random dinner and fades back in.
     /// Returns false (and does nothing) if the party can't pay. LastMeal() then names the dinner.</summary>
-    public Task<bool> Inn() { Cmd(); return M.StayAtInn(); }
+    public async Task<bool> Inn()
+    {
+        Cmd();
+        if (!await M.StayAtInn()) return false;
+        PlaythroughStats.Add(PlaythroughStats.InnNights);
+        return true;
+    }
     /// <summary>The dinner served at the last inn stay ("Pizza", "Mystery Stew", ...), for lines like {{LastMeal()}}.</summary>
     public string LastMeal() { Cmd(); return M.LastMeal; }
     public Task GameOver() { Cmd(); return M.GameOver(); }

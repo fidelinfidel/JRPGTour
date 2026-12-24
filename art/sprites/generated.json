@@ -1,5 +1,7 @@
 {
  "art/sprites/Cracen.aseprite": "5a6024c1e180a667a18f65985bf3e9ee3dec5070cb1cf3cfe81985e8b50b0a7e",
+ "assets/graphics/Characters/$Axelrod.png": "e5adc524c0ef51b6c04e7891e2abe279f9c24300044b96795cb95f6d3c85b2a3",
+ "assets/graphics/Characters/$Axelrod_Hammer.png": "8c42f1d10f92b67a556a4b872d93fc9f0f232df7704a547885b516fe04536b77",
  "assets/graphics/Characters/$Cracen_v2.png": "4dc8f12454ab579cc4ab513533f8854e587a5023933852437943325566d16e57",
  "assets/tilesets/areas/city_objects.png": "e48ddeb45cfbec24e5a7fae58f689ff47ed244ec87b5982909d754c9add9bffc",
  "assets/tilesets/areas/city_terrain.png": "0a3d33147c611f61f3f1f504f7cbdb7f8aa48a5024c40c03823e6535838c5e72",

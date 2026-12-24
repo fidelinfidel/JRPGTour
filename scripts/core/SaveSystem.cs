@@ -29,6 +29,7 @@ public class SaveData
     public List<int> Dex = new();
     public List<string> GagsSeen = new();
     public List<Stat> NextBattleBuffs = new();
+    public Dictionary<string, ModRecord> Moderated = new();
     public int Gold, Steps, SaveCount, Followers, LoveOfJrpgs;
     public bool SaveDisabled, MenuDisabled;
 

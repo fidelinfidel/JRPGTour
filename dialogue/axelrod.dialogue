@@ -1,0 +1,93 @@
+# Axelrod (doc: Humor and running gags): useless stats, and timing out or banning NPCs who backseat.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+# {{Stat("steps")}} shows a number; every stat you can use is listed in scripts/scene/PlaythroughStats.cs.
+# A \| in a line is a one-second pause, and \^ at the end closes the box without waiting for a button.
+
+# ---- Onett (map 14), outside the drugstore
+
+~ Onett_Axelrod_p0
+do AddCounter("stat_axelrod_talks")
+if Counter("stat_axelrod_talks") == 1
+	# Placeholder (you write this): the first time Cracen meets Axelrod.
+	# Tone: up to you. This is his introduction, right before his first useless stat.
+	Axelrod: (Placeholder: Axelrod introduces himself.)
+# A different one each time, no repeats until he has given them all.
+do PickStat("Axelrod", "steps, walls, playtime, saves, quits, inn_nights, bits_short, dex, axelrod_average, map_tiles, title_letters, tour_games")
+match PickedStat()
+	when "steps"
+		# Placeholder (you write this): steps taken so far. Tone for all of these: dead serious, as if it matters.
+		Axelrod: (Placeholder: useless stat.\nSteps taken: {{Stat("steps")}})
+	when "walls"
+		# Placeholder (you write this): how many times the player has walked into a wall.
+		Axelrod: (Placeholder: useless stat.\nWalls bumped into: {{Stat("walls")}})
+	when "playtime"
+		# Placeholder (you write this): time played, as hours:minutes:seconds.
+		Axelrod: (Placeholder: useless stat.\nTime played: {{Stat("playtime")}})
+	when "saves"
+		# Placeholder (you write this): times the player has saved.
+		Axelrod: (Placeholder: useless stat.\nTimes saved: {{Stat("saves")}})
+	when "quits"
+		# Placeholder (you write this): times the player has tried to quit and got Miza_Waltz's request instead.
+		Axelrod: (Placeholder: useless stat.\nAttempts to quit: {{Stat("quits")}})
+	when "inn_nights"
+		# Placeholder (you write this): nights slept at Fidel's inns.
+		Axelrod: (Placeholder: useless stat.\nNights at Fidel's inn: {{Stat("inn_nights")}})
+	when "bits_short"
+		# Placeholder (you write this): how many more Bits the player needs for the Buster Sword.
+		Axelrod: (Placeholder: useless stat.\nBits short of a Buster Sword: {{Stat("bits_short")}})
+	when "dex"
+		# Placeholder (you write this): games beaten in the JRPGRPG List Dex.
+		Axelrod: (Placeholder: useless stat.\nDex entries: {{Stat("dex")}})
+	when "axelrod_average"
+		# Placeholder (you write this): Cracen's average rating of the five games Axelrod picked.
+		Axelrod: (Placeholder: pointless fact.\nAverage rating of his own picks: {{Stat("axelrod_average")}})
+	when "map_tiles"
+		# Placeholder (you write this): how many tiles this map is made of.
+		Axelrod: (Placeholder: pointless fact.\nTiles on this map: {{Stat("map_tiles")}})
+	when "title_letters"
+		# Placeholder (you write this): letters in every tour game's title added together.
+		Axelrod: (Placeholder: pointless fact.\nLetters in all the tour's titles: {{Stat("title_letters")}})
+	when "tour_games"
+		# Placeholder (you write this): games on the tour list.
+		Axelrod: (Placeholder: pointless fact.\nGames on the tour list: {{Stat("tour_games")}})
+=> END
+
+# ---- Onett (map 14), a helpful townsperson by the inn
+
+~ Onett_Backseater_p0
+# The tip is that Fidel's inn next door heals the party. The inn itself tells you that, so nothing is lost.
+# First offence: a timeout (back after 10 minutes of playtime, the next time you come to town). Second: a ban.
+if Offences("this") == 0
+	# Placeholder (you write this): starts a genuinely helpful tip about the inn and gets cut off mid-sentence.
+	# Tone: friendly and eager to help.
+	Townsperson: (Placeholder: a helpful tip about the inn, cut off mid-sen\|\^
+	do PlaySound("Buzzer1")
+	do Balloon("this", "exclamation", false)
+	do Move("Axelrod", "graphic $Axelrod_Hammer")
+	do Arrive("Axelrod", "this")
+	# Placeholder (you write this): Axelrod catches someone backseating.
+	# Tone: a moderator doing his job, very by the book.
+	Axelrod: (Placeholder: Axelrod gives a timeout for backseating.)
+	do PlaySound("Hammer")
+	do Moderate("this")
+	# Placeholder (you write this): what replaces the tip, like a deleted message in Twitch chat.
+	Townsperson: \C[8](Placeholder: the tip, shown as a deleted message.)
+	do Leave("Axelrod")
+	do Move("Axelrod", "graphic $Axelrod")
+else
+	# Placeholder (you write this): back from the timeout, and does it again. Cut off sooner this time.
+	Townsperson: (Placeholder: back from the timeout, starts the same t\|\^
+	do PlaySound("Buzzer1")
+	do Balloon("this", "exclamation", false)
+	do Move("Axelrod", "graphic $Axelrod_Hammer")
+	do Arrive("Axelrod", "this")
+	# Placeholder (you write this): the second offence. This one is a ban, for good.
+	Axelrod: (Placeholder: Axelrod gives a permanent ban.)
+	do Flash("white", 0.5)
+	do PlaySound("Hammer")
+	do Moderate("this")
+	# Placeholder (you write this): the deleted message again, now for a banned user.
+	Townsperson: \C[8](Placeholder: a deleted message from a banned user.)
+	do Leave("Axelrod")
+	do Move("Axelrod", "graphic $Axelrod")
+=> END

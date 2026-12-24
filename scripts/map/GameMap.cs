@@ -48,6 +48,8 @@ public partial class GameMap : Node2D
             Events.Add(e);
             Characters.AddChild(e);
         }
+        foreach (var e in Events)
+            if (GameState.I.IsModerated(MapId, e.Id)) e.Erased = true; // timed out or banned by Axelrod
         Refresh();
     }
 
@@ -67,6 +69,41 @@ public partial class GameMap : Node2D
     public IEnumerable<MapEvent> EventsAt(int x, int y) => Events.Where(e => e.X == x && e.Y == y);
 
     public bool IsValid(int x, int y) => x >= 0 && x < Width && y >= 0 && y < Height;
+
+    /// <summary>True if any of a tile is in view (17 x 13 tiles around the player, stopping at the map's edges).</summary>
+    public bool IsOnScreen(int x, int y)
+    {
+        int left = Mathf.Clamp(Player.X * 32 + 16 - 272, 0, Mathf.Max(0, Width * 32 - 544));
+        int top = Mathf.Clamp(Player.Y * 32 + 16 - 208, 0, Mathf.Max(0, Height * 32 - 416));
+        return x * 32 + 32 > left && x * 32 < left + 544 && y * 32 + 32 > top && y * 32 < top + 416;
+    }
+
+    /// <summary>The shortest walk for a character from a tile to the nearest one that fits, both included. If none
+    /// does, the walk to the farthest tile that can be reached.</summary>
+    public List<Vector2I> FindPath(Character walker, int startX, int startY, System.Func<int, int, bool> isGoal)
+    {
+        var start = new Vector2I(startX, startY);
+        var cameFrom = new Dictionary<Vector2I, Vector2I> { [start] = start };
+        var queue = new Queue<Vector2I>();
+        queue.Enqueue(start);
+        var end = start;
+        while (queue.Count > 0)
+        {
+            end = queue.Dequeue();
+            if (isGoal(end.X, end.Y)) break;
+            foreach (int d in new[] { 2, 4, 6, 8 })
+            {
+                var next = new Vector2I(Character.XWith(end.X, d), Character.YWith(end.Y, d));
+                if (cameFrom.ContainsKey(next) || !walker.CanPass(end.X, end.Y, d)) continue;
+                cameFrom[next] = end;
+                queue.Enqueue(next);
+            }
+        }
+        var path = new List<Vector2I> { end };
+        while (end != start) path.Add(end = cameFrom[end]);
+        path.Reverse();
+        return path;
+    }
 
     public int RegionId(int x, int y) => IsValid(x, y) ? _regions[y * Width + x] : 0;
 

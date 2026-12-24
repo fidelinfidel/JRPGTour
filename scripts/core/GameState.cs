@@ -98,6 +98,15 @@ public class GameActor
     }
 }
 
+/// <summary>What Axelrod has done to one NPC: how many times they've backseated, and until when they're gone.</summary>
+public record ModRecord
+{
+    public int Offences { get; set; }
+    public bool Banned { get; set; }
+    /// <summary>A timed-out NPC is back on the first map load after this much playtime (60 frames a second).</summary>
+    public long BackAtFrames { get; set; }
+}
+
 /// <summary>
 /// Autoload "State": switches, variables, self switches, party and inventory
 /// (RPG Maker's $game_switches, $game_variables, $game_party...).
@@ -127,6 +136,8 @@ public partial class GameState : Node
     public HashSet<string> GagsSeen { get; } = new();
     /// <summary>Stat buffs waiting for the next battle (from Fidel's Mystery Stew and Spicy Wings); battles use them up.</summary>
     public List<Stat> NextBattleBuffs { get; } = new();
+    /// <summary>NPCs Axelrod has timed out or banned for backseating, by event key (see EventKey).</summary>
+    public Dictionary<string, ModRecord> Moderated { get; } = new();
     public int Steps { get; set; }
     public int SaveCount { get; set; }
     public bool SaveDisabled { get; set; }
@@ -155,6 +166,7 @@ public partial class GameState : Node
         Dex.Clear();
         GagsSeen.Clear();
         NextBattleBuffs.Clear();
+        Moderated.Clear();
         Steps = 0;
         SaveCount = 0;
         SaveDisabled = false;
@@ -186,6 +198,12 @@ public partial class GameState : Node
         else _selfSwitches.Remove(SelfKey(mapId, eventId, ch));
         NeedRefresh = true;
     }
+
+    public static string EventKey(int mapId, int eventId) => $"{mapId}:{eventId}";
+
+    /// <summary>True while an NPC is timed out or banned. Maps leave them out when they load.</summary>
+    public bool IsModerated(int mapId, int eventId) => Moderated.TryGetValue(EventKey(mapId, eventId), out var r)
+        && (r.Banned || PlaytimeFrames < r.BackAtFrames);
 
     public GameActor Actor(int id)
     {
@@ -234,6 +252,7 @@ public partial class GameState : Node
         d.Dex = Dex.Order().ToList();
         d.GagsSeen = GagsSeen.Order().ToList();
         d.NextBattleBuffs = NextBattleBuffs.ToList();
+        d.Moderated = Moderated.ToDictionary(kv => kv.Key, kv => kv.Value with { });
         d.Steps = Steps;
         d.SaveCount = SaveCount;
         d.SaveDisabled = SaveDisabled;
@@ -259,6 +278,7 @@ public partial class GameState : Node
         Dex.UnionWith(d.Dex);
         GagsSeen.UnionWith(d.GagsSeen);
         NextBattleBuffs.AddRange(d.NextBattleBuffs);
+        foreach (var (k, v) in d.Moderated) Moderated[k] = v;
         Steps = d.Steps;
         SaveCount = d.SaveCount;
         SaveDisabled = d.SaveDisabled;
