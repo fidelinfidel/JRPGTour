@@ -1,7 +1,7 @@
 """Dungeon 4: a frozen Norse ruin at dusk, played twice. Rune stones, blue fire, winged statues and a
 hall of heroes."""
 import numpy as np
-from tilekit import Tile, ramp, noise, T
+from tilekit import Tile, ramp, noise, T, beat
 from common import *
 
 SNOW = ramp("#5c74a8", "#ccdcf0", "#ffffff")
@@ -92,7 +92,7 @@ def build(Area):
     t.put(t.poly([(52, 58), (76, 58), (84, 124), (44, 124)]), STONE, .62 - .009 * (t.X - 56) + .07 * np.sin(t.X * .8)); t.ball(64, 48, 9, 11, STONE, .62); t.put(t.poly([(53, 46), (64, 30), (75, 46), (70, 42), (58, 42)]), GOLD, .6); [t.put(t.poly([(64 + s * 10, 42), (64 + s * 20, 26), (64 + s * 13, 46)]), FEATH, .75) for s in (-1, 1)]
     t.pipe_v(61, 74, 48, 6, STEEL, .6); t.panel(52, 74, 24, 4, GOLD, .6); t.pipe_v(61, 64, 10, 5, GOLD, .5); a.add("winged guardian", t.done(), solid=1)
     for n, c, cs in (("blue brazier", RUNE, ("#2c64d0", "#5cc4ff", "#e4ffff")), ("fire brazier", "#ffa040", ("#d8482c", "#ffa03c", "#fff0a0"))):
-        t = Tile(1, 2); t.put(t.line(7, 61, 12, 40, 3) | t.line(25, 61, 20, 40, 3) | t.line(16, 61, 16, 40, 3), DSTEEL, .55); t.drum(16, 32, 11, 6, DSTEEL, .55, 4); t.done(); flame(t, 16, 27, 1.5, cs); t.glow(16, 24, 16, c, .22); a.add(n, t)
+        t = Tile(1, 2); t.put(t.line(7, 61, 12, 40, 3) | t.line(25, 61, 20, 40, 3) | t.line(16, 61, 16, 40, 3), DSTEEL, .55); t.drum(16, 32, 11, 6, DSTEEL, .55, 4); t.done(); flame(t, 16, 27, 1.5, cs); t.glow(16, 24, 16, c, .22 + .03 * beat()); a.add(n, t)
     # great door
     t = Tile(5, 5, 7); t.bricks(0, 14, 160, 146, STONE, 16, 10, .45, .08, .12, 6); t.put(t.poly([(0, 24), (80, 0), (160, 24), (160, 34), (0, 34)]), STONE, .62, .05)
     m = arch(t, 22, 34, 116, 128); t.put(m, GOLD, .45); m = arch(t, 28, 40, 104, 122); S = .42 + .06 * np.sin(t.Y * .4 + (t.X // 13) * 2); S = np.where((t.X - 28) % 13 == 0, .1, S); t.put(m, FROSTW, S, .05); t.put(m & (abs(t.X - 79.5) < 1.2), BLACK, .05)

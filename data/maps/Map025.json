@@ -4258,7 +4258,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": true,
      "through": false,
      "priority_type": 1,
@@ -4524,7 +4524,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": true,
      "through": false,
      "priority_type": 1,
@@ -4790,7 +4790,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": true,
      "through": false,
      "priority_type": 1,
@@ -5056,7 +5056,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": true,
      "through": false,
      "priority_type": 1,
@@ -8318,7 +8318,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": true,
      "through": false,
      "priority_type": 1,

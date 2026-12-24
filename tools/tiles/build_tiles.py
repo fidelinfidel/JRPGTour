@@ -7,7 +7,8 @@ Usage (from the project root):
 
 Per area it writes
     assets/tilesets/areas/<area>_terrain.png   autotiling ground, one row per terrain, 47 shapes across
-    assets/tilesets/areas/<area>_objects.png   buildings, furniture, props, 16 tiles across
+    assets/tilesets/areas/<area>_objects.png   buildings, furniture, props, 16 tiles across; the later
+                                               frames of moving ones (fire, water, smoke) follow to the right
     resources/tilesets/area_<area>.tres        TileSet with terrains, rm_flags (walkability) and draw order
     tests/tiles/demo_<area>.tscn               a small painted scene to look at in the editor
 
@@ -30,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(HERE, "areas"), os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "sprites")]
 import guard  # noqa: E402
+import tilekit  # noqa: E402
 from add_terrains import CORNERS, SIDES, connections  # noqa: E402
 from convert_rmvxa import FLOOR_TABLE, SHADOW_SOURCE  # noqa: E402
 from tilekit import T, edge_distance, rgb  # noqa: E402
@@ -127,11 +129,23 @@ class Area:
         json.dump(pos, open(path, "w"), indent=0)
         return pos
 
+    def moving_cells(self, n):
+        """The cells (column, row) of an object that look different in some frame."""
+        o = self.objects[n]
+        px = [np.asarray(img(t.px)) for t in (o["tile"], *o.get("frames", []))]
+        return {(i, j) for j in range(o["tile"].ch) for i in range(o["tile"].cw)
+                if any((p[j * T:(j + 1) * T, i * T:(i + 1) * T] != px[0][j * T:(j + 1) * T, i * T:(i + 1) * T]).any() for p in px[1:])}
+
     def object_sheet(self, pos):
+        """The still picture of everything, then the later frames of whatever moves, each a whole sheet further right."""
         rows = max(p[1] + p[3] for p in pos.values())
-        out = np.zeros((rows * T, COLS * T, 4))
+        moving = [n for n in pos if self.moving_cells(n)]
+        out = np.zeros((rows * T, COLS * T * (tilekit.FRAMES if moving else 1), 4))
         for n, (x, y, w, h) in pos.items():
-            out[y * T:(y + h) * T, x * T:(x + w) * T] = self.objects[n]["tile"].px
+            o = self.objects[n]
+            for f, t in enumerate([o["tile"]] + (o["frames"] if n in moving else [])):
+                left = (x + COLS * f) * T
+                out[y * T:(y + h) * T, left:left + w * T] = t.px
         return img(out)
 
     def tres(self, pos):
@@ -153,12 +167,19 @@ class Area:
         L += ["", '[sub_resource type="TileSetAtlasSource" id="src_1"]', f'resource_name = "{self.title} objects"',
               'texture = ExtResource("2")', "texture_region_size = Vector2i(32, 32)"]
         for n, (x, y, w, h) in pos.items():
-            o = self.objects[n]
+            o, moving = self.objects[n], self.moving_cells(n)
             for j in range(h):
                 for i in range(w):
                     if not o["tile"].px[j * T:(j + 1) * T, i * T:(i + 1) * T, 3].any():
                         continue
                     fl = self.cell_flag(o, j)
+                    if (i, j) in moving:
+                        k = f"{x + i}:{y + j}"
+                        L.append(f"{k}/animation_separation = Vector2i({COLS - 1}, 0)")
+                        if len(moving) == 1:    # each one placed starts at its own moment; bigger things must stay in step
+                            L.append(f"{k}/animation_mode = 1")
+                        L.append(f"{k}/animation_frames_count = {tilekit.FRAMES}")
+                        L += [f"{k}/animation_frame_{f}/duration = 0.18" for f in range(tilekit.FRAMES)]
                     L.append(f"{x + i}:{y + j}/0 = 0")
                     if fl & OVER:
                         L.append(f"{x + i}:{y + j}/0/z_index = 2")
@@ -276,6 +297,18 @@ def write(path, data):
     guard.record(full)
 
 
+def build_area(module):
+    """An area with every frame of its objects, and its demo."""
+    area, demo = module.build(Area)
+    for f in range(1, tilekit.FRAMES):
+        tilekit.FRAME = f
+        later, _ = module.build(Area)
+        for n, o in area.objects.items():
+            o.setdefault("frames", []).append(later.objects[n]["tile"])
+    tilekit.FRAME = 0
+    return area, demo
+
+
 def catalogue(area, sheet):
     """The object sheet at 2x on a checked background, with each object framed and named."""
     s = 2
@@ -295,7 +328,7 @@ def main():
     ap.add_argument("--preview")
     a = ap.parse_args()
     for name in a.areas or AREAS:
-        area, demo_fn = importlib.import_module(name).build(Area)
+        area, demo_fn = build_area(importlib.import_module(name))
         area.pos = area.layout()
         terr, objs = area.terrain_sheet(), area.object_sheet(area.pos)
         demo = demo_fn(Demo)
@@ -308,7 +341,7 @@ def main():
             os.makedirs(a.preview, exist_ok=True)
             p = demo.picture(terr, objs)
             p.resize((p.width * 2, p.height * 2), Image.NEAREST).convert("RGB").save(f"{a.preview}/{name}_demo.png")
-            catalogue(area, objs).convert("RGB").save(f"{a.preview}/{name}_catalogue.png")
+            catalogue(area, objs.crop((0, 0, COLS * T, objs.height))).convert("RGB").save(f"{a.preview}/{name}_catalogue.png")
 
 
 if __name__ == "__main__":

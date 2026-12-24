@@ -1,7 +1,8 @@
 """The big city: a sooty steam-age town under an iron plate. Slate roofs, timber and rough stone, brass pipes, gaslight,
 and poop. The look nods to 16-bit steampunk JRPGs (Cracen's favourite); every tile is drawn here from scratch."""
 import numpy as np
-from tilekit import Tile, ramp, rgb, noise, T
+import tilekit
+from tilekit import Tile, ramp, rgb, noise, T, beat, flow, ripple
 from common import *
 
 # Dusty, slightly purple shadows and warm highlights, few steps per colour.
@@ -136,9 +137,14 @@ def chimney(t, x, y, w, h, smoke=True):
 
 
 def smoke(t, x, y, n=5, seed=1, ink="#b8b0b8"):
+    """Puffs that rise into the next one's place over the frames: a new one swells at the bottom, the top one thins out."""
     r = np.random.RandomState(seed)
-    for i in range(n):
-        t.flat(t.e(x + 2.6 * i + r.uniform(-1, 1), y - i * 4, 2.6 + i * .8, 2.2 + i * .5), ink, .34 - .045 * i)
+    sway = [r.uniform(-1, 1) for _ in range(n)]
+    for i in range(-1, n):
+        u = i + tilekit.FRAME / tilekit.FRAMES
+        a = (.34 - .045 * max(u, 0)) * min(1, u + 1, n - u)
+        if a > 0:
+            t.flat(t.e(x + 2.6 * u + np.interp(u, range(n), sway), y - u * 4, max(.8, 2.6 + u * .8), max(.8, 2.2 + u * .5)), ink, a)
 
 
 def hang_sign(t, x, y, icon, w=22, h=20):
@@ -322,7 +328,7 @@ def build(Area):
         cells(t, 6, 76, 52, 17, STONE, 9, .45); t.drum(31, 24, 23, 58, COPPER, .45, 9)
         t.put(t.e(31, 24, 23, 9), COPPER, .62 - .012 * (t.X - 20)); t.pipe_v(27, 0, 22, 8, IRON, .5, (4, 16))
         for y in (34, 66): t.put(t.r(8, y, 47, 4), GOLD, .55 + .3 * np.cos(((t.X - 8) / 47 - .3) * 3.4)); t.rivets([(x, y + 1) for x in range(10, 54, 7)], GOLD, .8)
-        gauge(t, 22, 50, 7); gauge(t, 41, 50, 7, (-3, -3)); m = arch(t, 23, 74, 17, 16); t.put(m, BLACK, .1); t.flat(m & (t.Y > 79), EMBER); t.flat(m & (t.Y > 84), LAMP)
+        gauge(t, 22, 50, 7); gauge(t, 41, 50, 7, (-3, -3)); m = arch(t, 23, 74, 17, 16); t.put(m, BLACK, .1); t.flat(m & (t.Y > 79 + ripple(t, .9, 0)), EMBER); t.flat(m & (t.Y > 84 + 1.6 * ripple(t, 1.3, 0)), LAMP)
     t = Tile(2, 3); boiler(t); a.add("boiler", t.done())
 
     # -- buildings --
@@ -334,7 +340,7 @@ def build(Area):
     a.add("inn", house(6, 7, MOSS, 9, icon="moon", lit=(LAMP, LAMP, None), dorm=((40, LAMP), (96, LAMP), (152, None)), stacks=((166, 0),), roof_h=60, door_x=101).done(), solid=3)
     t = house(5, 6, SLATE, 12, walls="brick", icon="hammer", door_x=101, stacks=((22, 0), (44, 6)), roof_h=58, lit=(EMBER,))
     m = arch(t, 22, 132, 52, 56); t.put(arch(t, 17, 127, 62, 62) & ~m, STONE, .6, .1); t.put(m, BLACK, .15); t.flat(m & t.e(48, 188, 24, 26), "#5c2418")
-    t.flat(m & t.e(48, 190, 17, 18), "#c04c24"); t.flat(m & t.e(48, 190, 9, 10), LAMP); t.put(t.r(30, 172, 14, 4) | t.r(34, 176, 6, 12), IRON, .5)
+    t.flat(m & t.e(48, 190, 17, 18 + beat()), "#c04c24"); t.flat(m & t.e(48 + beat(1), 190, 9, 10 + 2 * beat()), LAMP); t.put(t.r(30, 172, 14, 4) | t.r(34, 176, 6, 12), IRON, .5)
     a.add("forge", t.done(), solid=3)
     a.add("tenement", house(4, 8, SLATE, 13, stacks=((18, 2),), dorm=((64, None),), lit=(None, LAMP, None), roof_h=48, pipe=114, door_x=69).done(), solid=3)
     a.add("tenement brick", house(4, 8, CLAY, 6, walls="brick", stacks=((90, 0),), lit=(LAMP, None, None, LAMP), roof_h=48, pipe=6, door_x=69).done(), solid=3)
@@ -349,7 +355,7 @@ def build(Area):
         t.flat(m & ((t.X - x) % 6 == 5), "#18242c"); t.flat(m & ((t.Y - 124) % 9 == 8), "#18242c")
     wooden_door(t, 37, 182, 24, 39, IRON)
     t.drum(165, 54, 48, 152, COPPER, .42, 13); t.put(t.e(165, 54, 48, 13), COPPER, .66 - .004 * (t.X - 117)); t.put(t.e(165, 54, 34, 8), BLACK, .12)
-    t.put(t.e(165, 56, 30, 6), MAKO, .8)
+    t.put(t.e(165, 56, 30, 6), MAKO, .8 + .1 * ripple(t, .35, .9))
     for y in (74, 122, 176):
         t.put(t.r(117, y, 97, 7), GOLD, .5 + .4 * np.cos(((t.X - 117) / 97 - .3) * 3.4) - .08); t.rivets([(x, y + 2) for x in range(120, 212, 10)], GOLD, .75)
     for x in (136, 165, 194): t.ball(x, 100, 10, 10, GOLD, .5); t.put(t.e(x, 100, 7, 7), MAKO, .85 - .03 * (t.Y - 96)); t.put(t.r(x, 93, 1, 14), BLACK, .2)
@@ -427,7 +433,7 @@ def build(Area):
 
     # -- street props --
     t = Tile(1, 3); t.pipe_v(13, 30, 56, 5, IRON, .5, (40,)); t.drum(15, 86, 7, 5, IRON, .5); t.put(t.poly([(9, 12), (22, 12), (19, 29), (12, 29)]), GOLD, .5)
-    t.flat(t.poly([(11, 14), (20, 14), (18, 27), (13, 27)]), LAMP); t.flat(t.e(15.5, 21, 2.4, 4), "#fff4c0"); t.put(t.poly([(7, 12), (15.5, 3), (24, 12)]), IRON, .5); t.done(); t.glow(15.5, 20, 15, LAMP, .38); a.add("gas lamp", t)
+    t.flat(t.poly([(11, 14), (20, 14), (18, 27), (13, 27)]), LAMP); t.flat(t.e(15.5 + .5 * beat(1), 21 - .5 * beat(), 2.4, 4 + beat()), "#fff4c0"); t.put(t.poly([(7, 12), (15.5, 3), (24, 12)]), IRON, .5); t.done(); t.glow(15.5, 20, 15, LAMP, .38); a.add("gas lamp", t)
     a.add("barrel", barrel(UMBER, IRON)); a.add("crate", crate(UMBER))
     t = Tile(1, 1); t.ball(11, 20, 8, 8, PLASTER, .42); t.ball(21, 23, 8, 6, PLASTER, .38); t.put(t.r(8, 11, 6, 3), CLOTH, .5); a.add("sacks", t.done())
     t = Tile(1, 1); t.drum(15, 8, 9, 17, COPPER, .5); [t.put(t.r(6, y, 19, 2), GOLD, .8 - .03 * (t.X - 6)) for y in (13, 21)]; a.add("copper drum", t.done())
@@ -469,7 +475,7 @@ def build(Area):
         t = Tile(1, 1); hang_sign(t, 5, 8, ic); a.add(n, t.done(), solid=0)
     for i, n in enumerate(("poop small", "poop", "poop heap")): a.add(n, poop(i))
     t = Tile(1, 2); beam_v(t, 13, 26, 34, 5); hang_sign(t, 4, 9, "poop", 24, 22); a.add("no poop sign", t.done())
-    t = Tile(2, 2); cells(t, 6, 30, 52, 28, STONE, 10, .48); t.put(t.e(31, 30, 26, 10), STONE, .68); t.put(t.e(31, 30, 20, 7), SLUDGE, .4); [beam_v(t, x, 4, 28, 4) for x in (6, 53)]; eave_roof(t, 0, 2, 63, 10, CLAY, 5); a.add("well", t.done())
+    t = Tile(2, 2); cells(t, 6, 30, 52, 28, STONE, 10, .48); t.put(t.e(31, 30, 26, 10), STONE, .68); t.put(t.e(31, 30, 20, 7), SLUDGE, .4 + .09 * ripple(t, .4, .9)); [beam_v(t, x, 4, 28, 4) for x in (6, 53)]; eave_roof(t, 0, 2, 63, 10, CLAY, 5); a.add("well", t.done())
 
     # -- interiors --
     t = Tile(3, 2); t.planks_h(0, 14, 96, 14, UMBER, 7, .66); t.panel(0, 28, 96, 32, BEAM, .45)
@@ -501,8 +507,8 @@ def build(Area):
     t = Tile(3, 2); t.box(4, 12, 88, 8, 24, CLOTH, .45); t.box(4, 34, 88, 14, 12, CLOTH, .5); [t.dim(t.r(x, 14, 1, 34), .55) for x in (33, 62)]; t.box(0, 26, 10, 6, 30, BEAM, .5); t.box(86, 26, 10, 6, 30, BEAM, .5); a.add("couch", t.done())
     t = Tile(1, 2); t.box(3, 4, 26, 6, 54, BEAM, .5); t.panel(5, 9, 22, 13, PLASTER, .85); t.panel(4, 22, 24, 34, NAVY, .5); t.panel(4, 22, 24, 6, PLASTER, .8); a.add("bed", t.done())
     t = Tile(2, 2); t.panel(4, 4, 56, 54, BEAM, .42); t.panel(7, 8, 24, 36, UMBER, .45); t.panel(33, 8, 24, 36, UMBER, .45); t.panel(7, 46, 50, 10, UMBER, .5); [t.ball(x, 28, 1.6, 1.6, GOLD, .7) for x in (28, 35)]; a.add("wardrobe", t.done(), solid=2)
-    t = Tile(3, 3, 2); cells(t, 4, 4, 88, 88, STONE, 12, .48); t.panel(0, 26, 96, 9, UMBER, .6); m = arch(t, 24, 44, 48, 48); t.put(m, BLACK, .1); t.put(t.r(30, 84, 36, 6), BEAM, .5); [flame(t, x, 82, s) for x, s in ((38, .8), (57, .9), (47.5, 1.4))]; [candle(t, x, 26) for x in (14, 80)]; t.done(); t.glow(47, 78, 30, LAMP, .25); a.add("fireplace", t, solid=2)
-    t = Tile(2, 2); t.box(3, 20, 58, 10, 30, IRON, .5); t.put(t.e(17, 25, 8, 3) | t.e(46, 25, 8, 3), BLACK, .2); t.panel(8, 36, 22, 18, BLACK, .3); t.flat(t.r(11, 45, 16, 6), EMBER); t.panel(36, 36, 20, 18, IRON, .4); t.drum(17, 14, 9, 9, COPPER, .55); t.pipe_v(50, 0, 22, 8, IRON, .5, (10,)); a.add("stove", t.done())
+    t = Tile(3, 3, 2); cells(t, 4, 4, 88, 88, STONE, 12, .48); t.panel(0, 26, 96, 9, UMBER, .6); m = arch(t, 24, 44, 48, 48); t.put(m, BLACK, .1); t.put(t.r(30, 84, 36, 6), BEAM, .5); [flame(t, x, 82, s) for x, s in ((38, .8), (57, .9), (47.5, 1.4))]; [candle(t, x, 26) for x in (14, 80)]; t.done(); t.glow(47, 78, 30, LAMP, .25 + .03 * beat()); a.add("fireplace", t, solid=2)
+    t = Tile(2, 2); t.box(3, 20, 58, 10, 30, IRON, .5); t.put(t.e(17, 25, 8, 3) | t.e(46, 25, 8, 3), BLACK, .2); t.panel(8, 36, 22, 18, BLACK, .3); t.flat(t.r(11, 45, 16, 6), EMBER); t.flat(t.r(11, 45, 16, 6) & (t.Y > 48 + 1.4 * ripple(t, 1.1, 0)), LAMP); t.panel(36, 36, 20, 18, IRON, .4); t.drum(17, 14, 9, 9, COPPER, .55); t.pipe_v(50, 0, 22, 8, IRON, .5, (10,)); a.add("stove", t.done())
     t = Tile(3, 3, 2); t.panel(4, 14, 88, 46, COPPER, .42); t.box(2, 56, 92, 10, 26, IRON, .45); [gauge(t, x, 34, 11, n) for x, n in ((22, (5, -5)), (48, (-6, -1)), (74, (0, -7)))]; [t.rivets([(x, 17), (x, 54)], GOLD, .8) for x in range(7, 90, 11)]
     for i, x in enumerate((14, 30, 46, 62, 78)): t.put(t.line(x, 66, x + (3 if i % 2 else -3), 55, 2.4), IRON, .9); t.ball(x + (3 if i % 2 else -3), 54, 2.6, 2.6, CLOTH, .65)
     t.pipe_h(10, 4, 76, 9, COPPER, .5, (12, 44, 78)); a.add("gauge console", t.done())
@@ -536,10 +542,12 @@ def build(Area):
 
     # -- added for Temple Square, the temple and The Works --
     def fountain(water, stone):
-        t = Tile(4, 4, 6); cells(t, 5, 78, 118, 44, stone, 12, .47); t.put(t.e(63.5, 80, 59, 20), stone, .7 - .002 * t.X); t.put(t.e(63.5, 80, 51, 15), water, .4 + .05 * np.sin(t.X * .5 + t.Y))
-        cells(t, 54, 44, 20, 40, stone, 9, .5); t.put(t.e(63.5, 46, 31, 9), stone, .66); t.put(t.e(63.5, 45, 25, 6), water, .5); t.panel(58, 16, 12, 28, stone, .6); t.ball(63.5, 12, 8, 8, GOLD, .55)
-        for x in (36, 46, 80, 90): t.put(t.r(x, 47, 3, 30 + (x % 4) * 2), water, .62, .08)
-        for x, y in ((28, 82), (52, 88), (100, 80), (84, 89)): t.put(t.e(x, y, 5, 2), water, .85)
+        t = Tile(4, 4, 6); cells(t, 5, 78, 118, 44, stone, 12, .47); t.put(t.e(63.5, 80, 59, 20), stone, .7 - .002 * t.X); t.put(t.e(63.5, 80, 51, 15), water, .42 + .09 * ripple(t, .5, 1))
+        cells(t, 54, 44, 20, 40, stone, 9, .5); t.put(t.e(63.5, 46, 31, 9), stone, .66); t.put(t.e(63.5, 45, 25, 6), water, .5 + .1 * ripple(t, .5, 1)); t.panel(58, 16, 12, 28, stone, .6); t.ball(63.5, 12, 8, 8, GOLD, .55)
+        for x in (36, 46, 80, 90):      # falling water, and the splash where it lands
+            end = 77 + (x % 4) * 2; t.put(t.r(x, 47, 3, end - 47), water, .68 + .2 * flow(t, 10), .04)
+            t.put(t.e(x + 1, end, 5 + beat(x / 10), 2.2), water, .88); t.put(t.e(x + 1, end, 2.4, 1), water, .6)
+        for x, y in ((28, 82), (52, 88), (100, 80), (84, 89)): t.put(t.e(x + beat(x), y, 5 + beat(y), 2), water, .85)
         return t.done()
     a.add("foul fountain", fountain(SLUDGE, STONE), solid=3)
     a.add("clean fountain", fountain(AZURE, STONE), solid=3)      # the same one after dungeon 2 (build_city.py makes a sprite of it)
@@ -561,12 +569,12 @@ def build(Area):
     t = Tile(3, 4, 5); cells(t, 2, 14, 92, 110, STONE, 13, .46); t.panel(0, 8, 96, 9, STONE, .66); m = arch(t, 21, 40, 54, 84); t.put(arch(t, 13, 32, 70, 92) & ~m, STONE, .64 - .1 * ((np.arctan2(t.Y - 66, t.X - 47.5) * 7 // 1) % 2), .05); t.put(m, BLACK, .12)     # the way down to the sewers
     for i in range(4): t.panel(23 + i * 3, 114 - i * 9, 50 - i * 6, 9, STONE, .5 - i * .11, fall=0)
     [t.put(t.r(x, 44, 3, 34 + (x % 3) * 5) & m, IRON, .55) for x in range(26, 74, 9)]
-    for x, h in ((8, 50), (84, 62), (80, 36)): t.put(t.r(x, 40, 4, h), SLUDGE, .55, .06)
-    t.put(t.e(47.5, 122, 30, 3), SLUDGE, .5); t.done(); t.glow(47, 96, 30, GREENLIT, .2); a.add("sewer mouth", t, solid=3)
+    for x, h in ((8, 50), (84, 62), (80, 36)): t.put(t.r(x, 40, 4, h), SLUDGE, .55 + .16 * flow(t, 10), .04)
+    t.put(t.e(47.5, 122, 30, 3), SLUDGE, .5 + .12 * ripple(t, .4, .9)); t.done(); t.glow(47, 96, 30, GREENLIT, .2); a.add("sewer mouth", t, solid=3)
     t = Tile(3, 2, 8); t.put(t.poly([(3, 60), (20, 30), (42, 12), (66, 22), (93, 60)]), BLACK, .3); r = np.random.RandomState(4)
     for i in range(70): y = r.randint(18, 58); half = 3 + (y - 12) * .85; t.ball(46 + r.uniform(-half, half) * .95, y, r.randint(3, 6), r.randint(3, 5), IRON, .22 + r.uniform(0, .16))
     a.add("coal heap", t.done())
-    t = Tile(2, 2); k = np.arctan2(t.Y - 32, t.X - 31.5); d = np.hypot(t.X - 31.5, t.Y - 32); t.put(d < 23 + 5 * (np.sin(k * 10) > 0), COPPER, .62 - .008 * (t.X + t.Y - 30)); t.put((d < 16) & (d > 7) & (abs(np.sin(k * 2)) > .35), BLACK, .15); t.put(d < 3, BLACK, .1); a.add("great cog", t.done())
+    t = Tile(2, 2); k = np.arctan2(t.Y - 32, t.X - 31.5) - tilekit.FRAME * np.pi / 20; d = np.hypot(t.X - 31.5, t.Y - 32); t.put(d < 23 + 5 * (np.sin(k * 10) > 0), COPPER, .62 - .008 * (t.X + t.Y - 30)); t.put((d < 17) & (d > 8) & (np.sin(k * 10) < .25), BLACK, .15); t.put(d < 3, BLACK, .1); a.add("great cog", t.done())
 
     # -- added for Tin Row, the bar, the forge and the flat --
     TIN = ramp("#1c1a26", "#667078", "#b4bcb8", 7); RUST = ramp("#28121a", "#8a4c30", "#cc8c58", 7)
@@ -598,15 +606,15 @@ def build(Area):
         [t.put(t.r(k, y - 2, 2, 4), UMBER, .8) for k in (x + 1, x + w - 3)]
     a.add("washing line", t.done())
     t = Tile(1, 2, 4); t.drum(15.5, 34, 11, 24, RUST, .42, 4); t.put(t.e(15.5, 34, 9, 3), BLACK, .1); [t.put(t.r(5, y, 22, 2), IRON, .5) for y in (42, 51)]; [t.flat(t.e(x, y, 2, 2), EMBER) for x, y in ((10, 47), (20, 48), (15, 55))]
-    [flame(t, x, 35, k) for x, k in ((10, .8), (21, .9), (15.5, 1.3))]; t.done(); t.glow(15, 28, 15, LAMP, .3); a.add("fire drum", t)
+    [flame(t, x, 35, k) for x, k in ((10, .8), (21, .9), (15.5, 1.3))]; t.done(); t.glow(15, 28, 15, LAMP, .3 + .04 * beat()); a.add("fire drum", t)
     t = Tile(1, 2, 5); t.panel(4, 8, 24, 50, PLASTER, .5); [t.put(t.r(5, y, 22, 2), NAVY, .55) for y in range(14, 56, 7)]; t.panel(6, 10, 19, 10, PLASTER, .75); t.stains(6, 20, 20, 34, "#5c4830", 4, length=8); a.add("old mattress", t.done())
 
     t = Tile(4, 4, 9); t.bricks(6, 34, 116, 90, BRICK, 11, 6, .45); t.bricks(40, 0, 48, 40, BRICK, 10, 6, .42); t.panel(0, 32, 128, 9, STONE, .62)     # the forge fire
     m = arch(t, 30, 56, 68, 66); t.put(arch(t, 22, 48, 84, 74) & ~m, STONE, .64 - .1 * ((np.arctan2(t.Y - 90, t.X - 64) * 8 // 1) % 2), .05); t.put(m, BLACK, .12)
-    t.put(m & t.e(64, 122, 34, 30), RUST, .4); t.flat(m & t.e(64, 124, 28, 20), "#c04c24"); t.flat(m & t.e(64, 124, 20, 11), LAMP); [flame(t, x, 116, k) for x, k in ((46, 1.4), (82, 1.5), (64, 2.1))]
-    t.panel(18, 114, 92, 10, IRON, .5); t.done(); t.glow(64, 104, 46, EMBER, .3); a.add("forge fire", t, solid=3)
+    t.put(m & t.e(64, 122, 34, 30), RUST, .4); t.flat(m & t.e(64, 124, 28, 20), "#c04c24"); t.flat(m & t.e(64, 124, 20 + beat(1), 11 + beat()), LAMP); [flame(t, x, 116, k) for x, k in ((46, 1.4), (82, 1.5), (64, 2.1))]
+    t.panel(18, 114, 92, 10, IRON, .5); t.done(); t.glow(64, 104, 46, EMBER, .3 + .03 * beat()); a.add("forge fire", t, solid=3)
     t = Tile(2, 2, 3); t.put(t.poly([(4, 26), (40, 12), (52, 30), (40, 48), (4, 42)]), UMBER, .55 - .01 * (t.Y - 26)); [t.put(t.line(x, 24 - (x - 8) * .3, x, 43 + (x - 8) * .1, 1.4), BEAM, .2) for x in range(10, 42, 6)]; t.pipe_h(50, 27, 13, 7, IRON, .5); t.panel(8, 48, 40, 10, BEAM, .5); t.put(t.line(6, 22, 24, 6, 3), BEAM, .7); a.add("bellows", t.done())
-    t = Tile(2, 2, 3); t.panel(3, 30, 58, 28, BEAM, .45); t.planks_h(3, 38, 58, 20, UMBER, 7, .45); t.put(t.r(6, 31, 52, 8), NAVY, .55 + .06 * np.sin(t.X * .6)); [t.put(t.r(x, 30, 3, 28), IRON, .55) for x in (12, 48)]; a.add("quench trough", t.done())
+    t = Tile(2, 2, 3); t.panel(3, 30, 58, 28, BEAM, .45); t.planks_h(3, 38, 58, 20, UMBER, 7, .45); t.put(t.r(6, 31, 52, 8), NAVY, .55 + .08 * ripple(t, .6, .3)); [t.put(t.r(x, 30, 3, 28), IRON, .55) for x in (12, 48)]; a.add("quench trough", t.done())
     t = Tile(1, 2, 3); t.put(t.line(13, 6, 13, 60, 4), UMBER, .6); t.put(t.poly([(12, 8), (29, 3), (31, 28), (12, 22)]), IRON, .8 - .012 * (t.X - 12)); t.put(t.line(29, 4, 31, 27, 2), IRON, .98); t.put(t.poly([(12, 9), (4, 13), (4, 18), (12, 21)]), IRON, .55); t.panel(9, 24, 9, 8, CLOTH, .5); a.add("big axe", t.done())
 
     t = Tile(3, 3, 6)

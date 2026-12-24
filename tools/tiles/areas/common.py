@@ -1,5 +1,6 @@
 """Colour ramps and props shared by several areas."""
 import numpy as np
+import tilekit
 from tilekit import Tile, ramp, noise, T
 
 STEEL = ramp("#14161f", "#565f6e", "#c3ccd2")
@@ -80,8 +81,8 @@ def poop(size):
         steam = ()
     t.done()
     for x, y in steam:
-        for i in range(12):
-            t.flat(t.r(int(x + 2 * np.sin(i * .9)), y - i, 1, 1), "#c8d890", .6)
+        for i in range(12):     # the stink wriggles upwards
+            t.flat(t.r(round(x + 2 * np.sin(i * .9 - tilekit.FRAME * np.pi / 2)), y - i, 1, 1), "#c8d890", .6)
     return t
 
 
@@ -138,9 +139,12 @@ def arch(t, x, y, w, h):
 
 
 def flame(t, x, y, s=1.0, cols=("#d8482c", "#ffa03c", "#fff0a0")):
+    # The tip sways and stretches; where the flame stands decides which moment it starts on.
+    lean, tall = ((0, 1), (1, 1.16), (0, .86), (-1, 1.08))[(tilekit.FRAME + int(x * 3 + y)) % tilekit.FRAMES]
     for k, c in zip((1, .68, .36), cols):
         w = 5 * s * k
-        t.flat(t.e(x, y, w, w * 1.05) | t.poly([(x - w, y), (x + .5, y - 13 * s * k), (x + w, y)]), c)
+        tip = (x + .5 + lean * max(1, 2.6 * s) * k ** .5, y - 13 * s * k * tall)
+        t.flat(t.e(x, y, w, w * 1.05) | t.poly([(x - w, y), tip, (x + w, y)]), c)
 
 
 def candle(t, x, y, h=8):

@@ -1,7 +1,8 @@
 """Dungeon 1: a cave with a villain's pleasure palace inside. Crimson, black and gold among the rocks,
 plus set pieces for its themed rooms (sky ship, battle map, war council)."""
 import numpy as np
-from tilekit import Tile, ramp, noise, T
+import tilekit
+from tilekit import Tile, ramp, noise, T, beat
 from common import *
 
 ROCK = ramp("#120c18", "#4a3c4c", "#9c8c8c")
@@ -35,7 +36,7 @@ def build(Area):
         fl(n, lambda t, c=c: (t.flat(t.r(1, 1, 30, 30), c, .32), t.flat(t.r(1, 1, 30, 30) & ~t.r(3, 3, 26, 26), c, .75), t.flat(t.r(3, 3, 8, 1) | t.r(3, 3, 1, 8), "#ffffff", .7)))
     fl("calling card", lambda t: (t.flat(t.poly([(5, 14), (23, 6), (28, 18), (10, 26)]), "#1a0c14"), t.flat(t.poly([(6, 13), (23, 5), (28, 16), (10, 24)]), "#d8242c"), t.flat(t.poly([(11, 14), (22, 9), (24, 14), (13, 19)]), "#fff4e8"), t.flat(t.e(16, 14, 2, 1.4) | t.e(20, 12, 2, 1.4), "#1a0c14")))
     fl("rails", lambda t: ([t.panel(3, 2 + i * 8, 26, 4, DWOOD, .45) for i in range(4)], t.pipe_v(7, 0, 32, 3, STEEL, .6), t.pipe_v(22, 0, 32, 3, STEEL, .6)))
-    t = Tile(3, 1); t.flat(t.r(0, 13, 96, 5), "#ff2840", .28); t.flat(t.r(0, 15, 96, 1), "#ff90a0"); a.add("laser beam", t, solid=1)
+    t = Tile(3, 1); t.flat(t.r(0, 13, 96, 5), "#ff2840", .28 + .1 * beat()); t.flat(t.r(0, 15, 96, 1), "#ff90a0"); a.add("laser beam", t, solid=1)
     t = Tile(3, 2)
     for i in range(8): t.panel(8, i * 8, 80, 8, MARB, .7 - i * .04); t.put(t.r(26, i * 8, 44, 7), CRIM, .55 - i * .03); t.put(t.r(24, i * 8, 2, 7) | t.r(70, i * 8, 2, 7), GOLD, .6)
     t.panel(0, 0, 8, 64, GOLD, .45); t.panel(88, 0, 8, 64, GOLD, .4); a.add("grand stairs", t, walk=True)
@@ -123,7 +124,8 @@ def build(Area):
     for x, y, rp in ((56, 22, RED), (62, 30, BLUE), (70, 23, WHITE), (76, 30, GOLD)): t.drum(x, y, 3, 3, rp, .6)
     a.add("roulette table", t.done())
     t = Tile(1, 2); t.panel(4, 20, 24, 40, CRIM, .45); t.put(t.e(16, 20, 12, 9), GOLD, .55); t.panel(7, 28, 18, 11, WHITE, .7); 
-    for i, c in enumerate(("#d8242c", "#cc9428", "#3058a4")): t.put(t.r(13 + i * 6, 29, 1, 9), NOIR, .4); t.flat(t.e(10 + i * 6, 33, 1.6, 2.4), c)
+    for i, c in enumerate(("#d8242c", "#cc9428", "#3058a4")): t.put(t.r(13 + i * 6, 29, 1, 9), NOIR, .4); [t.flat(t.e(10 + i * 6, 33 + (3 * tilekit.FRAME + 4 * i) % 12 + dy, 1.6, 2.4) & t.r(8, 29, 16, 9), c) for dy in (-12, 0)]     # the reels roll
+    [t.flat(t.e(16 + 9.5 * np.cos(a), 20 + 7 * np.sin(a), 1.1, 1.1), "#fff8d0" if (i + tilekit.FRAME) % 2 else "#d8242c") for i, a in enumerate(np.linspace(-np.pi + .15, -.15, 6))]     # and the lights chase
     t.panel(9, 46, 14, 7, NOIR, .3); t.pipe_v(27, 24, 14, 2, STEEL, .6); t.ball(28, 23, 2.6, 2.6, RED, .7); a.add("slot machine", t.done())
     t = Tile(2, 3); t.panel(8, 8, 48, 74, GOLD, .5); t.panel(13, 14, 38, 44, CRIM, .45)
     for x in (22, 32, 42):

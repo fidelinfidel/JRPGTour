@@ -12,6 +12,7 @@ import argparse
 
 from mapkit import Room, load_area, save, write
 import city
+import tilekit
 from common import poop
 from PIL import Image
 import numpy as np
@@ -28,9 +29,11 @@ ROW = {"small": 2, "swirl": 4, "heap": 6, "splats": 8}     # a sprite sheet's ro
 def poop_sheet():
     out = Image.new("RGBA", (288, 256))
     for j, i in enumerate((0, 1, 2)):
-        im = Image.fromarray(np.clip(poop(i).px, 0, 255).astype(np.uint8), "RGBA")
-        for k in range(3):      # a heap covers its own tile and the one to its right
+        for k in range(3):      # a heap covers its own tile and the one to its right, and its stink moves
+            tilekit.FRAME = k
+            im = Image.fromarray(np.clip(poop(i).px, 0, 255).astype(np.uint8), "RGBA")
             out.alpha_composite(im, (96 * k + 32, 64 * j + 64 - im.height))
+    tilekit.FRAME = 0
     im = Image.fromarray(np.clip(AREA.objects["poop splats"]["tile"].px, 0, 255).astype(np.uint8), "RGBA")
     for k in range(3): out.alpha_composite(im, (96 * k + 32, 224))
     return out
@@ -46,11 +49,15 @@ def barrier_sheet():
 
 
 def fountain_sheet():
-    """The square's fountain running clean, to stand over the foul one: its own tile, one to the left and two to the right."""
+    """The square's fountain running clean, to stand over the foul one: its own tile, one to the left and two to the right.
+    Its three walking frames play 1-2-3-2, so the outer two match and the water runs through the middle one."""
     out = Image.new("RGBA", (480, 512))
-    im = Image.fromarray(np.clip(AREA.objects["clean fountain"]["tile"].px, 0, 255).astype(np.uint8), "RGBA")
-    for j in range(4):
-        for k in range(3): out.alpha_composite(im, (160 * k + 32, 128 * j))
+    for k, frame in enumerate((0, 2, 0)):
+        tilekit.FRAME = frame
+        px = city.build(type(AREA))[0].objects["clean fountain"]["tile"].px
+        im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
+        for j in range(4): out.alpha_composite(im, (160 * k + 32, 128 * j))
+    tilekit.FRAME = 0
     return out
 
 
@@ -67,7 +74,7 @@ class Street(Room):
 
     def mess(self, kind, x, y, stays=False):
         n = sum(e["name"].startswith("Poop") for e in self.events) + 1
-        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], solid=kind != "splats", scene=False, fixed=True, gone=0 if stays else CLEARED)
+        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], solid=kind != "splats", scene=False, fixed=True, gone=0 if stays else CLEARED, animate=kind == "heap")
         if kind == "heap":
             self.event(f"Poop{n}Side", x + 1, y, scene=False, fixed=True, gone=0 if stays else CLEARED)
 
@@ -215,7 +222,7 @@ def square():
     r.event("StallKeeper", 10, 20, sprite=("Actor4", 5))
     for i in range(3): r.event(f"StallKeeper{i + 1}", 9 + i, 23)
     r.event("Child", 14, 20, sprite=("Actor4", 1), walk="RRRDLLLU"); r.event("WorksGuard", 35, 14, sprite=("Actor4", 6))
-    r.event("Statue", 12, 18); r.event("Statue2", 13, 18); r.event("Fountain", 21, 21, later=(CLEARED, (FOUNTAIN, 0))); r.event("Fountain2", 22, 21); r.event("NoticeBoard", 35, 22)
+    r.event("Statue", 12, 18); r.event("Statue2", 13, 18); r.event("Fountain", 21, 21, later=(CLEARED, (FOUNTAIN, 0))); r.events[-1]["pages"][-1]["step_anime"] = True; r.event("Fountain2", 22, 21); r.event("NoticeBoard", 35, 22)
     r.exits((20, 21, 22, 23), 37)
     r.check((21, 36), opened="Barrier")
     return r, 22

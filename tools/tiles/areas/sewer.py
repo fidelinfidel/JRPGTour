@@ -1,6 +1,7 @@
 """The city sewers: slimy brick tunnels, sludge channels, and far too much plumbing."""
 import numpy as np
-from tilekit import Tile, ramp, noise, T
+import tilekit
+from tilekit import Tile, ramp, noise, T, beat, flow, ripple
 from common import *
 
 BRICK = ramp("#14181c", "#4c5c54", "#a4b498")
@@ -54,8 +55,8 @@ def build(Area):
         t.put(t.e(48, 32, 27, 25), CONC, .62 - .008 * (t.Y - 8)); t.put(t.e(48, 32, 22, 20), STEEL, .3); t.put(t.e(48, 33, 19.5, 17.5), BLACK, .06)
         if sludge:
             m = (abs(t.X - 48) < 14 + .06 * (t.Y - 34)) & (t.Y > 38)
-            t.put(m, SLUDGE, .45 + .22 * np.sin(t.X * .9 + 2 * np.sin(t.X * .3)) - .001 * t.Y, .06)
-            t.ball(48, 39, 14, 4, SLUDGE, .65); t.ball(40, 92, 12, 4, SLUDGE, .85); t.ball(56, 92, 12, 4, SLUDGE, .85)
+            t.put(m, SLUDGE, .45 + .22 * np.sin(t.X * .9 + 2 * np.sin(t.X * .3)) - .001 * t.Y + .1 * flow(t, 16), .03)
+            t.ball(48, 39, 14, 4, SLUDGE, .65); t.ball(40, 92, 12 + beat(), 4, SLUDGE, .85); t.ball(56, 92, 12 - beat(), 4, SLUDGE, .85)
         else:
             for x in range(33, 66, 8): t.pipe_v(x, 14, 38, 3, STEEL, .5)
     t = Tile(3, 3); outflow(t, 1); a.add("sludge outflow", t, solid=3)
@@ -65,8 +66,8 @@ def build(Area):
 
     t = Tile(3, 1); t.pipe_h(0, 8, 96, 14, TEALP, .5, (0, 46, 92)); a.add("copper pipe", t.done(outline=False))
     t = Tile(1, 2); t.pipe_v(8, 0, 34, 15, TEALP, .5, (0, 30)); t.put(t.e(15.5, 35, 8, 4), BLACK, .1)
-    for i, (y, r) in enumerate(((44, 2.6), (52, 2))): t.ball(15, y, r, r + 1, SLUDGE, .6)
-    t.ball(15, 60, 8, 2.6, SLUDGE, .6); a.add("dripping pipe", t.done(), solid=1)
+    for i, (y, r) in enumerate(((44, 2.6), (52, 2))): t.ball(15, y + 2 * tilekit.FRAME, r, r + 1, SLUDGE, .6)
+    t.ball(15, 60, 8 + beat(), 2.6, SLUDGE, .6); a.add("dripping pipe", t.done(), solid=1)
     t = Tile(2, 2); t.panel(0, 12, 64, 48, STEEL, .4); t.put(t.r(4, 16, 56, 40), BLACK, .06)
     for x in range(6, 58, 9): t.pipe_v(x, 14, 44, 5, STEEL, .5)
     t.panel(0, 34, 64, 5, STEEL, .5); a.add("sluice gate", t.done(), solid=2)
@@ -99,15 +100,15 @@ def build(Area):
     t.put(t.r(22, 66, 52, 30), RED, .42 - .003 * (t.Y - 66)); t.panel(20, 92, 56, 9, GOLD, .5); t.panel(16, 72, 8, 30, GOLD, .5); t.panel(72, 72, 8, 30, GOLD, .5)
     for x in (20, 76): t.ball(x, 70, 6, 5, GOLD, .65)
     a.add("poop throne", t.done(), solid=2)
-    t = Tile(3, 4, 5); t.drum(48, 98, 42, 14, CONC, .5, 14); t.put(t.e(48, 98, 36, 10.5), SLUDGE, .5 + .1 * np.sin(t.Y * 1.3)); t.pipe_v(41, 62, 34, 15, CONC, .5); t.drum(48, 60, 24, 6, CONC, .52, 8); t.put(t.e(48, 60, 19, 5.6), SLUDGE, .55)
+    t = Tile(3, 4, 5); t.drum(48, 98, 42, 14, CONC, .5, 14); t.put(t.e(48, 98, 36, 10.5), SLUDGE, .5 + .1 * ripple(t, .3, 1.3)); t.pipe_v(41, 62, 34, 15, CONC, .5); t.drum(48, 60, 24, 6, CONC, .52, 8); t.put(t.e(48, 60, 19, 5.6), SLUDGE, .55 + .1 * ripple(t))
     for cx, cy, rx, ry in ((48, 54, 15, 6), (48, 45, 11, 5.4), (48, 36, 7, 5), (50, 27, 3, 5)): t.ball(cx, cy, rx, ry, POOP, .55)
-    for x in (27, 69): t.put(t.r(x, 62, 3, 34), SLUDGE, .75)
+    for x in (27, 69): t.put(t.r(x, 62, 3, 34), SLUDGE, .7 + .16 * flow(t, 10))
     a.add("sludge fountain", t.done(), solid=2)
     t = Tile(1, 2); t.pipe_v(14, 26, 34, 4, STEEL, .5); t.flat(t.poly([(16, 2), (30, 28), (2, 28)]), "#1c1a20"); t.flat(t.poly([(16, 6), (27, 26), (5, 26)]), "#ffc85c")
     for cx, cy, rx, ry in ((16, 23, 5, 2), (16, 19.5, 3.4, 1.8), (16, 16, 1.6, 2)): t.ball(cx, cy, rx, ry, POOP, .45)
     a.add("warning sign", t.done())
     a.add("barrel", barrel()); a.add("crate", crate(DWOOD, .55))
-    t = Tile(1, 1); t.drum(15, 9, 9, 16, MOSS, .5); t.put(t.e(15, 9, 7, 2.4), SLUDGE, .75); t.ball(24, 27, 6, 3, SLUDGE, .6); t.put(t.r(21, 10, 4, 16), SLUDGE, .6); a.add("leaking drum", t.done())
+    t = Tile(1, 1); t.drum(15, 9, 9, 16, MOSS, .5); t.put(t.e(15, 9, 7, 2.4), SLUDGE, .75); t.ball(24, 27, 6, 3, SLUDGE, .6); t.put(t.r(21, 10, 4, 16), SLUDGE, .6 + .14 * flow(t)); a.add("leaking drum", t.done())
     t = Tile(1, 1)
     for x, y, r in ((10, 16, 7), (21, 12, 5.4), (22, 23, 4)): t.pipe_v(int(x) - 1, int(y), 11 if y < 20 else 5, 4, PORC, .5); t.ball(x, y, r, r * .62, PURPLE, .6); t.put(t.r(x - 3, y - 2, 2, 2) | t.r(x + 2, y, 2, 1), PORC, .8)
     a.add("sewer mushrooms", t.done())

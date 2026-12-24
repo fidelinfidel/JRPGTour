@@ -55,6 +55,27 @@ FONT = {
 }
 
 
+# Which of the FRAMES moments of a moving tile is being drawn. build_tiles.py draws every object once per frame;
+# the ones that come out different are animated, so an object moves by using beat(), flow() or ripple().
+FRAMES = 4
+FRAME = 0
+
+
+def beat(k=0.0):
+    """-1..1, once round over the frames. k (in frames) shifts it, so neighbours don't move together."""
+    return np.sin((FRAME + k) * 2 * np.pi / FRAMES)
+
+
+def flow(t, length=8):
+    """-1..1 streaks running down the tile, for falling water."""
+    return np.sin((t.Y / length - FRAME / FRAMES) * 2 * np.pi)
+
+
+def ripple(t, kx=.5, ky=1.0):
+    """-1..1 waves drifting across the tile, for standing water."""
+    return np.sin(t.X * kx + t.Y * ky + FRAME * 2 * np.pi / FRAMES)
+
+
 class Tile:
     def __init__(self, cw, ch, seed=1):
         self.cw, self.ch = cw, ch

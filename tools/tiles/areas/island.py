@@ -1,6 +1,7 @@
 """Dungeon 3: a sunny wedding island stuck in a loop, plus the props for when it starts to go wrong."""
 import numpy as np
-from tilekit import Tile, ramp, noise, T
+import tilekit
+from tilekit import Tile, ramp, noise, T, beat, flow, ripple
 from common import *
 from suburb import LEAF, tree
 
@@ -111,8 +112,8 @@ def build(Area):
     t = Tile(3, 3, 3); t.box(4, 52, 88, 12, 26, WOOD, .5); t.pipe_v(6, 20, 64, 4, WOOD, .5); t.pipe_v(86, 20, 64, 4, WOOD, .5); m = t.poly([(8, 6), (88, 6), (95, 28), (1, 28)]); t.put(m, WASH, .7); t.put(m & ((t.X // 12) % 2 == 0), TERRA, .55)
     for i in range(16): t.ball(12 + (i % 8) * 10, 54 + (i // 8) * 6, 5, 4, [TERRA, GOLD, LEAF, ROSE][i % 8 // 2], .6)
     a.add("fruit stall", t.done())
-    t = Tile(4, 4, 7); t.drum(63, 92, 56, 20, COB, .5, 16); t.put(t.e(63, 92, 49, 12.5), SEA, .55 + .1 * np.sin(np.hypot((t.X - 63) / 4, t.Y - 92) * 1.1)); t.pipe_v(56, 48, 42, 15, WASH, .5); t.drum(63, 50, 28, 6, WASH, .55, 8); t.put(t.e(63, 50, 23, 5.6), SEA, .7); t.pipe_v(60, 24, 24, 7, WASH, .55); t.ball(63, 21, 6, 7, GOLD, .6)
-    for x in (38, 87): t.put(t.r(x, 52, 3, 38), SEA, .9)
+    t = Tile(4, 4, 7); t.drum(63, 92, 56, 20, COB, .5, 16); t.put(t.e(63, 92, 49, 12.5), SEA, .55 + .1 * np.sin(np.hypot((t.X - 63) / 4, t.Y - 92) * 1.1 - tilekit.FRAME * np.pi / 2)); t.pipe_v(56, 48, 42, 15, WASH, .5); t.drum(63, 50, 28, 6, WASH, .55, 8); t.put(t.e(63, 50, 23, 5.6), SEA, .7 + .1 * ripple(t)); t.pipe_v(60, 24, 24, 7, WASH, .55); t.ball(63, 21, 6, 7, GOLD, .6)
+    for x in (38, 87): t.put(t.r(x, 52, 3, 38), SEA, .8 + .16 * flow(t, 10)); t.put(t.e(x + 1, 90, 5 + beat(), 2), SEA, .95)
     a.add("fountain", t.done(), solid=2)
     t = Tile(3, 1); t.box(0, 6, 96, 7, 17, WASH, .6, .08); [t.put(t.r(x, 16, 11, 5), COB, .55) for x in (8, 38, 70)]; a.add("low wall", t.done(outline=False))
     t = Tile(3, 1); [t.ball(6 + i * 7, 19 + (i % 2) * 3, 7, 7, LEAF, .48) for i in range(13)]; [rose(t, 5 + i * 8, 16 + (i % 3) * 4, 2.8, [ROSE, TRIP, WASH][i % 3]) for i in range(12)]; a.add("rose hedge", t.done(outline=False))

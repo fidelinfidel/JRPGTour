@@ -49,7 +49,7 @@ public partial class CityTest : Node
         if (_main?.Map == null) return;
         foreach (var e in _main.Map.Events)
         {
-            if (!e.HasPage || e.CharacterName == "") continue;
+            if (!e.HasPage || e.CharacterName == "" || e.CharacterName.StartsWith("$!")) continue; // "$!" sprites are objects: the fountain's water runs
             _still[e] = e.IsMoving ? 0 : _still.GetValueOrDefault(e) + 1;
             if (e.IsMoving && e.Pattern != e.OriginalPattern) _strode = true;
             string what = $"{e.EventName} walks on the spot on map {_main.Map.MapId}";
