@@ -40,6 +40,23 @@ public partial class CityTest : Node
         GetTree().Quit(_bad.Count);
     }
 
+    readonly Dictionary<MapEvent, int> _still = new();
+    bool _strode;
+
+    /// Everyone standing still must hold still: no walking on the spot. Watched on every map the test visits.
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_main?.Map == null) return;
+        foreach (var e in _main.Map.Events)
+        {
+            if (!e.HasPage || e.CharacterName == "") continue;
+            _still[e] = e.IsMoving ? 0 : _still.GetValueOrDefault(e) + 1;
+            if (e.IsMoving && e.Pattern != e.OriginalPattern) _strode = true;
+            string what = $"{e.EventName} walks on the spot on map {_main.Map.MapId}";
+            if (_still[e] > 40 && e.Pattern != e.OriginalPattern && !_bad.Contains(what)) _bad.Add(what);
+        }
+    }
+
     async Task Gate()
     {
         At("start", 21, 16, 24); await Shot();
@@ -58,6 +75,7 @@ public partial class CityTest : Node
     {
         await Go(27, 25); await Shot();
         await Strolls("Wanderer", 3); await Strolls("WandererEast", 5);
+        if (!_strode) _bad.Add("the wanderers slide without walking");
         // Everyone and everything with something to say, but not the doors and exits that lead somewhere.
         foreach (var e in _main.Map!.Events.Where(e => !e.EventName.StartsWith("Poop") && !e.EventName.StartsWith("Exit") && !e.EventName.StartsWith("North")
                  && e.EventName is not ("Inn" or "NakuriShop" or "Tavern" or "Forge") && !e.EventName.StartsWith("West")).ToList())

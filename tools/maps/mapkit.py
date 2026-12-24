@@ -46,9 +46,10 @@ class Room(Demo):
         self.regions.update({(x + i, y + j): 1 for i in range(w) for j in range(h) if (x + i, y + j) in self.floor})
 
     def event(self, name, x, y, touch=False, solid=True, sprite=("", 0), once=False, facing=2, walk="", scene=True,
-              gone=0, fixed=False, later=None):
+              gone=0, fixed=False, later=None, animate=False):
         """once: gone after self flag A. gone: number of the story flag (system.tres) that takes it away. scene=False:
         nothing to say. fixed: never turns to face the player.
+        animate: plays its walking frames while standing still (monsters; people stand still).
         later: (story flag number, sprite) it looks like from then on.
         walk: a short round of steps, over and over, such as "RRRLLL" (stops while something is in the way)."""
         steps = [c for s in walk for c in ((" DLRU".index(s), []), (15, [40]))]
@@ -64,7 +65,7 @@ class Room(Demo):
                     "move_type": 3 if walk and run else 0, "move_speed": 3, "move_frequency": 3,
                     "move_route": {"_class": "RPG::MoveRoute", "repeat": True, "skippable": False, "wait": False,
                                    "list": [{"_class": "RPG::MoveCommand", "code": c, "parameters": p} for c, p in (steps or [(25, [])]) + [(0, [])]]},
-                    "walk_anime": True, "step_anime": bool(sprite[0]) and not fixed and not flag, "direction_fix": fixed or flag > 0, "through": not run,
+                    "walk_anime": True, "step_anime": animate and not flag, "direction_fix": fixed or flag > 0, "through": not run,
                     "priority_type": 1 if solid and run else 0, "trigger": 1 if touch else 0, "list": lst + [cmd(0, [])]}
         pages = [page(False, sprite, True)] + ([page(True, ("", 0), False)] if once else []) + (
             [page(False, ("", 0), False, gone)] if gone else []) + ([page(False, later[1], True, later[0])] if later else [])

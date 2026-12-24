@@ -348,7 +348,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": true,
+     "step_anime": false,
      "direction_fix": false,
      "through": false,
      "priority_type": 1,

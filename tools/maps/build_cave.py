@@ -84,7 +84,7 @@ def side():
     r.put("treasure heap", 13, 7); r.put("stalagmites", 4, 7); r.put("ruby crystals", 7, 3)
     r.put("scattered coins", 12, 9, "Ground2"); r.put("scattered coins", 10, 6, "Ground2")
     r.zone(2, 4, 15, 8)
-    r.event("Quest64", 9, 6, sprite=("Monster2", 0), once=True)
+    r.event("Quest64", 9, 6, sprite=("Monster2", 0), once=True, animate=True)
     r.event("BarrelChan", 5, 11)
     for i, x in enumerate((8, 9, 10)): r.event(f"Exit{i + 1}", x, 13, touch=True, solid=False)
     r.check((9, 12))
@@ -104,7 +104,7 @@ def throne():
     r.put("mask statue", 4, 7); r.put("mask statue", 16, 7)
     r.put("treasure heap", 3, 12); r.put("treasure heap", 16, 12); r.put("scattered coins", 6, 14, "Ground2"); r.put("scattered coins", 15, 14, "Ground2")
     for x, y in ((3, 17), (4, 17), (18, 17), (18, 16)): r.put("barrel", x, y)
-    r.event("Persona5", 10, 7, sprite=("Monster1", 0), once=True)
+    r.event("Persona5", 10, 7, sprite=("Monster1", 0), once=True, animate=True)
     for i, x in enumerate((9, 10, 11, 12)): r.event(f"Exit{i + 1}", x, 20, touch=True, solid=False)
     r.check((10, 19))
     return r, [], 18
