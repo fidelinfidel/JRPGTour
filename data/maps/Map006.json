@@ -733,7 +733,7 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Deformed",
+      "character_name": "$Deformed",
       "character_index": 0,
       "direction": 8,
       "pattern": 1

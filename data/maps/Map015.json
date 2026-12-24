@@ -464,7 +464,7 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Nakuri",
+      "character_name": "$Nakuri",
       "character_index": 0,
       "direction": 2,
       "pattern": 1
@@ -842,8 +842,8 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Miza_Waltz",
+      "character_index": 0,
       "direction": 2,
       "pattern": 1
      },

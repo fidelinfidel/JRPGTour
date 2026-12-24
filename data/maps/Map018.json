@@ -1390,13 +1390,13 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Animal",
-      "character_index": 1,
+      "character_name": "$Miza_Reading",
+      "character_index": 0,
       "direction": 2,
       "pattern": 1
      },
      "move_type": 0,
-     "move_speed": 3,
+     "move_speed": 1,
      "move_frequency": 3,
      "move_route": {
       "_class": "RPG::MoveRoute",
@@ -1417,7 +1417,7 @@
       ]
      },
      "walk_anime": true,
-     "step_anime": false,
+     "step_anime": true,
      "direction_fix": false,
      "through": false,
      "priority_type": 1,

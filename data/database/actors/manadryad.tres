@@ -10,6 +10,7 @@
 script = ExtResource("5_hxbv0")
 Id = 5
 Name = "ManaDryad"
+CharacterName = "$ManaDryad"
 StatsAtLevel1 = PackedInt32Array(423, 78, 18, 13, 10, 12, 34, 33)
 StatsAtMaxLevel = PackedInt32Array(2169, 353, 66, 53, 38, 48, 132, 138)
 Skills = Array[ExtResource("1_xbqr1")]([ExtResource("2_ug30a"), ExtResource("3_e0g63"), ExtResource("4_vm7bw")])

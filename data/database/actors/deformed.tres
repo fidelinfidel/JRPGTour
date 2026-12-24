@@ -10,7 +10,7 @@
 script = ExtResource("5_rpvib")
 Id = 3
 Name = "Deformed"
-CharacterName = "Deformed"
+CharacterName = "$Deformed"
 FaceName = "Deformed Face"
 StatsAtLevel1 = PackedInt32Array(327, 104, 14, 13, 19, 19, 22, 27)
 StatsAtMaxLevel = PackedInt32Array(1923, 518, 48, 52, 69, 72, 91, 110)

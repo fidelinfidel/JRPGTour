@@ -61,7 +61,7 @@ def ramp_map(src, dst):
 # --- Characters ---------------------------------------------------------------
 CHARACTERS = {
     "cracen": {
-        "out": "$Cracen.png",
+        "out": "$Cracen_generator.png",  # replaced by cast_from_photos.py
         "base": ("Nakuri.png", 0),
         # Shaggy auburn-brown hair.
         "hair": [(48, 22, 14), (86, 40, 24), (128, 64, 36), (170, 98, 56), (208, 140, 88)],
@@ -79,7 +79,7 @@ CHARACTERS = {
         "hood": True,
     },
     "fidel": {
-        "out": "$Fidel.png",
+        "out": "$Fidel_generator.png",  # replaced by cast_art.py; its colours are still used there
         "base": ("Deformed.png", 0),
         # Short medium-brown hair swept to one side.
         "hair": [(44, 30, 20), (82, 56, 36), (124, 88, 58), (164, 124, 84), (198, 160, 114)],
