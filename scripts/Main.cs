@@ -377,6 +377,7 @@ public partial class Main : Node
         AddChild(layer);
         var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Options", "Game End" };
         if (WorldMapScreen.Available) names.Insert(5, "World Map");
+        if (Camp.Available(Map!)) names.Insert(names.IndexOf("Save"), "Camp");
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
         layer.AddChild(commands);
@@ -460,6 +461,13 @@ public partial class Main : Node
                     }
                     layer.Visible = true;
                     continue;
+                }
+                if (command == "Camp")
+                {
+                    AudioManager.I.PlaySe(new AudioCue { Name = "Move", Volume = 80 }.ToJson());
+                    Camp.SetUp(_player.X, _player.Y, _player.Direction);
+                    await Transfer(Camp.MapId, Camp.EntryX, Camp.EntryY, 8, 0);
+                    return;
                 }
                 if (command == "Save")
                 {
@@ -627,6 +635,20 @@ public partial class Main : Node
         _menuOpen = wasOpen;
         _menuClosedFrame = Engine.GetPhysicsFrames();
         return result;
+    }
+
+    /// <summary>ManaDryad's button-timing exercise. Returns how many of the lifts were on time.</summary>
+    public async Task<int> OpenWorkout()
+    {
+        bool wasOpen = _menuOpen;
+        _menuOpen = true;
+        var screen = new WorkoutScreen(this);
+        AddChild(screen);
+        int hits = await screen.Run();
+        screen.QueueFree();
+        _menuOpen = wasOpen;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
+        return hits;
     }
 
     SaveData BuildSaveData()

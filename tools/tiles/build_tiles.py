@@ -36,7 +36,7 @@ from add_terrains import CORNERS, SIDES, connections  # noqa: E402
 from convert_rmvxa import FLOOR_TABLE, SHADOW_SOURCE  # noqa: E402
 from tilekit import T, edge_distance, rgb  # noqa: E402
 
-AREAS = ["city", "sewer", "heist", "tower", "suburb", "island", "norse"]
+AREAS = ["city", "sewer", "heist", "tower", "suburb", "island", "norse", "camp"]
 COLS = 16
 SHAPES = [connections(FLOOR_TABLE, s) for s in range(47)]
 SHAPE_OF = {tuple(sorted(c.items())): i for i, c in enumerate(SHAPES)}

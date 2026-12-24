@@ -289,6 +289,7 @@ public partial class Character : Node2D
         CharacterName = name;
         CharacterIndex = index;
         RefreshGraphic();
+        SyncPosition(); // the new sheet may have cells of another size
     }
 
     public void RefreshGraphic()

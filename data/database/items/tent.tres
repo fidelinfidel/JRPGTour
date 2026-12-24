@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_wuxt5")
 Name = "Tent"
-Description = "Full heal at a save point"
+Description = "Full heal at camp"
 Price = 150
 FullHeal = true
-DesignNote = "Only usable at a save point."
+DesignNote = "Only usable in the tent at camp."
 UsableInMenu = false

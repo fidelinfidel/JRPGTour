@@ -54,6 +54,7 @@ public static class DebugMenu
         new("Big city: mayor's office", 33, 8, 10, 8, CityClean),
         new("Onett: a viewers' home", 34, 10, 13, 8, Onett),
         new("Big city: a viewers' home", 45, 9, 11, 8, CityClean),
+        new("Camp (everyone there)", 46, 9, 12, 8, InCamp),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -92,6 +93,15 @@ public static class DebugMenu
 
     // Its sewers beaten too: the streets are clean, except for one heap.
     static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }
+
+    // Camp, set up outside the big city, with the whole party.
+    static void InCamp()
+    {
+        CityClean();
+        foreach (var n in new[] { "Deformed", "MisterJRPG", "ManaDryad" }) G.JoinParty(n);
+        G.GiveItem("Tent", 3);
+        Camp.SetUp(15, 66, 2);
+    }
 
     /// <summary>Three of every item in the database, and everyone hurt to half HP so healing items can be tried.</summary>
     public static void GiveEveryItem()

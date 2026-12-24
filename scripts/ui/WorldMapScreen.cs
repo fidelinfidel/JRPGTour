@@ -71,6 +71,7 @@ public partial class WorldMapScreen : CanvasLayer
         _here.AddChild(new Polygon2D { Color = new Color(1, 0.85f, 0.2f), Polygon = Pin(6, 12), Position = new Vector2(0, -2.5f) });
         var map = _main.Map!;
         if (map.MapId == WorldId) _here.Position = At(map.Player.X + 0.5f, map.Player.Y + 0.5f);
+        else if (map.MapId == Camp.MapId) _here.Position = At(Camp.ReturnX + 0.5f, Camp.ReturnY + 0.5f);
         else if (Places.FirstOrDefault(p => p.Maps.Contains(map.MapId)) is { } place) _here.Position = At(place.TileX, place.TileY - 1);
         else _here.Visible = false;
     }

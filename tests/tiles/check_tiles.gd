@@ -3,7 +3,7 @@ extends SceneTree
 ## Run with a window: Godot --path . --script res://tests/tiles/check_tiles.gd
 ## Pictures go to user://tiles_<area>_<n>.png (n = two moments, to show moving tiles).
 
-const AREAS := ["city", "sewer", "heist", "tower", "suburb", "island", "norse"]
+const AREAS := ["city", "sewer", "heist", "tower", "suburb", "island", "norse", "camp"]
 
 func _initialize() -> void:
 	var bad := 0

@@ -199,5 +199,6 @@ Maps = Dictionary[int, String]({
 42: "CityHomeChapel",
 43: "CityHomeStairs",
 44: "CityHomeShack",
-45: "CityHomeVilla"
+45: "CityHomeVilla",
+46: "Camp"
 })

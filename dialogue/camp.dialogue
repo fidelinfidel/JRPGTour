@@ -1,0 +1,279 @@
+# The party's camp (map 46, Camp; doc: Area designs, Camp), set up from the menu on the world map.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+# To give a chat more lines, just add lines under it. Who is away and when Axelrod turns up: scripts/scene/Camp.cs.
+
+~ Camp_Exit_p0
+do PlaySound("Move", 80)
+do BreakCamp()
+=> END
+
+# ---- Crono: always the one who says where to go
+
+# Plays every time camp is set up: Crono runs from his bed to Filly's bowl, checks it, and goes back. No lines.
+~ Camp_Arrival_p0
+do Move("Crono", "through on, speed 5, down, left")
+do Face("Filly", "right")
+do PlaySound("Crono_Meow2", 80)
+do Balloon("Crono", "question")
+do Balloon("Filly", "silence", false)
+do Move("Crono", "right, up, face down, speed 3, through off")
+do Face("Filly", "down")
+do Remove("this")
+=> END
+
+# Crono meows, and Cracen somehow understands: his line is the clue the player reads. The steps are in story order,
+# the latest first. This is the only reliable way to find out where to go, so each clue has to name the place.
+~ Camp_Crono_p0
+do PlaySound("Crono_Meow1", 80)
+# Placeholder (you write this): Crono's meow, as text.
+Crono: (Placeholder: Crono meows.)
+do Balloon("player", "idea")
+if Flag("Dungeon4Cleared")
+	# Placeholder (you write this): Cracen translates. The clue after dungeon 4: the Twitch tower.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe way to the Twitch tower.)
+elif Flag("Dungeon3Cleared")
+	# Placeholder (you write this): Cracen translates. The clue after dungeon 3: the Valkyrie Profile dungeon.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe way to dungeon 4.)
+elif Flag("Dungeon2Cleared")
+	# Placeholder (you write this): Cracen translates. The clue after the sewers: Fidel's inn, to recover.
+	Cracen: (Placeholder: Cracen translates the clue:\ngo and rest at Fidel's inn.)
+elif Flag("WorksOpen")
+	# Placeholder (you write this): Cracen translates. The clue BGG has been met in the temple: The Works, in the big city.
+	Cracen: (Placeholder: Cracen translates the clue:\nThe Works in the big city.)
+elif Flag("Dungeon1Cleared")
+	# Placeholder (you write this): Cracen translates. The clue after the Persona 5 cave: the big city, and the temple there.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe big city's temple.)
+elif Flag("PersonaCaveOpen")
+	# Placeholder (you write this): Cracen translates. The clue the cave to the north is open: the Persona 5 cave.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe Persona 5 cave.)
+elif Flag("LostWoodsComplete")
+	# Placeholder (you write this): Cracen translates. The clue through the Lost Woods: Onett, JRPG Town #2.
+	Cracen: (Placeholder: Cracen translates the clue:\nOnett, past the Lost Woods.)
+else
+	# Placeholder (you write this): Cracen translates. The clue just out of JRPG Town: the Lost Woods.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe Lost Woods.)
+=> END
+
+# ---- Deformed
+
+~ Camp_Deformed_p0
+if NewPicks("DeformedFactotum") > 0
+	# Placeholder (you write this): a game Deformed picked has just been beaten. NewPick is its title.
+	# It brings followers the way viewers do, once per pick.
+	Deformed: (Placeholder: you beat a game I picked!\n{{NewPick("DeformedFactotum")}})
+	do Follow("DeformedFactotum")
+	do PlaySound("Item3", 80)
+	(Placeholder) Followers +{{FollowersGained()}}
+	=> END
+if Backseating("Deformed")
+	# Placeholder (you write this): Deformed starts to say where to go next and is cut off mid-sentence.
+	Deformed: (Placeholder: Deformed starts to say where to g\|\^
+	do PlaySound("Buzzer1")
+	do Balloon("this", "exclamation", false)
+	do Move("Axelrod", "graphic $Axelrod_Hammer")
+	do Arrive("Axelrod", "this")
+	# Placeholder (you write this): Axelrod gives a party member a timeout for backseating. Only Crono gets away with it.
+	Axelrod: (Placeholder: Axelrod gives Deformed a timeout.)
+	do PlaySound("Hammer")
+	do CampTimeout("Deformed")
+	do Leave("Axelrod")
+	do Move("Axelrod", "graphic $Axelrod")
+	=> END
+# Three chats that take turns, in a random order.
+do PickStat("camp chat Deformed", "1, 2, 3")
+match PickedStat()
+	when "1"
+		# Placeholder (you write this): camp chat 1 of 3. No directions: those are Crono's job.
+		Deformed: (Placeholder: Deformed, camp chat 1.)
+	when "2"
+		# Placeholder (you write this): camp chat 2 of 3. No directions: those are Crono's job.
+		Deformed: (Placeholder: Deformed, camp chat 2.)
+	when "3"
+		# Placeholder (you write this): camp chat 3 of 3. No directions: those are Crono's job.
+		Deformed: (Placeholder: Deformed, camp chat 3.)
+=> END
+
+# ---- MisterJRPG
+
+~ Camp_MisterJRPG_p0
+if NewPicks("MisterJRPG") > 0
+	# Placeholder (you write this): a game MisterJRPG picked has just been beaten. NewPick is its title.
+	# It brings followers the way viewers do, once per pick.
+	MisterJRPG: (Placeholder: you beat a game I picked!\n{{NewPick("MisterJRPG")}})
+	do Follow("MisterJRPG")
+	do PlaySound("Item3", 80)
+	(Placeholder) Followers +{{FollowersGained()}}
+	=> END
+if Backseating("MisterJRPG")
+	# Placeholder (you write this): MisterJRPG starts to say where to go next and is cut off mid-sentence.
+	MisterJRPG: (Placeholder: MisterJRPG starts to say where to g\|\^
+	do PlaySound("Buzzer1")
+	do Balloon("this", "exclamation", false)
+	do Move("Axelrod", "graphic $Axelrod_Hammer")
+	do Arrive("Axelrod", "this")
+	# Placeholder (you write this): Axelrod gives a party member a timeout for backseating. Only Crono gets away with it.
+	Axelrod: (Placeholder: Axelrod gives MisterJRPG a timeout.)
+	do PlaySound("Hammer")
+	do CampTimeout("MisterJRPG")
+	do Leave("Axelrod")
+	do Move("Axelrod", "graphic $Axelrod")
+	=> END
+# Three chats that take turns, in a random order.
+do PickStat("camp chat MisterJRPG", "1, 2, 3")
+match PickedStat()
+	when "1"
+		# Placeholder (you write this): camp chat 1 of 3. No directions: those are Crono's job.
+		MisterJRPG: (Placeholder: MisterJRPG, camp chat 1.)
+	when "2"
+		# Placeholder (you write this): camp chat 2 of 3. No directions: those are Crono's job.
+		MisterJRPG: (Placeholder: MisterJRPG, camp chat 2.)
+	when "3"
+		# Placeholder (you write this): camp chat 3 of 3. No directions: those are Crono's job.
+		MisterJRPG: (Placeholder: MisterJRPG, camp chat 3.)
+=> END
+
+# ---- ManaDryad
+
+~ Camp_ManaDryad_p0
+if NewPicks("ManaDryad") > 0
+	# Placeholder (you write this): a game ManaDryad picked has just been beaten. NewPick is its title.
+	# It brings followers the way viewers do, once per pick.
+	ManaDryad: (Placeholder: you beat a game I picked!\n{{NewPick("ManaDryad")}})
+	do Follow("ManaDryad")
+	do PlaySound("Item3", 80)
+	(Placeholder) Followers +{{FollowersGained()}}
+	=> END
+if Backseating("ManaDryad")
+	# Placeholder (you write this): ManaDryad starts to say where to go next and is cut off mid-sentence.
+	ManaDryad: (Placeholder: ManaDryad starts to say where to g\|\^
+	do PlaySound("Buzzer1")
+	do Balloon("this", "exclamation", false)
+	do Move("Axelrod", "graphic $Axelrod_Hammer")
+	do Arrive("Axelrod", "this")
+	# Placeholder (you write this): Axelrod gives a party member a timeout for backseating. Only Crono gets away with it.
+	Axelrod: (Placeholder: Axelrod gives ManaDryad a timeout.)
+	do PlaySound("Hammer")
+	do CampTimeout("ManaDryad")
+	do Leave("Axelrod")
+	do Move("Axelrod", "graphic $Axelrod")
+	=> END
+# Three chats that take turns, in a random order.
+do PickStat("camp chat ManaDryad", "1, 2, 3")
+match PickedStat()
+	when "1"
+		# Placeholder (you write this): camp chat 1 of 3. No directions: those are Crono's job.
+		ManaDryad: (Placeholder: ManaDryad, camp chat 1.)
+	when "2"
+		# Placeholder (you write this): camp chat 2 of 3. No directions: those are Crono's job.
+		ManaDryad: (Placeholder: ManaDryad, camp chat 2.)
+	when "3"
+		# Placeholder (you write this): camp chat 3 of 3. No directions: those are Crono's job.
+		ManaDryad: (Placeholder: ManaDryad, camp chat 3.)
+=> END
+
+# Deformed's coffee pot. Sometimes he is missing from camp: he has gone for coffee.
+~ Camp_CoffeePot_p0
+if AtCamp("Deformed")
+	# Placeholder (you write this): looking at the pot while he is here.
+	(Placeholder) Deformed's coffee pot.
+else
+	# Placeholder (you write this): the pot is here and he isn't. He has gone for coffee.
+	(Placeholder) Deformed has gone for coffee.
+=> END
+
+# MisterJRPG's training dummy: he swings, it wobbles, and a pun pops up over his head.
+~ Camp_Dummy_p0
+if AtCamp("MisterJRPG")
+	do HitDummy("camp", "Camp_Puns")
+else
+	# Placeholder (you write this): the dummy, with MisterJRPG in a timeout.
+	(Placeholder) The training dummy, without MisterJRPG.
+=> END
+
+# The puns, one line each. Add as many as you like: they come in a shuffled order, and none repeats until all of them
+# have been used. Keep each on one line; long ones wrap by themselves.
+~ Camp_Puns
+(Placeholder: pun 1)
+(Placeholder: pun 2)
+(Placeholder: pun 3)
+(Placeholder: pun 4)
+(Placeholder: pun 5)
+(Placeholder: pun 6)
+(Placeholder: pun 7)
+(Placeholder: pun 8)
+(Placeholder: pun 9)
+(Placeholder: pun 10)
+(Placeholder: pun 11)
+(Placeholder: pun 12)
+(Placeholder: pun 13)
+(Placeholder: pun 14)
+(Placeholder: pun 15)
+=> END
+
+# ManaDryad's workout: five timed presses. Three good ones raise ATK and DEF for the next battle.
+~ Camp_Weights_p0
+if not AtCamp("ManaDryad")
+	# Placeholder (you write this): the weights, with ManaDryad in a timeout.
+	(Placeholder) The weights, without ManaDryad.
+	=> END
+# Placeholder (you write this): ManaDryad offers a workout.
+ManaDryad: (Placeholder: ManaDryad offers a workout.) [#cancel=2]
+- Yes
+	if Workout()
+		do PlaySound("Up1", 80)
+		# Placeholder (you write this): a good workout. ATK and DEF are up for the next battle.
+		ManaDryad: (Placeholder: a good workout.\nATK and DEF up for the next battle.)
+	else
+		# Placeholder (you write this): too many lifts missed, no effect. You can try again.
+		ManaDryad: (Placeholder: too many lifts missed.)
+- No
+	# Placeholder (you write this): you turn the workout down.
+	ManaDryad: (Placeholder: you turn the workout down.)
+=> END
+
+# ---- Fidel, cooking over the fire for the same price as his inns
+
+~ Camp_Fidel_p0
+# Placeholder (you write this): Fidel offers a meal, with the price.
+Fidel: (Placeholder: Fidel offers a meal for {{InnPrice()}} Bits.) [#cancel=2]
+- Yes
+	if Bits() < InnPrice()
+		# Placeholder (you write this): you can't afford it.
+		Fidel: (Placeholder: not enough Bits.)
+	else
+		do CampMeal()
+		if LastMeal() == "Leftovers"
+			# Placeholder (you write this): Leftovers, the food-poisoning catchphrase again.
+			Fidel: (Placeholder: Leftovers. Fidel's food-poisoning catchphrase.)
+		else
+			# Placeholder (you write this): what he served is {{LastMeal()}}, and he hopes it isn't poisonous.
+			Fidel: (Placeholder: Fidel served {{LastMeal()}} and hopes it isn't poisonous.)
+- No
+	# Placeholder (you write this): Fidel when you say no.
+	Fidel: (Placeholder: you turn the meal down.)
+=> END
+
+# Fidel's cat.
+~ Camp_Filly_p0
+do Balloon("this", "heart")
+=> END
+
+# ---- the tent: a full heal for one Tent
+
+~ Camp_Tent_p0
+if ItemCount("Tent") == 0
+	# Placeholder (you write this): resting here needs a Tent, and there are none left.
+	(Placeholder) Resting here uses up a Tent, and you have none.
+	=> END
+# Placeholder (you write this): rest here? It uses up one Tent.
+(Placeholder) Rest in the tent? Uses 1 Tent (you have {{ItemCount("Tent")}}). [#cancel=2]
+- Yes
+	do RestInTent()
+- No
+=> END
+
+# ---- Axelrod, when he turns up: another useless stat, the same ones as in Onett
+
+~ Camp_Axelrod_p0
+do RunScene("axelrod", "Onett_Axelrod_p0")
+=> END

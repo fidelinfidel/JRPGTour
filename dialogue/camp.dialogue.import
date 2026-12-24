@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c0inaxsuat3vp"
+path="res://.godot/imported/camp.dialogue-5f339268120c757cf1018de3f48f884f.tres"
+
+[deps]
+
+source_file="res://dialogue/camp.dialogue"
+dest_files=["res://.godot/imported/camp.dialogue-5f339268120c757cf1018de3f48f884f.tres"]
+
+[params]
+
+defaults=true
