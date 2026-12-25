@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bo0f2hxuprc7m"
+path="res://.godot/imported/gym.dialogue-076cd29ba09c4e7d7510d90e07685890.tres"
+
+[deps]
+
+source_file="res://dialogue/gym.dialogue"
+dest_files=["res://.godot/imported/gym.dialogue-076cd29ba09c4e7d7510d90e07685890.tres"]
+
+[params]
+
+defaults=true

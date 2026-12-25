@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_hm04s"]
+
+[resource]
+script = ExtResource("1_hm04s")
+Name = "HM04 Strength"
+Kind = 1
+DesignNote = "From the Persona 5 cave (dungeon 1). Teaches Crono Strength, which moves the boulder on the way to the big city, once Cracen has the Insect Badge."

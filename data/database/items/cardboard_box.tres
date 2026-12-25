@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_cbbox"]
+
+[resource]
+script = ExtResource("1_cbbox")
+Name = "Cardboard Box"
+Kind = 1
+DesignNote = "The boulder that blocked the way to the big city. It was cardboard. Crono is in it."

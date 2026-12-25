@@ -1,0 +1,104 @@
+# The Strength gag: the boulder on the road to the big city, and the gym that wasn't there a minute ago (map 52).
+# HM04 comes from the Persona 5 cave. Crono won't listen without a badge; the gym appears the next time the world map is
+# loaded after that (Main.LoadMap), and stays for good. The battle's own words are in scripts/battle/GymBattle.cs.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+
+# Right after Persona 5 is beaten.
+~ LearnStrength
+do GiveItem("HM04 Strength")
+do PlaySound("Item3")
+# Placeholder (you write this): Cracen finds HM04.
+(Placeholder) Cracen found HM04 Strength!
+do SetFlag("CronoStrength")
+do PlaySound("Up1")
+(Placeholder) Crono learned Strength!
+=> END
+
+~ JRPGWorld_Boulder_p0
+if not Flag("CronoStrength")
+	if Flag("Dungeon1Cleared")
+		# A save from before the HM existed: it turns up here.
+		=> LearnStrength
+	# Placeholder (you write this): a big round boulder blocks the road to the big city until Crono can use Strength.
+	(Placeholder) A boulder blocks the road.
+	=> END
+# Placeholder (you write this): the question a certain kind of game asks at every boulder.
+(Placeholder) A boulder blocks the road.\nUse Strength?
+- Yes
+	if HasItem("Insect Badge")
+		=> BoulderFalls
+	=> CronoWontListen
+- No
+	=> END
+
+~ CronoWontListen
+do CronoStepsUp()
+do Wait(0.5)
+do Face("BoulderCrono", "down")
+do Wait(0.6)
+do Balloon("BoulderCrono", "silence")
+do PlaySound("Buzzer1")
+# Placeholder (you write this): the notice. The player gets no other hint: the gym appears once they've been to a town.
+(Placeholder) Crono isn't listening.\nA badge is required.
+do SetFlag("StrengthNeedsBadge")
+do CronoReturns()
+=> END
+
+~ BoulderFalls
+do CronoGoesBehind()
+do Wait(0.6)
+do BoulderTips()
+do Balloon("player", "exclamation")
+do CronoPeeks()
+do Balloon("player", "silence")
+do PickUpBox()
+do SetFlag("BoulderMoved")
+do GiveItem("Cardboard Box")
+do PlaySound("Item3")
+# Placeholder (you write this): Cracen pockets the box, cat and all.
+(Placeholder) Cracen got a Cardboard Box!
+=> END
+
+~ JRPGWorld_Gym_p0
+do PlaySound("Move", 80)
+do GoTo("PokemonGym", 8, 12, "up")
+=> END
+
+~ PokemonGym_Exit1_p0
+=> LeaveGym
+
+~ PokemonGym_Exit2_p0
+=> LeaveGym
+
+~ PokemonGym_Exit3_p0
+=> LeaveGym
+
+~ LeaveGym
+do PlaySound("Move", 80)
+do GoTo("JRPGWorld", 30, 63, "down")
+=> END
+
+~ PokemonGym_Statue1_p0
+# Placeholder (you write this): a statue of a bug, with the leader's name on it.
+(Placeholder) A statue of a bug.
+=> END
+
+~ PokemonGym_Statue2_p0
+(Placeholder) A statue of a bug.
+=> END
+
+~ PokemonGym_Leader_p0
+if Flag("GymBeaten")
+	# Placeholder (you write this): the gym leader, after losing to a cat.
+	Gym Leader: (Placeholder: the gym leader, after losing\nto a cat.)
+	=> END
+# Placeholder (you write this): the gym leader's challenge. A ninja who takes bugs very seriously.
+Gym Leader: (Placeholder: the gym leader's challenge.\nHe takes bugs very seriously.)
+do GymBattle()
+do SetFlag("GymBeaten")
+# Placeholder (you write this): he hands over the badge.
+Gym Leader: (Placeholder: the gym leader hands\nover the badge.)
+do GiveItem("Insect Badge")
+do PlaySound("Item3")
+(Placeholder) Cracen got the Insect Badge!
+=> END

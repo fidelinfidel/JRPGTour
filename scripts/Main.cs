@@ -282,6 +282,8 @@ public partial class Main : Node
         if (Map.Data.Bool("autoplay_bgs")) AudioManager.I.PlayBgs(Map.Data["bgs"]);
         _mapName.ShowName(Map.DisplayName);
         WorldMapScreen.Arrived(mapId);
+        // The Strength gag: the gym turns up while the world map isn't looking, the way an old game loads its maps.
+        if (mapId != 1 && GameApi.I.Flag("StrengthNeedsBadge")) GameApi.I.SetFlag("GymOpen");
         GameState.I.NeedRefresh = true;
         ResetEncounter();
     }
@@ -293,6 +295,7 @@ public partial class Main : Node
     /// <summary>DEBUG: the next step on region 1 starts a random battle.</summary>
     internal void DebugBattleSoon() => _stepsToBattle = 1;
     internal BattleScreen? Battle { get; private set; }
+    internal GymBattle? Gym { get; private set; }
 
     /// <summary>The tour games this room can still throw at the party (dex_games in its map file).</summary>
     List<TourGame> EncounterPool(out int total)
@@ -382,6 +385,32 @@ public partial class Main : Node
         _inBattle = false;
         _menuClosedFrame = Engine.GetPhysicsFrames();
         return result;
+    }
+
+    /// <summary>The gym leader's battle in the Strength gag (GymBattle), which is always won.</summary>
+    public async Task RunGymBattle()
+    {
+        _inBattle = true;
+        var music = AudioManager.I.CurrentBgm?.DeepClone();
+        AudioManager.I.StopBgm();
+        AudioManager.I.PlaySystemSe(7);
+        for (int i = 0; i < 3; i++)
+        {
+            FlashScreen(new Color(0, 0, 0, 0.8f), 10);
+            for (int f = 0; f < 10; f++) await NextFrame();
+        }
+        AudioManager.I.PlayBgm(new System.Text.Json.Nodes.JsonObject { ["name"] = "Battle1", ["volume"] = 90, ["pitch"] = 115 });
+        Gym = new GymBattle(this);
+        AddChild(Gym);
+        await Gym.Run();
+        _transferFade.Color = Colors.Black;
+        Gym.QueueFree();
+        Gym = null;
+        AudioManager.I.PlayBgm(music);
+        GameState.I.NeedRefresh = true;
+        await FadeRect(_transferFade, 0f, 16);
+        _inBattle = false;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
     }
 
     /// <summary>Transfer Player. fadeType: 0 black, 1 white, 2 none.</summary>

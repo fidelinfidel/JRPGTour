@@ -63,9 +63,3 @@ do GoTo("BigCityGate", 16, 24, "up")
 do PlaySound("Move", 80)
 do GoTo("BigCityGate", 16, 24, "up")
 => END
-
-~ JRPGWorld_CityRocks_p0
-# Placeholder (you write this): rocks block the road to the big city until dungeon 1 is beaten.
-# Tone: a very convenient rockslide, the kind every JRPG has.
-(Placeholder) Rocks block the road.
-=> END

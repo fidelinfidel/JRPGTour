@@ -63,6 +63,9 @@ public static class DebugMenu
         new("Sewers: pump room", 49, 19, 22, 8, Sewers),
         new("Sewers: overflow hall", 50, 12, 24, 8, SewerRaid),
         new("Sewers: throne room", 51, 11, 22, 8, SewerThrone),
+        new("World map: the boulder, with Strength", 1, 23, 63, 4, Boulder),
+        new("The gym", 52, 8, 12, 8, Gym),
+        new("World map: the boulder, with the badge", 1, 23, 63, 4, Badge),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -93,8 +96,17 @@ public static class DebugMenu
     // Out of Onett by the north road; the cave is open.
     static void World() { Onett(); G.SetFlag("PersonaCaveOpen"); }
 
-    // The Persona 5 cave beaten, but never been to the big city: its arrival scene plays.
-    static void CityArrival() { World(); G.SetFlag("Dungeon1Cleared"); }
+    // The Persona 5 cave beaten: Crono knows Strength, and the boulder is still in the way.
+    static void Boulder() { World(); G.SetFlag("Dungeon1Cleared"); G.SetFlag("CronoStrength"); G.GiveItem("HM04 Strength"); }
+
+    // Crono didn't listen, and the gym has turned up.
+    static void Gym() { Boulder(); G.SetFlag("StrengthNeedsBadge"); G.SetFlag("GymOpen"); }
+
+    // The gym leader beaten.
+    static void Badge() { Gym(); G.SetFlag("GymBeaten"); G.GiveItem("Insect Badge"); }
+
+    // The boulder boxed, but never been to the big city: its arrival scene plays.
+    static void CityArrival() { Badge(); G.SetFlag("BoulderMoved"); G.GiveItem("Cardboard Box"); }
 
     // The arrival scene seen; everyone is in the temple, and their argument plays on going in.
     static void EmptyCity() { CityArrival(); G.SetFlag("CityArrivalSeen"); }

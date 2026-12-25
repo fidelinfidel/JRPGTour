@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_ibadg"]
+
+[resource]
+script = ExtResource("1_ibadg")
+Name = "Insect Badge"
+Kind = 1
+DesignNote = "From the gym leader on the world map. Without it Crono won't listen when told to use Strength."

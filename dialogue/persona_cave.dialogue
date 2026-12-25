@@ -144,6 +144,8 @@ if StartBattle("Persona 5", false)
 	# Placeholder (you write this): Cracen's verdict on Persona 5.
 	(Placeholder) Persona 5 defeat line.
 	do SetSelfFlag("A")
-	# Dungeon 1 is done: coffee goes on sale and the road to the big city opens.
+	# Dungeon 1 is done: coffee goes on sale.
 	do SetFlag("Dungeon1Cleared")
+	# HM04 Strength, and Crono learns it: he needs it for the boulder on that road.
+	do RunScene("gym", "LearnStrength")
 => END

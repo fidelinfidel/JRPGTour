@@ -40,7 +40,7 @@ public partial class CityArrivalTest : Node
         await Wait(10);
         await _main.DebugLeaveTitle();
         await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, "World map"));
-        GameApi.I.SetFlag("Dungeon1Cleared");
+        GameApi.I.SetFlag("Dungeon1Cleared"); GameApi.I.SetFlag("BoulderMoved");
         await GameApi.I.GoTo("JRPG World", 14, 66, "up");
         await Wait(20);
 

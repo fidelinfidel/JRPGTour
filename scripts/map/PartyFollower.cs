@@ -11,6 +11,8 @@ namespace JRPGTour;
 public partial class PartyFollower : Character
 {
     public Character Ahead = null!;
+    /// <summary>Somewhere else for now: a scene is playing them with an event.</summary>
+    public bool Out;
 
     public override int RealMoveSpeed => Map.Player.RealMoveSpeed;
 
@@ -39,7 +41,7 @@ public partial class PartyFollower : Character
     void Hide()
     {
         Opacity = Map.Player.Opacity;
-        Transparent = Map.Player.Transparent || (RealX == Ahead.RealX && RealY == Ahead.RealY);
+        Transparent = Out || Map.Player.Transparent || (RealX == Ahead.RealX && RealY == Ahead.RealY);
         SyncPosition();
     }
 }

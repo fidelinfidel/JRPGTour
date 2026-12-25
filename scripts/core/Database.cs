@@ -25,6 +25,8 @@ public partial class Database : Node
     public IReadOnlyDictionary<string, ShopData> Shops { get; private set; } = null!;
     public TourList Tour { get; private set; } = null!;
     public InnData Inn { get; private set; } = null!;
+    /// <summary>What HM04 teaches Crono (GameActor.Skills). Kept here because no actor or item holds it.</summary>
+    public SkillData Strength { get; private set; } = null!;
 
     public override void _EnterTree()
     {
@@ -36,6 +38,7 @@ public partial class Database : Node
         Shops = LoadAll<ShopData>("shops");
         Tour = GD.Load<TourList>($"{Folder}/tour_list.tres");
         Inn = GD.Load<InnData>($"{Folder}/inn.tres");
+        Strength = GD.Load<SkillData>($"{Folder}/skills/strength.tres");
     }
 
     /// <summary>Every resource in a folder, by file name without extension.</summary>

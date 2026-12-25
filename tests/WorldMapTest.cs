@@ -73,9 +73,9 @@ public partial class WorldMapTest : Node
         await Go(27, 82); await Through(Controls.Up); At("into the cave", 17, 13, 24);
         await Through(Controls.Down); At("out of the cave", 1, 27, 82);
 
-        Is(Route(14, 66) == null, "a way to the big city past the rocks");
-        await Go(20, 63); await Face(Controls.Left); await Talk(shot: true);
-        GameApi.I.SetFlag("Dungeon1Cleared"); GameApi.I.SetFlag("CityArrivalSeen"); await Wait(10); await Shot();
+        Is(Route(14, 66) == null, "a way to the big city past the boulder");
+        await Go(22, 63); await Face(Controls.Left); await Talk(shot: true);
+        GameApi.I.SetFlag("BoulderMoved"); GameApi.I.SetFlag("CityArrivalSeen"); await Wait(10); await Shot();
         await Go(14, 66); await Shot(); await Through(Controls.Up); At("into the big city", 21, 16, 24);
         await Through(Controls.Down); At("out of the big city", 1, 14, 66);
         await Go(15, 66); await Shot();

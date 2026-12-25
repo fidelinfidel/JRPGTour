@@ -60,7 +60,8 @@ public class GameActor
     /// <summary>The actor's own skills, then any that what they're wearing gives them.</summary>
     [JsonIgnore]
     public List<SkillData> Skills => (Database.I.Actor(Id)?.Skills ?? new())
-        .Concat(Equips.Values.Select(k => Database.I.Item(k)?.GrantsSkill).OfType<SkillData>()).ToList();
+        .Concat(Equips.Values.Select(k => Database.I.Item(k)?.GrantsSkill).OfType<SkillData>())
+        .Concat(Id == BattleRules.CronoId && GameApi.I.Flag("CronoStrength") ? new[] { Database.I.Strength } : Array.Empty<SkillData>()).ToList();
 
     /// <summary>Wears an item from the bag in its slot (null = take the slot off), putting what was there back in the bag.</summary>
     public void Equip(EquipSlot slot, string? key)
@@ -284,6 +285,11 @@ public partial class GameState : Node
         SaveDisabled = d.SaveDisabled;
         MenuDisabled = d.MenuDisabled;
         PlaytimeFrames = d.PlaytimeFrames;
+        // Saves from before the boulder: whoever has been to the big city got past it already, and what the rocks that
+        // used to be there looked like is forgotten.
+        bool past = GameApi.I.Flag("CityArrivalSeen") && !GameApi.I.Flag("BoulderMoved");
+        if (past) GameApi.I.SetFlag("BoulderMoved");
+        if (d.MapId == 1) d.Events.RemoveAll(e => e.Id == 10 && (past || e.TileId > 0));
         NeedRefresh = true;
     }
 

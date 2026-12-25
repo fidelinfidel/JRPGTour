@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_strng"]
+
+[resource]
+script = ExtResource("1_strng")
+Name = "Strength"
+DesignNote = "HM04, taught to Crono (GameActor.Skills). It moves the boulder on the world map, once Cracen has the Insect Badge. In battle Crono still only meows."
+Target = 5

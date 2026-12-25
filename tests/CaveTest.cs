@@ -62,6 +62,7 @@ public partial class CaveTest : Node
         await Go(14, 4); await Through(Controls.Up); At("throne door", 20, 10, 19); await Shot();
         await Go(10, 8); await Shot();
         await Fight("Persona5", Controls.Up);
+        if (!GameApi.I.HasItem("HM04 Strength") || !GameApi.I.Flag("CronoStrength")) _bad.Add("no HM04 from the cave");
         await Go(10, 19); await Through(Controls.Down); At("out of the throne room", 18, 14, 4);
         await Go(14, 23); await Through(Controls.Down); At("out of the hall", 17, 13, 4);
         await Go(13, 24); await Through(Controls.Down); At("out of the cave", 1, 27, 82);
