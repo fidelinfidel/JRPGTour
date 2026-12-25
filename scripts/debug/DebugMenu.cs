@@ -57,6 +57,7 @@ public static class DebugMenu
         new("Camp (everyone there)", 46, 9, 12, 8, InCamp),
         new("Big city: first arrival", 21, 16, 24, 8, CityArrival),
         new("Big city: temple argument", 26, 11, 23, 8, EmptyCity),
+        new("World map with the airship", 1, 14, 67, 2, Airship),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -101,6 +102,9 @@ public static class DebugMenu
 
     // Its sewers beaten too: the curse is lifted, everyone is themselves again and the city is clean.
     static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }
+
+    // The Mayor rescued and the Redemption handed over: the World Map screen is in the menu.
+    static void Airship() { CityClean(); G.SetFlag("Dungeon3Cleared"); G.SetFlag(WorldMapScreen.AirshipFlag); }
 
     // Camp, set up outside the big city, with the whole party.
     static void InCamp()

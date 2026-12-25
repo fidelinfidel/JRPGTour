@@ -44,6 +44,7 @@ public partial class WorldMapTest : Node
         Is(Route(10, 18) == null && Route(11, 18) == null, "the southern tree doesn't block the way");
         Is(!WorldMapScreen.Available, "World Map in the menu too early");
         GameApi.I.SetFlag("LostWoodsComplete"); await Wait(10); await Shot();
+        Is(!WorldMapScreen.Available, "World Map in the menu before the airship");
         await Go(11, 18); await Through(Controls.Down); At("out of JRPG Town", 1, 64, 83); await Shot();
         await Through(Controls.Up); At("back into town", 2, 10, 18); await Shot();
         await Through(Controls.Down);
@@ -82,6 +83,10 @@ public partial class WorldMapTest : Node
 
     async Task Screen()
     {
+        await Press(Controls.Cancel); await Wait(20); await Shot();      // no airship: no World Map in the menu
+        Is(!WorldMapScreen.Available, "World Map in the menu before the airship");
+        await Close();
+        GameApi.I.SetFlag(WorldMapScreen.AirshipFlag);
         await Open(); await Shot();                                      // in the cave: only looking
         await Press(Controls.Confirm); await Wait(10);
         Is(_main.Map!.MapId == 17, "fast travel out of a dungeon");
@@ -94,6 +99,7 @@ public partial class WorldMapTest : Node
         await Open(); await Press(Controls.Cancel); await Wait(10); await Press(Controls.Cancel); await Wait(10);
         Is(!_main.IsBusy, "the menu didn't close");
         await To("Big city: South Gate");
+        GameApi.I.SetFlag(WorldMapScreen.AirshipFlag);
         await Open(); await Shot(); Is(Towns() == 3, $"{Towns()} towns after the big city");
         await Press(Controls.Down); await Wait(5); await Press(Controls.Confirm); await Wait(80); At("fast travel to JRPG Town", 2, 10, 18);
         await Open(); await Press(Controls.Up); await Wait(5); await Press(Controls.Confirm); await Wait(80); At("fast travel to the city", 21, 16, 24);

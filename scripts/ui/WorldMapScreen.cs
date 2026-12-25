@@ -7,7 +7,7 @@ namespace JRPGTour;
 
 /// <summary>
 /// The World Map screen: the whole world at once (a dragon, the Twitch emote it's shaped like), where Cracen is, and
-/// fast travel to towns he has been to. It's in the menu once the Lost Woods is behind him.
+/// fast travel to towns he has been to. It's in the menu once the party has the airship, the Redemption.
 /// Travel works from the world map and out in the open; indoors and in dungeons the screen only shows the way.
 /// The picture is made by tools/maps/build_world.py --picture.
 /// </summary>
@@ -39,8 +39,11 @@ public partial class WorldMapScreen : CanvasLayer
     Node2D _here = null!;
     TextureRect _target = null!;
 
-    /// <summary>In the menu from the moment the party is through the Lost Woods.</summary>
-    public static bool Available => GameApi.I.Flag("LostWoodsComplete");
+    /// <summary>Set by the scene that gives the party the Redemption (doc: Script, K8; not built yet).</summary>
+    public const string AirshipFlag = "HasAirship";
+
+    /// <summary>In the menu from the moment the party has the airship.</summary>
+    public static bool Available => GameApi.I.Flag(AirshipFlag);
 
     static string Visited(Place p) => $"Visited {p.Name}";
 

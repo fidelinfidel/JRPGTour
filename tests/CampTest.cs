@@ -229,6 +229,7 @@ public partial class CampTest : Node
         await Stand(4, 9, Controls.Up);
         await Press(Controls.Confirm); await Wait(120);
         Check(!_main.IsBusy, "Filly");
+        GameApi.I.SetFlag(WorldMapScreen.AirshipFlag);
         await Press(Controls.Cancel); await Wait(10);
         for (int i = 0; i < 5; i++) await Press(Controls.Down);
         await Press(Controls.Confirm); await Wait(20);
