@@ -40,6 +40,7 @@ public partial class GameMap : Node2D
         _layers = new[] { GetNode<TileMapLayer>("Upper"), GetNode<TileMapLayer>("Ground2"), GetNode<TileMapLayer>("Ground") };
         _regions = Data["regions"].Items().Select(n => n.Int()).ToArray();
         Characters = GetNode<Node2D>("Characters");
+        MapShadows.Cast(this, Width, Height);
 
         Player = player;
         player.Map = this;

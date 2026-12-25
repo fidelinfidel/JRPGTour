@@ -39,11 +39,14 @@ public partial class Character : Node2D
     MoveRouteRunner? _forcedRoute;
     protected MoveRouteRunner? OwnRoute;
 
-    Sprite2D _sprite = null!;
+    Sprite2D _sprite = null!, _shadow = null!;
+    static ImageTexture? _shadowPicture;
     string _loadedGraphic = "\0";
 
     public override void _Ready()
     {
+        _shadow = new Sprite2D { Texture = _shadowPicture ??= DrawShadow(), Position = new Vector2(0, -5) };
+        AddChild(_shadow);
         _sprite = new Sprite2D { Centered = false };
         AddChild(_sprite);
         RefreshGraphic();
@@ -320,6 +323,16 @@ public partial class Character : Node2D
     int PatternFrame => Pattern < 3 ? Pattern : 1;
     bool IsObjectCharacter => CharacterName.StartsWith("!") || CharacterName.StartsWith("$!");
 
+    /// <summary>The soft oval under everyone's feet. It stays on the ground when they jump.</summary>
+    static ImageTexture DrawShadow()
+    {
+        var image = Image.CreateEmpty(24, 10, false, Image.Format.Rgba8);
+        for (int y = 0; y < 10; y++)
+        for (int x = 0; x < 24; x++)
+            if (MathF.Pow((x - 11.5f) / 12f, 2) + MathF.Pow((y - 4.5f) / 5f, 2) <= 1) image.SetPixel(x, y, new Color(0.04f, 0.03f, 0.08f, 0.35f));
+        return ImageTexture.CreateFromImage(image);
+    }
+
     protected void SyncPosition()
     {
         float jumpHeight = 0;
@@ -333,6 +346,8 @@ public partial class Character : Node2D
         if (_sprite == null) return;
         _sprite.Visible = !Transparent && _sprite.Texture != null;
         _sprite.Modulate = new Color(1, 1, 1, Opacity / 255f);
+        _shadow.Visible = _sprite.Visible && IsNormalPriority && TileId == 0 && !IsObjectCharacter;
+        _shadow.Modulate = _sprite.Modulate;
         if (TileId > 0 || _sprite.Texture == null)
         {
             _sprite.Position = new Vector2(0, -jumpHeight);
