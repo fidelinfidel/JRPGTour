@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SkillData.cs" id="1_boomb"]
+
+[resource]
+script = ExtResource("1_boomb")
+Name = "Boom Bubble"
+DesignNote = "One strong hit (x1.5) on one enemy. Granted by the Patamon Hat."
+MpCost = 4
+Target = 0

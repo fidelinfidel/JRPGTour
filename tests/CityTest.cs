@@ -46,7 +46,7 @@ public partial class CityTest : Node
     /// Everyone standing still must hold still: no walking on the spot. Watched on every map the test visits.
     public override void _PhysicsProcess(double delta)
     {
-        if (_main?.Map == null) return;
+        if (_main?.Map == null || !Cult.InCity(_main.Map.MapId)) return; // the sewers' monsters do wriggle
         foreach (var e in _main.Map.Events)
         {
             if (!e.HasPage || e.CharacterName == "" || e.CharacterName.StartsWith("$!")) continue; // "$!" sprites are objects: the fountain's water runs
@@ -180,8 +180,10 @@ public partial class CityTest : Node
     async Task Works()
     {
         At("start", 27, 17, 26); await Shot();
-        foreach (var name in new[] { "Foreman", "Stoker", "PowerPlant", "SewerGuard", "SewerMouth", "Engineer", "GaugeConsole" }) { await TalkTo(name); await Shot(); }
+        foreach (var name in new[] { "Foreman", "Stoker", "PowerPlant", "SewerGuard", "Engineer", "GaugeConsole" }) { await TalkTo(name); await Shot(); }
         await Go(31, 19); await Shot();
+        await Go(17, 9); await Face(Controls.Up); await Press(Controls.Confirm); await Wait(150); // down into dungeon 2
+        At("down the sewer mouth", 47, 13, 21); await Shot();
     }
 
     async Task TinRow()

@@ -1,0 +1,373 @@
+# Dungeon 2, the sewers (maps 47-51): Outfall, Maze, Pump Room, Overflow Hall and Throne Room.
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+# StartBattle is true on a win. Losing is a game over. RescueBattle can't be won or lost: 2B ends it after two rounds.
+
+# ---- Outfall (map 47)
+
+~ SewerOutfall_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("BigCityWorks", 17, 9, "down")
+=> END
+
+~ SewerOutfall_Exit2_p0
+=> SewerOutfall_Exit1_p0
+
+~ SewerOutfall_Exit3_p0
+=> SewerOutfall_Exit1_p0
+
+~ SewerOutfall_Exit4_p0
+=> SewerOutfall_Exit1_p0
+
+~ SewerOutfall_Tunnel_p0
+do PlaySound("Move", 80)
+do GoTo("SewerMaze", 15, 27, "up")
+=> END
+
+~ SewerOutfall_Sukamon_p0
+# Placeholder (you write this): the first Sukamon of the dungeon.
+# Tone: very pleased with itself.
+(Placeholder) A Sukamon is in the way.
+if StartBattle("Sukamon")
+	do SetSelfFlag("A")
+=> END
+
+~ SewerOutfall_Numemon_p0
+# Placeholder (you write this): the first Numemon. They always come in groups.
+# Tone: not a thought behind those eyes.
+(Placeholder) A Numemon, and its friends.
+if StartBattle("Numemon; Numemon")
+	do SetSelfFlag("A")
+=> END
+
+# ---- Maze (map 48)
+
+~ SewerMaze_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("SewerOutfall", 13, 4, "down")
+=> END
+
+~ SewerMaze_Exit2_p0
+=> SewerMaze_Exit1_p0
+
+~ SewerMaze_Exit3_p0
+=> SewerMaze_Exit1_p0
+
+~ SewerMaze_Tunnel_p0
+do PlaySound("Move", 80)
+do GoTo("SewerPumpRoom", 19, 22, "up")
+=> END
+
+~ SewerMaze_GoldenToilet_p0
+# Placeholder (you write this): a golden toilet at a dead end.
+# Tone: treasure, technically.
+(Placeholder) A golden toilet.
+=> END
+
+~ SewerMaze_BarrelChan_p0
+# Self flag A: she has been answered. B: the heart, so she gave him the hoop.
+if SelfFlag("B")
+	# Placeholder (you write this): BarrelChan again, after the heart.
+	(Placeholder) BarrelChan is happy.
+elif SelfFlag("A")
+	# Placeholder (you write this): BarrelChan again, after the broken heart.
+	(Placeholder) BarrelChan sulks.
+else
+	# Placeholder (you write this): BarrelChan's scene in the sewers. Her gift is the Barrel Hoop, a bracelet.
+	# Tone: thrilled to be found, not at all bothered by where.
+	(Placeholder) BarrelChan offers a gift.
+	- \I[122]
+		# Placeholder (you write this): Cracen takes the Barrel Hoop.
+		do GiveItem("Barrel Hoop")
+		do PlaySound("Item3")
+		(Placeholder) Cracen gets the Barrel Hoop.
+		do SetSelfFlag("B")
+	- \I[123]\I[124]
+		# Placeholder (you write this): Cracen turns her down.
+		(Placeholder) Cracen says no. BarrelChan is sad.
+	do SetSelfFlag("A")
+=> END
+
+# ---- Pump Room (map 49)
+
+~ SewerPumpRoom_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("SewerMaze", 27, 4, "down")
+=> END
+
+~ SewerPumpRoom_Exit2_p0
+=> SewerPumpRoom_Exit1_p0
+
+~ SewerPumpRoom_Exit3_p0
+=> SewerPumpRoom_Exit1_p0
+
+~ SewerPumpRoom_Exit4_p0
+=> SewerPumpRoom_Exit1_p0
+
+~ SewerPumpRoom_Miza_Waltz_p0
+# Placeholder (you write this): Miza_Waltz is stuck again: the feather he needs is across three channels of sludge.
+# Tone: distracted, glad of the help. It should send the player to the levers.
+(Placeholder) Miza_Waltz can't reach the feather.
+=> END
+
+# Each lever fills or drains some of the three channels. The answer is all three (scripts/map/SewerPump.cs).
+~ SewerPumpRoom_LeverA_p0
+do PlaySound("Push")
+do SetFlag("SewerLeverA", not Flag("SewerLeverA"))
+=> SewerPumpRoom_Pumped
+
+~ SewerPumpRoom_LeverB_p0
+do PlaySound("Push")
+do SetFlag("SewerLeverB", not Flag("SewerLeverB"))
+=> SewerPumpRoom_Pumped
+
+~ SewerPumpRoom_LeverC_p0
+do PlaySound("Push")
+do SetFlag("SewerLeverC", not Flag("SewerLeverC"))
+=> SewerPumpRoom_Pumped
+
+~ SewerPumpRoom_Pumped
+do Wait(0.2)
+do PlaySound("Water2")
+do Shake(3, 5, 0.5, true)
+# Show the channels: they are out of sight above the levers.
+do PanTo(7.0, 9.0, 0.6)
+do Wait(0.6)
+if SewerDrained() and not Flag("SewerFeather")
+	do Balloon("Miza_Waltz", "exclamation")
+do PanBack(0.6)
+=> END
+
+~ SewerPumpRoom_Feather_p0
+do PlaySound("Item3")
+do GiveItem("Feather")
+# Placeholder (you write this): Cracen picks up the feather and Miza_Waltz vanishes to Nakuri's shop in the city.
+# Tone: Miza goes from puzzled to shocked to happy. A hint to follow him there.
+(Placeholder) Cracen gets the Feather. Miza_Waltz is off to Nakuri's shop in the city.
+do PlaySound("Teleport")
+do Flash("white", 0.5)
+do SetFlag("SewerFeather")
+=> END
+
+~ SewerPumpRoom_Tunnel_p0
+if not Flag("Met2B")
+	=>< SewerPumpRoom_2B
+	=> END
+do PlaySound("Move", 80)
+do GoTo("SewerOverflow", 12, 24, "up")
+=> END
+
+# 2B saves the day (D2-2). It plays once, on the way out of the Pump Room.
+~ SewerPumpRoom_2B
+do StopMusic()
+do PlaySound("Water1")
+do Balloon("player", "exclamation")
+do Move("player", "speed 4, down 3")
+do SetFlag("SewerAmbush")
+do Wait(0.2)
+do CrowdMove("Horde", "jump 0 0, wait 0.1, jump 0 0")
+# Placeholder (you write this): the party is surrounded by Numemon.
+# Tone: far too many eyes.
+(Placeholder) Numemon everywhere. The party is surrounded.
+do RescueBattle("Numemon; Numemon; Numemon; Numemon", "2B")
+do ClearFlag("SewerAmbush")
+do SetFlag("Sewer2BHere")
+do Wait(0.2)
+do Face("player", "up")
+do Wait(0.5)
+# Placeholder (you write this): 2B, having cleared the room.
+# Tone: brief and businesslike. The mission is over.
+2B: (Placeholder: 2B says very little.)
+# Placeholder (you write this): Cracen thanks her.
+Cracen: (Placeholder: Cracen thanks 2B.)
+if InParty("Deformed")
+	# Placeholder (you write this): Deformed picked NieR: Automata, game 43, a 10 out of 10.
+	# Tone: insufferably proud.
+	Deformed: (Placeholder: Deformed is insufferably\nproud of having picked her game.)
+do HealParty()
+do PlaySound("Heal3")
+do Face("2B", "up")
+do Wait(0.3)
+do PlaySound("Jump1")
+do Move("2B", "through on, speed 5, up 2, hide")
+do ClearFlag("Sewer2BHere")
+do SetFlag("Met2B")
+=> END
+
+# ---- Overflow Hall (map 50)
+
+~ SewerOverflow_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("SewerPumpRoom", 19, 9, "down")
+=> END
+
+~ SewerOverflow_Exit2_p0
+=> SewerOverflow_Exit1_p0
+
+~ SewerOverflow_Exit3_p0
+=> SewerOverflow_Exit1_p0
+
+~ SewerOverflow_Exit4_p0
+=> SewerOverflow_Exit1_p0
+
+~ SewerOverflow_BossDoor1_p0
+do PlaySound("Open1")
+do GoTo("SewerThroneRoom", 11, 22, "up")
+=> END
+
+~ SewerOverflow_BossDoor2_p0
+=> SewerOverflow_BossDoor1_p0
+
+# The Mayor's small raid (D2-3). Any tile of row 12 starts it; it plays once.
+~ SewerOverflow_Raid1_p0
+do StopMusic()
+do SetFlag("SewerRaid")
+do Wait(0.1)
+do PlaySound("Run")
+do Face("player", "down")
+do Balloon("player", "exclamation")
+do Move("Raider1", "through on, speed 5, up 10", false)
+do Move("Raider2", "through on, speed 5, wait 0.2, up 10", false)
+do Move("Raider3", "through on, speed 5, wait 0.1, up 10", false)
+do Move("ManaDryad", "through on, speed 5, wait 0.5, up 10")
+# Placeholder (you write this): the raid arrives. The hooded Mayor sent them; nobody knows who he is yet.
+# Tone: cheerful and overexcited, like any raid. ManaDryad is at the back, enjoying herself.
+Raider: (Placeholder: the raiders say who sent them.)
+if StartBattle("Raider 1; Raider 2; Raider 3; ManaDryad", false)
+	# Placeholder (you write this): the raiders all leave at once.
+	# Tone: that was fun, bye.
+	Raider: (Placeholder: the raiders say goodbye\nand leave.)
+	do Move("Raider1", "speed 5, down 10, hide", false)
+	do Move("Raider2", "speed 5, down 10, hide", false)
+	do Move("Raider3", "speed 5, wait 0.2, down 10, hide")
+	do Wait(0.4)
+	do Balloon("ManaDryad", "silence")
+	# Placeholder (you write this): ManaDryad has been left behind.
+	# Tone: looks round, shrugs, stays. She was going to be here for the whole stream anyway.
+	ManaDryad: (Placeholder: ManaDryad has been left\nbehind, and asks to come along.)
+	# Placeholder (you write this): Cracen says yes.
+	Cracen: (Placeholder: Cracen welcomes ManaDryad.)
+	do JoinParty("ManaDryad")
+	do CatchUp("ManaDryad")
+	do PlaySound("Item3")
+	(Placeholder) ManaDryad joins the party.
+	do SetFlag("SewerRaidBeaten")
+	do ClearFlag("SewerRaid")
+=> END
+
+~ SewerOverflow_Raid2_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid3_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid4_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid5_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid6_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid7_p0
+=> SewerOverflow_Raid1_p0
+
+~ SewerOverflow_Raid8_p0
+=> SewerOverflow_Raid1_p0
+
+# ---- Throne Room (map 51)
+
+~ SewerThroneRoom_Exit1_p0
+do PlaySound("Move", 80)
+do GoTo("SewerOverflow", 12, 4, "down")
+=> END
+
+~ SewerThroneRoom_Exit2_p0
+=> SewerThroneRoom_Exit1_p0
+
+~ SewerThroneRoom_Exit3_p0
+=> SewerThroneRoom_Exit1_p0
+
+~ SewerThroneRoom_Exit4_p0
+=> SewerThroneRoom_Exit1_p0
+
+~ SewerThroneRoom_Boss_p0
+# Placeholder (you write this): before Digimon World 2.
+# Tone: grand, and unmistakably poop.
+(Placeholder) Digimon World 2 boss intro.
+if StartBattle("Digimon World 2", false)
+	=> SewerThroneRoom_LitterBox
+=> END
+
+# The finale: Crono buries the boss like a litter box. The litter's facing is how buried it is: down, left, right, up.
+~ SewerThroneRoom_LitterBox
+do FadeOut(0.1)
+do SetFlag("SewerLitter")
+do Place("player", 9, 11, "up")
+do Wait(0.3)
+do FadeIn(0.6)
+do Wait(0.6)
+# Placeholder (you write this): what is left of the boss just sits there.
+Cracen: (Placeholder: Cracen wonders what to do\nabout what's left of the boss.)
+do Balloon("Crono", "silence")
+do Move("Crono", "speed 3, up 2, left, face up, wait 0.4")
+# He has a sniff, turns his back on it, and digs.
+do Move("Crono", "jump 0 0, wait 0.4, face down, wait 0.4")
+do PlaySound("Sand")
+do Move("Crono", "jump 0 0, wait 0.1, jump 0 0")
+do Face("Litter", "left")
+do Wait(0.4)
+do PlaySound("Sand", 100, 110)
+do Move("Crono", "jump 0 0, wait 0.1, jump 0 0")
+do Face("Litter", "right")
+do Wait(0.4)
+do PlaySound("Sand", 100, 90)
+do Move("Crono", "jump 0 0, wait 0.1, jump 0 0, wait 0.1, jump 0 0")
+do Face("Litter", "up")
+do Wait(0.6)
+do Move("Crono", "face up, wait 0.8")
+do PlaySound("Sand", 70, 120)
+do Move("Crono", "jump 0 0, wait 0.5, face down, wait 0.4")
+do PlaySound("Crono_Meow1")
+Crono: Meow.
+# Placeholder (you write this): the party's reaction to Crono burying the boss.
+# Tone: nobody has ever been prouder of a cat.
+Cracen: (Placeholder: Cracen is proud of Crono.)
+do Move("Crono", "left 2, down")
+do FadeOut(1.0)
+do SetFlag("Dungeon2Cleared")
+=> SewerThroneRoom_MayorAlone
+
+# The curse is lifted, and the Mayor has lost every follower. Still hooded: nobody knows who he is yet.
+~ SewerThroneRoom_MayorAlone
+do HidePlayer()
+do SetFlag("MayorAlone")
+do GoTo("BigCityTemple", 11, 12, "up", "none")
+do Remove("Acolyte")
+do Remove("Worshipper")
+do Wait(0.5)
+do FadeIn(1.0)
+do Wait(1.0)
+# Placeholder (you write this): the Mayor prays to the Circle gods, and nobody answers.
+# Tone: an empty hall. He keeps his voice down.
+Mayor: (Placeholder: the Mayor prays to the Circle.\nNobody is left to pray with him.)
+do Move("MayorAlone", "face down, wait 0.8, face left, wait 0.5, face right, wait 0.5, face down")
+do Balloon("MayorAlone", "silence")
+# Placeholder (you write this): he gives up on the Circle gods.
+Mayor: (Placeholder: the Mayor gives up\non the Circle gods.)
+do Move("MayorAlone", "wait 0.6, face up, wait 0.6")
+do PlaySound("Darkness3")
+do Flash("purple", 1.0)
+do Shake(3, 4, 0.8, true)
+# Placeholder (you write this): he prays to the Twitch gods, who can always get him more followers.
+# Tone: quiet, and much worse than shouting.
+Mayor: (Placeholder: the Mayor prays\nto the Twitch gods.)
+do FadeOut(1.0)
+do ClearFlag("MayorAlone")
+do GoTo("BigCityWorks", 17, 9, "down", "none")
+do ShowPlayer()
+do Wait(0.5)
+do FadeIn(1.0)
+# Placeholder (you write this): out in the clean air, worn out. Fidel's inn is the next stop.
+Cracen: (Placeholder: Cracen is worn out and\nwants dinner at Fidel's inn.)
+=> END

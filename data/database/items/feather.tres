@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_feath"]
+
+[resource]
+script = ExtResource("1_feath")
+Name = "Feather"
+Kind = 1
+DesignNote = "Miza_Waltz's material from the lever puzzle in the sewers (dungeon 2). He trades it for the Patamon Hat at Nakuri's shop in the big city."

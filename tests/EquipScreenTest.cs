@@ -29,7 +29,7 @@ public partial class EquipScreenTest : Node
         var run = screen.Run();
         await Wait(10); await Shot();                                  // Cracen's slots
         for (int i = 0; i < 4; i++) await Press(Controls.Down);         // Special
-        await Press(Controls.Confirm); await Shot();                   // choices: ring, New PC, Old PC, take off
+        await Press(Controls.Confirm); await Press(Controls.Down); await Shot(); // choices: Barrel Hoop, ring, New PC, Old PC, take off
         await Press(Controls.Confirm); await Shot();                   // ring worn
         bool cracenRing = s.Actor(1).Equipped(EquipSlot.Special) == ring && s.ItemCount(ring) == 2;
 
@@ -40,7 +40,7 @@ public partial class EquipScreenTest : Node
 
         await Press(Controls.Left);                                    // back to Cracen
         await Press(Controls.Confirm);
-        await Press(Controls.Up);                                      // (Take off) is last
+        await Press(Controls.Up); await Press(Controls.Up);            // the cursor is still on the second; (Take off) is last
         await Press(Controls.Confirm); await Shot();
         bool tookOff = s.Actor(1).Equipped(EquipSlot.Special) == null && s.ItemCount(ring) == 3;
         await Press(Controls.Cancel);

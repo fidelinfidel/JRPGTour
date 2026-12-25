@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_pthat"]
+[ext_resource type="Resource" path="res://data/database/skills/boom_bubble.tres" id="2_pthat"]
+
+[resource]
+script = ExtResource("1_pthat")
+Name = "Patamon Hat"
+Kind = 3
+DesignNote = "Miza_Waltz's second hat. Gives Cracen Boom Bubble while he wears it."
+EquipFor = 1
+Slot = 2
+GrantsSkill = ExtResource("2_pthat")

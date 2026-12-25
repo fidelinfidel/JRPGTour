@@ -116,7 +116,7 @@ public partial class CultTest : Node
             {
                 bool counter = e.Data["pages"]![0]!["graphic"]!.Str("character_name") == "", viewer = e.EventName.StartsWith("Viewer ");
                 if (!e.HasPage || e.CharacterName != (counter ? "" : Cult.Robe)) _bad.Add($"{e.EventName} on map {id} looks like \"{e.CharacterName}\"");
-                if (viewer ? e.Scene?.file != "viewers" : e.Scene != ("cult", "Cultist")) _bad.Add($"{e.EventName} on map {id} says {e.Scene}");
+                if (e.Scene != ("cult", "Cultist")) _bad.Add($"{e.EventName} on map {id} says {e.Scene}");
                 if (Cult.Favorite(e) is < 1 or > 16) _bad.Add($"{e.EventName}'s number is {Cult.Favorite(e)}");
                 if (counter) continue;
                 if (viewer) viewers++; else people++;
@@ -134,7 +134,7 @@ public partial class CultTest : Node
         await GameApi.I.GoTo("BigCityMarket", 29, 20, "up"); await Wait(40);
         await Press(Controls.Confirm); await Wait(90);
         var complainer = Map.Events.First(e => e.EventName == "Complainer");
-        if (!_main.Message.IsOpen || !Text().Contains($"number is {Cult.Favorite(complainer)}.")) _bad.Add($"the complainer said \"{(_main.Message.IsOpen ? Text() : "")}\"");
+        if (!_main.Message.IsOpen || !Labels().Contains($"Number {Cult.Favorite(complainer)}") || !Text().Contains($"number is {Cult.Favorite(complainer)}.")) _bad.Add($"the complainer said \"{(_main.Message.IsOpen ? Text() : "")}\"");
         await Shot();
         for (int i = 0; i < 20 && _main.IsBusy; i++) await Press(Controls.Confirm);
 
@@ -171,6 +171,7 @@ public partial class CultTest : Node
     }
 
     string Text() => _main.Message.FindChildren("*", "RichTextLabel", true, false).Cast<RichTextLabel>().FirstOrDefault()?.GetParsedText() ?? "";
+    string Labels() => string.Join("|", _main.Message.FindChildren("*", "RichTextLabel", true, false).Cast<RichTextLabel>().Select(l => l.GetParsedText()));
 
     async Task Wait(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
 

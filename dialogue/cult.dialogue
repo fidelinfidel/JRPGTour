@@ -18,42 +18,42 @@ Mayor: Children of the Circle! One question remains.\nWhich number is the greate
 do PlayMusic("Battle3", 70)
 
 do TakeFloor("Cult2", "Cult")
-Cultist: Two! You get stronger by getting hit,\nso I punched my own friends for an hour!
+Number 2: Two! You get stronger by getting hit,\nso I punched my own friends for an hour!
 do TakeFloor("Cult13", "Cult")
-Cultist: Two is homework! In Thirteen you just walk\nforward! For twenty hours! It's relaxing!
+Number 13: Two is homework! In Thirteen you just walk\nforward! For twenty hours! It's relaxing!
 do TakeFloor("Cult15", "Cult")
-Cultist: Thirteen is a hallway! Fifteen has a road,\nfour handsome boys and a lot of cup noodles!
+Number 15: Thirteen is a hallway! Fifteen has a road,\nfour handsome boys and a lot of cup noodles!
 do TakeFloor("Cult3", "Cult")
-Cultist: Fifteen came out half finished! Three lets you\nchange jobs any time! I was a proud onion!
+Number 3: Fifteen came out half finished! Three lets you\nchange jobs any time! I was a proud onion!
 do TakeFloor("Cult11", "Cult")
-Cultist: Three ends! Eleven never has to!\nI've paid for it every month since 2002!
+Number 11: Three ends! Eleven never has to!\nI've paid for it every month since 2002!
 do TakeFloor("Cult1", "Cult")
-Cultist: Eleven makes you wait hours for a party!\nOne hands you four heroes and four crystals!
+Number 1: Eleven makes you wait hours for a party!\nOne hands you four heroes and four crystals!
 do TakeFloor("Cult16", "Cult")
-Cultist: One is a boat and a spreadsheet! Sixteen has\ngiant monsters, and my dog is a good boy!
+Number 16: One is a boat and a spreadsheet! Sixteen has\ngiant monsters, and my dog is a good boy!
 do TakeFloor("Cult8", "Cult")
-Cultist: Sixteen's dog does all the work! Eight has\na school, a ballroom and the best card game!
+Number 8: Sixteen's dog does all the work! Eight has\na school, a ballroom and the best card game!
 do TakeFloor("Cult12", "Cult")
-Cultist: In Eight you stand there sucking magic out of\na bug! Twelve fights all by itself!
+Number 12: In Eight you stand there sucking magic out of\na bug! Twelve fights all by itself!
 do TakeFloor("Cult5", "Cult")
-Cultist: Twelve plays itself because you were bored!\nFive has twenty-two jobs! I've had them all!
+Number 5: Twelve plays itself because you were bored!\nFive has twenty-two jobs! I've had them all!
 do TakeFloor("Cult14", "Cult")
-Cultist: Five is a job fair! Have you heard about\nFourteen's free trial?
+Number 14: Five is a job fair! Have you heard about\nFourteen's free trial?
 do TakeFloor("Cult9", "Cult")
-Cultist: Fourteen was so bad they dropped a moon on it!\nNine has a tiny wizard who'll break your heart!
+Number 9: Fourteen was so bad they dropped a moon on it!\nNine has a tiny wizard who'll break your heart!
 do TakeFloor("Cult4", "Cult")
-Cultist: Nine naps before every battle! Four went to\nthe moon, you spoony bard!
+Number 4: Nine naps before every battle! Four went to\nthe moon, you spoony bard!
 do TakeFloor("Cult7", "Cult")
-Cultist: In Four everyone dies, then they all get better!\nIn Seven, when she's gone... she's gone.
+Number 7: In Four everyone dies, then they all get better!\nIn Seven, when she's gone... she's gone.
 do TakeFloor("Cult10", "Cult")
-Cultist: Seven is just a big sword and big hair! Ten has\nlove, loss and underwater sports! HA! HA! HA!
+Number 10: Seven is just a big sword and big hair! Ten has\nlove, loss and underwater sports! HA! HA! HA!
 do TakeFloor("Cult6", "Cult")
-Cultist: Ten is one long hallway with a laughing problem!\nIn Six the bad guy wins, and I suplexed a train!
+Number 6: Ten is one long hallway with a laughing problem!\nIn Six the bad guy wins, and I suplexed a train!
 # All the way round to the first one.
 do Face("Cult6", "left")
-Cultist: And Two? Two is so bad, I'd rather\npunch my own friends!
+Number 6: And Two? Two is so bad, I'd rather\npunch my own friends!
 do TakeFloor("Cult2", "Cult", 14)
-Cultist: You take that back! Halfway through Six\nyou lose the plot AND half your party!
+Number 2: You take that back! Halfway through Six\nyou lose the plot AND half your party!
 
 do CrowdMove("Cult", "jump 0 0, wait 0.1, jump 0 0", false)
 do CrowdBalloon("Cult", "anger")
@@ -67,7 +67,7 @@ do CrowdMove("Cult", "jump 0 0", false)
 Everyone: PRAISE THE CIRCLE!
 do Wait(0.8)
 do TakeFloor("Cult17", "Cult", 0)
-Cultist: ...What about the square?
+Number 17: ...What about the square?
 do CrowdBalloon("Cult", "silence")
 do PanTo(11.0, 12.0, 0.8)
 Mayor: We do NOT speak of that shape.\nGo home. All of you.
@@ -86,9 +86,9 @@ do Wait(0.3)
 do FadeIn(0.5)
 => END
 
-# Any robed townsperson, back in the city. Who is under the hood is a secret; the number is the only clue.
+# Any robed cultist, back in the city, viewers too. Nobody has a name until the curse lifts: they go by their number.
 ~ Cultist
 # Placeholder (you write this): a robed cultist, still cross about the argument.
 # Tone: peaceful people who have become agitated and can't say why.
-Cultist: (Placeholder: a robed cultist, still cross.\nTheir favorite number is {{FavoriteNumber()}}.)
+Number {{FavoriteNumber()}}: (Placeholder: a robed cultist, still cross.\nTheir favorite number is {{FavoriteNumber()}}.)
 => END

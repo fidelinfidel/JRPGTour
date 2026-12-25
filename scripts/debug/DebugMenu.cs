@@ -58,6 +58,11 @@ public static class DebugMenu
         new("Big city: first arrival", 21, 16, 24, 8, CityArrival),
         new("Big city: temple argument", 26, 11, 23, 8, EmptyCity),
         new("World map with the airship", 1, 14, 67, 2, Airship),
+        new("Sewers: outfall", 47, 13, 21, 8, Sewers),
+        new("Sewers: maze", 48, 15, 27, 8, Sewers),
+        new("Sewers: pump room", 49, 19, 22, 8, Sewers),
+        new("Sewers: overflow hall", 50, 12, 24, 8, SewerRaid),
+        new("Sewers: throne room", 51, 11, 22, 8, SewerThrone),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -99,6 +104,21 @@ public static class DebugMenu
 
     // The Mayor (BGG) met in the temple; the way to The Works is open.
     static void Works() { City(); G.SetFlag("WorksOpen"); }
+
+    // About as strong as someone who has beaten twenty of dungeon 1's games.
+    static void Sewers()
+    {
+        Works();
+        G.GiveLove(100);
+        GameState.I.Actor(BattleRules.CronoId).GainExp(5000);
+        G.HealParty();
+    }
+
+    // Saved by 2B.
+    static void SewerRaid() { Sewers(); G.SetFlag("Met2B"); }
+
+    // The raid beaten, and ManaDryad left behind.
+    static void SewerThrone() { SewerRaid(); G.SetFlag("SewerRaidBeaten"); G.JoinParty("ManaDryad"); G.CatchUp("ManaDryad"); }
 
     // Its sewers beaten too: the curse is lifted, everyone is themselves again and the city is clean.
     static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }

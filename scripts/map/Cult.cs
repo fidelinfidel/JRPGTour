@@ -8,7 +8,8 @@ namespace JRPGTour;
 /// streets and homes are empty (flag TempleArgumentSeen). After it they are back in their places, in identical robes.
 /// Beating dungeon 2 (flag Dungeon2Cleared) lifts the curse: they get back the looks and lines they have in the map files.
 /// Townspeople are the ones drawn with a stock sprite. The named cast (Nakuri, Fidel, Kolthor, the Mayor) aren't touched.
-/// Viewers wear the robe too, but keep their own scenes, so they can still become followers.
+/// Viewers are robed like the rest and go only by a number. Their names and scenes, and so following Cracen, come back with
+/// everyone's looks once the curse lifts.
 /// </summary>
 public static class Cult
 {

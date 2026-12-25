@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c36a82ddp3jji"
+path="res://.godot/imported/sewers.dialogue-0bddddf4a28282f12f3dd3fefb660eb8.tres"
+
+[deps]
+
+source_file="res://dialogue/sewers.dialogue"
+dest_files=["res://.godot/imported/sewers.dialogue-0bddddf4a28282f12f3dd3fefb660eb8.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_bhoop"]
+
+[resource]
+script = ExtResource("1_bhoop")
+Name = "Barrel Hoop"
+Kind = 3
+DesignNote = "BarrelChan's gift in the sewers (dungeon 2): a bracelet."
+Slot = 4

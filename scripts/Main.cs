@@ -321,12 +321,21 @@ public partial class Main : Node
             || Map.RegionId(_player.X, _player.Y) != 1) return false;
         var pool = EncounterPool(out _);
         if (pool.Count == 0) { _stepsToBattle = int.MaxValue; return false; } // this room is done
+        // Once a room's games are all beaten it goes quiet, monsters and all.
+        var monsters = Map!.Data["monsters"].Items().Select(n => n!.GetValue<string>()).ToList();
+        if (monsters.Count > 0 && BattleRules.Rng.Next(100) < Map.Data.Int("monster_chance"))
+        {
+            var fight = monsters[BattleRules.Rng.Next(monsters.Count)].Split(';').Select(Monster.Find).OfType<Monster>().ToList();
+            _ = RunBattle(Array.Empty<TourGame>(), canEscape: true, canLose: false, fight);
+            return true;
+        }
         _ = RunBattle(new[] { pool[BattleRules.Rng.Next(pool.Count)] }, canEscape: true, canLose: false);
         return true;
     }
 
-    /// <summary>Fights over the map. Losing goes to the game over screen unless canLose is on.</summary>
-    public async Task<BattleResult> RunBattle(IReadOnlyList<TourGame> games, bool canEscape, bool canLose)
+    /// <summary>Fights over the map. Losing goes to the game over screen unless canLose is on. With a rescuer the fight
+    /// can't be won or lost: they end it after a couple of rounds.</summary>
+    public async Task<BattleResult> RunBattle(IReadOnlyList<TourGame> games, bool canEscape, bool canLose, IReadOnlyList<Monster>? monsters = null, string rescuer = "")
     {
         _inBattle = true;
         var music = AudioManager.I.CurrentBgm?.DeepClone();
@@ -353,7 +362,7 @@ public partial class Main : Node
         if (theme != null && games.Any(BattleRules.IsBoss)) theme["name"] = "Battle3"; // until bosses have their own themes
         if (BattleMusic.For(games) is { } own) AudioManager.I.PlayBattleTrack(own.track, own.stream);
         else AudioManager.I.PlayBgm(theme);
-        Battle = new BattleScreen(this, games, canEscape, shot != null ? ImageTexture.CreateFromImage(shot) : null);
+        Battle = new BattleScreen(this, games, monsters ?? Array.Empty<Monster>(), canEscape, shot != null ? ImageTexture.CreateFromImage(shot) : null, rescuer);
         AddChild(Battle);
         var result = await Battle.Run();
         Battle.QueueFree();

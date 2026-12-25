@@ -326,6 +326,21 @@ else
 do Shop("nakuri_city")
 => END
 
+~ BigCityNakuri_Miza_p0
+# Miza_Waltz comes here with the feather from the sewers' Pump Room.
+if Flag("MizaPatamonHat")
+	# Placeholder (you write this): talking to Miza_Waltz again after the trade.
+	(Placeholder) Miza_Waltz has nothing to trade right now.
+else
+	# Placeholder (you write this): the trade, the Feather for the Patamon Hat.
+	# Tone: delighted. This hat does something.
+	(Placeholder) Miza_Waltz trades the Patamon Hat for the Feather.
+	do TakeItem("Feather")
+	do GiveItem("Patamon Hat")
+	do SetFlag("MizaPatamonHat")
+	do PlaySound("Item3")
+=> END
+
 ~ BigCityNakuri_SwordDisplay_p0
 # Placeholder (you write this): the enormous sword on its stand, which is always for sale and never affordable.
 # Tone: reverent; the price tag spoils it.
@@ -690,11 +705,10 @@ do PlaySound("Move", 80)
 do GoTo("BigCitySquare", 39, 1, "down")
 => END
 
-# The way into dungeon 2, the sewers, which isn't built yet.
+# The way into dungeon 2, the sewers (dialogue/sewers.dialogue).
 ~ BigCityWorks_SewerMouth_p0
-# Placeholder (you write this): the way down to the sewers, which can't be entered yet.
-# Tone: the smell alone is a barrier.
-(Placeholder) The way down to the sewers, which can't be entered yet.
+do PlaySound("Move", 80)
+do GoTo("SewerOutfall", 13, 21, "up")
 => END
 
 ~ BigCityWorks_SewerGuard_p0

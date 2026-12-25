@@ -143,6 +143,9 @@ public partial class BattleScreen
             case "leif_alone":
                 if (!await Misses(who)) await Hit(who, StillStanding(c.Target!), BattleRules.LeifAlone);
                 break;
+            case "boom_bubble": // the Patamon hat's
+                if (!await Misses(who)) await Hit(who, StillStanding(c.Target!), BattleRules.BoomBubble);
+                break;
             case "pun_ishment":
                 if (await Misses(who)) break;
                 foreach (var e in _enemies.Where(e => e.Alive).ToList()) await Hit(who, e, BattleRules.Punishment);
@@ -152,7 +155,7 @@ public partial class BattleScreen
             case "dragon_quest_ion":
             {
                 var target = StillStanding(c.Target!);
-                if (BattleRules.Chance(BattleRules.IsBoss(target.Game!) ? BattleRules.ConfuseBossChance : BattleRules.ConfuseChance))
+                if (BattleRules.Chance(target.Boss != null ? BattleRules.ConfuseBossChance : BattleRules.ConfuseChance))
                     await Afflict(new[] { target }, Ail.Confused);
                 else await Say("Nothing happens.", 40);
                 break;

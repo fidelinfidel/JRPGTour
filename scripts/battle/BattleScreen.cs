@@ -7,7 +7,7 @@ using Godot;
 namespace JRPGTour;
 
 /// <summary>
-/// A battle (doc: Battle system): front view, tour games as box-art cards along the top, the party's faces, HP and MP
+/// A battle (doc: Battle system): front view, tour games as box-art cards (and monsters) along the top, the party's faces, HP and MP
 /// along the bottom, followers top right. Everyone picks a command, then the round plays out in AGI order.
 /// Hold Confirm to hurry the messages along. Skills and Items are in BattleSkills.cs.
 /// </summary>
@@ -50,15 +50,19 @@ public partial class BattleScreen : CanvasLayer
     internal IEnumerable<Battler> Enemies => _enemies;
     internal IEnumerable<Battler> Party => _party;
 
-    public BattleScreen(Main main, IEnumerable<TourGame> games, bool canEscape, Texture2D? backdrop)
+    /// <summary>Who saves the party after a couple of rounds of a fight that can't be won, or "" for a normal fight.</summary>
+    readonly string _rescuer;
+
+    public BattleScreen(Main main, IEnumerable<TourGame> games, IEnumerable<Monster> monsters, bool canEscape, Texture2D? backdrop, string rescuer = "")
     {
+        _rescuer = rescuer;
         _main = main;
         _canEscape = canEscape;
         _backdrop = backdrop;
         var s = GameState.I;
         _party = s.Members.Select(a => new Battler(a, s.NextBattleBuffs)).ToList();
         s.NextBattleBuffs.Clear();
-        _enemies = games.Select(g => new Battler(g)).ToList();
+        _enemies = games.Select(g => new Battler(g)).Concat(monsters.Select(m => new Battler(m))).ToList();
         Layer = 30;
     }
 
@@ -174,15 +178,16 @@ public partial class BattleScreen : CanvasLayer
         var view = new Control { Position = new Vector2(centre - cw / 2, 84), Size = new Vector2(cw, ch), MouseFilter = Control.MouseFilterEnum.Ignore };
         view.PivotOffset = view.Size / 2;
         _stage.AddChild(view);
-        var monster = b.FinalForm ? null : Assets.Graphic("Battlers", b.Boss!.Forms[b.Form].Battler);
+        var monster = b.Monster != null ? MonsterPicture(b.Monster) : b.FinalForm ? null : Assets.Graphic("Battlers", b.Boss!.Forms[b.Form].Battler);
         if (monster != null)
         {
             // Standing on the same line as the cards, as big as its room allows.
             float scale = Math.Min(Math.Min(room, 200) / monster.GetWidth(), ch / monster.GetHeight());
-            var size = monster.GetSize() * Math.Min(1, scale);
+            var size = monster.GetSize() * (b.Monster?.Sprite is { Length: > 0 } ? Math.Clamp((int)scale, 1, 4) : Math.Min(1, scale));
             view.AddChild(new TextureRect
             {
                 Texture = monster,
+                TextureFilter = b.Monster?.Sprite is { Length: > 0 } ? CanvasItem.TextureFilterEnum.Nearest : CanvasItem.TextureFilterEnum.ParentNode,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 Position = new Vector2((cw - size.X) / 2, ch - size.Y),
                 Size = size,
@@ -195,7 +200,7 @@ public partial class BattleScreen : CanvasLayer
             Rect(view, new Color("f2ead6"), new Vector2(-5, -5), new Vector2(cw + 10, ch + 10));
             Rect(view, new Color("2a2036"), new Vector2(-2, -2), new Vector2(cw + 4, ch + 4));
         }
-        if (monster == null && b.Game!.BoxArt != null)
+        if (monster == null && b.Game?.BoxArt != null)
             view.AddChild(new TextureRect
             {
                 Texture = b.Game.BoxArt,
@@ -213,6 +218,16 @@ public partial class BattleScreen : CanvasLayer
         AddBar(b, view, new Vector2(0, ch + 32), cw, null);
         _marks[b] = (Marks(view, new Vector2(2, 2)), 24);
         _views[b] = view;
+    }
+
+    /// <summary>A monster's own picture, or its walking sprite, standing still and facing the party.</summary>
+    static Texture2D? MonsterPicture(Monster m)
+    {
+        if (m.Sprite == "") return Assets.Graphic("Battlers", m.Picture);
+        if (Assets.Graphic("Characters", m.Sprite) is not { } sheet) return null;
+        bool single = m.Sprite.StartsWith('$');
+        float w = sheet.GetWidth() / (single ? 3f : 12f), h = sheet.GetHeight() / (single ? 4f : 8f);
+        return new AtlasTexture { Atlas = sheet, Region = new Rect2((m.SpriteIndex % 4 * 3 + 1) * w, m.SpriteIndex / 4 * 4 * h, w, h) };
     }
 
     static Control Marks(Control view, Vector2 at)
@@ -324,9 +339,9 @@ public partial class BattleScreen : CanvasLayer
         foreach (var e in _enemies)
         {
             await Say($"{e.Name} appears!", 45);
-            await Say($"Chosen by {e.Game!.PickedBy}.", 45);
+            if (e.Game != null) await Say($"Chosen by {e.Game.PickedBy}.", 45);
         }
-        while (true)
+        for (int round = 1; ; round++)
         {
             await CoffeeBreaks();
             var choices = await ChooseCommands();
@@ -335,7 +350,12 @@ public partial class BattleScreen : CanvasLayer
             {
                 if (!c.Who.Present) continue;
                 await Play(c);
-                if (_enemies.All(e => !e.Alive)) { await Win(); return BattleResult.Won; }
+                if (_rescuer != "")
+                {
+                    if (_party.All(m => !m.Alive)) break;
+                    await Refill();
+                }
+                if (Beaten) { await Win(); return BattleResult.Won; }
                 if (_party.All(m => !m.Alive))
                 {
                     await Say("The party has fallen.", 90);
@@ -345,8 +365,40 @@ public partial class BattleScreen : CanvasLayer
             }
             foreach (var b in _party.Concat(_enemies)) b.EndRound();
             RefreshMarks();
+            if (_rescuer != "" && (round >= BattleRules.RescueRounds || _party.All(m => !m.Alive)))
+            {
+                await Rescue();
+                await Win();
+                return BattleResult.Won;
+            }
             if (await DayPasses()) return BattleResult.Lost;
         }
+    }
+
+    bool Beaten => _enemies.All(e => !e.Alive || e.Monster is { LastStanding: true });
+
+    /// <summary>In a fight that can't be won, there is always another one.</summary>
+    async Task Refill()
+    {
+        foreach (var e in _enemies.Where(e => !e.Alive).ToList())
+        {
+            e.Refill();
+            _views[e].Modulate = Colors.White;
+            RefreshHp();
+            Sound("Water1");
+            await Say($"Another {e.Name} crawls out!", 40);
+        }
+    }
+
+    /// <summary>Somebody drops in and clears the screen.</summary>
+    async Task Rescue()
+    {
+        AudioManager.I.StopBgm();
+        await Say("There are too many of them...", 70);
+        Sound("Sword4");
+        FlashScreen();
+        await Say($"{_rescuer} drops in!", 70);
+        foreach (var e in _enemies.Where(e => e.Alive).ToList()) await Land(e, e.Take(9999), big: true);
     }
 
     async Task<List<Choice>> ChooseCommands()
@@ -399,6 +451,7 @@ public partial class BattleScreen : CanvasLayer
             Act.Skills => SkillsOf(who).Count > 0,
             Act.Items => BattleItems(chosen).Count > 0,
             Act.Skip => _canEscape,
+            Act.Rate => _enemies.Any(e => e.Alive && e.Game != null), // monsters have no score to guess
             _ => true,
         }).ToArray();
         int index = 0;
@@ -419,7 +472,7 @@ public partial class BattleScreen : CanvasLayer
                 if (pick != null) return pick;
                 continue;
             }
-            var target = await ChooseTarget();
+            var target = await ChooseTarget(rate: act == Act.Rate);
             if (target == null) continue;
             if (act == Act.Attack) return new Choice(who, act, target);
             int score = await ChooseScore();
@@ -428,9 +481,9 @@ public partial class BattleScreen : CanvasLayer
     }
 
     /// <summary>Left/Right between the enemies still standing; with one left there is nothing to pick.</summary>
-    async Task<Battler?> ChooseTarget()
+    async Task<Battler?> ChooseTarget(bool rate = false)
     {
-        var alive = _enemies.Where(e => e.Alive).ToList();
+        var alive = _enemies.Where(e => e.Alive && (!rate || e.Game != null)).ToList();
         if (alive.Count == 1) return alive[0];
         int i = 0;
         try
@@ -500,7 +553,7 @@ public partial class BattleScreen : CanvasLayer
     async Task Play(Choice c)
     {
         if (c.Act == Act.Defend) { await Say($"{c.Who.Name} defends.", 30); return; }
-        if (c.Who.Game != null)
+        if (c.Who.IsEnemy)
         {
             var standing = _party.Where(m => m.Present).ToList();
             if (c.Who.Has(Ail.Confused) && BattleRules.Chance(BattleRules.ConfusedHitsOwn))
@@ -518,14 +571,17 @@ public partial class BattleScreen : CanvasLayer
                     c.Who.Charging = true;
                     Sound("Darkness3");
                     Bump(_views[c.Who]);
-                    await Say($"{c.Who.Name} is preparing its {boss.BigAttack}!", 70);
+                    await Say($"{c.Who.Name} {(boss.Warning != "" ? boss.Warning : $"is preparing its {boss.BigAttack}!")}", 70);
                     return;
                 }
             }
+            if (c.Who.Monster is { Steals: > 0 } thief && victim.Actor != null) { await Steal(c.Who, thief); return; }
             AudioManager.I.PlaySystemSe(9);
             Bump(_views[c.Who]);
-            await Say($"{c.Who.Name} attacks!", 24);
-            if (!await Misses(c.Who)) await Hit(c.Who, victim, 1);
+            await Say($"{c.Who.Name} {c.Who.Monster?.Attack ?? "attacks"}!", 24);
+            if (await Misses(c.Who)) return;
+            await Hit(c.Who, victim, 1);
+            if (c.Who.Monster is { Blinds: > 0 } m && victim.Alive && BattleRules.Chance(m.Blinds)) await Afflict(new[] { victim }, Ail.Blind);
             return;
         }
         if (c.Act == Act.Skills) { await UseSkill(c); return; }
@@ -538,12 +594,13 @@ public partial class BattleScreen : CanvasLayer
             if (!await Misses(c.Who)) await Hit(c.Who, target, 1);
             return;
         }
-        float multiplier = BattleRules.RateMultiplier(target.Game!, c.Score);
+        if (target.Game == null) { await Hit(c.Who, target, 1); return; }
+        float multiplier = BattleRules.RateMultiplier(target.Game, c.Score);
         await Say($"{c.Who.Name} rates {target.Name} {c.Score} out of 10.", 45);
         if (multiplier >= 3)
         {
             await Say("Critical hit!", 30);
-            if (target.Game!.Verdict != "") await Say(Verdict(target.Game), 60);
+            if (target.Game.Verdict != "") await Say(Verdict(target.Game), 60);
         }
         else if (multiplier > 1) await Say("Close! A strong hit.", 40);
         else await Say("(Placeholder) Someone in chat argues about the rating.", 50); // Placeholder: these lines are the user's to write
@@ -560,7 +617,7 @@ public partial class BattleScreen : CanvasLayer
     async Task Land(Battler target, int damage, bool big)
     {
         var view = _views[target];
-        bool enemy = target.Game != null;
+        bool enemy = target.IsEnemy;
         if (enemy) AudioManager.I.PlaySe(new System.Text.Json.Nodes.JsonObject { ["name"] = big ? "Slash10" : "Slash1", ["volume"] = 80, ["pitch"] = 100 });
         AudioManager.I.PlaySystemSe(enemy ? 10 : 14);
         RefreshHp();
@@ -569,9 +626,27 @@ public partial class BattleScreen : CanvasLayer
         await Say($"{target.Name} takes {damage} damage.", 40);
         if (target.Alive) return;
         if (!target.FinalForm) { await ChangeForm(target); return; }
-        AudioManager.I.PlaySystemSe(enemy ? (BattleRules.IsBoss(target.Game!) ? 12 : 11) : 15);
+        AudioManager.I.PlaySystemSe(enemy ? (target.Boss != null ? 12 : 11) : 15);
         if (enemy) view.CreateTween().TweenProperty(view, "modulate", new Color(1, 0.3f, 0.6f, 0), 0.5f);
         await Say(enemy ? $"{target.Name} is beaten!" : $"{target.Name} falls!", 50);
+    }
+
+    /// <summary>A thief takes some Bits, and is off with them on its next turn.</summary>
+    async Task Steal(Battler who, Monster thief)
+    {
+        Bump(_views[who]);
+        if (who.Stolen == 0 && GameState.I.Gold > 0)
+        {
+            who.Stolen = Math.Min(thief.Steals, GameState.I.Gold);
+            GameState.I.GainGold(-who.Stolen);
+            Sound("Shop");
+            await Say($"{who.Name} steals {who.Stolen} {Database.I.Currency}!", 50);
+            return;
+        }
+        who.Flee();
+        AudioManager.I.PlaySystemSe(8);
+        _views[who].CreateTween().TweenProperty(_views[who], "modulate:a", 0f, 0.4f);
+        await Say($"{who.Name} runs away!", 50);
     }
 
     /// <summary>A boss's attack on everyone, announced the turn before.</summary>
@@ -584,13 +659,20 @@ public partial class BattleScreen : CanvasLayer
         if (await Misses(who)) return;
         FlashScreen();
         Sound("Explosion3");
-        foreach (var m in _party.Where(m => m.Present).ToList()) await Hit(who, m, boss.BigAttackPower);
+        foreach (var m in _party.Where(m => m.Present).ToList()) 
+        {
+            if (!boss.Wipes || m.Defending) { await Hit(who, m, boss.BigAttackPower); continue; }
+            if (m.Actor!.Id == BattleRules.CronoId && _party.FirstOrDefault(p => p.Present && p.Defending) is { } cover)
+                await Say($"{m.Name} hides behind {cover.Name}.", 45);
+            else await Land(m, m.Take(m.Hp), big: true);
+        }
     }
 
     /// <summary>A boss's form is beaten: the next takes its place. The last is always the box art.</summary>
     async Task ChangeForm(Battler boss)
     {
         var old = _views[boss];
+        if (boss.Boss!.Digivolves && boss.Form + 1 < boss.Boss.Forms.Length) { await Digivolve(boss, old); return; }
         Sound("Monster2");
         old.CreateTween().TweenProperty(old, "modulate:a", 0f, 0.5f);
         FlashScreen();
@@ -604,7 +686,25 @@ public partial class BattleScreen : CanvasLayer
         if (boss.FinalForm && boss.Boss!.Days > 0) { _days = -1; RefreshDays(); } // made it in time
         RefreshHp();
         Sound(boss.FinalForm ? "Thunder9" : "Darkness5");
-        await Say(boss.FinalForm ? $"{boss.Name} shows its final form!" : $"{boss.Name} changes form!", 70);
+        await Say(boss.FinalForm ? $"{boss.Name} {boss.Boss!.LastForm}" : $"{boss.Name} {boss.Boss!.NextForm}", 70);
+    }
+
+    /// <summary>The next form, by way of the full cutscene.</summary>
+    async Task Digivolve(Battler boss, Control old)
+    {
+        var forms = boss.Boss!.Forms;
+        var tint = new Color(new[] { "e07020", "8040e0", "e8b820" }[Math.Min(boss.Form, 2)]);
+        var scene = new DigivolveScene(forms[boss.Form], forms[boss.Form + 1], tint);
+        AddChild(scene);
+        old.QueueFree();
+        boss.NextForm();
+        AddEnemy(boss);
+        RefreshHp();
+        await scene.Play(_main, Sound);
+        scene.QueueFree();
+        FlashScreen();
+        Bump(_views[boss]);
+        await Say($"{boss.Name} {boss.Boss.NextForm}", 50);
     }
 
     /// <summary>The boss's calendar moves on a day each round until its final form. True when time is up.</summary>
@@ -643,14 +743,16 @@ public partial class BattleScreen : CanvasLayer
     async Task Win()
     {
         var s = GameState.I;
-        var games = _enemies.Select(e => e.Game!).ToList();
+        var games = _enemies.Select(e => e.Game).OfType<TourGame>().ToList();
+        var monsters = _enemies.Where(e => e.Monster != null && !e.Fled).ToList();
         AudioManager.I.StopBgm();
         AudioManager.I.PlayMe(Database.I.System.VictoryMe?.ToJson());
 
         foreach (var g in games) s.Dex.Add(g.Number);
-        s.LoveOfJrpgs += BattleRules.LovePerGame * games.Count;
+        int love = BattleRules.LovePerGame * games.Count + BattleRules.LovePerMonster * monsters.Count(m => !m.Alive);
+        s.LoveOfJrpgs += love;
         s.Followers += BattleRules.FollowersPerBattle;
-        int bits = games.Sum(BattleRules.Bits), exp = games.Sum(BattleRules.Exp);
+        int bits = games.Sum(BattleRules.Bits) + monsters.Sum(m => m.Monster!.Bits + m.Stolen), exp = games.Sum(BattleRules.Exp) + monsters.Sum(m => m.Monster!.Exp);
         s.GainGold(bits);
         foreach (var m in _party.Where(m => !m.Alive)) m.Actor!.Hp = 1; // the fallen get back up after a win
         var ups = _party.Where(m => m.Actor!.Id != GameActor.CracenId && m.Actor.GainExp(exp)).Select(m => m.Actor!).ToList();
@@ -661,7 +763,7 @@ public partial class BattleScreen : CanvasLayer
             await Say($"{g.Name} joins the JRPGRPG List Dex.", 30, wait: true);
             if (g.Verdict != "") await Say(Verdict(g), 30, wait: true);
         }
-        await Say($"{bits} {Database.I.Currency} and {exp} EXP.\nLove of JRPGs +{BattleRules.LovePerGame * games.Count}. Followers +{BattleRules.FollowersPerBattle}.", 30, wait: true);
+        await Say($"{bits} {Database.I.Currency} and {exp} EXP.\nLove of JRPGs +{love}. Followers +{BattleRules.FollowersPerBattle}.", 30, wait: true);
         foreach (var a in ups)
         {
             AudioManager.I.PlaySystemSe(16);

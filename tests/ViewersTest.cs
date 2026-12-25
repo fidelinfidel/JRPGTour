@@ -42,7 +42,12 @@ public partial class ViewersTest : Node
         GetTree().Quit(_bad.Count);
     }
 
-    async Task To(string area) { await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, area)); await Wait(30); }
+    async Task To(string area)
+    {
+        await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, area));
+        if (area.StartsWith("Big city")) GameApi.I.SetFlag("Dungeon2Cleared"); // until then they are robed, with numbers for names
+        await Wait(30);
+    }
 
     void Is(bool ok, string what) { if (!ok) _bad.Add(what); }
 

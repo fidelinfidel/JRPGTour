@@ -192,6 +192,20 @@ public partial class GameApi : Node
         _main?.Map?.Player.RefreshFromParty();
     }
 
+    /// <summary>Raises a new member to the level of the party's highest (Cracen doesn't count: he has no levels), healed.</summary>
+    public void CatchUp(string actor)
+    {
+        Cmd();
+        int id = ActorId(actor);
+        if (id == 0) return;
+        var a = GameState.I.Actor(id);
+        a.Level = Math.Max(a.Level, GameState.I.Members.Where(m => m.Id != GameActor.CracenId).Select(m => m.Level).DefaultIfEmpty(1).Max());
+        a.RecoverAll();
+    }
+
+    /// <summary>Whether Miza_Waltz's three channels in the sewers are all dry.</summary>
+    public bool SewerDrained() { Cmd(); return SewerPump.AllDrained; }
+
     public void LeaveParty(string actor)
     {
         Cmd();
@@ -626,20 +640,29 @@ public partial class GameApi : Node
         return M.Transfer(id, x, y, Keys.Direction(facing), fadeType);
     }
 
-    /// <summary>Fights tour games by name ("Quest 64", or several with ; between them). True on a win, false if the
+    /// <summary>A fight that can't be won or lost: after two rounds the rescuer drops in and finishes it.</summary>
+    public async Task RescueBattle(string enemies, string rescuer)
+    {
+        Cmd();
+        await M.RunBattle(Array.Empty<TourGame>(), canEscape: false, canLose: true, enemies.Split(';').Select(Monster.Find).OfType<Monster>().ToList(), rescuer);
+    }
+
+    /// <summary>Fights tour games or monsters by name ("Quest 64", or several with ; between them). True on a win, false if the
     /// party escapes. Losing is a game over, unless canLose is on: then the scene carries on with false.</summary>
     public async Task<bool> StartBattle(string enemies, bool canEscape = true, bool canLose = false)
     {
         Cmd();
         var games = new List<TourGame>();
+        var monsters = new List<Monster>();
         foreach (var name in enemies.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         {
             var game = Database.I.Tour.Games.FirstOrDefault(g => Keys.Normalize(g.Name) == Keys.Normalize(name));
             if (game != null) games.Add(game);
-            else GD.PushWarning($"Scene: no tour game called \"{name}\" to fight.");
+            else if (Monster.Find(name) is { } monster) monsters.Add(monster);
+            else GD.PushWarning($"Scene: no tour game or monster called \"{name}\" to fight.");
         }
-        if (games.Count == 0) return true; // nobody to fight counts as a win
-        return await M.RunBattle(games, canEscape, canLose) == BattleResult.Won;
+        if (games.Count + monsters.Count == 0) return true; // nobody to fight counts as a win
+        return await M.RunBattle(games, canEscape, canLose, monsters) == BattleResult.Won;
     }
 
     public Task<bool> OpenSave() { Cmd(); return M.OpenSaveScreen(); }

@@ -106,7 +106,7 @@ public partial class MapEvent : Character
         Trigger = page.Int("trigger");
         List = page["list"]!.AsArray();
         Scene = Main.SceneReference(List);
-        if (_robed && Scene != null && !EventName.StartsWith("Viewer ")) Scene = ("cult", "Cultist");
+        if (_robed && Scene != null) Scene = ("cult", "Cultist");
         if (Scene == null && List.Count > 1)
             GD.PushWarning($"Map {Map.MapId} event {Id} ({Name}) has RPG Maker commands but no scene; it won't run.");
         RefreshGraphic();

@@ -84,11 +84,17 @@ public static class BattleRules
     // -- rewards --
     public static int Bits(TourGame g) => (int)MathF.Round((11 - (g.Rating > 0 ? g.Rating : 5)) * 10);
     public static int Exp(TourGame g) => EnemyHp(g) / 4;
-    public const int LovePerGame = 5, FollowersPerBattle = 1;
+    public const int LovePerGame = 5, LovePerMonster = 1, FollowersPerBattle = 1;
     /// <summary>What a viewer brings for each game they picked, once it is in the Dex and Cracen has talked to them.</summary>
     public const int FollowersPerPick = 5;
     /// <summary>EXP needed to go from this level to the next.</summary>
     public static int ExpToNext(int level) => 60 * level;
+
+    // -- monsters --
+    /// <summary>Rounds the party holds out in a fight that somebody rescues them from.</summary>
+    public const int RescueRounds = 2;
+    /// <summary>The Patamon Hat's Boom Bubble.</summary>
+    public const float BoomBubble = 1.5f;
 
     // -- random battles --
     /// <summary>The games a room can still throw at you: its list, minus the ones already in the Dex.</summary>
@@ -107,12 +113,17 @@ public static class BattleRules
 /// <summary>Confused enemies may hit their own side; blind and tipsy ones may miss.</summary>
 public enum Ail { Confused, Blind, Tipsy }
 
-/// <summary>Someone in a battle: a party member or a tour game.</summary>
+/// <summary>Someone in a battle: a party member, a tour game or a monster.</summary>
 public class Battler
 {
     public string Name = "";
     public GameActor? Actor;
     public TourGame? Game;
+    public Monster? Monster;
+    public bool IsEnemy => Actor == null;
+    /// <summary>Bits a thief has on it, and whether it got away.</summary>
+    public int Stolen;
+    public bool Fled { get; private set; }
     public bool Defending;
     int _hp;
     int _mhp;
@@ -144,6 +155,18 @@ public class Battler
         Boss = BossFight.Of(game);
         StartForm();
     }
+
+    public Battler(Monster monster)
+    {
+        Monster = monster;
+        Name = monster.Name;
+        _hp = _mhp = monster.Hp;
+    }
+
+    /// <summary>Runs from the battle.</summary>
+    public void Flee() { Fled = true; _hp = 0; }
+    /// <summary>Another just like it takes its place.</summary>
+    public void Refill() => _hp = _mhp;
 
     void StartForm()
     {
@@ -195,6 +218,7 @@ public class Battler
     float Base(Stat s)
     {
         if (Actor != null) return Actor.Param(s) * _buffs.GetValueOrDefault(s, 1);
+        if (Monster != null) return s switch { Stat.Atk => Monster.Atk, Stat.Def => Monster.Def, _ => Monster.Agi };
         return s switch
         {
             Stat.Atk => BattleRules.EnemyAtk(Game!),
@@ -211,7 +235,7 @@ public class Battler
     {
         if (Defending) damage = Math.Max(1, (int)MathF.Round(damage * BattleRules.DefendMultiplier));
         if (Game != null && BattleRules.FallsInOneHit(Game)) damage = Math.Max(damage, Hp);
-        Hp = Math.Max(0, Hp - damage);
+        Hp = Math.Max(Monster is { LastStanding: true } ? 1 : 0, Hp - damage);
         if (Hp == 0) { _changes.Clear(); _ails.Clear(); Charging = false; }
         return damage;
     }

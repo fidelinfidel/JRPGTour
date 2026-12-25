@@ -95,8 +95,11 @@ public partial class GameMap : Node2D
         foreach (var e in Events) e.Visible = shown(e);
     }
 
+    readonly Dictionary<Vector2I, (int source, Vector2I tile)> _sludge = new();
+
     public void Refresh()
     {
+        if (Data["channels"] != null) SewerPump.Show(this, _layers[1], _sludge);
         if (Cult.InCity(MapId)) CleanCity.Show(_layers[0].TileSet, GameApi.I.Flag("Dungeon2Cleared"));
         foreach (var e in Events) e.Refresh();
     }
