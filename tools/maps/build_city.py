@@ -72,11 +72,11 @@ class Street(Room):
         self.event(event, x + door, bottom, touch=True)
         self.fronts.append((x + door, bottom + 1))
 
-    def mess(self, kind, x, y, stays=False):
+    def mess(self, kind, x, y):
         n = sum(e["name"].startswith("Poop") for e in self.events) + 1
-        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], solid=kind != "splats", scene=False, fixed=True, gone=0 if stays else CLEARED, animate=kind == "heap")
+        self.event(f"Poop{n}", x, y, sprite=(POOP, 0), facing=ROW[kind], solid=kind != "splats", scene=False, fixed=True, gone=CLEARED, animate=kind == "heap")
         if kind == "heap":
-            self.event(f"Poop{n}Side", x + 1, y, scene=False, fixed=True, gone=0 if stays else CLEARED)
+            self.event(f"Poop{n}Side", x + 1, y, scene=False, fixed=True, gone=CLEARED)
 
     def exits(self, xs, y):
         for i, x in enumerate(xs): self.event(f"Exit{i + 1}", x, y, touch=True, solid=False)
@@ -149,7 +149,7 @@ def market():
     for i in range(4): r.event(f"North{i + 1}", 26 + i, 0, touch=True, solid=False)
     for i in range(5): r.event(f"West{i + 1}", 0, 14 + i, touch=True, solid=False)
     # the mess
-    r.mess("heap", 27, 21, stays=True)
+    r.mess("heap", 27, 21)
     for k, x, y in (("heap", 32, 16), ("heap", 6, 17), ("swirl", 18, 15), ("swirl", 40, 28), ("swirl", 23, 28), ("swirl", 50, 16), ("small", 12, 16), ("small", 36, 18), ("small", 46, 15),
                     ("small", 28, 10), ("small", 19, 24), ("small", 11, 29), ("small", 29, 31), ("small", 34, 27), ("swirl", 17, 4)): r.mess(k, x, y)
     # townsfolk (stand-in sprites)
@@ -238,7 +238,7 @@ def temple():
     for y in (13, 15, 17, 19): r.put("pew", 4, y); r.put("pew", 16, y)
     r.put("cage lift", 17, 4); r.put("bookshelf", 3, 4)
     r.scatter("cracks", (6, 11), (15, 22), layer="Ground2"); r.scatter("poop splats", (6, 21), layer="Ground2")
-    r.event("BGG", 11, 9, sprite=("$BGG", 0), facing=8, gone=WORKS_OPEN); r.event("Altar", 11, 7)
+    r.event("Mayor", 11, 9, sprite=("$BGG_Hooded", 0), facing=8, gone=WORKS_OPEN); r.event("Altar", 11, 7)
     r.event("Lift", 18, 7); r.event("Acolyte", 5, 10, sprite=("Actor4", 7)); r.event("Worshipper", 17, 18, sprite=("Actor5", 6), facing=8)
     r.exits((11,), 24); r.check((11, 23))
     return r, 25

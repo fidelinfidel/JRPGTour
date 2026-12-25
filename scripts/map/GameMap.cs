@@ -97,6 +97,7 @@ public partial class GameMap : Node2D
 
     public void Refresh()
     {
+        if (Cult.InCity(MapId)) CleanCity.Show(_layers[0].TileSet, GameApi.I.Flag("Dungeon2Cleared"));
         foreach (var e in Events) e.Refresh();
     }
 

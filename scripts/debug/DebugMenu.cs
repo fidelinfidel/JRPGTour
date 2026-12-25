@@ -56,6 +56,7 @@ public static class DebugMenu
         new("Big city: a viewers' home", 45, 9, 11, 8, CityClean),
         new("Camp (everyone there)", 46, 9, 12, 8, InCamp),
         new("Big city: first arrival", 21, 16, 24, 8, CityArrival),
+        new("Big city: temple argument", 26, 11, 23, 8, EmptyCity),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -89,13 +90,16 @@ public static class DebugMenu
     // The Persona 5 cave beaten, but never been to the big city: its arrival scene plays.
     static void CityArrival() { World(); G.SetFlag("Dungeon1Cleared"); }
 
-    // The arrival scene seen.
-    static void City() { CityArrival(); G.SetFlag("CityArrivalSeen"); }
+    // The arrival scene seen; everyone is in the temple, and their argument plays on going in.
+    static void EmptyCity() { CityArrival(); G.SetFlag("CityArrivalSeen"); }
 
-    // BGG met in the temple; the way to The Works is open.
+    // The argument heard: the townspeople are back in the streets, in their robes.
+    static void City() { EmptyCity(); G.SetFlag("TempleArgumentSeen"); }
+
+    // The Mayor (BGG) met in the temple; the way to The Works is open.
     static void Works() { City(); G.SetFlag("WorksOpen"); }
 
-    // Its sewers beaten too: the streets are clean, except for one heap.
+    // Its sewers beaten too: the curse is lifted, everyone is themselves again and the city is clean.
     static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }
 
     // Camp, set up outside the big city, with the whole party.

@@ -8,7 +8,7 @@ namespace JRPGTour;
 /// <summary>
 /// The big city's streets and buildings (maps 21-33), played with real key presses. Ten parts that can run at the same time:
 /// --part=1 the South Gate and the way up to Market Street and back, --part=2 Market Street's doors, people and signs,
-/// --part=3 Nakuri's shop and the inn, --part=4 the streets after dungeon 2 (clean, but for one heap),
+/// --part=3 Nakuri's shop and the inn, --part=4 the streets after dungeon 2: no poop on any map, everyone unrobed,
 /// --part=5 Temple Square before the temple scene, --part=6 the temple scene and through to The Works, --part=7 The Works,
 /// --part=8 Tin Row, --part=9 the bar, the forge and the flat,
 /// --part=10 after dungeon 2: the clean square, the temple lift, Topside and the mayor's office.
@@ -114,9 +114,34 @@ public partial class CityTest : Node
     {
         await Go(27, 24); await Shot();
         var left = _main.Map!.Events.Where(e => e.CharacterName.Contains("Poop")).Select(e => $"{e.X},{e.Y}").ToList();
-        if (left.Count != 1 || left[0] != "27,21") _bad.Add("left on the clean street: " + string.Join(",", left));
-        await Go(32, 16);                                            // where a heap stood before
+        if (left.Count > 0) _bad.Add("left on the clean street: " + string.Join(",", left));
+        await Go(27, 21); await Go(32, 16);                          // where heaps stood before
         await Shot();
+        await TalkTo("Complainer");
+        await Go(24, 27); await Shot();                              // the well
+        foreach (var (map, x, y) in new[] { (21, 16, 18), (22, 8, 29), (23, 10, 15), (24, 10, 13), (25, 13, 27), (25, 4, 26), (26, 11, 14), (27, 17, 14), (27, 12, 14), (28, 15, 20), (28, 6, 20), (29, 9, 12), (30, 8, 12),
+                     (31, 8, 12), (32, 16, 14), (33, 8, 10), (40, 8, 8), (41, 8, 8), (42, 8, 8), (43, 8, 8), (44, 8, 8), (45, 8, 8) })
+        {
+            await GameApi.I.GoTo(Database.I.System.Maps[map], x, y, "down"); await Wait(20);
+            if (Poops() > 0) _bad.Add($"{Poops()} poops left on map {map}");
+            foreach (var e in _main.Map!.Events.Where(e => e.CharacterName == Cult.Robe)) _bad.Add($"{e.EventName} is still robed on map {map}");
+            foreach (var e in _main.Map!.Events.Where(e => Cult.IsMember(_main.Map!, e.Data) && (!e.HasPage || e.Scene?.file == "cult"))) _bad.Add($"{e.EventName} isn't back to normal on map {map}");
+            await Shot();
+        }
+        // The pictures of the sludge: blue now, and green again in a game where the dungeon isn't beaten.
+        if (Sludge().G > Sludge().B) _bad.Add("the sludge is still green");
+        GameApi.I.SetFlag("Dungeon2Cleared", false); await Wait(5);
+        if (Sludge().G < Sludge().B) _bad.Add("the sludge didn't come back in an earlier game");
+    }
+
+    /// The colour in the middle of the first sludge tile, as the map draws it.
+    Color Sludge()
+    {
+        var tiles = _main.Map!.GetNode<TileMapLayer>("Ground").TileSet;
+        var picture = Enumerable.Range(0, tiles.GetSourceCount()).Select(i => tiles.GetSource(tiles.GetSourceId(i))).OfType<TileSetAtlasSource>()
+            .First(s => s.Texture.ResourcePath.EndsWith("city_terrain.png")).Texture.GetImage();
+        if (picture.IsCompressed()) picture.Decompress();
+        return picture.GetPixel(16, 5 * 32 + 16);
     }
 
     async Task Square()
@@ -144,7 +169,7 @@ public partial class CityTest : Node
         await Go(11, 10); await Face(Controls.Up); await Shot();
         await Talk(shot: true); await Wait(60); await Shot();
         if (!GameApi.I.Flag("WorksOpen")) _bad.Add("the temple scene didn't open The Works");
-        if (_main.Map!.Events.First(e => e.EventName == "BGG").CharacterName != "") _bad.Add("BGG is still there after the scene");
+        if (_main.Map!.Events.First(e => e.EventName == "Mayor").CharacterName != "") _bad.Add("the Mayor is still there after the scene");
         await TalkTo("Altar");
         await Go(11, 23); await Through(Controls.Down); At("out of the temple", 25, 21, 13);
         await TalkTo("WorksGuard");

@@ -41,9 +41,14 @@ else
 => END
 
 ~ BigCityGate_PoopSign_p0
-# Placeholder (you write this): what the crossed-out poop sign says.
-# Tone: an official notice that everyone has ignored.
-(Placeholder) What the crossed-out poop sign says.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): the crossed-out poop sign, now that it has been obeyed.
+	# Tone: smug, for a sign.
+	(Placeholder) The crossed-out poop sign, now that the poop is gone.
+else
+	# Placeholder (you write this): what the crossed-out poop sign says.
+	# Tone: an official notice that everyone has ignored.
+	(Placeholder) What the crossed-out poop sign says.
 => END
 
 ~ BigCityGate_StationHouse_p0
@@ -237,9 +242,9 @@ do GoTo("CityHomeMoss", 8, 11, "up")
 # The people and signs.
 ~ BigCityMarket_Complainer_p0
 if Flag("Dungeon2Cleared")
-	# Placeholder (you write this): the complainer, now that only one heap is left.
-	# Tone: furious that it is this one.
-	(Placeholder) The complainer, now that only one heap is left.
+	# Placeholder (you write this): the complainer, now that the big heap is gone and so is the curse.
+	# Tone: back to their sweet self, and mortified about the letters.
+	(Placeholder) The complainer, now that the big heap is gone.
 else
 	# Placeholder (you write this): someone standing over the big heap in the middle of the market.
 	# Tone: outraged, has written several letters about it.
@@ -602,26 +607,27 @@ do GoTo("CityHomeStairs", 9, 11, "up")
 (Placeholder) The last house is locked.
 => END
 
-# ---- The temple (map 26)
+# ---- The Temple of the Circle (map 26). The first visit, with everyone arguing in here, is TempleArgument in cult.dialogue.
 
-# Scene B2: BGG talks to the Twitch gods, seems to be losing it, and argues that Cracen's ratings are wrong.
+# Scene B2: the Mayor talks to the Twitch gods, seems to be losing it, and argues that Cracen's ratings are wrong.
+# He is BGG, but hooded: nothing the player sees may say so until his reveal later in the act.
 # Afterwards he is gone, and the way to The Works is open.
-~ BigCityTemple_BGG_p0
-# Placeholder (you write this): BGG at the altar, talking to the Twitch gods, before he notices you.
+~ BigCityTemple_Mayor_p0
+# Placeholder (you write this): the Mayor at the altar, talking to the Twitch gods, before he notices you.
 # Tone: one side of a conversation that is going badly for him.
-BGG: (Placeholder: BGG talks to the Twitch gods.)
+Mayor: (Placeholder: the Mayor talks to the Twitch gods.)
 do Face("this", "down")
 do Balloon("this", "exclamation")
 # Placeholder (you write this): he notices Cracen and argues that Cracen's ratings are wrong, using a real game where
 # chat's rating and Cracen's differ (pick one from the tour sheet).
 # Tone: wild-eyed and very sure of his numbers.
-BGG: (Placeholder: BGG argues that Cracen's ratings are wrong.)
+Mayor: (Placeholder: the Mayor argues that\nCracen's ratings are wrong.)
 # Placeholder (you write this): Cracen's answer.
 # Tone: unbothered; he stands by the score.
 Cracen: (Placeholder: Cracen stands by his rating.)
-# Placeholder (you write this): BGG storms off, having let slip that the sewers are the problem.
+# Placeholder (you write this): the Mayor storms off, having let slip that the sewers are the problem.
 # Tone: a mayor who has just made it worse.
-BGG: (Placeholder: BGG storms off. The way to The Works is open.)
+Mayor: (Placeholder: the Mayor storms off.\nThe way to The Works is open.)
 do FadeOut(0.5)
 do SetFlag("WorksOpen")
 do Wait(0.5)
@@ -794,9 +800,14 @@ do GoTo("BigCityFlat", 8, 12, "up")
 => END
 
 ~ BigCityTinRow_BridgeSitter_p0
-# Placeholder (you write this): someone sitting by the planks over the sludge.
-# Tone: claims to be fishing.
-(Placeholder) Someone sitting by the planks over the sludge.
+if Flag("Dungeon2Cleared")
+	# Placeholder (you write this): someone sitting by the planks, over clear water now.
+	# Tone: still fishing, and now there might be fish.
+	(Placeholder) Someone sitting by the planks, over clear water now.
+else
+	# Placeholder (you write this): someone sitting by the planks over the sludge.
+	# Tone: claims to be fishing.
+	(Placeholder) Someone sitting by the planks over the sludge.
 => END
 
 ~ BigCityTinRow_StallKeeper_p0

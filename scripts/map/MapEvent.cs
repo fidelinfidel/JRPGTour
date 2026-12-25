@@ -18,6 +18,7 @@ public partial class MapEvent : Character
     /// <summary>The scene this page runs ("scene: file ~ title"), or null for a page with nothing to run.</summary>
     public (string file, string title)? Scene { get; private set; }
     int _moveType;
+    bool _cultist, _robed; // one of the big city's townspeople, and whether they have the robe on now
     int _originalDirection = 2;
 
     public bool HasPage => _page != null && !Erased;
@@ -29,14 +30,20 @@ public partial class MapEvent : Character
         Id = data.Int("id");
         EventName = data.Str("name");
         Name = $"Event{Id:000}_{EventName}";
+        _cultist = Cult.IsMember(map, data);
         MoveTo(data.Int("x"), data.Int("y"));
     }
 
     public void Refresh()
     {
         var newPage = Erased ? null : FindProperPage();
-        if (newPage == null || !ReferenceEquals(newPage, _page))
+        if (_cultist && Cult.AllInTemple) newPage = null;
+        bool robed = _cultist && Cult.Robed;
+        if (newPage == null || !ReferenceEquals(newPage, _page) || robed != _robed)
+        {
+            _robed = robed;
             SetupPage(newPage);
+        }
     }
 
     JsonNode? FindProperPage() =>
@@ -76,6 +83,7 @@ public partial class MapEvent : Character
         TileId = g.Int("tile_id");
         CharacterName = g.Str("character_name");
         CharacterIndex = g.Int("character_index");
+        if (_robed && CharacterName != "") (CharacterName, CharacterIndex) = (Cult.Robe, 0);
         if (_originalDirection != g.Int("direction"))
         {
             Direction = g.Int("direction");
@@ -98,6 +106,7 @@ public partial class MapEvent : Character
         Trigger = page.Int("trigger");
         List = page["list"]!.AsArray();
         Scene = Main.SceneReference(List);
+        if (_robed && Scene != null && !EventName.StartsWith("Viewer ")) Scene = ("cult", "Cultist");
         if (Scene == null && List.Count > 1)
             GD.PushWarning($"Map {Map.MapId} event {Id} ({Name}) has RPG Maker commands but no scene; it won't run.");
         RefreshGraphic();

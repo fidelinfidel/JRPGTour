@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://2eovi8nt7mda"
+path="res://.godot/imported/cult.dialogue-d533db438ef8e75814f83b63d13be91b.tres"
+
+[deps]
+
+source_file="res://dialogue/cult.dialogue"
+dest_files=["res://.godot/imported/cult.dialogue-d533db438ef8e75814f83b63d13be91b.tres"]
+
+[params]
+
+defaults=true

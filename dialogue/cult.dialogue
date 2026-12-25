@@ -1,0 +1,94 @@
+# The Cult of the Circle: the big city's townspeople, all in the same robe (scripts/map/Cult.cs).
+# They worship the circle. They do not talk about the square. Everyone has a favorite number from 1 to 16.
+# The numbers are never explained: the player should work out what they are arguing about.
+# To come: a poo curse has fallen on the city and made everyone angry; normally they are peaceful and love their city.
+
+# The first time in the temple (map 26). It plays once: TempleArgumentSeen turns it off and sends everyone home.
+# From the worst number to the best, each one attacks the number before, and the last one also attacks the first.
+# TakeFloor("Cult13", "Cult") turns the camera and the crowd to a speaker, and a few of the crowd, picked at random, show
+# what they think. The speakers are Cult1 to Cult16, by number; Cult17 and up only listen.
+~ TempleArgument
+do Place("player", 11, 23, "up")
+do Face("Mayor", "down")
+do Move("player", "speed 3, up 4, speed 4")
+do Wait(0.4)
+do PanTo(11.0, 12.0, 2.0)
+do Wait(0.5)
+Mayor: Children of the Circle! One question remains.\nWhich number is the greatest?
+do PlayMusic("Battle3", 70)
+
+do TakeFloor("Cult2", "Cult")
+Cultist: Two! You get stronger by getting hit,\nso I punched my own friends for an hour!
+do TakeFloor("Cult13", "Cult")
+Cultist: Two is homework! In Thirteen you just walk\nforward! For twenty hours! It's relaxing!
+do TakeFloor("Cult15", "Cult")
+Cultist: Thirteen is a hallway! Fifteen has a road,\nfour handsome boys and a lot of cup noodles!
+do TakeFloor("Cult3", "Cult")
+Cultist: Fifteen came out half finished! Three lets you\nchange jobs any time! I was a proud onion!
+do TakeFloor("Cult11", "Cult")
+Cultist: Three ends! Eleven never has to!\nI've paid for it every month since 2002!
+do TakeFloor("Cult1", "Cult")
+Cultist: Eleven makes you wait hours for a party!\nOne hands you four heroes and four crystals!
+do TakeFloor("Cult16", "Cult")
+Cultist: One is a boat and a spreadsheet! Sixteen has\ngiant monsters, and my dog is a good boy!
+do TakeFloor("Cult8", "Cult")
+Cultist: Sixteen's dog does all the work! Eight has\na school, a ballroom and the best card game!
+do TakeFloor("Cult12", "Cult")
+Cultist: In Eight you stand there sucking magic out of\na bug! Twelve fights all by itself!
+do TakeFloor("Cult5", "Cult")
+Cultist: Twelve plays itself because you were bored!\nFive has twenty-two jobs! I've had them all!
+do TakeFloor("Cult14", "Cult")
+Cultist: Five is a job fair! Have you heard about\nFourteen's free trial?
+do TakeFloor("Cult9", "Cult")
+Cultist: Fourteen was so bad they dropped a moon on it!\nNine has a tiny wizard who'll break your heart!
+do TakeFloor("Cult4", "Cult")
+Cultist: Nine naps before every battle! Four went to\nthe moon, you spoony bard!
+do TakeFloor("Cult7", "Cult")
+Cultist: In Four everyone dies, then they all get better!\nIn Seven, when she's gone... she's gone.
+do TakeFloor("Cult10", "Cult")
+Cultist: Seven is just a big sword and big hair! Ten has\nlove, loss and underwater sports! HA! HA! HA!
+do TakeFloor("Cult6", "Cult")
+Cultist: Ten is one long hallway with a laughing problem!\nIn Six the bad guy wins, and I suplexed a train!
+# All the way round to the first one.
+do Face("Cult6", "left")
+Cultist: And Two? Two is so bad, I'd rather\npunch my own friends!
+do TakeFloor("Cult2", "Cult", 14)
+Cultist: You take that back! Halfway through Six\nyou lose the plot AND half your party!
+
+do CrowdMove("Cult", "jump 0 0, wait 0.1, jump 0 0", false)
+do CrowdBalloon("Cult", "anger")
+do StopMusic()
+do PanTo(11.0, 12.0, 0.4)
+Mayor: ENOUGH!
+do CrowdMove("Cult", "face up")
+do Wait(0.5)
+Mayor: We have argued all the way back to where we began.\nA perfect circle.
+do CrowdMove("Cult", "jump 0 0", false)
+Everyone: PRAISE THE CIRCLE!
+do Wait(0.8)
+do TakeFloor("Cult17", "Cult", 0)
+Cultist: ...What about the square?
+do CrowdBalloon("Cult", "silence")
+do PanTo(11.0, 12.0, 0.8)
+Mayor: We do NOT speak of that shape.\nGo home. All of you.
+
+# They all leave past Cracen, still at it.
+do Move("player", "right 2, face left")
+do PanBack(1.0)
+do CrowdBalloon("Cult", "anger", false)
+do CrowdLeaves("Cult", 11, 24)
+do Wait(0.5)
+# The temple's own two are back in their places when the lights come up again.
+do FadeOut(0.5)
+do Face("Mayor", "up")
+do SetFlag("TempleArgumentSeen")
+do Wait(0.3)
+do FadeIn(0.5)
+=> END
+
+# Any robed townsperson, back in the city. Who is under the hood is a secret; the number is the only clue.
+~ Cultist
+# Placeholder (you write this): a robed cultist, still cross about the argument.
+# Tone: peaceful people who have become agitated and can't say why.
+Cultist: (Placeholder: a robed cultist, still cross.\nTheir favorite number is {{FavoriteNumber()}}.)
+=> END

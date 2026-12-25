@@ -296,6 +296,75 @@ public partial class GameApi : Node
                 await M.NextFrame();
     }
 
+    // ================================================================== crowds: events whose names start the same
+
+    static System.Collections.Generic.List<MapEvent> CrowdOf(string crowd) =>
+        M.Map!.Events.Where(e => e.HasPage && Keys.Normalize(e.EventName).StartsWith(Keys.Normalize(crowd))).ToList();
+
+    Character? _hadFloor;
+
+    /// <summary>Someone in a crowd speaks up: the camera goes to them, they hop and face whoever spoke before, the rest
+    /// of the crowd turns to look, and that many of the others, picked at random, show whether they agree.
+    /// TakeFloor("Cult7", "Cult") for the events called Cult1, Cult2 and so on.</summary>
+    public async Task TakeFloor(string speaker, string crowd, int reactions = 6)
+    {
+        Cmd();
+        if (Who(speaker) is not { } c) return;
+        var others = CrowdOf(crowd).Where(e => e != c).ToList();
+        foreach (var e in others) e.TurnToward(c);
+        if (_hadFloor != null && _hadFloor != c && IsInstanceValid(_hadFloor)) c.TurnToward(_hadFloor);
+        _hadFloor = c;
+        var pan = M.PanCamera(new Vector2(c.X * 32 + 16, (c.Y + 1) * 32 + 16), Frames(0.45f));
+        c.Jump(0, 0);
+        foreach (var e in others.OrderBy(_ => GD.Randi()).Take(reactions)) React(e);
+        await pan;
+    }
+
+    static readonly string[] Opinions = { "heart", "music", "exclamation", "idea", "anger", "sweat", "cobweb", "silence", "anger", "heart" };
+
+    static async void React(MapEvent e)
+    {
+        for (int wait = (int)(GD.Randi() % 50); wait > 0; wait--) await M.NextFrame();
+        if (IsInstanceValid(e)) M.ShowBalloon(e, Array.IndexOf(BalloonNames, Opinions[GD.Randi() % Opinions.Length]));
+    }
+
+    /// <summary>Move for a whole crowd at once.</summary>
+    public async Task CrowdMove(string crowd, string route, bool wait = true)
+    {
+        Cmd();
+        var all = CrowdOf(crowd);
+        foreach (var e in all) e.ForceMoveRoute(ParseRoute(route, false));
+        if (wait) while (all.Any(e => IsInstanceValid(e) && e.IsRouteForced)) await M.NextFrame();
+    }
+
+    /// <summary>Balloon for a whole crowd at once.</summary>
+    public async Task CrowdBalloon(string crowd, string kind, bool wait = true)
+    {
+        Cmd();
+        int id = Array.IndexOf(BalloonNames, Keys.Normalize(kind));
+        if (id <= 0) { GD.PushError($"Scene: unknown balloon \"{kind}\""); return; }
+        var balloons = CrowdOf(crowd).Select(e => M.ShowBalloon(e, id)).ToList();
+        if (wait) while (balloons.Any(IsInstanceValid)) await M.NextFrame();
+    }
+
+    /// <summary>A crowd files out by a door below them, the nearest first: along to its column, down to it, and gone.
+    /// They walk through anyone in the way.</summary>
+    public async Task CrowdLeaves(string crowd, int x, int y)
+    {
+        Cmd();
+        var all = CrowdOf(crowd).OrderByDescending(e => e.Y).ThenBy(e => Math.Abs(e.X - x)).ToList();
+        for (int i = 0; i < all.Count; i++)
+        {
+            var e = all[i];
+            string along = e.X == x ? "" : $"{(e.X < x ? "right" : "left")} {Math.Abs(e.X - x)}, ";
+            e.ForceMoveRoute(ParseRoute(FormattableString.Invariant($"through on, speed 5, wait {0.05f + i * 0.14f:0.00}, {along}down {Math.Max(1, y - e.Y)}, hide"), false));
+        }
+        while (all.Any(e => IsInstanceValid(e) && e.IsRouteForced)) await M.NextFrame();
+    }
+
+    /// <summary>The number from 1 to 16 a member of the Cult of the Circle swears by. The same one every time.</summary>
+    public int FavoriteNumber(string who = "this") { Cmd(); return Who(who) is MapEvent e ? Cult.Favorite(e) : 0; }
+
     Character? Who(string who)
     {
         var map = _main?.Map;
