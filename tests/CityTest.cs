@@ -66,7 +66,7 @@ public partial class CityTest : Node
         At("start", 21, 16, 24); await Shot();
         await Go(16, 15); await Shot();                              // under the gate arch
         if (Poops() == 0) _bad.Add("no poop at the gate");
-        await TalkTo("GuardLeft"); await TalkTo("GuardRight"); await TalkTo("Billboard"); await TalkTo("PoopSign");
+        await TalkTo("GuardLeft"); await TalkTo("GuardRight"); await TalkTo("Billboard");
         await TalkTo("House"); await Shot(); await TalkTo("StationHouse"); await Shot();
         await TalkTo("Driver"); await Shot(); await TalkTo("Passenger");
         await Go(16, 7); await Shot();

@@ -40,17 +40,6 @@ else
 (Placeholder) What the coffee billboard says.
 => END
 
-~ BigCityGate_PoopSign_p0
-if Flag("Dungeon2Cleared")
-	# Placeholder (you write this): the crossed-out poop sign, now that it has been obeyed.
-	# Tone: smug, for a sign.
-	(Placeholder) The crossed-out poop sign, now that the poop is gone.
-else
-	# Placeholder (you write this): what the crossed-out poop sign says.
-	# Tone: an official notice that everyone has ignored.
-	(Placeholder) What the crossed-out poop sign says.
-=> END
-
 ~ BigCityGate_StationHouse_p0
 # Placeholder (you write this): the station house is locked.
 # Tone: brisk; closed for the usual reasons.

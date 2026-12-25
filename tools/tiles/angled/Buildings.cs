@@ -335,17 +335,27 @@ public static class Buildings
 
     static void GateTower(Pic p, Old old)
     {
-        p.Box(6, 57, 3, 52, 0, 118, Stones(R.Stone).With(TallWindow(24, 68, 15, 24, R.Stone, R.Black, 1), Paste(old, 23, 96, 17, 34, 23, 24), When(h => h.Top, Planks(R.Umber))));
-        p.Box(3, 60, 0, 55, 112, 118, Plain(R.Stone, .05).With(When(h => h.Top, Planks(R.Umber, 6))));
-        Crenels(p, 3, 60, 0, 55, 118, 11, 11);
+        p.Box(1, 62, 3, 52, 0, 118, Stones(R.Stone).With(TallWindow(24, 68, 15, 24, R.Stone, R.Black, 1), Paste(old, 23, 96, 17, 34, 23, 24), When(h => h.Top, Planks(R.Umber))));
+        p.Box(0, 63, 0, 55, 112, 118, Plain(R.Stone, .05).With(When(h => h.Top, Planks(R.Umber, 6))));
+        Crenels(p, 0, 63, 0, 55, 118, 11, 11);
     }
 
     static void GateArch(Pic p)
     {
-        // joins the two towers, high enough to walk under
-        var m = Stones(R.Stone).With(When(h => h.Top, Planks(R.Umber, 6)), h => h.Front && Math.Abs(Math.Sqrt((h.X - 48) * (h.X - 48) / 1.7 + (h.Z - 4) * (h.Z - 4)) - 31) < 4 && h.X > 10 && h.X < 86 ? new Ink(R.Stone, .7) : null);
-        p.Add(0, 96, 6, 44, 8, 66, m, (x, _, z) => (x - 48) * (x - 48) / 1.7 + (z - 4) * (z - 4) > 28 * 28);
-        for (int x = 14; x < 90; x += 9) p.Rod((x, 24, 6 + 0 * x), (x, 24, 40), 1.3, Plain(R.Iron, .1));
+        // joins the two towers: two legs standing on the ground, level with the towers' feet, and an opening high enough to
+        // walk through three abreast
+        static double Round(double x, double z) => Math.Sqrt((x - 48) * (x - 48) / 2.1 + Math.Pow(Math.Max(0, z - 22), 2));
+        var m = Stones(R.Stone).With(When(h => h.Top, Planks(R.Umber, 6)), h => h.Front && Round(h.X, h.Z) < 31.5 ? new Ink(R.Stone, .7) : null);
+        p.Add(0, 96, 3, 46, 0, 66, m, (x, _, z) => Round(x, z) > 28);
+        for (int x = 12; x < 90; x += 9) p.Rod((x, 16, 27), (x, 16, 56), 1.5, Plain(R.Iron, .16)); // the raised portcullis
+        // shade on the road under the arch, fading out toward the front
+        p.Over.Add(q =>
+        {
+            double ground = q.Row(3, 0), roof = q.Row(3, 50);
+            for (int y = (int)roof; y < ground; y++)
+                for (int x = 8; x < 88; x++)
+                    if (Round(x + .5, (ground - y) / Pic.KZ) <= 28 && q.Px[y * q.W + x].A == 0) q.Px[y * q.W + x] = new Color(.05f, .04f, .08f, (float)(.62 * (ground - y) / (ground - roof)));
+        });
         Crenels(p, 0, 96, 3, 47, 66, 12, 12);
     }
 
