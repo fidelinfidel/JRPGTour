@@ -74,7 +74,7 @@ public partial class WorldMapTest : Node
 
         Is(Route(14, 66) == null, "a way to the big city past the rocks");
         await Go(20, 63); await Face(Controls.Left); await Talk(shot: true);
-        GameApi.I.SetFlag("Dungeon1Cleared"); await Wait(10); await Shot();
+        GameApi.I.SetFlag("Dungeon1Cleared"); GameApi.I.SetFlag("CityArrivalSeen"); await Wait(10); await Shot();
         await Go(14, 66); await Shot(); await Through(Controls.Up); At("into the big city", 21, 16, 24);
         await Through(Controls.Down); At("out of the big city", 1, 14, 66);
         await Go(15, 66); await Shot();

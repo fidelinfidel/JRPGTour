@@ -55,6 +55,7 @@ public static class DebugMenu
         new("Onett: a viewers' home", 34, 10, 13, 8, Onett),
         new("Big city: a viewers' home", 45, 9, 11, 8, CityClean),
         new("Camp (everyone there)", 46, 9, 12, 8, InCamp),
+        new("Big city: first arrival", 21, 16, 24, 8, CityArrival),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -85,8 +86,11 @@ public static class DebugMenu
     // Out of Onett by the north road; the cave is open.
     static void World() { Onett(); G.SetFlag("PersonaCaveOpen"); }
 
-    // The Persona 5 cave beaten; on to the big city.
-    static void City() { World(); G.SetFlag("Dungeon1Cleared"); }
+    // The Persona 5 cave beaten, but never been to the big city: its arrival scene plays.
+    static void CityArrival() { World(); G.SetFlag("Dungeon1Cleared"); }
+
+    // The arrival scene seen.
+    static void City() { CityArrival(); G.SetFlag("CityArrivalSeen"); }
 
     // BGG met in the temple; the way to The Works is open.
     static void Works() { City(); G.SetFlag("WorksOpen"); }

@@ -279,10 +279,10 @@ public partial class GameApi : Node
     public void ShowPlayer() { Cmd(); if (_main?.Map != null) M.Map!.Player.Transparent = false; }
 
     static readonly string[] BalloonNames =
-        { "", "exclamation", "question", "music", "heart", "anger", "sweat", "cobweb", "silence", "idea", "zzz" };
+        { "", "exclamation", "question", "music", "heart", "anger", "sweat", "cobweb", "silence", "idea", "zzz", "sad" };
 
     /// <summary>Balloon icon over a character: exclamation, question, music, heart, anger, sweat, cobweb,
-    /// silence, idea, zzz.</summary>
+    /// silence, idea, zzz, sad.</summary>
     public async Task Balloon(string who, string kind, bool wait = true)
     {
         Cmd();
@@ -485,6 +485,38 @@ public partial class GameApi : Node
     }
 
     static int Frames(float seconds) => Mathf.Max(1, Mathf.RoundToInt(seconds * 60));
+
+    // ================================================================== camera and scenery
+
+    /// <summary>Glides the camera to a tile (halves are fine) and leaves it there until PanBack.
+    /// Write every number with a decimal point, PanTo(12.0, 6.5, 2.0): Dialogue Manager won't take 12 for one.</summary>
+    public async Task PanTo(float x, float y, float seconds = 1f, bool wait = true)
+    {
+        Cmd();
+        var pan = M.PanCamera(new Vector2(x * 32 + 16, y * 32 + 16), Frames(seconds));
+        if (wait) await pan;
+    }
+
+    /// <summary>Glides the camera back to the player, who it then follows again.</summary>
+    public async Task PanBack(float seconds = 1f, bool wait = true)
+    {
+        Cmd();
+        var pan = M.PanCamera(null, Frames(seconds));
+        if (wait) await pan;
+    }
+
+    /// <summary>Zooms the map to a percentage of its normal size. Zoom(100) puts it back.</summary>
+    public async Task Zoom(int percent, float seconds = 1f, bool wait = true)
+    {
+        Cmd();
+        var zoom = M.ZoomCamera(percent / 100f, Frames(seconds));
+        if (wait) await zoom;
+    }
+
+    /// <summary>Dresses the map as somewhere else, at once: scenes/scenery/name.tscn covers its tiles and its events are
+    /// hidden, but for the ones named in keep ("Crono, Deformed"). HideScenery() puts the map back.</summary>
+    public void ShowScenery(string name, string keep = "") { Cmd(); M.Map?.ShowScenery(name, keep); }
+    public void HideScenery() { Cmd(); M.Map?.HideScenery(); }
 
     // ================================================================== pictures
 

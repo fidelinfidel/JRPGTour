@@ -56,6 +56,43 @@ public partial class GameMap : Node2D
         foreach (var e in Events)
             if (GameState.I.IsModerated(MapId, e.Id)) e.Erased = true; // timed out or banned by Axelrod
         Refresh();
+        // "first_look": the map loads already dressed as somewhere else until a flag is on, so the fade in doesn't give it away.
+        if (Data["first_look"] is JsonObject look && !GameApi.I.Flag(look.Str("until")))
+            ShowScenery(look.Str("scenery"), look.Str("keep"));
+    }
+
+    Node2D? _scenery;
+    string _sceneryName = "";
+
+    /// <summary>True while the map is dressed as somewhere else.</summary>
+    public bool SceneryShown => _scenery is { Visible: true };
+
+    /// <summary>Dresses the map as somewhere else: scenes/scenery/name.tscn takes the place of its tiles, and its events
+    /// are hidden but for the ones named in keep (comma-separated). Only the looks change, not where one can walk.</summary>
+    public void ShowScenery(string name, string keep = "")
+    {
+        if (_sceneryName != name)
+        {
+            _scenery?.QueueFree();
+            _scenery = GD.Load<PackedScene>($"res://scenes/scenery/{name}.tscn").Instantiate<Node2D>();
+            _sceneryName = name;
+            MapShadows.Cast(_scenery, Width, Height);
+            AddChild(_scenery);
+            MoveChild(_scenery, Characters.GetIndex());
+        }
+        var kept = keep.Split(',').Select(Keys.Normalize).ToHashSet();
+        SetScenery(true, e => kept.Contains(Keys.Normalize(e.EventName)));
+    }
+
+    /// <summary>Puts the map's own tiles and events back.</summary>
+    public void HideScenery() => SetScenery(false, _ => true);
+
+    void SetScenery(bool on, System.Func<MapEvent, bool> shown)
+    {
+        if (_scenery == null) return;
+        _scenery.Visible = on;
+        foreach (var layer in GetChildren().OfType<TileMapLayer>()) layer.Visible = !on;
+        foreach (var e in Events) e.Visible = shown(e);
     }
 
     public void Refresh()

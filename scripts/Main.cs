@@ -32,6 +32,7 @@ public partial class Main : Node
 
     float _shake;
     int _shakePower, _shakeSpeed, _shakeDuration, _shakeDirection = 1;
+    Vector2? _view; // where a scene has the camera looking, in pixels; null follows the player
 
     /// <summary>True while the player must not act: event running, message open, transfer, menu or title.</summary>
     public bool IsBusy => GameApi.SceneRunning || Message.IsOpen || _transferring || _menuOpen || _inBattle || _title != null;
@@ -191,9 +192,47 @@ public partial class Main : Node
     void UpdateCamera()
     {
         if (Map == null) return;
-        _camera.Position = new Vector2(_player.RealX * 32 + 16, _player.RealY * 32 + 16);
+        _camera.Position = _view ?? PlayerView;
         _camera.Offset = new Vector2(_shake, 0);
     }
+
+    Vector2 PlayerView => new(_player.RealX * 32 + 16, _player.RealY * 32 + 16);
+
+    /// <summary>The nearest point the camera can centre on without showing past the map's edges.</summary>
+    Vector2 ClampView(Vector2 at)
+    {
+        var half = new Vector2(272, 208) / _camera.Zoom;
+        return new Vector2(Mathf.Clamp(at.X, half.X, Mathf.Max(half.X, _camera.LimitRight - half.X)),
+            Mathf.Clamp(at.Y, half.Y, Mathf.Max(half.Y, _camera.LimitBottom - half.Y)));
+    }
+
+    /// <summary>Glides the camera to a point on the map (in pixels) and keeps it there, or back to the player if null.</summary>
+    public async Task PanCamera(Vector2? to, int frames)
+    {
+        var map = Map;
+        var start = ClampView(_view ?? PlayerView);
+        for (int i = 1; i <= frames && Map == map; i++)
+        {
+            _view = start.Lerp(ClampView(to ?? PlayerView), Mathf.SmoothStep(0f, 1f, i / (float)frames));
+            await NextFrame();
+        }
+        if (Map == map) _view = to;
+    }
+
+    /// <summary>Zooms the map in or out (1 is normal size). Leaving the map puts it back.</summary>
+    public async Task ZoomCamera(float zoom, int frames)
+    {
+        var map = Map;
+        float start = _camera.Zoom.X;
+        for (int i = 1; i <= frames && Map == map; i++)
+        {
+            _camera.Zoom = Vector2.One * Mathf.Lerp(start, zoom, Mathf.SmoothStep(0f, 1f, i / (float)frames));
+            await NextFrame();
+        }
+    }
+
+    /// <summary>For tests: whether a scene still has hold of the camera.</summary>
+    internal bool CameraIsFree => _view == null && _camera.Zoom == Vector2.One;
 
     void UpdateShake()
     {
@@ -229,6 +268,8 @@ public partial class Main : Node
         if (direction > 0) _player.SetDirection(direction);
         _player.Locked = false;
 
+        _view = null;
+        _camera.Zoom = Vector2.One;
         _camera.LimitLeft = 0;
         _camera.LimitTop = 0;
         _camera.LimitRight = Mathf.Max(Map.Width * 32, 544);

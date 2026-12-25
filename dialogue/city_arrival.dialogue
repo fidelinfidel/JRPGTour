@@ -1,0 +1,81 @@
+# The party's first time in the big city (map 21, BigCityGate): the wrong city loads, then the right one, then Poo.
+# It plays once: the flag CityArrivalSeen turns it off and takes the cast off the map. The map loads already looking like
+# the desert ("first_look" in data/maps/Map021.json), so the fade in doesn't give the joke away.
+# Deformed, MisterJRPG and Crono are events here, so the scene works whoever is in the party.
+# The desert is scenes/scenery/CityDesert.tscn and can be painted in the editor.
+
+~ CityArrival
+do Move("Poo", "hide")
+do Place("player", 16, 24, "up")
+do ShowScenery("CityDesert", "Crono, Deformed, MisterJRPG")
+do PlayMusic("Ship", 80)
+
+# The party walks in, and the camera goes for a look around.
+do Move("Deformed", "wait 0.3, up 2", false)
+do Move("MisterJRPG", "wait 0.4, up 2", false)
+do Move("Crono", "wait 0.2, up 2", false)
+do Move("player", "through on, speed 3, up 2, speed 4, through off")
+do Wait(0.8)
+do PanTo(12.0, 6.0, 3.5)
+do Wait(0.6)
+do PanTo(24.0, 8.0, 2.5)
+do Wait(0.4)
+do PanBack(2.5)
+do Move("Deformed", "face right, jump 0 0, wait 0.2, jump 0 0")
+Deformed: Hurray! It's a desert city!
+
+# The admin steps in. Under three changes a second, so it stays gentle on people sensitive to flashing.
+do StopMusic()
+do Wait(0.8)
+Mysterious Voice: Wait, hold on, this is the wrong city.
+do Wait(0.3)
+do HideScenery()
+do Move("Poo", "hide")
+do Wait(0.4)
+do ShowScenery("CityDesert", "Crono, Deformed, MisterJRPG")
+do Wait(0.6)
+do HideScenery()
+do Wait(0.8)
+do ShowScenery("CityDesert", "Crono, Deformed, MisterJRPG")
+do Wait(0.5)
+do HideScenery()
+do Wait(1.5)
+do ShowScenery("CityDesert", "Crono, Deformed, MisterJRPG")
+do Wait(0.4)
+do HideScenery()
+do Wait(0.7)
+do PlaySound("Fart")
+do Wait(1.1)
+Deformed: Aw man.
+
+do Face("MisterJRPG", "left")
+MisterJRPG: Well, it did look like a desert city.\nMaybe it's a dessert pun?
+do Face("MisterJRPG", "up")
+MisterJRPG: That does look like a pile of ice cream\nover there in that cart.
+
+do PanTo(10.0, 5.5, 2.0)
+do Wait(0.4)
+Cracen: That doesn't look like ice cream.\nThat looks like Poo!
+do Zoom(200, 1.2)
+do Wait(0.3)
+Cracen: Oh no, it is poo!
+
+# He was behind the cart the whole time.
+do Wait(0.5)
+do Place("Poo", 10, 5, "right")
+do Move("Poo", "show, right 2, down, wait 0.2, face down")
+do Wait(0.6)
+do Balloon("Poo", "sad")
+do Wait(0.3)
+do Move("Poo", "right 5")
+do Remove("Poo")
+do Wait(0.9)
+
+do Zoom(100, 1.5, false)
+do PanBack(1.8)
+do Move("Crono", "up", false)
+do Move("Deformed", "right, up", false)
+do Move("MisterJRPG", "left, up")
+do SetFlag("CityArrivalSeen")
+do PlayMusic("Airship", 70)
+=> END

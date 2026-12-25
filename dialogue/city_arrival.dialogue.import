@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dpi1aebr58aq1"
+path="res://.godot/imported/city_arrival.dialogue-bf10004065f0a1f1d360ec70b850a4bb.tres"
+
+[deps]
+
+source_file="res://dialogue/city_arrival.dialogue"
+dest_files=["res://.godot/imported/city_arrival.dialogue-bf10004065f0a1f1d360ec70b850a4bb.tres"]
+
+[params]
+
+defaults=true
