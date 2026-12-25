@@ -13,6 +13,8 @@ namespace JRPGTour;
 /// --part=4: the fights with a party of the strength it should have there: a thief, and not defending against Poop Rain.
 /// --part=5: the boss, played properly, a few times over.
 /// --part=6: the three digivolve scenes at full speed, filmed.
+/// --part=7: the whole boss fight and the litter box at their real speed, to film: add  --write-movie DIR/f.png --fixed-fps 20  before the scene. It prints
+/// which frames the fight is in.
 /// Screenshots go to user://sewer_PART_N.png.
 /// Run with a window: Godot --path . res://tests/sewer_test.tscn -- --part=1 (the parts can run at the same time)
 /// </summary>
@@ -29,7 +31,8 @@ public partial class SewerTest : Node
     {
         _main = GD.Load<PackedScene>("res://scenes/Main.tscn").Instantiate<Main>();
         AddChild(_main);
-        Engine.PhysicsTicksPerSecond = 180; Engine.TimeScale = 3; // game logic counts frames: this plays it three times as fast
+        bool film = OS.GetCmdlineUserArgs().Contains("--part=7");
+        if (!film) { Engine.PhysicsTicksPerSecond = 180; Engine.TimeScale = 3; } // game logic counts frames: this plays it three times as fast
         BattleRules.Rng = new System.Random(7);
         _main.DebugNoEncounters = true;
         await Wait(10);
@@ -40,6 +43,7 @@ public partial class SewerTest : Node
         else if (_part == 3) await RaidAndBoss();
         else if (_part == 4) await ThiefAndPoopRain();
         else if (_part == 5) await BeatTheBoss();
+        else if (_part == 7) await Film();
         else await Digivolutions();
         GD.Print($"RESULT part {_part} " + (_bad.Count == 0 ? "PASS" : "FAIL " + string.Join("; ", _bad)));
         GetTree().Quit(_bad.Count);
@@ -170,6 +174,42 @@ public partial class SewerTest : Node
             GD.Print($"BALANCE boss try {i + 1}: {fight.Result} after {_rounds} rounds, HP {string.Join(", ", S.Members.Select(m => $"{m.Name} {m.Hp}/{m.Mhp}"))}");
         }
         Check(wins >= 2, $"the boss was beaten {wins} times in {Tries}");
+    }
+
+    /// The fight as someone would play it, with time to read everything, to the end of Crono's litter box.
+    async Task Film()
+    {
+        await Teleport("Sewers: throne room");
+        await Go(11, 9); await Face(Controls.Up); await Wait(40);
+        foreach (var a in S.Members) a.RecoverAll();
+        ulong first = Engine.GetProcessFrames(), last = 0;
+        var cuts = new List<string>();                                  // frames showing lines that aren't written yet
+        string Line() => _main.Message.IsOpen ? _main.Message.FindChildren("*", "RichTextLabel", true, false).OfType<RichTextLabel>().First().Text : "";
+        // Read straight from the game state: G.Flag is a scene command, and those close the message window.
+        static bool Cleared() => S.GetSwitch(Keys.Find(Database.I.System.Flags, "Dungeon2Cleared"));
+        for (int i = 0; i < 20 && !_main.IsBusy; i++) { Input.ActionPress(Controls.Confirm); await Wait(4); Input.ActionRelease(Controls.Confirm); await Wait(4); }
+        Check(_main.IsBusy, "the boss didn't answer");
+        if (_bad.Count > 0) return;
+        for (int i = 0; i < 30000 && !Cleared(); i++)
+        {
+            if (_main.Message.IsOpen)
+            {
+                ulong from = Engine.GetProcessFrames();
+                bool written = true;
+                for (int t = 0; _main.Message.IsOpen && t < 900; t++)
+                {
+                    if (Line().Contains("Placeholder")) written = false;
+                    if (written && t < 200) await Wait(1); else await Press(Controls.Confirm);
+                }
+                if (!written) cuts.Add($"{from}-{Engine.GetProcessFrames()}");
+            }
+            else if (Log("What will ")) { await Wait(24); await PlayWell(); await Wait(6); }
+            else if (Log("Followers +") || Log("joins the") || Log("level") || Log("\"")) { await Wait(75); await Press(Controls.Confirm); }
+            else await Wait(1);
+            last = Engine.GetProcessFrames();
+        }
+        Check(G.Flag("Dungeon2Cleared"), "the filmed fight never got to the end of the litter box");
+        GD.Print($"FILM {first} {last} rounds {_rounds} cut {string.Join(",", cuts)}");
     }
 
     int _rounds;
