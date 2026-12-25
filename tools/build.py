@@ -30,7 +30,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GODOT = os.environ.get(
-    "GODOT", r"D:\Godot\Godot_v4.6.2-stable_mono_win64\Godot_v4.6.2-stable_mono_win64_console.exe")
+    "GODOT", r"C:\Godot\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64_console.exe")
 PRESET = "Windows Desktop"
 EXE_NAME = "JRPG Tour - Cracen's Bizarre Adventure.exe"
 VERSIONED_FILES = ["project.godot", "export_presets.cfg"]

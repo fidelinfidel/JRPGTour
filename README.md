@@ -1,6 +1,6 @@
 # JRPG Tour – Cracen's Bizarre Adventure (Godot port)
 
-Godot 4.6 (C#) port of the RPG Maker VX Ace project in
+Godot 4.8 (C#, .NET 10) port of the RPG Maker VX Ace project in
 `C:\Users\tfryg\Documents\RPGVXAce\jrpgrpg`. The original project is only read, never modified.
 
 ## Layout
