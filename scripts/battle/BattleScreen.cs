@@ -672,7 +672,7 @@ public partial class BattleScreen : CanvasLayer
     async Task ChangeForm(Battler boss)
     {
         var old = _views[boss];
-        if (boss.Boss!.Digivolves && boss.Form + 1 < boss.Boss.Forms.Length) { await Digivolve(boss, old); return; }
+        if (boss.Boss!.Digivolves) { await Digivolve(boss, old); return; }
         Sound("Monster2");
         old.CreateTween().TweenProperty(old, "modulate:a", 0f, 0.5f);
         FlashScreen();
@@ -692,11 +692,11 @@ public partial class BattleScreen : CanvasLayer
     /// <summary>The next form, by way of the full cutscene.</summary>
     async Task Digivolve(Battler boss, Control old)
     {
-        var forms = boss.Boss!.Forms;
-        var tint = new Color(new[] { "e07020", "8040e0", "e8b820" }[Math.Min(boss.Form, 2)]);
-        var scene = new DigivolveScene(forms[boss.Form], forms[boss.Form + 1], tint);
+        var fight = boss.Boss!;
+        var scene = new DigivolveScene(fight.Shown(boss.Form, boss.Game!), fight.Shown(boss.Form + 1, boss.Game!), BossFight.Tints[Math.Min(boss.Form, BossFight.Tints.Length - 1)], boss.Game!.BoxArt);
         AddChild(scene);
         old.QueueFree();
+        string was = boss.Name;
         boss.NextForm();
         AddEnemy(boss);
         RefreshHp();
@@ -704,7 +704,7 @@ public partial class BattleScreen : CanvasLayer
         scene.QueueFree();
         FlashScreen();
         Bump(_views[boss]);
-        await Say($"{boss.Name} {boss.Boss.NextForm}", 50);
+        await Say($"{was} {string.Format(fight.NextForm, boss.Name)}", 50);
     }
 
     /// <summary>The boss's calendar moves on a day each round until its final form. True when time is up.</summary>

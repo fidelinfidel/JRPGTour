@@ -12,7 +12,7 @@ namespace JRPGTour;
 /// --part=3: the Mayor's raid, ManaDryad joining, Digimon World 2, Crono's litter box, and the Mayor alone.
 /// --part=4: the fights with a party of the strength it should have there: a thief, and not defending against Poop Rain.
 /// --part=5: the boss, played properly, a few times over.
-/// --part=6: the three digivolve scenes at full speed, filmed.
+/// --part=6: the four digivolve scenes at full speed, filmed.
 /// --part=7: the whole boss fight and the litter box at their real speed, to film: add  --write-movie DIR/f.png --fixed-fps 20  before the scene. It prints
 /// which frames the fight is in.
 /// Screenshots go to user://sewer_PART_N.png.
@@ -183,6 +183,7 @@ public partial class SewerTest : Node
         await Go(11, 9); await Face(Controls.Up); await Wait(40);
         foreach (var a in S.Members) a.RecoverAll();
         ulong first = Engine.GetProcessFrames(), last = 0;
+        bool named = true;                                              // each form by its own name, the game's only at the end
         var cuts = new List<string>();                                  // frames showing lines that aren't written yet
         string Line() => _main.Message.IsOpen ? _main.Message.FindChildren("*", "RichTextLabel", true, false).OfType<RichTextLabel>().First().Text : "";
         // Read straight from the game state: G.Flag is a scene command, and those close the message window.
@@ -192,6 +193,11 @@ public partial class SewerTest : Node
         if (_bad.Count > 0) return;
         for (int i = 0; i < 30000 && !Cleared(); i++)
         {
+            if (_main.Battle?.Enemies.FirstOrDefault() is { } foe)
+            {
+                string want = foe.FinalForm ? foe.Game!.Name : foe.Boss!.Forms[foe.Form].Name;
+                if (foe.Name != want || !foe.FinalForm && Log(foe.Game!.Name)) named = false;
+            }
             if (_main.Message.IsOpen)
             {
                 ulong from = Engine.GetProcessFrames();
@@ -209,6 +215,7 @@ public partial class SewerTest : Node
             last = Engine.GetProcessFrames();
         }
         Check(G.Flag("Dungeon2Cleared"), "the filmed fight never got to the end of the litter box");
+        Check(named, "a form went by the wrong name");
         GD.Print($"FILM {first} {last} rounds {_rounds} cut {string.Join(",", cuts)}");
     }
 
@@ -353,10 +360,10 @@ public partial class SewerTest : Node
         Check(boss.Forms.Sum(f => f.Hp) < 1, "no HP left for the box art");
         var layer = new CanvasLayer { Layer = 90 };
         AddChild(layer);
-        var tints = new[] { "e07020", "8040e0", "e8b820" };
-        for (int i = 0; i + 1 < boss.Forms.Length; i++)
+        var game = Database.I.Tour.Games.First(g => g.Name == "Digimon World 2");
+        for (int i = 0; i < boss.Forms.Length; i++)
         {
-            var scene = new DigivolveScene(boss.Forms[i], boss.Forms[i + 1], new Color(tints[i]));
+            var scene = new DigivolveScene(boss.Shown(i, game), boss.Shown(i + 1, game), BossFight.Tints[i], game.BoxArt);
             layer.AddChild(scene);
             int heard = 0, frames = 0;
             var play = scene.Play(_main, _ => heard++);

@@ -22,16 +22,17 @@ public partial class DigivolveScene : Control
     readonly Color _tint;
     float _t;
 
-    public DigivolveScene(BossFight.Form from, BossFight.Form to, Color tint)
+    /// <param name="boxArt">The game's box art, for when it digivolves into the game itself.</param>
+    public DigivolveScene(BossFight.Form from, BossFight.Form to, Color tint, Texture2D? boxArt)
     {
         (_from, _to, _tint) = (from, to, tint);
         _old = Assets.Graphic("Battlers", from.Battler)!;
-        _new = Assets.Graphic("Battlers", to.Battler)!;
+        _new = to.Battler != "" ? Assets.Graphic("Battlers", to.Battler)! : boxArt!;
         (_oldLight, _newLight) = (Light(_old), Light(_new));
         Size = new Vector2(W, H);
         ClipContents = true;
         MouseFilter = MouseFilterEnum.Ignore;
-        TextureFilter = TextureFilterEnum.Nearest;
+        TextureFilter = to.Battler != "" ? TextureFilterEnum.Nearest : TextureFilterEnum.Linear; // box art isn't pixel art
     }
 
     /// <summary>The same shape, all white.</summary>
@@ -126,7 +127,7 @@ public partial class DigivolveScene : Control
             DrawColoredPolygon(new[] { middle, middle + Vector2.FromAngle(a) * 420, middle + Vector2.FromAngle(a + 0.2f) * 420 }, new Color(_tint, 0.35f));
         }
         NameRows(0.22f);
-        float land = Math.Min(1, t / 16), size = Fit(_new, 230) * (1 + (1 - land) * (1 - land) * 1.4f);
+        float land = Math.Min(1, t / 16), size = Fit(_new, _to.Battler != "" ? 230 : 196) * (1 + (1 - land) * (1 - land) * 1.4f);
         var shake = t is > 14 and < 34 ? new Vector2(Mathf.Sin(t * 2.4f), Mathf.Cos(t * 3.1f)) * (34 - t) * 0.4f : Vector2.Zero;
         Picture(_new, middle + shake + new Vector2(0, -14), Vector2.One * size, Colors.White);
         for (int i = 0; i < 5; i++) // flies, whatever it has become

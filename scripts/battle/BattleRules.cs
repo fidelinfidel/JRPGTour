@@ -170,6 +170,8 @@ public class Battler
 
     void StartForm()
     {
+        // A form with a name of its own fights under it; the game's name waits for the box art.
+        Name = !FinalForm && Boss!.Forms[Form].Name is { Length: > 0 } own ? own : Game!.Name;
         float part = Boss == null ? 1 : FinalForm ? 1 - Boss.Forms.Sum(f => f.Hp) : Boss.Forms[Form].Hp;
         _hp = _mhp = Math.Max(1, (int)MathF.Round(BattleRules.EnemyHp(Game!) * part));
         TurnsSinceBig = 0;

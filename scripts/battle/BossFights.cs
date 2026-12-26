@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Godot;
 
 namespace JRPGTour;
 
@@ -26,10 +27,17 @@ public class BossFight
     public string Warning = "";
     /// <summary>The big attack finishes everyone who isn't defending. Crono, who can't, hides behind anyone who is.</summary>
     public bool Wipes;
-    /// <summary>Changing form is a full screen cutscene (DigivolveScene), up to the box art.</summary>
+    /// <summary>Changing form is a full screen cutscene (DigivolveScene), the box art included.</summary>
     public bool Digivolves;
-    /// <summary>How its forms change: after each but the last, and into the last.</summary>
+    /// <summary>The level of the box art, when it digivolves into that.</summary>
+    public string LastLevel = "";
+    /// <summary>The colour of each digivolution.</summary>
+    public static readonly Color[] Tints = { new("e07020"), new("8040e0"), new("e8b820"), new("2878e0") };
+    /// <summary>How its forms change: after each but the last, and into the last. {0} is the new form's name, when it digivolves.</summary>
     public string NextForm = "changes form!", LastForm = "shows its final form!";
+
+    /// <summary>A form as the digivolve scene shows it; the one after the last listed is the game itself, with no Battler picture.</summary>
+    public Form Shown(int form, TourGame game) => form < Forms.Length ? Forms[form] : new("", 1 - Forms.Sum(f => f.Hp), game.Name, LastLevel);
 
     /// <summary>
     /// The bosses, by tour game name. The Battler pictures are RPG Maker stand-ins until the boss art is made.
@@ -49,9 +57,9 @@ public class BossFight
                 new("Poop_Metal", 0.2f, "MetalDookimon", "Ultimate", "Explosion3"),
                 new("Poop_Mega", 0.25f, "OmniDookimon", "Mega", "Thunder9"),
             },
-            Digivolves = true,
+            Digivolves = true, LastLevel = "Ultra",
             BigAttack = "Poop Rain", BigAttackFrom = 0, BigAttackEvery = 1, BigAttackPower = 1.5f, Wipes = true, Warning = "starts sniffing...",
-            NextForm = "digivolves! It is still poop.", LastForm = "has nothing left to digivolve into!",
+            NextForm = "digivolves into {0}! It is still poop.",
         },
         ["Ephemeral Fantasia"] = new() { Forms = new Form[] { new("Ghost", 0.5f) } },
         ["Chrono Trigger"] = new() { Forms = new Form[] { new("Assassin", 0.5f) } },
