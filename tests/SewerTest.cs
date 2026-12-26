@@ -15,6 +15,9 @@ namespace JRPGTour;
 /// --part=6: the four digivolve scenes at full speed, filmed.
 /// --part=7: the whole boss fight and the litter box at their real speed, to film: add  --write-movie DIR/f.png --fixed-fps 20  before the scene. It prints
 /// which frames the fight is in.
+/// --part=8: the way out through the throne, the climb out of the drain and Fidel's inn, with everyone; 14: with just Crono, and the shortcut after it.
+/// --part=9 and 10: the poisoned dinner, with everyone and with just Crono.
+/// --part=11: everyone and everything on Pandule's harbour. --part=12 and 13: the guitar, played perfectly, and not at all, which starts the days over.
 /// Screenshots go to user://sewer_PART_N.png.
 /// Run with a window: Godot --path . res://tests/sewer_test.tscn -- --part=1 (the parts can run at the same time)
 /// </summary>
@@ -44,6 +47,12 @@ public partial class SewerTest : Node
         else if (_part == 4) await ThiefAndPoopRain();
         else if (_part == 5) await BeatTheBoss();
         else if (_part == 7) await Film();
+        else if (_part is 8 or 14) await TheWayOut();
+        else if (_part == 9) await Dinner(true);
+        else if (_part == 10) await Dinner(false);
+        else if (_part == 11) await Harbour();
+        else if (_part == 12) await Guitar(perfect: true);
+        else if (_part == 13) await Guitar(perfect: false);
         else await Digivolutions();
         GD.Print($"RESULT part {_part} " + (_bad.Count == 0 ? "PASS" : "FAIL " + string.Join("; ", _bad)));
         GetTree().Quit(_bad.Count);
@@ -124,12 +133,52 @@ public partial class SewerTest : Node
         await Go(12, 4); await Shot(); await Through(Controls.Up); At("boss door", 51, 11, 22);
         await Go(11, 9); await Shot(); await Face(Controls.Up); await Talk(film: true);
         await Wait(30);
-        At("after the boss", 27, 17, 9); await Shot();
+        At("after the boss", 51, 11, 10); await Shot();
         Check(G.Flag("Dungeon2Cleared") && S.Dex.Contains(45) && !G.Flag("MayorAlone") && !P.Transparent, "the sewers are cleared");
-        await Go(17, 9); await Through(Controls.Up); At("the sewers stay open", 47, 13, 21);
         await _main.Transfer(51, 11, 10, 8, 0); await Wait(30); await Shot();
         Check(Gone("Boss") && Gone("Crono") && _main.Map!.Events.First(e => e.EventName == "Litter") is { CharacterName: not "", Direction: 8 }, "the mound stays");
         await _main.Transfer(26, 11, 14, 8, 0); await Wait(30); Check(Gone("MayorAlone") && !Gone("Acolyte"), "the temple is back to normal"); await Shot();
+    }
+
+    /// The way out through the throne, the climb out of the drain and the arrival at Fidel's inn.
+    async Task TheWayOut()
+    {
+        foreach (var everyone in new[] { _part == 8 })
+        {
+            await Teleport("Sewers: the way out through the throne");
+            if (everyone) G.JoinParty("Deformed"); else { G.LeaveParty("MisterJRPG"); G.LeaveParty("ManaDryad"); }
+            S.Members.First().Hp = 1;
+            await Shot(); await Go(11, 22); await Walk(Controls.Down, 1); await Talk(); At("the long way back", 51, 11, 22);
+            await Go(11, 6); await Walk(Controls.Up, 1); await Wait(14); await Shot(); await Talk(film: true);
+            await Wait(30); await TalkThrough(); Check(G.Flag("DinnerPoisoned"), "dinner doesn't follow");
+            await Go(16, 20); await Face(Controls.Right); await Talk();                 // the rowboat back from Pandule
+            At($"at the inn (everyone: {everyone})", 24, 10, 9); await Shot();
+            Check(G.Flag("LeftSewers") && !G.Flag("SewerPartyOut") && !P.Transparent && !P.Through && Gone("Crono") && Gone("Deformed"), "the scene's cast is still about");
+            Check(S.Members.First().Hp == S.Members.First().Mhp, "nobody had a rest");
+            await Go(10, 13); await Through(Controls.Down); Check(_main.Map!.MapId == 22, "out of the inn");
+        }
+        if (_part == 8) return;
+        // Afterwards the throne is a shortcut, without the scene, and the long way is open again.
+        await _main.Transfer(51, 11, 6, 8, 0); await Wait(30); await Walk(Controls.Up, 1); await Talk(); At("the shortcut", 27, 18, 14);
+        Check(!P.Transparent && Gone("Drain"), "the shortcut's end"); await Shot();
+        await Go(17, 9); await Through(Controls.Up); At("the sewers stay open", 47, 13, 21);
+        await _main.Transfer(51, 11, 22, 2, 0); await Wait(30); await Through(Controls.Down); At("the long way", 50, 12, 4);
+    }
+
+    /// The poisoned dinner, filmed: with everyone at the table, or just Cracen and Crono.
+    async Task Dinner(bool everyone)
+    {
+        await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, "Fidel's inn: the poisoned dinner"));
+        if (!everyone) foreach (var n in new[] { "Deformed", "MisterJRPG", "ManaDryad" }) G.LeaveParty(n);
+        await Until(() => _main.IsBusy); await TalkThrough(film: true, every: everyone ? 12 : 0);
+        At("after dinner, on Pandule", 58, 9, 23); await Shot(); Check(G.Flag("Amnesia") && !G.Flag("PanduleWaking"), "not awake on Pandule");
+        await Go(16, 20); await Face(Controls.Right); await Talk(film: true); At("woken up again", 24, 10, 9); Check(!G.Flag("Amnesia"), "still forgetful");
+        Check(G.Flag("DinnerPoisoned") && !G.Flag("DinnerPlaying") && !G.Flag("DinnerDue") && !G.Flag("MayorAlone") && !P.Transparent, "dinner isn't over");
+        Check(Gone("SeatCracen") && Gone("Pizza") && Gone("Stray") && _main.Map!.Events.First(e => e.EventName == "Fidel") is { X: 10, Y: 6, CharacterName: "$Fidel" }, "the inn isn't back to normal");
+        await Wait(60); Check(!_main.IsBusy, "dinner starts again");
+        await Go(10, 5); await Face(Controls.Up); await Shot(); await Talk(); At("the kitchen door", 24, 10, 5);
+        await Go(10, 13); await Through(Controls.Down); Check(_main.Map!.MapId == 22, "out of the inn");
+        await _main.Transfer(26, 11, 14, 8, 0); await Wait(30); await Shot(); Check(Gone("Flock1") && Gone("Robe1") && Gone("MayorAlone"), "the temple isn't back to normal");
     }
 
     async Task ThiefAndPoopRain()
@@ -217,6 +266,64 @@ public partial class SewerTest : Node
         Check(G.Flag("Dungeon2Cleared"), "the filmed fight never got to the end of the litter box");
         Check(named, "a form went by the wrong name");
         GD.Print($"FILM {first} {last} rounds {_rounds} cut {string.Join(",", cuts)}");
+    }
+
+    /// Talk, and on through whatever starts by itself afterwards.
+    async Task TalkThrough(bool film = false, int every = 0)
+    {
+        for (int i = 0; i < 6 && _main.IsBusy; i++) { await Talk(film, every); await Wait(30); }
+        Check(!_main.IsBusy, "one scene after another");
+    }
+
+    async Task Harbour()
+    {
+        await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, "Pandule: waking up on the dock"));
+        await Until(() => _main.IsBusy); await TalkThrough(film: true);
+        At("awake", 58, 9, 23); Check(Gone("LyingCracen") && Gone("LyingCrono") && !P.Transparent, "still lying there"); await Shot();
+        G.SetFlag("PanduleLooped");
+        await Go(9, 22); await Face(Controls.Up); await Talk();
+        foreach (var (x, y, way) in new[] { (15, 7, Controls.Up), (16, 7, Controls.Up), (12, 13, Controls.Up), (13, 12, Controls.Up), (10, 10, Controls.Up), (11, 10, Controls.Up),
+            (21, 14, Controls.Up), (22, 9, Controls.Down), (25, 14, Controls.Up), (27, 16, Controls.Right), (4, 12, Controls.Up), (15, 14, Controls.Left) })
+        {
+            await Go(x, y); await Face(way);
+            if ((x, y) == (12, 13)) { await Press(Controls.Confirm); await Wait(30); await Shot(); while (!_main.Message.IsOpen && _main.IsBusy) await Wait(1); await Until(() => Guitar() != null || !_main.IsBusy, press: true); if (Guitar() is not null) { await Press(Controls.Cancel); await Talk(); Check(G.Flag("GuitarPutDown") && !G.Flag("PanduleSongWon"), "putting it down"); } else Check(false, "no guitar"); }
+            else await Talk(film: true);
+            At("still there", 58, x, y);
+        }
+        await Go(9, 10); await Shot(); await Go(22, 15); await Shot();
+    }
+
+    GuitarScreen? Guitar() => _main.GetChildren().OfType<GuitarScreen>().FirstOrDefault();
+
+    async Task Until(System.Func<bool> done, bool press)
+    {
+        for (int i = 0; i < 400 && !done(); i++) { if (press) await Press(Controls.Confirm); else await Wait(1); }
+        Check(done(), "stuck waiting");
+    }
+
+    async Task Guitar(bool perfect)
+    {
+        await DebugMenu.Teleport(_main, System.Array.IndexOf(DebugMenu.Names, "Pandule: waking up on the dock"));
+        await Until(() => _main.IsBusy); await TalkThrough();
+        await Go(12, 13); await Face(Controls.Up); await Press(Controls.Confirm);
+        await Until(() => Guitar() != null, press: true);
+        await Wait(10); var g = Guitar()!; if (g.Playing == false) { await Shot(); await Press(Controls.Confirm); }
+        string[] keys = { Controls.Left, Controls.Down, Controls.Right };
+        var down = new HashSet<string>();
+        for (int i = 0; i < 6000 && g.Playing; i++)
+        {
+            foreach (var k in down) Input.ActionRelease(k);
+            down.Clear();
+            if (perfect) foreach (var n in g.Notes.Where(n => !n.Done && n.At - g.Time < 0.02f)) if (down.Add(keys[n.String])) Input.ActionPress(keys[n.String]);
+            if (i % 400 == 399) await Shot();
+            await Wait(1);
+        }
+        await Wait(60); await Shot();
+        if (perfect) Check(g.Great == 101 && g.Bad == 0 && g.MaxCombo == 101 && g.Mood > .99f, $"perfect play gave {g.Great} great, {g.Good} good, {g.Bad} bad, combo {g.MaxCombo}");
+        else Check(g.Score == 0 && g.Bad == 101, $"no play gave {g.Score}");
+        await TalkThrough(film: true);
+        Check(G.Flag("PanduleSongWon") == perfect && G.Flag("PanduleLooped") == !perfect, "the wrong ending");
+        if (!perfect) { At("the first day again", 58, 9, 23); await Shot(); }
     }
 
     int _rounds;
@@ -328,11 +435,11 @@ public partial class SewerTest : Node
 
     /// Talks to whatever is ahead and holds Confirm to the end of its scene, fights and all. film: a picture of each
     /// message, of the battles, and of each step of Crono's work.
-    async Task Talk(bool film = false)
+    async Task Talk(bool film = false, int every = 0)
     {
         if (!_main.IsBusy) await Press(Controls.Confirm);
         await Wait(20);
-        Check(_main.IsBusy, $"nothing happened at {P.X},{P.Y} on map {_main.Map!.MapId}");
+        Check(_main.IsBusy, $"nothing happened at {P.X},{P.Y} on map {_main.Map!.MapId}, facing {P.Direction}");
         bool open = false; int litter = 0; string log = "";
         for (int i = 0; i < 6000 && _main.IsBusy; i++)
         {
@@ -341,10 +448,12 @@ public partial class SewerTest : Node
                 if (_main.Message.IsOpen && !open) { await Wait(25); await Shot(); }
                 open = _main.Message.IsOpen;
                 int now = _main.Map!.Events.FirstOrDefault(e => e.EventName == "Litter") is { CharacterName: not "" } l ? l.Direction : 0;
+                if (_main.Map!.Events.FirstOrDefault(e => e.EventName is "Throne" or "Drain" or "Sauce" or "SeatMisterJRPG" or "Slice" && e.CharacterName != "" && !e.Transparent) is { CharacterName: not "" } o) now = 10 + o.Direction;
                 if (now != litter) { litter = now; await Wait(20); await Shot(); }
                 string line = _main.Battle?.LogText ?? "";
                 if (line != log && (line.Contains("What will Cracen") || line.Contains("drops in") || line.Contains("digivolves") || line.Contains("crawls"))) { await Wait(4); await Shot(); }
                 log = line;
+                if (every > 0 && !open && i % every == 0) await Shot();
             }
             await Press(Controls.Confirm); await Wait(2);
         }

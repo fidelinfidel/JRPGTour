@@ -37,7 +37,7 @@ public partial class AudioManager : Node
         return p;
     }
 
-    static AudioStream? LoadStream(string folder, string name, bool loop)
+    internal static AudioStream? LoadStream(string folder, string name, bool loop)
     {
         if (string.IsNullOrEmpty(name)) return null;
         foreach (var ext in new[] { ".ogg", ".wav", ".mp3" })
@@ -147,6 +147,8 @@ public partial class AudioManager : Node
     public void PlaySe(JsonNode? audio)
     {
         var name = audio?.Str("name") ?? "";
+        // With amnesia Crono barks, wherever a scene or a battle would have him meow.
+        if ((name == "Cat" || name.StartsWith("Crono_Meow")) && GameApi.I.Flag("Amnesia")) name = "Bark";
         var stream = LoadStream("SE", name, false);
         if (stream == null) return;
         var p = _se[_nextSe];

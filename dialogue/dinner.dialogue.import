@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cb12cw2cmwubp"
+path="res://.godot/imported/dinner.dialogue-d8f07d0ffe91dd7050564b9e57cac3cb.tres"
+
+[deps]
+
+source_file="res://dialogue/dinner.dialogue"
+dest_files=["res://.godot/imported/dinner.dialogue-d8f07d0ffe91dd7050564b9e57cac3cb.tres"]
+
+[params]
+
+defaults=true

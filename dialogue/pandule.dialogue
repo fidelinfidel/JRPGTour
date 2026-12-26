@@ -1,0 +1,279 @@
+# Dungeon 3: the hallucination. Pandule, the island of Ephemeral Fantasia, stuck in the five days before a wedding.
+# The harbour is map 58, built by tools/maps/build_pandule.gd. The rest of the island isn't built yet.
+#   PanduleHarbour_Waking_p0   the party comes round on the dock, straight after the poisoned dinner; and again every time the bell tolls
+#   Pandule_FirstTime          the first time: everyone but Cracen has lost their memory, and is the opposite of who they were
+#   Pandule_Again              the days have started over, and only Cracen knows
+# AMNESIA: while the flag Amnesia is on, nobody but Cracen is themself.
+#   Deformed     loves wine and snow. Coffee is nothing to him.
+#   MisterJRPG   hates puns, and only plays Western RPGs.
+#   ManaDryad    hates exercise; would like a lie-down. (my suggestion, change it as you like)
+#   Crono        has no idea where to go, and barks. (the first half is my suggestion)
+# Cracen stays himself. The flag also turns every meow of Crono's into a bark, in fights too.
+# Lines with "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+
+# ---- waking up on the dock
+
+~ PanduleHarbour_Waking_p0
+do HidePlayer()
+do Place("player", 9, 23, "up")
+if not InParty("Deformed")
+	do Move("LyingDeformed", "hide")
+if not InParty("ManaDryad")
+	do Move("LyingManaDryad", "hide")
+if not InParty("MisterJRPG")
+	do Move("LyingMisterJRPG", "hide")
+do Wait(0.5)
+do SwirlOut(2.5)
+do PlaySound("Water1", 60)
+do Wait(1.0)
+do Move("LyingCracen", "jump 0 0, wait 0.3")
+do Move("LyingCracen", "graphic $Cracen 0, face down, wait 0.4, face left, wait 0.4, face right, wait 0.4")
+if Flag("PanduleLooped")
+	=> Pandule_Again
+=> Pandule_FirstTime
+
+~ Pandule_FirstTime
+do Balloon("LyingCracen", "question")
+# Placeholder (you write this): the last thing Cracen remembers is Fidel's food.
+# Tone: groggy.
+Cracen: (Placeholder: Cracen wonders where\nhe is, and what was in that food.)
+do Move("LyingCracen", "face up, wait 0.6")
+# Placeholder (you write this): he knows this harbour. He's streamed this game. All 48 and a half hours of it.
+# Tone: dawning horror.
+Cracen: (Placeholder: Cracen recognizes\nEphemeral Fantasia.)
+do Move("LyingCrono", "jump 0 0, wait 0.2, graphic $Crono 0, face down, wait 0.3")
+do Move("LyingCracen", "face right")
+do PlaySound("Bark", 90)
+do Move("LyingCrono", "jump 0 0, wait 0.3")
+Crono: Woof!
+do Balloon("LyingCracen", "exclamation")
+# Placeholder (you write this): did Crono just bark?
+Cracen: (Placeholder: Cracen asks Crono\nif that was a bark.)
+do PlaySound("Bark", 90)
+do Balloon("LyingCrono", "heart")
+# Placeholder (you write this): never mind. Crono always knows which way to go.
+Cracen: (Placeholder: Cracen asks Crono\nwhich way to go.)
+do Move("LyingCrono", "face left, wait 0.3, face right, wait 0.3, face up, wait 0.3, face down, wait 0.2")
+do Balloon("LyingCrono", "question")
+if InParty("Deformed")
+	do Move("LyingDeformed", "jump 0 0, wait 0.2, graphic $Deformed 0, face down, wait 0.4")
+	do Move("LyingCracen", "face left")
+	do Balloon("LyingDeformed", "question")
+	# Placeholder (you write this): Deformed doesn't know who anyone is, but would kill for a glass of wine, and is it going to snow?
+	# Tone: a sommelier on a skiing holiday.
+	Deformed: (Placeholder: Deformed asks for wine,\nand whether it'll snow.)
+	# Placeholder (you write this): Cracen offers coffee, to test him.
+	Cracen: (Placeholder: Cracen offers Deformed\na coffee.)
+	do Balloon("LyingDeformed", "anger")
+	# Placeholder (you write this): Deformed can't stand the stuff.
+	Deformed: (Placeholder: Deformed is disgusted\nby coffee.)
+if InParty("MisterJRPG")
+	do Move("LyingMisterJRPG", "jump 0 0, wait 0.2, graphic $MisterJRPG 0, face down, wait 0.4")
+	do Move("LyingCracen", "face left")
+	# Placeholder (you write this): Cracen tries a pun on him. A dock pun, a sea pun, whatever comes to hand.
+	Cracen: (Placeholder: Cracen makes a pun, to\ncheer MisterJRPG up.)
+	do Balloon("LyingMisterJRPG", "anger")
+	# Placeholder (you write this): MisterJRPG hates puns, and would rather be playing a Western RPG. Any Western RPG.
+	# Tone: ice cold.
+	MisterJRPG: (Placeholder: MisterJRPG hates puns,\nand only plays Western RPGs.)
+if InParty("ManaDryad")
+	do Move("LyingCracen", "face right")
+	do Move("LyingManaDryad", "jump 0 0, wait 0.2, graphic $ManaDryad 0, face down, wait 0.4")
+	do Balloon("LyingManaDryad", "zzz")
+	# Placeholder (you write this): ManaDryad would like to know who woke her up. Exercise? No thank you.
+	# Tone: five more minutes.
+	ManaDryad: (Placeholder: ManaDryad refuses to get up,\nor ever exercise again.)
+do Move("LyingCracen", "face down, wait 0.4")
+do Balloon("LyingCracen", "sweat")
+# Placeholder (you write this): so nobody remembers a thing, and they're all the wrong way round. Except him.
+Cracen: (Placeholder: Cracen works out that\neveryone is their own opposite.)
+=> Pandule_Up
+
+# The same day again. Everyone else says hello to it for the first time.
+~ Pandule_Again
+do Balloon("LyingCracen", "silence")
+# Placeholder (you write this): the same dock, the same ship, the same fish smell. It's the first day again.
+# Tone: "Nope NOPE nope NOPE."
+Cracen: (Placeholder: it's the first day again,\nand Cracen says nope.)
+do Move("LyingCrono", "jump 0 0, wait 0.2, graphic $Crono 0, face down", false)
+if InParty("Deformed")
+	do Move("LyingDeformed", "jump 0 0, wait 0.2, graphic $Deformed 0, face down", false)
+if InParty("MisterJRPG")
+	do Move("LyingMisterJRPG", "jump 0 0, wait 0.2, graphic $MisterJRPG 0, face down", false)
+if InParty("ManaDryad")
+	do Move("LyingManaDryad", "jump 0 0, wait 0.2, graphic $ManaDryad 0, face down", false)
+do Wait(0.7)
+do PlaySound("Bark", 90)
+do CrowdBalloon("Lying", "question")
+# Placeholder (you write this): nobody remembers the concert, the bell, or him.
+Cracen: (Placeholder: only Cracen remembers\nthe last time.)
+=> Pandule_Up
+
+~ Pandule_Up
+do ClearFlag("PanduleWaking")
+do ShowPlayer()
+=> END
+
+# ---- the dock
+
+~ PanduleHarbour_Ship_p0
+# Placeholder (you write this): the ship they came on, supposedly. Its crew says it isn't leaving until after the wedding.
+(Placeholder\: the ship isn't leaving\nbefore the wedding.)
+=> END
+
+# The way out for now, so that nobody is stuck here before the rest of the dungeon exists.
+~ PanduleHarbour_Rowboat_p0
+# Placeholder (you write this): row away from the hallucination? This is only here until the dungeon has an end.
+(Placeholder) Row away and wake up at Fidel's? [#cancel=2]
+- Yes
+	do SwirlIn(1.5)
+	do ClearFlag("Amnesia")
+	do ClearFlag("PanduleLooped")
+	do GoTo("BigCityInn", 10, 9, "up", "none")
+	do SwirlOut(1.5)
+	# Placeholder (you write this): Cracen comes round at the inn. Crono meows again.
+	do PlaySound("Crono_Meow1")
+	Cracen: (Placeholder: Cracen wakes up\nat Fidel's inn.)
+- No
+=> END
+
+~ PanduleHarbour_Kyte_p0
+# Placeholder (you write this): Kyte the seaman. In the game he tells you to enjoy it while you can.
+# Tone: cheerful, and somehow ominous.
+Kyte: (Placeholder: Kyte welcomes you to\nPandule. Enjoy it while you can.)
+if Flag("PanduleLooped")
+	# Placeholder (you write this): Cracen says it along with him, word for word.
+	Cracen: (Placeholder: Cracen has heard\nthis one before.)
+# Crono, who always knew the way, asks for directions.
+do Balloon("Kyte", "music", false)
+do PlaySound("Bark", 80)
+# Placeholder (you write this): Kyte gives Crono directions. Crono sets off the wrong way.
+Kyte: (Placeholder: Kyte tells the dog\nwhich way the town is.)
+=> END
+
+# ---- the square
+
+~ PanduleHarbour_Rummy_p0
+# Placeholder (you write this): Rummy of the Royal Guard. The town is shut while the wedding presents are carried in.
+Rummy: (Placeholder: the road into town is\nblocked by wedding deliveries.)
+if Flag("PanduleLooped")
+	# Placeholder (you write this): Cracen knows her name already. She doesn't know his.
+	Cracen: (Placeholder: Cracen greets Rummy\nlike an old friend.)
+	do Balloon("Rummy", "question")
+=> END
+
+~ PanduleHarbour_Delivery_p0
+# Placeholder (you write this): fruit for the wedding, right in the way.
+(Placeholder\: a crate of fruit for\nthe wedding, right in the way.)
+=> END
+
+~ PanduleHarbour_Sundial_p0
+# Placeholder (you write this): a sundial with five days on it. It's always the first one.
+(Placeholder\: a sundial that shows days\ninstead of hours. It says day one.)
+=> END
+
+~ PanduleHarbour_Bell_p0
+# Placeholder (you write this): the wedding bell. When it tolls, it's the first day again.
+(Placeholder\: the wedding bell. It'll\nring on the fifth day.)
+=> END
+
+~ PanduleHarbour_Baker_p0
+# Placeholder (you write this): the baker, guarding the wedding cake.
+Baker: (Placeholder: the baker says hands\noff the wedding cake.)
+=> END
+
+~ PanduleHarbour_Tent_p0
+# Placeholder (you write this): a market tent, shut until the wedding.
+(Placeholder\: a market tent,\nshut until the wedding.)
+=> END
+
+# Deformed's opposite: wine and snow.
+~ PanduleHarbour_Wine_p0
+if InParty("Deformed")
+	do Balloon("this", "heart")
+	# Placeholder (you write this): Deformed describes the wedding wine, in great detail.
+	Deformed: (Placeholder: Deformed praises the wine,\nand wishes it came with snow.)
+	# Placeholder (you write this): Cracen misses the coffee breaks.
+	Cracen: (Placeholder: Cracen misses\nthe real Deformed.)
+else
+	# Placeholder (you write this): barrels of wine for the wedding.
+	(Placeholder\: barrels of wine for the wedding.)
+=> END
+
+~ PanduleHarbour_Wine2_p0
+=> PanduleHarbour_Wine_p0
+
+# MisterJRPG's opposite: no puns, and Western RPGs.
+~ PanduleHarbour_Jester_p0
+# Placeholder (you write this): the jester booked for the wedding tries out his best pun.
+Jester: (Placeholder: the jester tells a pun.)
+if InParty("MisterJRPG")
+	# Placeholder (you write this): MisterJRPG takes the pun apart, and asks if he has anything open-world with a silent, bald man in it.
+	# Tone: a one-star review.
+	MisterJRPG: (Placeholder: MisterJRPG hates the pun, and\nasks about a Western RPG.)
+	do Balloon("this", "sad")
+else
+	do Balloon("this", "music")
+=> END
+
+# ManaDryad's opposite: no exercise.
+~ PanduleHarbour_Sunbather_p0
+# Placeholder (you write this): someone on the beach asks who's up for a swim.
+Sunbather: (Placeholder: the sunbather asks who's\ncoming for a swim.)
+if InParty("ManaDryad")
+	# Placeholder (you write this): ManaDryad gets tired just thinking about it.
+	ManaDryad: (Placeholder: ManaDryad is tired\njust thinking about it.)
+=> END
+
+# ---- Mouse, and Pattimo, his talking guitar: the guitar minigame
+
+~ PanduleHarbour_Mouse_p0
+if Flag("PanduleSongWon")
+	# Placeholder (you write this): Pattimo remembers nothing, but his strings do. Another go?
+	Pattimo: (Placeholder: Pattimo asks if you'd\nlike to play again.) [#cancel=2]
+	- Yes
+		=> Pandule_Concert
+	- No
+	=> END
+# Placeholder (you write this): Mouse, hired to play at the wedding. He plays the hero of this game, and Cracen called him Cracen.
+Mouse: (Placeholder: Mouse is here to play\nat the wedding.)
+# Placeholder (you write this): the guitar on his back talks. He isn't impressed by either of them.
+Pattimo: (Placeholder: Pattimo, the guitar,\ninsults Mouse's playing.)
+if Flag("PanduleLooped")
+	# Placeholder (you write this): Cracen would like a word about last time.
+	Cracen: (Placeholder: Cracen says they did\nthis already.)
+# Placeholder (you write this): Pattimo dares Cracen to play him, and to beat the score he got on stream.
+Pattimo: (Placeholder: Pattimo dares Cracen to beat\nhis score from the stream.) [#cancel=2]
+- Yes
+	=> Pandule_Concert
+- No
+	# Placeholder (you write this): Pattimo expected no less.
+	Pattimo: (Placeholder: Pattimo calls Cracen\na coward.)
+=> END
+
+~ Pandule_Concert
+if PlayGuitar("bridal")
+	do SetFlag("PanduleSongWon")
+	do Balloon("this", "music")
+	# Placeholder (you write this): it's better than on stream. That wasn't a high bar, says Pattimo.
+	Pattimo: (Placeholder: Pattimo admits it was\nbetter than on stream.)
+	=> END
+if Flag("GuitarPutDown")
+	# Placeholder (you write this): you stopped halfway.
+	Pattimo: (Placeholder: Pattimo is offended\nthat you stopped.)
+	=> END
+# So bad that the wedding is called off, the bell tolls, and it's the first day again.
+do Balloon("this", "sweat")
+# Placeholder (you write this): Pattimo has heard Cracen play live, and this was worse.
+Pattimo: (Placeholder: Pattimo says that was\neven worse than on stream.)
+do FadeOutMusic(0.5)
+do PlaySound("Wedding_Bell")
+do Balloon("player", "exclamation")
+# Placeholder (you write this): the bell isn't meant to ring for another four days.
+Mouse: (Placeholder: Mouse says the bell\nshouldn't be ringing yet.)
+do SwirlIn(2.5)
+do SetFlag("PanduleLooped")
+do SetFlag("PanduleWaking")
+do GoTo("PanduleHarbour", 9, 23, "up", "none")
+do HidePlayer()
+=> END

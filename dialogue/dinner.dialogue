@@ -1,0 +1,340 @@
+# The poisoned dinner, where dungeon 3 begins: four scenes in a row, played once the party is back at Fidel's city inn.
+#   Dinner             the inn (map 24): the party talks things over while they wait to eat
+#   Dinner_Temple      the temple (map 26): the Mayor's followers have had enough of the Circle
+#   Dinner_Kitchen     Fidel's kitchen (map 57): Crono gets a bite, and somebody gets at the sauce
+#   Dinner_Served      the inn again: everyone passes out in their seats
+# Lines with "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+# The Mayor is BGG, still hooded, and nothing the player sees may say so until his reveal later in the act.
+# The seats' and the pots' facings are steps, not directions: see tools/sprites/meal_assets.gd.
+
+# ---- the inn, waiting
+
+~ BigCityInn_Dinner_p0
+do FadeOut(0.6)
+do ClearFlag("DinnerDue")
+do SetFlag("DinnerPlaying")
+do HidePlayer()
+do Place("player", 8, 9, "up")
+do Wait(0.1)
+do Move("Stray", "hide")
+do Move("Pizza", "hide")
+=>< Dinner_WhoIsHere
+do Wait(0.3)
+do FadeIn(0.8)
+do Wait(0.6)
+# Placeholder (you write this): everyone round the table, clean and hungry, going over what just happened in the sewers.
+# Tone: tired, happy, a little hysterical.
+Cracen: (Placeholder: Cracen goes over\nwhat happened in the sewers.)
+if InParty("ManaDryad")
+	# Placeholder (you write this): ManaDryad on joining halfway through a sewer.
+	ManaDryad: (Placeholder: ManaDryad talks about\nher first day in the party.)
+if InParty("MisterJRPG")
+	# Placeholder (you write this): MisterJRPG on the game they beat, and what Cracen rated it.
+	MisterJRPG: (Placeholder: MisterJRPG talks about\nthe boss and its rating.)
+if InParty("Deformed")
+	# Placeholder (you write this): Deformed's take on it all.
+	Deformed: (Placeholder: Deformed has a theory.)
+# Placeholder (you write this): the city is clean again; what do they do next?
+Cracen: (Placeholder: Cracen wonders what's next\non the tour.)
+do Balloon("SeatCracen", "sweat")
+# Placeholder (you write this): Cracen asks how long the food will be.
+Cracen: (Placeholder: Cracen asks about the food.)
+do Balloon("Fidel", "music")
+# Placeholder (you write this): Fidel promises it will be ready soon.
+Fidel: (Placeholder: Fidel promises it'll\nbe ready soon.)
+do Move("Fidel", "through on, speed 3, face up, wait 0.2")
+do PlaySound("Open1", 70)
+do Face("KitchenDoor", "left")
+do Wait(0.12)
+do Face("KitchenDoor", "right")
+do Move("Fidel", "up 2, hide")
+do Wait(0.2)
+do Face("KitchenDoor", "left")
+do Wait(0.4)
+# Crono follows his nose, and slips through before the door shuts.
+do Balloon("SeatCrono", "exclamation")
+do Place("Stray", 6, 10, "right")
+do Face("SeatCrono", "up")
+do Move("Stray", "through on, show, speed 4, jump 1 0, right, up 2, face up, wait 0.2, speed 5, up 2, right 2, up, face up")
+do Face("KitchenDoor", "right")
+do Move("Stray", "up, hide")
+do Wait(0.15)
+do PlaySound("Open1", 60, 75)
+do Face("KitchenDoor", "down")
+do Wait(0.3)
+do FadeOut(1.0)
+=> Dinner_Temple
+
+# Only those in the party have a seat.
+~ Dinner_WhoIsHere
+if not InParty("Deformed")
+	do Move("SeatDeformed", "hide")
+if not InParty("ManaDryad")
+	do Move("SeatManaDryad", "hide")
+if not InParty("MisterJRPG")
+	do Move("SeatMisterJRPG", "hide")
+=> END
+
+# ---- the temple
+
+~ Dinner_Temple
+do SetFlag("MayorAlone")
+do GoTo("BigCityTemple", 11, 11, "up", "none")
+do HidePlayer()
+do Remove("Acolyte")
+do Remove("Worshipper")
+do CrowdMove("Robe", "hide")
+do Wait(0.5)
+do FadeIn(1.0)
+do Wait(0.6)
+# Placeholder (you write this): the hooded Mayor at his altar, thanking the Circle for the clean city.
+# Tone: serene. It's all going so well.
+Mayor: (Placeholder: the Mayor thanks the Circle\nfor lifting the curse.)
+do PlaySound("Open1", 80)
+do CrowdMove("Flock", "through on, speed 4, up 9")
+do Wait(0.3)
+do Face("MayorAlone", "down")
+do Balloon("MayorAlone", "question")
+# Placeholder (you write this): one of his followers speaks up: it wasn't the Circle that cleaned up the poo.
+# Tone: an awkward staff meeting.
+Follower: (Placeholder: a follower says it was Cracen\nwho solved the poo, not the Circle.)
+do CrowdBalloon("Flock", "exclamation")
+# Placeholder (you write this): the Mayor insists. The Circle works in mysterious ways.
+Mayor: (Placeholder: the Mayor says it was\nthe Circle's doing.)
+do CrowdBalloon("Flock", "silence")
+# Placeholder (you write this): the follower has had enough, and takes the robe off.
+Follower: (Placeholder: the follower quits,\nand takes off the robe.)
+do PlaySound("Equip1")
+do Move("Flock2", "graphic Actor4 1, jump 0 0")
+do Move("Robe2", "show")
+do Balloon("MayorAlone", "exclamation")
+do Wait(0.3)
+# Placeholder (you write this): and so has the next one.
+Follower: (Placeholder: another one says it's been\nvery hot in there, actually.)
+do PlaySound("Equip1")
+do Move("Flock4", "graphic People1 2, jump 0 0", false)
+do Move("Robe4", "show")
+do Wait(0.3)
+do PlaySound("Equip1")
+do Move("Flock5", "graphic People2 3, jump 0 0", false)
+do Move("Robe5", "show")
+do Wait(0.25)
+do PlaySound("Equip1")
+do Move("Flock1", "graphic People3 1, jump 0 0", false)
+do Move("Robe1", "show")
+do Move("Flock3", "graphic Actor5 3, jump 0 0", false)
+do Move("Robe3", "show")
+do Wait(0.2)
+do PlaySound("Equip1")
+do Move("Flock6", "graphic People4 0, jump 0 0", false)
+do Move("Robe6", "show")
+do Move("Flock8", "graphic People1 5, jump 0 0", false)
+do Move("Robe8", "show")
+do Wait(0.2)
+do PlaySound("Equip1")
+do Move("Flock9", "graphic People2 6, jump 0 0", false)
+do Move("Robe9", "show")
+do Move("Flock10", "graphic Actor4 6, jump 0 0", false)
+do Move("Robe10", "show")
+do Wait(0.6)
+# One robe is left. He looks at them; they look at everybody else.
+do Move("Flock7", "face left, wait 0.4, face right, wait 0.4, face up, wait 0.3")
+do Balloon("MayorAlone", "heart")
+do Wait(0.2)
+do PlaySound("Equip1")
+do Move("Flock7", "graphic People3 4, jump 0 0")
+do Move("Robe7", "show")
+do Balloon("MayorAlone", "sad")
+# Placeholder (you write this): they all thank Cracen, not the Circle, and go.
+Everyone: (Placeholder: they've all stopped\nworshipping the Circle.)
+do CrowdLeaves("Flock", 11, 24)
+do Wait(0.8)
+do Balloon("MayorAlone", "silence")
+do Move("MayorAlone", "face left, wait 0.6, face right, wait 0.6, face down, wait 0.4")
+# Placeholder (you write this): alone with ten empty robes, he wonders whether the Circle was ever listening.
+# Tone: quiet. He means it.
+Mayor: (Placeholder: the Mayor asks the Circle\nwhy it let them go.)
+do Move("MayorAlone", "face up, wait 1.0")
+# Placeholder (you write this): his faith wobbles.
+Mayor: (Placeholder: the Mayor begins to question\nhis faith in the Circle.)
+do Wait(0.4)
+do Move("MayorAlone", "face down, wait 0.4")
+# Placeholder (you write this): then he thinks of Cracen: his tour, his bad ratings, his anti-circle ways.
+# Tone: it creeps up on him.
+Mayor: (Placeholder: the Mayor blames Cracen,\nhis tour and his bad ratings.)
+do PlaySound("Darkness3", 80)
+do Flash("purple", 0.8)
+# Placeholder (you write this): somebody ought to stop him.
+Mayor: (Placeholder: the Mayor wonders whether\nCracen should be stopped.)
+do Wait(0.4)
+do PlaySound("Teleport")
+do Flash("white", 0.4)
+do Move("MayorAlone", "hide")
+do Wait(1.0)
+do FadeOut(1.0)
+do ClearFlag("MayorAlone")
+=> Dinner_Kitchen
+
+# ---- the kitchen
+
+~ Dinner_Kitchen
+do GoTo("BigCityInnKitchen", 8, 8, "up", "none")
+do HidePlayer()
+do Move("Slice", "hide")
+do Move("Intruder", "hide")
+do Wait(0.4)
+do FadeIn(1.0)
+do Wait(0.4)
+do PlaySound("Fire1", 40)
+do Move("Fidel", "speed 3, wait 0.4, face left, wait 0.3, face up, wait 0.4")
+# Placeholder (you write this): Fidel talks himself through the recipe. Crono and Filly are sitting behind him, watching.
+# Tone: a cooking show with an audience of two cats.
+Fidel: (Placeholder: Fidel talks himself through\nwhat he's cooking.)
+do Balloon("Crono", "heart")
+# He drops a bit, right in front of the audience.
+do PlaySound("Miss", 80)
+do Place("Slice", 9, 6)
+do Move("Slice", "show, jump 1 0, wait 0.3")
+do Balloon("Crono", "exclamation")
+do Move("Crono", "through on, speed 5, up, face right, wait 0.1, jump 1 -1, wait 0.1")
+do PlaySound("Blow1", 60)
+do Move("Slice", "hide")
+do Move("Crono", "jump 0 0, wait 0.1, jump 0 0")
+do Face("Filly", "up")
+do Balloon("Filly", "anger")
+do Balloon("Crono", "music")
+do Face("Fidel", "right")
+do Balloon("Fidel", "question")
+# Placeholder (you write this): Fidel looks for the piece he dropped.
+Fidel: (Placeholder: Fidel could have sworn\nhe dropped something.)
+do Face("Fidel", "up")
+do Move("Crono", "speed 4, down 2, left, face up")
+do Wait(0.6)
+# Behind his back.
+do PlaySound("Teleport", 80)
+do Flash("white", 0.3)
+do Move("Intruder", "show, wait 0.6, face down, wait 0.3, face right, wait 0.3")
+do Balloon("Filly", "silence", false)
+do Move("Intruder", "graphic $Hooded_Vial, face down, wait 1.0")
+do PlaySound("Water1", 60)
+do Move("Intruder", "face right")
+do Face("Sauce", "left")
+do Wait(1.4)
+do PlaySound("Poison", 80)
+do Face("Sauce", "right")
+do Move("Intruder", "graphic $BGG_Hooded, wait 1.0")
+do Face("Sauce", "up")
+# Placeholder (you write this): the hooded Mayor, under his breath.
+# Tone: he's trying out being a villain, and isn't sure it suits him.
+Mayor: (Placeholder: the Mayor whispers something\nabout Cracen's tour.)
+do PlaySound("Teleport", 80)
+do Flash("white", 0.3)
+do Move("Intruder", "hide")
+do Wait(0.5)
+do Move("Fidel", "face down, wait 0.4")
+do Balloon("Fidel", "question")
+do Move("Fidel", "through on, speed 3, down, face left")
+do Balloon("Fidel", "idea")
+# Placeholder (you write this): Fidel decides it's just right, and calls that dinner is ready.
+Fidel: (Placeholder: Fidel says dinner is ready.)
+do FadeOut(1.0)
+=> Dinner_Served
+
+# ---- the inn, and lights out
+
+~ Dinner_Served
+do GoTo("BigCityInn", 8, 9, "up", "none")
+do HidePlayer()
+do Move("Stray", "hide")
+do Move("Pizza", "hide")
+=>< Dinner_WhoIsHere
+do Place("Fidel", 10, 4, "down")
+do Move("Fidel", "graphic $Fidel_Pizza, hide")
+do Wait(0.3)
+do FadeIn(1.0)
+do PlaySound("Open1", 70)
+do Face("KitchenDoor", "left")
+do Wait(0.12)
+do Face("KitchenDoor", "right")
+do Move("Fidel", "through on, speed 3, show, down 2")
+do PlaySound("Open1", 60, 75)
+do Face("KitchenDoor", "down")
+# Placeholder (you write this): Fidel brings it out.
+Fidel: (Placeholder: Fidel brings out the food.)
+do Move("Fidel", "speed 4, left 2, down 2, face left")
+do PlaySound("Push", 60)
+do Move("Pizza", "show")
+do Move("Fidel", "graphic $Fidel, wait 0.3, right, face left")
+do Balloon("SeatCracen", "heart")
+# Placeholder (you write this): everyone digs in.
+Cracen: (Placeholder: Cracen says thanks, and\neverybody digs in.)
+do FadeOut(0.5)
+do Face("Pizza", "left")
+do Wait(0.6)
+do FadeIn(0.5)
+# Placeholder (you write this): the start of Fidel's line, "Hurray, you didn't get food poisoning!" He never finishes it.
+# Tone: he sees Cracen's face halfway through.
+Fidel: (Placeholder: Fidel starts his line about\nfood poisoning, and stops.)
+do PlaySound("Poison")
+do Face("SeatCracen", "left")
+do Balloon("SeatCracen", "sweat")
+# Placeholder (you write this): Cracen doesn't feel so good.
+Cracen: (Placeholder: Cracen doesn't feel well.)
+if InParty("Deformed")
+	do Face("SeatDeformed", "left")
+	do Wait(0.4)
+	do PlaySound("Blow1", 80)
+	do Face("SeatDeformed", "right")
+	do Shake(2, 5, 0.2, true)
+	do Wait(0.4)
+if InParty("ManaDryad")
+	do Face("SeatManaDryad", "left")
+	do Wait(0.4)
+	do PlaySound("Blow1", 80)
+	do Face("SeatManaDryad", "right")
+	do Shake(2, 5, 0.2, true)
+	do Wait(0.4)
+if InParty("MisterJRPG")
+	do Face("SeatMisterJRPG", "left")
+	do Wait(0.4)
+	do PlaySound("Blow1", 80)
+	do Face("SeatMisterJRPG", "right")
+	do Shake(2, 5, 0.2, true)
+	do Wait(0.4)
+do Face("SeatCrono", "left")
+do PlaySound("Crono_Meow2", 80, 70)
+do Wait(0.6)
+do PlaySound("Blow1", 60)
+do Face("SeatCrono", "right")
+do Wait(0.6)
+do Balloon("Fidel", "exclamation")
+# Placeholder (you write this): the last thing Cracen says before he goes under too.
+Cracen: (Placeholder: Cracen's last words\nbefore he passes out.)
+do PlaySound("Blow1")
+do Face("SeatCracen", "right")
+do Shake(3, 5, 0.3, true)
+do Balloon("Fidel", "sweat")
+# Placeholder (you write this): Fidel, alone with a table of unconscious friends.
+Fidel: (Placeholder: Fidel wonders whether\nit was the sauce.)
+do PlaySound("Darkness5", 80)
+do Zoom(170, 2.5, false)
+do FadeOutMusic(2.0)
+do SwirlIn(3.0)
+do Zoom(100, 0.1)
+# The hooded figure, laughing like Tidus. Put a recording called Tidus_Laugh in assets/audio/SE and it plays that one.
+do SwirlLaugh()
+do ClearFlag("DinnerPlaying")
+do SetFlag("DinnerPoisoned")
+# Dungeon 3: dialogue/pandule.dialogue takes over on the dock.
+do SetFlag("Amnesia")
+do SetFlag("PanduleWaking")
+do GoTo("PanduleHarbour", 9, 23, "up", "none")
+do HidePlayer()
+=> END
+
+# ---- the door behind the counter, any other time
+
+~ BigCityInn_KitchenDoor_p0
+# Placeholder (you write this): the kitchen is staff only.
+(Placeholder\: the kitchen is staff only.)
+=> END

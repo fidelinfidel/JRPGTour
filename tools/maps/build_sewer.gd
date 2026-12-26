@@ -3,6 +3,7 @@ extends "res://tools/maps/map_builder.gd"
 ## Writes each map's scene and its JSON, after checking that everything in it can be walked to.
 ##
 ## Run: Godot --headless --path . --script res://tools/maps/build_sewer.gd
+## Run edit_sewer_exit.gd after it: that adds the way out through the throne.
 ## After this the maps belong to Godot's tile editor: they are only written again with  -- --force
 ##
 ## Region 1 is where random battles happen. "dex_games" are the tour games a room throws at the party, "monsters" its

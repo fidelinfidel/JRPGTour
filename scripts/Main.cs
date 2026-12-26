@@ -612,7 +612,7 @@ public partial class Main : Node
                         var tracks = BattleMusic.List();
                         var rows = tracks.Select(x => x.Game.Name + (BattleMusic.Find(x) == null ? " (no file)" : BattleMusic.Allowed(x) ? "" : " (stream-safe is on)")).ToList();
                         if (rows.Count == 0) { AudioManager.I.PlaySystemSe(3); continue; }
-                        var list = new CommandWindow(rows.Take(16).ToArray(), 384);
+                        var list = new CommandWindow(rows.ToArray(), 384);
                         list.Position = new Vector2(160, 0);
                         layer.AddChild(list);
                         int m = await list.Select(this);
@@ -623,7 +623,7 @@ public partial class Main : Node
                         return;
                     }
                     if (t < 0) continue;
-                    var areas = new CommandWindow(DebugMenu.Names, 260);
+                    var areas = new CommandWindow(DebugMenu.Names, 384);
                     areas.Position = new Vector2(160, 0);
                     layer.AddChild(areas);
                     int a = await areas.Select(this);
@@ -744,6 +744,23 @@ public partial class Main : Node
         _menuOpen = wasOpen;
         _menuClosedFrame = Engine.GetPhysicsFrames();
         return hits;
+    }
+
+    /// <summary>The guitar minigame, with the map's music out of the way. The score, or -1 if it was put down.</summary>
+    public async Task<int> OpenGuitar(string song)
+    {
+        bool wasOpen = _menuOpen;
+        _menuOpen = true;
+        var music = AudioManager.I.CurrentBgm;
+        AudioManager.I.StopBgm();
+        var screen = new GuitarScreen(this, song);
+        AddChild(screen);
+        int score = await screen.Run();
+        screen.QueueFree();
+        AudioManager.I.PlayBgm(music);
+        _menuOpen = wasOpen;
+        _menuClosedFrame = Engine.GetPhysicsFrames();
+        return score;
     }
 
     SaveData BuildSaveData()

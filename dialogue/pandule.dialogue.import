@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ddmrwoa4k7vcw"
+path="res://.godot/imported/pandule.dialogue-f1974bdbae87cd9f1f468c49c69ab73b.tres"
+
+[deps]
+
+source_file="res://dialogue/pandule.dialogue"
+dest_files=["res://.godot/imported/pandule.dialogue-f1974bdbae87cd9f1f468c49c69ab73b.tres"]
+
+[params]
+
+defaults=true

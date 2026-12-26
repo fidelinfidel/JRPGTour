@@ -278,6 +278,11 @@ if StartBattle("Raider 1; Raider 2; Raider 3; ManaDryad", false)
 # ---- Throne Room (map 51)
 
 ~ SewerThroneRoom_Exit1_p0
+if Flag("Dungeon2Cleared") and not Flag("LeftSewers")
+	# Placeholder (you write this): no need to walk all the way back; the throne is open.
+	Cracen: (Placeholder: Cracen would rather take\nthe way out through the throne.)
+	do Move("player", "back", true, true)
+	=> END
 do PlaySound("Move", 80)
 do GoTo("SewerOverflow", 12, 4, "down")
 => END
@@ -336,38 +341,182 @@ Cracen: (Placeholder: Cracen is proud of Crono.)
 do Move("Crono", "left 2, down")
 do FadeOut(1.0)
 do SetFlag("Dungeon2Cleared")
-=> SewerThroneRoom_MayorAlone
+=> SewerThroneRoom_ThroneOpens
 
-# The curse is lifted, and the Mayor has lost every follower. Still hooded: nobody knows who he is yet.
-~ SewerThroneRoom_MayorAlone
-do HidePlayer()
-do SetFlag("MayorAlone")
-do GoTo("BigCityTemple", 11, 12, "up", "none")
-do Remove("Acolyte")
-do Remove("Worshipper")
-do Wait(0.5)
-do FadeIn(1.0)
-do Wait(1.0)
-# Placeholder (you write this): the Mayor prays to the Circle gods, and nobody answers.
-# Tone: an empty hall. He keeps his voice down.
-Mayor: (Placeholder: the Mayor prays to the Circle.\nNobody is left to pray with him.)
-do Move("MayorAlone", "face down, wait 0.8, face left, wait 0.5, face right, wait 0.5, face down")
-do Balloon("MayorAlone", "silence")
-# Placeholder (you write this): he gives up on the Circle gods.
-Mayor: (Placeholder: the Mayor gives up\non the Circle gods.)
-do Move("MayorAlone", "wait 0.6, face up, wait 0.6")
-do PlaySound("Darkness3")
-do Flash("purple", 1.0)
-do Shake(3, 4, 0.8, true)
-# Placeholder (you write this): he prays to the Twitch gods, who can always get him more followers.
-# Tone: quiet, and much worse than shouting.
-Mayor: (Placeholder: the Mayor prays\nto the Twitch gods.)
-do FadeOut(1.0)
-do ClearFlag("MayorAlone")
-do GoTo("BigCityWorks", 17, 9, "down", "none")
+# The throne splits open, with a ladder up to daylight behind it. The throne's facing is how far
+# open it is: up, left, right, down (down is how it stays).
+~ SewerThroneRoom_ThroneOpens
+do GoTo("SewerThroneRoom", 11, 10, "up", "none")
 do ShowPlayer()
+do Face("Throne", "up")
+do Wait(0.3)
+do FadeIn(1.0)
+do Wait(0.3)
+do PanTo(11.0, 6.0, 0.8)
+do PlaySound("Earth1")
+do Shake(3, 6, 0.8, true)
+do Balloon("player", "exclamation")
+do PlaySound("Crash", 80)
+do Face("Throne", "left")
+do Shake(5, 7, 0.6, true)
+do Wait(0.4)
+do PlaySound("Earth3")
+do Face("Throne", "right")
+do Shake(4, 6, 0.6, true)
+do Wait(0.3)
+do Face("Throne", "down")
+do Wait(1.0)
+# Placeholder (you write this): the poop throne has split open, and there is a ladder up to daylight behind it.
+# Tone: of course that's the way out.
+Cracen: (Placeholder: there's a way out\nthrough the poop throne.)
+do PanBack(0.6)
+=> END
+
+# Climbing out. The first time, the whole scene plays: up through the drain in The Works, then dinner at Fidel's inn.
+~ SewerThroneRoom_Throne_p0
+do PlaySound("Jump1", 80)
+do Move("player", "through on, face up, up, wait 0.2, hide, through off")
+if Flag("LeftSewers")
+	do HidePlayer()
+	do GoTo("BigCityWorks", 18, 14, "down")
+	do ShowPlayer()
+	=> END
+do PlaySound("Water1", 60)
+do FadeOut(0.8)
+=> BigCityWorks_CrawlOut
+
+# Crono, MisterJRPG, ManaDryad and Deformed are events here; only those in the party climb out.
+~ BigCityWorks_CrawlOut
+do HidePlayer()
+do SetFlag("SewerPartyOut")
+do GoTo("BigCityWorks", 18, 13, "down", "none")
+do Move("Crono", "hide")
+do Move("MisterJRPG", "hide")
+do Move("ManaDryad", "hide")
+do Move("Deformed", "hide")
 do Wait(0.5)
 do FadeIn(1.0)
-# Placeholder (you write this): out in the clean air, worn out. Fidel's inn is the next stop.
-Cracen: (Placeholder: Cracen is worn out and\nwants dinner at Fidel's inn.)
+do Wait(0.8)
+# Something is pushing at the drain from below. Its facing is how far open it is: down, left, right, up.
+do PlaySound("Push", 80)
+do Face("Drain", "left")
+do Wait(0.15)
+do Face("Drain", "down")
+do Wait(0.7)
+do PlaySound("Push", 90)
+do Face("Drain", "left")
+do Wait(0.15)
+do Face("Drain", "down")
+do Wait(0.5)
+do PlaySound("Push")
+do Face("Drain", "left")
+do Wait(0.2)
+do Face("Drain", "right")
+do Wait(0.2)
+do PlaySound("Crash", 70)
+do Face("Drain", "up")
+do Shake(3, 5, 0.3, true)
+do Wait(0.4)
+do ShowPlayer()
+do PlaySound("Jump1", 80)
+do Move("player", "through on, speed 3, face down, jump 0 1, wait 0.3, down, left, face right, speed 4, through off")
+do PlaySound("Jump1", 80)
+do Move("Crono", "through on, show, speed 4, jump 0 1, wait 0.2, down 2, face up")
+do PlaySound("Crono_Meow2", 80)
+do Move("Crono", "jump 0 0, face left, wait 0.1, face right, wait 0.1, face left, wait 0.1, face right, wait 0.1, face up")
+if InParty("MisterJRPG")
+	do PlaySound("Jump1", 80)
+	do Move("MisterJRPG", "through on, show, speed 4, jump 0 1, wait 0.2, right, down, face left")
+if InParty("ManaDryad")
+	do PlaySound("Jump1", 80)
+	do Move("ManaDryad", "through on, show, speed 4, jump 0 1, wait 0.2, left, down 3, face up")
+if InParty("Deformed")
+	do PlaySound("Jump1", 80)
+	do Move("Deformed", "through on, show, speed 4, jump 0 1, wait 0.2, right, down 3, face up")
+do Wait(0.4)
+do Balloon("player", "sweat")
+# Placeholder (you write this): out in the clean air at last, covered in it and worn out.
+# Tone: never again.
+Cracen: (Placeholder: Cracen is out of the sewers,\nfilthy and worn out.)
+if InParty("ManaDryad")
+	# Placeholder (you write this): ManaDryad, on her first day in the party.
+	# Tone: having a great time, somehow.
+	ManaDryad: (Placeholder: ManaDryad is hungry.)
+if InParty("MisterJRPG")
+	# Placeholder (you write this): MisterJRPG, on the smell.
+	MisterJRPG: (Placeholder: MisterJRPG says they all\nneed a bath.)
+if InParty("Deformed")
+	# Placeholder (you write this): Deformed, who wants to know whether there will be coffee.
+	Deformed: (Placeholder: Deformed asks about coffee.)
+# Placeholder (you write this): Cracen suggests going back to Fidel's inn to clean up and eat.
+do Balloon("player", "idea")
+Cracen: (Placeholder: Cracen says, let's go back\nto Fidel's inn.)
+do Move("Crono", "jump 0 0")
+do PlaySound("Crono_Meow1")
+Crono: (Placeholder: Crono agrees.)
+if InParty("ManaDryad")
+	# Placeholder (you write this): ManaDryad agrees.
+	do Move("ManaDryad", "jump 0 0")
+	ManaDryad: (Placeholder: ManaDryad agrees.)
+if InParty("MisterJRPG")
+	# Placeholder (you write this): MisterJRPG agrees.
+	do Move("MisterJRPG", "jump 0 0")
+	MisterJRPG: (Placeholder: MisterJRPG agrees.)
+if InParty("Deformed")
+	# Placeholder (you write this): Deformed agrees.
+	do Move("Deformed", "jump 0 0")
+	Deformed: (Placeholder: Deformed agrees.)
+do SetFlag("LeftSewers")
+do FadeOut(1.0)
+=> BigCityInn_Return
+
+# Fidel's inn in the big city, where his dinner comes next, and dungeon 3 with it.
+~ BigCityInn_Return
+do HidePlayer()
+do GoTo("BigCityInn", 10, 13, "up", "none")
+do Move("Crono", "hide")
+do Move("MisterJRPG", "hide")
+do Move("ManaDryad", "hide")
+do Move("Deformed", "hide")
+do Wait(0.3)
+do FadeIn(1.0)
+do PlaySound("Open1", 80)
+do ShowPlayer()
+do Move("player", "speed 3, up 4, speed 4", false)
+do Wait(0.5)
+do Move("Crono", "through on, face up, show, speed 3, up 3", false)
+if InParty("MisterJRPG")
+	do Wait(0.5)
+	do Move("MisterJRPG", "through on, face up, show, speed 3, up 2, right, up 2", false)
+if InParty("ManaDryad")
+	do Wait(0.5)
+	do Move("ManaDryad", "through on, face up, show, speed 3, up 2, left, up 2, face up", false)
+if InParty("Deformed")
+	do Wait(0.5)
+	do Move("Deformed", "through on, face up, show, speed 3, up 2, right, up, face up", false)
+do Wait(2.2)
+do Balloon("Fidel", "exclamation")
+# Placeholder (you write this): Fidel is pleased to see them, until the smell arrives.
+Fidel: (Placeholder: Fidel says hello,\nand then smells them.)
+do Balloon("Fidel", "sweat")
+# Placeholder (you write this): baths first, dinner after.
+Fidel: (Placeholder: Fidel sends everyone for a bath.)
+do FadeOut(1.0)
+do PlaySound("Water2")
+do Wait(1.0)
+do PlaySound("Water3")
+do Wait(0.8)
+do HealParty()
+do Place("player", 10, 9, "up")
+do FadeIn(1.0)
+do PlaySound("Heal3", 80)
+do Balloon("player", "music")
+# Placeholder (you write this): clean again, and Cracen thanks him.
+Cracen: (Placeholder: Cracen feels human again.)
+# Placeholder (you write this): dinner is on its way.
+# Tone: far too pleased with what's in the pot.
+Fidel: (Placeholder: Fidel says dinner\nis on its way.)
+# dialogue/dinner.dialogue takes over from here.
+do ClearFlag("SewerPartyOut")
+do SetFlag("DinnerDue")
 => END

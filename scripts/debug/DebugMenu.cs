@@ -77,6 +77,9 @@ public static class DebugMenu
         new("World map: looking for Suikoden", 1, 35, 60, 2, ListDex),
         new("World map: Suikoden beaten, outside Onett", 1, 35, 59, 8, Suikoden),
         new("Professor's lab: the hooded figure bursts in", 56, 10, 8, 8, FirstFollower),
+        new("Sewers: the way out through the throne", 51, 11, 10, 8, SewersBeaten),
+        new("Fidel's inn: the poisoned dinner", 24, 10, 9, 8, Dinner),
+        new("Pandule: waking up on the dock", 58, 9, 23, 8, Pandule),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -166,7 +169,16 @@ public static class DebugMenu
     static void SewerThrone() { SewerRaid(); G.SetFlag("SewerRaidBeaten"); G.JoinParty("ManaDryad"); G.CatchUp("ManaDryad"); }
 
     // Its sewers beaten too: the curse is lifted, everyone is themselves again and the city is clean.
-    static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); }
+    static void CityClean() { Works(); G.SetFlag("Dungeon2Cleared"); G.SetFlag("LeftSewers"); }
+
+    // The boss beaten and the way out through its throne open.
+    static void SewersBeaten() { SewerThrone(); G.SetFlag("Dungeon2Cleared"); }
+
+    // Washed and waiting for dinner at Fidel's inn in the big city: it starts on arrival.
+    static void Dinner() { SewersBeaten(); G.SetFlag("LeftSewers"); G.JoinParty("Deformed"); G.SetFlag("DinnerDue"); }
+
+    // The hallucination, with everyone in it.
+    static void Pandule() { SewersBeaten(); G.SetFlag("LeftSewers"); G.JoinParty("Deformed"); G.SetFlag("DinnerPoisoned"); G.SetFlag("Amnesia"); G.SetFlag("PanduleWaking"); }
 
     // The Mayor rescued and the Redemption handed over: the World Map screen is in the menu.
     static void Airship() { CityClean(); G.SetFlag("Dungeon3Cleared"); G.SetFlag(WorldMapScreen.AirshipFlag); }

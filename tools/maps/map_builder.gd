@@ -210,3 +210,29 @@ func finish(start: Vector2i, games: Array, parent: int, extra := {}) -> void:
 func fail(what: String) -> void:
 	failed = true
 	printerr("map %d %s: %s" % [id, title, what])
+
+
+# ---- adding events to a map that already exists, leaving the rest of it alone
+
+var text := ""
+var first := 0
+
+
+## Reads a map and drops what an earlier run added: the event with this name and all after it. Then event() adds to it.
+func open(map: String, map_title: String, ours: String) -> void:
+	title = map_title
+	text = FileAccess.get_file_as_string("res://data/maps/%s.json" % map)
+	var from := text.find('"name": "%s"' % ours)
+	if from >= 0: text = text.substr(0, text.rfind(",\n  {", from)) + "\n ]\n}"
+	var known: Array = JSON.parse_string(text).events.filter(func(e: Variant) -> bool: return e != null)
+	first = 0
+	for e in known: first = maxi(first, int(e.id))
+	events = []
+	for i in first: events.append(null)
+
+
+func save(map: String) -> void:
+	var to := text.rfind("\n ]\n}")
+	if to < 0: fail("%s isn't laid out as expected" % map); return
+	var added := ",\n".join(events.slice(first).map(func(e: Dictionary) -> String: return JSON.stringify(e, " ", false).indent("  ")))
+	FileAccess.open("res://data/maps/%s.json" % map, FileAccess.WRITE).store_string(text.substr(0, to) + ",\n" + added + "\n ]\n}")
