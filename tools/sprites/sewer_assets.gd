@@ -5,20 +5,19 @@ extends "res://tools/sprites/art_kit.gd"
 ##   assets/graphics/Characters/  $Sukamon, $Numemon, $!Sewer_Boss, $!Sewer_Litter, $!Sewer_Lever, $!Sewer_Feather, $2B
 ## $!Sewer_Litter's rows are Crono burying the boss: down is the poop, left and right half buried, up the finished mound.
 ## $!Sewer_Lever's rows: down is up, left is pulled.
+## Sukamon and Numemon are made from ready-made pictures, art/sprites/*_picture.png.
 ##
 ## Run: Godot --headless --path . --script res://tools/sprites/sewer_assets.gd
 ## then: Godot --headless --path . --import
 
 
 func _init() -> void:
-	battler("Sukamon", Vector2i(120, 128), sukamon, 1.0)
-	battler("Numemon", Vector2i(112, 116), numemon, 1.0)
+	from_picture("Sukamon", 118, no_sukamon_face, 40, [Vector2i(72, 148), Vector2i(241, 137), Vector2i(201, 88)])
+	from_picture("Numemon", 132, no_numemon_face)
 	battler("Poop_Small", Vector2i(110, 104), boss_small, 1.0)
 	battler("Poop_Large", Vector2i(190, 164), boss_large, 1.0)
 	battler("Poop_Metal", Vector2i(206, 170), boss_metal, 1.0)
 	battler("Poop_Mega", Vector2i(240, 200), boss_mega, 1.0)
-	walker("$Sukamon", 32, sukamon, Vector2(120, 128))
-	walker("$Numemon", 32, numemon, Vector2(112, 116))
 	walker("$!Sewer_Boss", 96, boss_large, Vector2(190, 164))
 	litter()
 	lever()
@@ -38,33 +37,72 @@ func eye(x: float, y: float, r: float, facing: int) -> void:
 	flat(x + signf(look(facing)) * r * 0.4, y + r * 0.15, r * 0.42, r * 0.5, "1c1014")
 
 
-func sukamon(step: int, facing: int) -> void:
-	var b := step * 2.0
-	ball(12, 74 + b * 2, 10, 9, GOLD); ball(108, 74 - b * 2, 10, 9, GOLD)          # hands
-	ball(22, 84 + b, 12, 7, GOLD); ball(98, 84 - b, 12, 7, GOLD)
-	ball(60, 108, 50, 18, GOLD); ball(60, 84, 42, 22, GOLD); ball(60, 58, 33, 19, GOLD)
-	ball(60, 36, 22, 14, GOLD); ball(64, 19, 11, 11, GOLD); ball(70, 9, 5, 6, GOLD)
-	if facing == 8: return
-	var x := look(facing) * 1.4
-	eye(47 + x, 50, 10, facing); eye(73 + x, 50, 10, facing)
-	flat(60 + x, 82, 25, 13, "3a0c14"); flat(60 + x, 89, 15, 6, "dc6060")          # an enormous mouth
-	for i in 4: flat(44 + x + i * 10.5, 72.5, 4, 4, "ffffff")
+## Cut out of the picture, then shrunk: once for battle (this tall), once for the map. The pictures look right, so left is
+## mirrored. no_face paints over the face, for the back. gaps are places in the picture where white shows through it.
+func from_picture(file: String, tall: int, no_face: Callable, cell := 32, gaps: Array[Vector2i] = []) -> void:
+	var art := Image.load_from_file(ProjectSettings.globalize_path("res://art/sprites/%s_picture.png" % file))
+	art.convert(Image.FORMAT_RGBA8)
+	var todo := gaps.duplicate()                                                 # the white around it, not the teeth and eyes
+	for i in art.get_width(): todo.append_array([Vector2i(i, 0), Vector2i(i, art.get_height() - 1)])
+	for i in art.get_height(): todo.append_array([Vector2i(0, i), Vector2i(art.get_width() - 1, i)])
+	while not todo.is_empty():
+		var p: Vector2i = todo.pop_back()
+		if not Rect2i(Vector2i.ZERO, art.get_size()).has_point(p): continue
+		var c := art.get_pixelv(p)
+		if c.a == 0 or minf(c.r, minf(c.g, c.b)) < 0.72: continue
+		art.set_pixelv(p, Color.TRANSPARENT)
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]: todo.append(p + d)
+	art = art.get_region(art.get_used_rect())
+	var big := shrink(art, tall)
+	big.save_png(BATTLERS + file + ".png")
+	var behind := art.duplicate() as Image                                          # from behind: no face
+	no_face.call(behind)
+	behind.flip_x()
+	start(Vector2i(cell * 3, cell * 4))
+	for row in 4:
+		for frame in 3:
+			var most := minf(30, (cell - 1.0) * art.get_height() / art.get_width())             # it squashes as it crawls
+			var small := shrink(behind if row == 3 else art, roundi(most if frame == 1 else most - 2))
+			if row == 1: small.flip_x()
+			var corner := Vector2i(frame * cell, row * cell)
+			img.blend_rect(small, Rect2i(Vector2i.ZERO, small.get_size()), corner + Vector2i((cell - small.get_width()) / 2 + frame - 1, cell - 1 - small.get_height()))
+			outline(Rect2i(corner, Vector2i(cell, cell)))
+	img.save_png(CHARACTERS + "$" + file + ".png")
 
 
-func numemon(step: int, facing: int) -> void:
-	var b := step * 2.5
-	ball(56, 100, 46, 15, GREEN); ball(56, 80, 36, 26, GREEN)
-	ball(14, 88 + b, 10, 7, GREEN); ball(98, 88 - b, 10, 7, GREEN)
-	for x: float in [40.0, 72.0]:                                                  # eyes on stalks
-		for i in 7: ball(x + (b if x < 56 else -b) * i / 6.0, 58 - i * 6, 6, 6, GREEN)
-	if facing == 8:
-		ball(40 + b, 17, 13, 14, GREEN); ball(72 - b, 17, 13, 14, GREEN)
-		return
-	eye(40 + b, 17, 13, facing); eye(72 - b, 17, 13, facing)
-	var x := look(facing)
-	flat(56 + x, 78, 24, 11, "3a0c14")
-	for i in 3: flat(43 + x + i * 13, 70, 4, 4, "ffffff")
-	ball(60 + x, 92, 10, 14, RED)                                                  # and a tongue
+func no_numemon_face(art: Image) -> void:
+	for y in art.get_height():
+		for x in art.get_width():
+			var c := art.get_pixel(x, y)
+			if c.a == 0: continue
+			var down := y / float(art.get_height())
+			if down < 0.24: art.set_pixel(x, y, Color("dcdce8").darkened(down * 0.8))
+			elif down > 0.34 and not (c.h > 0.2 and c.h < 0.36 and c.s > 0.4 and c.v > 0.35): art.set_pixel(x, y, Color("8cd838").darkened(down * 0.45))
+
+
+func no_sukamon_face(art: Image) -> void:
+	for y in range(int(art.get_height() * 0.33), art.get_height()):
+		for x in range(int(art.get_width() * 0.25), int(art.get_width() * 0.74)):
+			var c := art.get_pixel(x, y)
+			if c.a > 0 and not (c.h > 0.12 and c.h < 0.18 and c.s > 0.5 and c.v > 0.6): art.set_pixel(x, y, Color("ecd428").darkened(y / float(art.get_height()) * 0.35))
+
+
+## A picture made this tall, with hard edges like the rest of the art.
+func shrink(art: Image, tall: int) -> Image:
+	var small := art.duplicate() as Image
+	small.resize(roundi(art.get_width() * tall / float(art.get_height())), tall, Image.INTERPOLATE_LANCZOS)
+	for y in small.get_height():
+		for x in small.get_width():
+			var c := small.get_pixel(x, y)
+			small.set_pixel(x, y, Color(c, 1.0) if c.a > 0.5 else Color.TRANSPARENT)
+	for y in tall if tall > 32 else 0:  # the white it was cut from leaves a pale edge
+		for x in small.get_width():
+			var c := small.get_pixel(x, y)
+			if c.a == 0 or c.s > 0.35: continue
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var n := Vector2i(x, y) + d
+				if not Rect2i(Vector2i.ZERO, small.get_size()).has_point(n) or small.get_pixelv(n).a == 0: small.set_pixel(x, y, LINE)
+	return small
 
 
 func pile(cx: float, base: float, k: float) -> void:
