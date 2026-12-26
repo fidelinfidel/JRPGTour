@@ -45,6 +45,7 @@ public partial class GameMap : Node2D
         Player = player;
         player.Map = this;
         Characters.AddChild(player);
+        player.RefreshGraphic(); // this map may show characters in a style of its own
 
         foreach (var ev in Data["events"].Items())
         {
@@ -205,6 +206,15 @@ public partial class GameMap : Node2D
         while (end != start) path.Add(end = cameFrom[end]);
         path.Reverse();
         return path;
+    }
+
+    /// <summary>How many pixels lower someone stands on stairs that go down to the side: "stairs": [[x, y, pixels], ...].</summary>
+    public float StairDrop(float x, float y)
+    {
+        if (Data?["stairs"] is not JsonArray stairs) return 0;
+        float At(int tx) { foreach (var s in stairs) if (s![0].Int() == tx && s[1].Int() == Mathf.RoundToInt(y)) return s[2].Int(); return 0; }
+        int left = Mathf.FloorToInt(x);
+        return Mathf.Lerp(At(left), At(left + 1), x - left);
     }
 
     public int RegionId(int x, int y) => IsValid(x, y) ? _regions[y * Width + x] : 0;

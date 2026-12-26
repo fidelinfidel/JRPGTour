@@ -33,6 +33,8 @@
  "battleback2_name": "",
  "id": 12,
  "name": "CracenHouse2FWakingUp",
+ "style": "Chrono",
+ "stairs": [[6, 7, 12], [7, 7, 28]],
  "parent_id": 2,
  "regions": [
   0,
@@ -360,7 +362,7 @@
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
       "tile_id": 0,
-      "character_name": "Cracen's Mom",
+      "character_name": "$Mom",
       "character_index": 0,
       "direction": 6,
       "pattern": 2
@@ -782,7 +784,7 @@
      },
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
-      "tile_id": 41,
+      "tile_id": 0,
       "character_name": "",
       "character_index": 0,
       "direction": 2,
@@ -856,7 +858,7 @@
      },
      "graphic": {
       "_class": "RPG::Event::Page::Graphic",
-      "tile_id": 33,
+      "tile_id": 0,
       "character_name": "",
       "character_index": 0,
       "direction": 2,

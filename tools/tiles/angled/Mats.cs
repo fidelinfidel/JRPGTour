@@ -6,7 +6,7 @@ namespace JRPGTour.AngledTiles;
 /// <summary>Colour ramps, dark to light: the same ones as tools/tiles/areas/*.py.</summary>
 public static class Ramps
 {
-    static Color[] R(string dark, string mid, string light)
+    public static Color[] R(string dark, string mid, string light)
     {
         var (a, b, c) = (new Color(dark), new Color(mid), new Color(light));
         var o = new Color[7];

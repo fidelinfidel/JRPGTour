@@ -24,14 +24,18 @@ do Wait(1)
 do Move("MomDialogue", "right")
 Mom: {{" "}}Come on, sleepy head!\nGet up!
 do Move("MomDialogue", "face up, up 2")
+do Move("MomDialogue", "graphic $MomReaching")
+do PlaySound("Evasion1", 70)
 do SetFlag("OpenWindows")
+do Wait(1)
+do Move("MomDialogue", "graphic $Mom")
 Mom: Ah, I'm sure you'll beat a bunch of \nJRPG's today.
 do Move("MomDialogue", "down 2, face right")
 Mom: You were so excited about beating\nmore JRPGs you didn't sleep well did you?
 Mom: I want you to behave yourself today!
-do Move("MomDialogue", "left 3, down 3, hide, left")
+do Move("MomDialogue", "left 4, down 3, through on, right 2, hide")
 Crono: Mreow!
-do Move("CronoDialogue", "left 2, down 4, graphic none, hide")
+do Move("CronoDialogue", "down 1, left 3, down 3, through on, right 2, graphic none, hide")
 do SetFlag("TalkToCrono")
 do SetFlag("GetWakeup")
 do GoTo("CracenHouse2F", 9, 4)
@@ -218,7 +222,7 @@ if not Flag("LeftouseFirstTime")
 
 ~ CracenHouse1F_EV008_p0
 do PlaySound("Move", 80)
-do GoTo("CracenHouse2F", 6, 7)
+do GoTo("CracenHouse2F", 6, 7, "left")
 => END
 
 # ---- JRPGTown (map 2)

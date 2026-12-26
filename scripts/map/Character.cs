@@ -41,7 +41,8 @@ public partial class Character : Node2D
 
     Sprite2D _sprite = null!, _shadow = null!;
     static ImageTexture? _shadowPicture;
-    string _loadedGraphic = "\0";
+    string _loadedGraphic = "\0", _sheet = "";
+    int _sheetIndex;
 
     public override void _Ready()
     {
@@ -298,7 +299,8 @@ public partial class Character : Node2D
     public void RefreshGraphic()
     {
         if (_sprite == null) return;
-        string key = $"{CharacterName}|{CharacterIndex}|{TileId}";
+        (_sheet, _sheetIndex) = AreaStyle.Sheet(Map, CharacterName, CharacterIndex);
+        string key = $"{_sheet}|{_sheetIndex}|{TileId}";
         if (key == _loadedGraphic) return;
         _loadedGraphic = key;
         _sprite.Texture = null;
@@ -315,7 +317,7 @@ public partial class Character : Node2D
         }
         else if (CharacterName != "")
         {
-            _sprite.Texture = Assets.Graphic("Characters", CharacterName);
+            _sprite.Texture = Assets.Graphic("Characters", _sheet);
             _sprite.RegionEnabled = true;
         }
     }
@@ -341,7 +343,7 @@ public partial class Character : Node2D
             float n = _jumpPeak - _jumpCount;
             jumpHeight = (_jumpPeak * _jumpPeak - n * n) / 2f;
         }
-        Position = new Vector2(RealX * Tile + Tile / 2f, RealY * Tile + Tile);
+        Position = new Vector2(RealX * Tile + Tile / 2f, RealY * Tile + Tile + (Map?.StairDrop(RealX, RealY) ?? 0));
         ZIndex = PriorityType switch { 0 => 0, 2 => 3, _ => 1 };
         if (_sprite == null) return;
         _sprite.Visible = !Transparent && _sprite.Texture != null;
@@ -354,10 +356,10 @@ public partial class Character : Node2D
             return;
         }
         var tex = _sprite.Texture;
-        bool single = CharacterName.Contains('$');
+        bool single = _sheet.Contains('$');
         int cw = tex.GetWidth() / (single ? 3 : 12);
         int ch = tex.GetHeight() / (single ? 4 : 8);
-        int n2 = single ? 0 : CharacterIndex;
+        int n2 = single ? 0 : _sheetIndex;
         int sx = (n2 % 4 * 3 + PatternFrame) * cw;
         int sy = (n2 / 4 * 4 + (Direction - 2) / 2) * ch;
         _sprite.RegionRect = new Rect2(sx, sy, cw, ch);
