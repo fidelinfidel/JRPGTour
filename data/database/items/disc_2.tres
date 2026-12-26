@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_disc2"]
+
+[resource]
+script = ExtResource("1_disc2")
+Name = "Disc 2"
+Kind = 1
+DesignNote = "In the wrong case, in MisterJRPG's PS1 wing. The door to his stream room asks for it."

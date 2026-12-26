@@ -1,0 +1,1950 @@
+{
+ "parallax_name": "",
+ "height": 16,
+ "parallax_sx": 0,
+ "bgm": {
+  "_class": "RPG::BGM",
+  "name": "",
+  "volume": 100,
+  "pitch": 100
+ },
+ "tileset_id": 0,
+ "encounter_step": 30,
+ "width": 21,
+ "bgs": {
+  "_class": "RPG::BGS",
+  "name": "",
+  "volume": 80,
+  "pitch": 100
+ },
+ "parallax_loop_y": false,
+ "autoplay_bgm": false,
+ "encounter_list": [],
+ "autoplay_bgs": false,
+ "parallax_show": false,
+ "scroll_type": 0,
+ "parallax_loop_x": false,
+ "disable_dashing": false,
+ "parallax_sy": 0,
+ "display_name": "",
+ "specify_battleback": false,
+ "note": "",
+ "battleback1_name": "",
+ "battleback2_name": "",
+ "id": 54,
+ "name": "LairPS1Wing",
+ "parent_id": 53,
+ "dex_games": [],
+ "monsters": [],
+ "monster_chance": 0,
+ "regions": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "events": [
+  {
+   "_class": "RPG::Event",
+   "id": 1,
+   "name": "DiscDoor",
+   "x": 10,
+   "y": 3,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Door",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_DiscDoor_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 35,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Door",
+      "character_index": 0,
+      "direction": 4,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_DiscDoor_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 2,
+   "name": "Dragoon",
+   "x": 4,
+   "y": 7,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Dragoon_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 3,
+   "name": "Xenogears",
+   "x": 7,
+   "y": 7,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Xenogears_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 4,
+   "name": "Suikoden",
+   "x": 13,
+   "y": 7,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Suikoden_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 5,
+   "name": "SagaFrontier",
+   "x": 16,
+   "y": 7,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_SagaFrontier_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 6,
+   "name": "Granstream",
+   "x": 4,
+   "y": 10,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 6,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Granstream_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 7,
+   "name": "Empty1",
+   "x": 7,
+   "y": 10,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 4,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty1_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 14,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty1_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 8,
+   "name": "Empty2",
+   "x": 13,
+   "y": 10,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 4,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty2_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 12,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty2_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 9,
+   "name": "Empty3",
+   "x": 16,
+   "y": 10,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 4,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty3_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 39,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lair_Pedestal",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Empty3_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 10,
+   "name": "Shelf1",
+   "x": 3,
+   "y": 4,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Shelf1_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 11,
+   "name": "Shelf2",
+   "x": 6,
+   "y": 4,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Shelf2_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 12,
+   "name": "Shelf3",
+   "x": 15,
+   "y": 4,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Shelf3_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 13,
+   "name": "Towers",
+   "x": 17,
+   "y": 4,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Towers_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 14,
+   "name": "Exit1",
+   "x": 9,
+   "y": 14,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Exit1_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 15,
+   "name": "Exit2",
+   "x": 10,
+   "y": 14,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Exit2_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 16,
+   "name": "Exit3",
+   "x": 11,
+   "y": 14,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 0,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ LairPS1Wing_Exit3_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

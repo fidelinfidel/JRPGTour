@@ -1,0 +1,148 @@
+# Professor Yggdrasil's lab: its outside in Onett (map 14) and the room (map 56). Built by tools/maps/build_lab.gd.
+# Every line here is a placeholder for you to write.
+
+# ---- outside
+
+~ JRPGTown_2_Onett_LabDoor_p0
+# He is in here, so he is no longer in the bar, even for someone who never talked to him there.
+do SetFlag("ProfessorLeftBar")
+do PlaySound("Open1", 80)
+do Move("this", "face left, wait 0.05, face right, wait 0.05, face up")
+do Move("player", "through on, forward, through off")
+do PlaySound("Move", 80)
+do GoTo("OnettLab", 10, 12, "up")
+=> END
+
+~ JRPGTown_2_Onett_LabSign_p0
+# Placeholder (you write this): the sign outside. The lab plainly belongs to another game, and nobody in town has noticed.
+Sign Post: (Placeholder: Professor Yggdrasil's lab.)
+=> END
+
+# ---- inside
+
+~ OnettLab_Exit_p0
+do PlaySound("Move", 80)
+do GoTo("JRPGTown#2 Onett", 57, 65, "down")
+=> END
+
+~ OnettLab_Professor_p0
+if not Flag("GotListDex")
+	# Placeholder (you write this): he asked Cracen to come here, back in the bar.
+	Professor Yggdrasil: (Placeholder: this one is my lab.)
+	# Placeholder (you write this): the JRPGRPG List Dex: every game beaten is logged in it and makes Cracen stronger.
+	Professor Yggdrasil: (Placeholder: take this JRPGRPG List Dex.)
+	do PlaySound("Item3", 80)
+	# From here on Suikoden is out on the world map, and every way out of the towns and the woods leads there.
+	do SetFlag("GotListDex")
+	(Placeholder: Cracen got the JRPGRPG List Dex.)
+	# Placeholder (you write this): what to do now: leave town and beat the first JRPG, Suikoden, somewhere on the world map.
+	Professor Yggdrasil: (Placeholder: leave town, find Suikoden\nand beat your first JRPG.)
+elif not InDex("Suikoden")
+	# Placeholder (you write this): a reminder, until Suikoden is beaten.
+	Professor Yggdrasil: (Placeholder: Suikoden is out there\non the world map. Go and beat it.)
+elif not Flag("RivalMet")
+	=> FirstEntry
+else
+	# Placeholder (you write this): whenever he is talked to again.
+	Professor Yggdrasil: (Placeholder: he asks how the list is going.)
+=> END
+
+# Cracen shows the professor Suikoden in the Dex, and BGG bursts in the way a certain rival does. He is hooded, and nothing
+# the player sees may say who he is until his reveal later in the act.
+~ FirstEntry
+# Placeholder (you write this): Cracen shows him the first game in the Dex.
+Cracen: (Placeholder: look, Suikoden is in the Dex!)
+# Placeholder (you write this): the professor is impressed, and doesn't get to finish.
+Professor Yggdrasil: (Placeholder: your first JRPG! Now you onl\|\^
+do FadeOutMusic(0.3)
+do PlaySound("Open1", 80)
+do SetFlag("RivalHere")
+do Wait(0.2)
+do PlayFanfare("Shock")
+do Balloon("player", "exclamation", false)
+do Face("player", "down")
+do Arrive("Rival", "player")
+do Balloon("Rival", "anger")
+# Placeholder (you write this): BGG, hooded, fuming that Cracen means to beat all the JRPGs.
+Hooded Figure: (Placeholder: YOU are trying to beat ALL the JRPGs?!)
+# Placeholder (you write this): Cracen has no idea who this is.
+Cracen: (Placeholder: ...who are you?)
+# Placeholder (you write this): more fuming; he won't say who he is.
+Hooded Figure: (Placeholder: he won't stand for it.)
+Hooded Figure: Smell ya later!
+do Leave("Rival")
+do PlaySound("Open1", 80)
+do ClearFlag("RivalHere")
+do SetFlag("RivalMet")
+do Wait(0.5)
+do Face("player", "up")
+# Placeholder (you write this): the professor, after a silence.
+Professor Yggdrasil: (Placeholder: ...anyway. Two hundred to go.)
+=> END
+
+~ OnettLab_Ball1_p0
+=> Balls
+
+~ OnettLab_Ball2_p0
+=> Balls
+
+~ OnettLab_Ball3_p0
+=> Balls
+
+~ Balls
+# Placeholder (you write this): the three Poké Balls on the table.
+(Placeholder: three Poké Balls. None of them is for Cracen.)
+=> END
+
+~ OnettLab_Machine_p0
+=> Machine
+
+~ OnettLab_Machine2_p0
+=> Machine
+
+~ Machine
+# Placeholder (you write this): the big machine with the red dome.
+(Placeholder: nobody has ever known what this machine does.)
+=> END
+
+~ OnettLab_Console_p0
+# Placeholder (you write this): the wall of buttons.
+(Placeholder: a computer the size of a wardrobe.)
+=> END
+
+~ OnettLab_Computer_p0
+# Placeholder (you write this): an e-mail on the professor's computer.
+(Placeholder: there's an e-mail open on the screen.)
+=> END
+
+~ OnettLab_Folders_p0
+# Placeholder (you write this): two red binders.
+(Placeholder: two binders of notes.)
+=> END
+
+~ OnettLab_Charts_p0
+=> Charts
+
+~ OnettLab_Charts2_p0
+=> Charts
+
+~ Charts
+# Placeholder (you write this): the posters; in the old games these gave tips on the buttons.
+(Placeholder: a poster with advice on it.)
+=> END
+
+~ OnettLab_Picture_p0
+# Placeholder (you write this): a picture of the sea.
+(Placeholder: a picture of somewhere that isn't this game.)
+=> END
+
+~ OnettLab_Shelf1_p0
+=> Shelves
+
+~ OnettLab_Shelf2_p0
+=> Shelves
+
+~ Shelves
+# Placeholder (you write this): the bookshelves.
+(Placeholder: crammed full of books about JRPGs.)
+=> END

@@ -152,7 +152,7 @@ BattleMusic = SubResource("Resource_cwla8")
 VictoryMe = SubResource("Resource_nwkxd")
 GameOverMe = SubResource("Resource_on4i4")
 SystemSounds = Array[ExtResource("1_cxwr6")]([SubResource("Resource_2pc0a"), SubResource("Resource_n73nh"), SubResource("Resource_pwuju"), SubResource("Resource_5ob0x"), SubResource("Resource_gjtfu"), SubResource("Resource_kolqm"), SubResource("Resource_v4ki5"), SubResource("Resource_pb82o"), SubResource("Resource_u3k7w"), SubResource("Resource_nef02"), SubResource("Resource_iu42b"), SubResource("Resource_m2j5y"), SubResource("Resource_yrq13"), SubResource("Resource_8g0it"), SubResource("Resource_dye3c"), SubResource("Resource_yco01"), SubResource("Resource_b0anr"), SubResource("Resource_22v3e"), SubResource("Resource_skaee"), SubResource("Resource_nbm5e"), SubResource("Resource_k8vss"), SubResource("Resource_mie8n"), SubResource("Resource_taj2c"), SubResource("Resource_65iws")])
-Flags = PackedStringArray("", "BothHouses", "LeftouseFirstTime", "OpenWindows", "TalkToCrono", "GetWakeup", "DidPetCrono", "GotPizza", "SpokewithDefoMom", "LostWoodsComplete", "MizaSafeOpened", "MizaMagikarpHat", "Dungeon2Cleared", "WorksOpen", "Dungeon1Cleared", "PersonaCaveOpen", "CityArrivalSeen", "TempleArgumentSeen", "SewerLeverA", "SewerLeverB", "SewerLeverC", "SewerFeather", "SewerAmbush", "Sewer2BHere", "SewerRaid", "SewerRaidBeaten", "MizaPatamonHat", "MayorAlone", "SewerLitter", "CronoStrength", "StrengthNeedsBadge", "GymOpen", "GymBeaten", "BoulderMoved", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+Flags = PackedStringArray("", "BothHouses", "LeftouseFirstTime", "OpenWindows", "TalkToCrono", "GetWakeup", "DidPetCrono", "GotPizza", "SpokewithDefoMom", "LostWoodsComplete", "MizaSafeOpened", "MizaMagikarpHat", "Dungeon2Cleared", "WorksOpen", "Dungeon1Cleared", "PersonaCaveOpen", "CityArrivalSeen", "TempleArgumentSeen", "SewerLeverA", "SewerLeverB", "SewerLeverC", "SewerFeather", "SewerAmbush", "Sewer2BHere", "SewerRaid", "SewerRaidBeaten", "MizaPatamonHat", "MayorAlone", "SewerLitter", "CronoStrength", "StrengthNeedsBadge", "GymOpen", "GymBeaten", "BoulderMoved", "LairKnown", "LairDoorOpen", "MisterJPaused", "MisterJSword", "MisterJRPGJoined", "Dungeon3Cleared", "GotListDex", "ProfessorLeftBar", "RivalMet", "AudiogardenHere", "RivalHere", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
 Counters = PackedStringArray("", "CronoAcq", "CheckedBothSigns", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
 Maps = Dictionary[int, String]({
 1: "JRPG World",
@@ -206,5 +206,9 @@ Maps = Dictionary[int, String]({
 49: "SewerPumpRoom",
 50: "SewerOverflow",
 51: "SewerThroneRoom",
-52: "PokemonGym"
+52: "PokemonGym",
+53: "LairSNESWing",
+54: "LairPS1Wing",
+55: "LairStreamRoom",
+56: "OnettLab"
 })

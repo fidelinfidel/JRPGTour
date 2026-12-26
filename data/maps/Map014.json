@@ -9121,6 +9121,378 @@
      ]
     }
    ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 41,
+   "name": "HeroFan",
+   "x": 33,
+   "y": 5,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "People1",
+      "character_index": 4,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: lair ~ JRPGTown_2_Onett_HeroFan_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 42,
+   "name": "LabDoor",
+   "x": 57,
+   "y": 64,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lab_Door",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 1,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: onett_lab ~ JRPGTown_2_Onett_LabDoor_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 43,
+   "name": "LabSign",
+   "x": 55,
+   "y": 65,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "$!Lab_Sign",
+      "character_index": 0,
+      "direction": 2,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 15,
+        "parameters": [
+         40
+        ]
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": true,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 108,
+       "parameters": [
+        "scene: onett_lab ~ JRPGTown_2_Onett_LabSign_p0"
+       ]
+      },
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_class": "RPG::Event",
+   "id": 44,
+   "name": "Audiogarden",
+   "x": 31,
+   "y": 8,
+   "pages": [
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": false,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 1,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "",
+      "character_index": 0,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": true,
+     "priority_type": 0,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    },
+    {
+     "_class": "RPG::Event::Page",
+     "condition": {
+      "_class": "RPG::Event::Page::Condition",
+      "switch1_valid": true,
+      "switch2_valid": false,
+      "variable_valid": false,
+      "self_switch_valid": false,
+      "item_valid": false,
+      "actor_valid": false,
+      "switch1_id": 43,
+      "switch2_id": 1,
+      "variable_id": 1,
+      "variable_value": 0,
+      "self_switch_ch": "A",
+      "item_id": 1,
+      "actor_id": 1
+     },
+     "graphic": {
+      "_class": "RPG::Event::Page::Graphic",
+      "tile_id": 0,
+      "character_name": "Actor2",
+      "character_index": 3,
+      "direction": 8,
+      "pattern": 1
+     },
+     "move_type": 0,
+     "move_speed": 3,
+     "move_frequency": 3,
+     "move_route": {
+      "_class": "RPG::MoveRoute",
+      "repeat": true,
+      "skippable": false,
+      "wait": false,
+      "list": [
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 25,
+        "parameters": []
+       },
+       {
+        "_class": "RPG::MoveCommand",
+        "code": 0,
+        "parameters": []
+       }
+      ]
+     },
+     "walk_anime": true,
+     "step_anime": false,
+     "direction_fix": false,
+     "through": false,
+     "priority_type": 1,
+     "trigger": 0,
+     "list": [
+      {
+       "_class": "RPG::EventCommand",
+       "indent": 0,
+       "code": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -29,6 +29,7 @@ public partial class WorldMapTest : Node
         await _main.DebugLeaveTitle();
         _part = OS.GetCmdlineUserArgs().Where(a => a.StartsWith("--part=")).Select(a => int.Parse(a[7..])).DefaultIfEmpty(1).Max();
         await To(_part switch { 1 => "JRPG Town", 2 => "JRPG Town #2 (Onett)", 3 or 5 => "World map", _ => "Persona 5 cave" });
+        if (_part == 2) { GameApi.I.SetFlag("GotListDex"); GameApi.I.AddToDex("Suikoden"); GameApi.I.Follow("Audiogarden"); } // or the gates are shut, and Suikoden is about
         await (_part switch { 1 => Town(), 2 => Onett(), 3 => CaveAndCity(), 5 => Followers(), _ => Screen() });
         GD.Print($"RESULT part {_part} " + (_bad.Count == 0 ? "PASS" : "FAIL " + string.Join("; ", _bad)));
         GetTree().Quit(_bad.Count);
@@ -43,12 +44,12 @@ public partial class WorldMapTest : Node
         await Go(10, 17); await Shot();
         Is(Route(10, 18) == null && Route(11, 18) == null, "the southern tree doesn't block the way");
         Is(!WorldMapScreen.Available, "World Map in the menu too early");
-        GameApi.I.SetFlag("LostWoodsComplete"); await Wait(10); await Shot();
+        GameApi.I.SetFlag("GotListDex"); await Wait(10); await Shot();
         Is(!WorldMapScreen.Available, "World Map in the menu before the airship");
         await Go(11, 18); await Through(Controls.Down); At("out of JRPG Town", 1, 64, 83); await Shot();
         await Through(Controls.Up); At("back into town", 2, 10, 18); await Shot();
         await Through(Controls.Down);
-        await Go(66, 26); await Shot(); await Through(Controls.Up); At("into the Lost Woods", 11, 33, 6);
+        await Go(61, 79); await Shot(); await Through(Controls.Up); At("into the Lost Woods", 11, 33, 6);
     }
 
     async Task Onett()
@@ -56,8 +57,13 @@ public partial class WorldMapTest : Node
         await Go(31, 1); await Shot(); await Through(Controls.Up); At("north out of Onett", 1, 35, 59); await Shot();
         await Through(Controls.Up); At("back into Onett", 14, 31, 1);
         await Go(1, 3); await Through(Controls.Left); At("west out of Onett", 1, 35, 59);
-        await Go(44, 50); await Shot();                                  // the salt flats of the right eye
-        await Go(56, 50); await Shot();                                  // and its pupil
+        foreach (var (x, y, what) in new[] { (44, 50, "the eye"), (56, 50, "its pupil"), (52, 33, "the woods"), (60, 76, "the woods by JRPG Town"), (44, 37, "the hills"), (42, 50, "the black woods") })
+        {
+            Is(Route(x, y) == null, $"one can walk into {what}");
+            P.MoveTo(x, y); WorldMapScreen.FindTheWay(_main.Map!); await Wait(3);
+            Is(Route(35, 59) != null, $"a save made in {what} is stuck at {P.X},{P.Y}"); await Shot();
+        }
+        await Go(66, 26);                                                // kept for a dungeon: the road still goes there
         await Go(65, 83); await Through(Controls.Up); At("to JRPG Town on foot", 2, 11, 18);
     }
 
@@ -114,10 +120,10 @@ public partial class WorldMapTest : Node
         foreach (var n in names) GameApi.I.JoinParty(n);
         await Wait(5); InLine("joined", 4); await Shot();
         Is(_main.Map!.Followers.All(f => f.Transparent), "followers stick out before the first step");
-        await Watched(44, 50); InLine("walking", 4); await Shot();
+        await Watched(38, 49); InLine("walking", 4); await Shot();
         Is(_main.Map.Followers.Select(f => (f.X, f.Y)).Distinct().Count() == 4, "followers bunched up");
         Is(_main.Map.Followers.Select(f => f.CharacterName).SequenceEqual(names.Select(n => "$" + n)), "wrong looks or order");
-        Input.ActionPress(Controls.Dash); await Watched(47, 50); await Shot(); await Watched(35, 59); Input.ActionRelease(Controls.Dash);
+        Input.ActionPress(Controls.Dash); await Watched(38, 52); await Shot(); await Watched(35, 59); Input.ActionRelease(Controls.Dash);
         InLine("dashing", 4); await Shot();
         var f1 = _main.Map.Followers[0]; int bx = f1.X, by = f1.Y;       // straight back through them
         await Go(bx, by); Is(P.X == bx && P.Y == by, "a follower blocks the way"); await Shot();
@@ -128,7 +134,7 @@ public partial class WorldMapTest : Node
         await (Task)typeof(Main).GetMethod("LoadGame", flags)!.Invoke(_main, new[] { data })!;
         await Wait(5); At("after loading", 1, bx, by); InLine("loaded", 4);
         Is(_main.Map!.Followers.All(f => f.X == bx && f.Y == by), "not gathered after loading");
-        await Go(47, 50); InLine("walking after loading", 4);
+        await Go(38, 52); InLine("walking after loading", 4);
 
         string before = Tiles();
         var fight = _main.RunBattle(new[] { Database.I.Tour.Games.First(g => g.Name == "Quest 64") }, true, true);

@@ -66,15 +66,16 @@ public partial class CampTest : Node
         // Crono's clue at every step of the story.
         await Stand(7, 8, Controls.Up);
         var clues = new HashSet<string>();
-        foreach (var f in new[] { "LostWoodsComplete", "PersonaCaveOpen", "Dungeon1Cleared", "WorksOpen", "Dungeon2Cleared", "Dungeon3Cleared", "Dungeon4Cleared" }) S_SetFlag(f, false);
-        foreach (var f in new[] { "", "LostWoodsComplete", "PersonaCaveOpen", "Dungeon1Cleared", "WorksOpen", "Dungeon2Cleared", "Dungeon3Cleared", "Dungeon4Cleared" })
+        S.Dex.Clear();
+        foreach (var f in new[] { "LostWoodsComplete", "GotListDex", "RivalMet", "LairKnown", "PersonaCaveOpen", "Dungeon1Cleared", "WorksOpen", "Dungeon2Cleared", "Dungeon3Cleared", "Dungeon4Cleared" }) S_SetFlag(f, false);
+        foreach (var f in new[] { "", "LostWoodsComplete", "GotListDex", "Suikoden", "RivalMet", "LairKnown", "PersonaCaveOpen", "Dungeon1Cleared", "WorksOpen", "Dungeon2Cleared", "Dungeon3Cleared", "Dungeon4Cleared" })
         {
-            if (f != "") S_SetFlag(f, true);
+            if (f == "Suikoden") GameApi.I.AddToDex(f); else if (f != "") S_SetFlag(f, true);
             await Talk(shot: f == "Dungeon1Cleared" ? 2 : 0);
             Check(_heard.Count == 2, $"Crono meows and Cracen translates ({_heard.LastOrDefault()})");
             clues.Add(_heard.Last());
         }
-        Check(clues.Count == 8, "a different clue for each of the 8 steps");
+        Check(clues.Count == 12, $"a different clue for each of the 12 steps ({clues.Count})");
 
         // Everyone home, nobody backseating: chats take turns.
         await Visit(deformed: true, axelrod: false);

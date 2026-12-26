@@ -7,6 +7,7 @@ Run the second one after changing the map in Godot's tile editor. The first one 
 edited since (delete scenes/maps/Map001.tscn and data/maps/Map001.json first to start again).
 The green parts are grass, the purple spikes purple woods, the black lines black woods, the eyes salt flats with a black
 pupil, and the tongue red fields. Landmark places are at the top of build().
+The map has been changed since: tools/maps/edit_world.gd (which also redraws the picture, without Python).
 """
 import argparse
 import base64

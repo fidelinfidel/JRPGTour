@@ -751,7 +751,8 @@ public partial class BattleScreen : CanvasLayer
         foreach (var g in games) s.Dex.Add(g.Number);
         int love = BattleRules.LovePerGame * games.Count + BattleRules.LovePerMonster * monsters.Count(m => !m.Alive);
         s.LoveOfJrpgs += love;
-        s.Followers += BattleRules.FollowersPerBattle;
+        int followers = s.Followers > 0 ? BattleRules.FollowersPerBattle : 0; // the first one ever has to come in person
+        s.Followers += followers;
         int bits = games.Sum(BattleRules.Bits) + monsters.Sum(m => m.Monster!.Bits + m.Stolen), exp = games.Sum(BattleRules.Exp) + monsters.Sum(m => m.Monster!.Exp);
         s.GainGold(bits);
         foreach (var m in _party.Where(m => !m.Alive)) m.Actor!.Hp = 1; // the fallen get back up after a win
@@ -763,7 +764,7 @@ public partial class BattleScreen : CanvasLayer
             await Say($"{g.Name} joins the JRPGRPG List Dex.", 30, wait: true);
             if (g.Verdict != "") await Say(Verdict(g), 30, wait: true);
         }
-        await Say($"{bits} {Database.I.Currency} and {exp} EXP.\nLove of JRPGs +{love}. Followers +{BattleRules.FollowersPerBattle}.", 30, wait: true);
+        await Say($"{bits} {Database.I.Currency} and {exp} EXP.\nLove of JRPGs +{love}.{(followers > 0 ? $" Followers +{followers}." : "")}", 30, wait: true);
         foreach (var a in ups)
         {
             AudioManager.I.PlaySystemSe(16);

@@ -31,7 +31,8 @@ public static class Viewers
     {
         var picks = New(viewer);
         foreach (var g in picks) GameState.I.SetFlag(FlagOf(g), true);
-        int gained = picks.Count * BattleRules.FollowersPerPick;
+        // The first follower ever comes alone (Audiogarden, in the story): that makes one.
+        int gained = picks.Count > 0 && GameState.I.Followers == 0 ? 1 : picks.Count * BattleRules.FollowersPerPick;
         GameState.I.Followers += gained;
         return gained;
     }

@@ -9,7 +9,7 @@ namespace JRPGTour;
 /// The World Map screen: the whole world at once (a dragon, the Twitch emote it's shaped like), where Cracen is, and
 /// fast travel to towns he has been to. It's in the menu once the party has the airship, the Redemption.
 /// Travel works from the world map and out in the open; indoors and in dungeons the screen only shows the way.
-/// The picture is made by tools/maps/build_world.py --picture.
+/// The picture is made by tools/maps/edit_world.gd.
 /// </summary>
 public partial class WorldMapScreen : CanvasLayer
 {
@@ -20,7 +20,7 @@ public partial class WorldMapScreen : CanvasLayer
     static readonly Place[] Places =
     {
         new("JRPG Town", 65, 82.5f, 2, 10, 18, 8, new[] { 2, 3, 4, 5, 6, 12, 13 }),
-        new("Lost Woods", 67, 25.5f, 0, 0, 0, 0, new[] { 11 }),
+        new("Lost Woods", 62, 78.5f, 0, 0, 0, 0, new[] { 11 }),
         new("JRPGTown#2", 36, 58.5f, 14, 31, 1, 2, new[] { 14, 15, 16 }),
         new("Persona 5 cave", 27.5f, 81.5f, 0, 0, 0, 0, new[] { 17, 18, 19, 20 }),
         new("Big City", 15, 65, 21, 16, 24, 8, Enumerable.Range(21, 13).ToArray()), // the city's real name isn't decided yet
@@ -52,6 +52,26 @@ public partial class WorldMapScreen : CanvasLayer
     {
         if (Places.FirstOrDefault(p => p.Maps.Contains(mapId)) is { } place && !GameState.I.GetFlag(Visited(place)))
             GameState.I.SetFlag(Visited(place), true);
+    }
+
+    /// <summary>For saves made where one could walk before the woods, the hills and the eyes were solid: puts the player on
+    /// the nearest ground that joins up with the towns. Once there is an airship, being somewhere else is no mistake.</summary>
+    public static void FindTheWay(GameMap map)
+    {
+        if (map.MapId != WorldId || Available) return;
+        var onett = new Vector2I(35, 59);
+        var seen = new HashSet<Vector2I> { onett };
+        var todo = new Queue<Vector2I>(seen);
+        while (todo.Count > 0)
+        {
+            var c = todo.Dequeue();
+            foreach (var (d, step) in new[] { (2, Vector2I.Down), (4, Vector2I.Left), (6, Vector2I.Right), (8, Vector2I.Up) })
+                if (map.IsPassable(c.X, c.Y, d) && map.IsPassable(c.X + step.X, c.Y + step.Y, 10 - d) && seen.Add(c + step)) todo.Enqueue(c + step);
+        }
+        var at = new Vector2I(map.Player.X, map.Player.Y);
+        if (seen.Contains(at)) return;
+        var near = seen.MinBy(c => (c - at).LengthSquared());
+        map.Player.MoveTo(near.X, near.Y);
     }
 
     public WorldMapScreen(Main main)

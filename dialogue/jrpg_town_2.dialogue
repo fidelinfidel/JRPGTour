@@ -5,7 +5,11 @@
 # ---- JRPGTown#2 Onett (map 14)
 
 ~ JRPGTown_2_Onett_EV001_p0
-if Flag("LostWoodsComplete")
+# Once Cracen has the List Dex, every way out leads to the world map.
+if Flag("GotListDex")
+	do PlaySound("Move", 80)
+	do GoTo("JRPGWorld", 35, 59, "down")
+elif Flag("LostWoodsComplete")
 	Would you like to fast travel to JRPGTown? [#cancel=3]
 	- Yes
 		do PlaySound("Move", 80)

@@ -1,0 +1,355 @@
+# MisterJRPG's lair (maps 53 to 55): the sealed Persona 5 cave, the lair on the world map, and how he joins.
+#   M1 the seal's sign and the rumours (LairKnown)    M2 the landmark    M3 the SNES wing    M4 the PS1 wing and Disc 2
+#   M5 the stream room (MisterJRPGJoined)             M6 the seal opens (PersonaCaveOpen)
+# Lines starting "(Placeholder" show in game until you replace them. The tone notes are only suggestions.
+
+# ---------------------------------------------------------------- M1: the sealed cave
+
+~ JRPGWorld_PersonaCave1_p0
+if Flag("PersonaCaveOpen")
+	=> EnterCave
+if Flag("MisterJRPGJoined")
+	=> SealOpens
+# Placeholder (you write this): the sign on the seal. Only someone who has finished a JRPG may enter.
+(Placeholder) The cave is sealed. The sign says only\nsomeone who has finished a JRPG may enter.
+# Placeholder (you write this): Cracen, who is on game one of a very long list.
+Cracen: (Placeholder: Cracen hasn't finished one yet.)
+if not Flag("LairKnown")
+	do SetFlag("LairKnown")
+	do Balloon("Traveller", "exclamation")
+	=> Rumour
+=> END
+
+~ EnterCave
+do PlaySound("Move", 80)
+do GoTo("PersonaCaveEntrance", 13, 24, "up")
+=> END
+
+~ Rumour
+# Placeholder (you write this): the traveller by the cave. A fabled hero finished every JRPG on the SNES. Nobody has seen
+# him since he started on the PS1. He lives under the grey roof in the clump of woods, north-east of Onett.
+Traveller: (Placeholder: a fabled hero has finished\nevery JRPG on the SNES.)
+Traveller: (Placeholder: nobody has seen him since\nhe started on the PS1.)
+Traveller: (Placeholder: he lives under a grey roof,\nin the woods north-east of Onett.)
+=> END
+
+~ JRPGWorld_Traveller_p0
+do SetFlag("LairKnown")
+=> Rumour
+
+~ JRPGTown_2_Onett_HeroFan_p0
+if Flag("MisterJRPGJoined")
+	# Placeholder (you write this): they've heard he was seen outdoors.
+	Townsperson: (Placeholder: the hero was seen outdoors!)
+	=> END
+# Placeholder (you write this): the rumour in town. Tone: they talk about him the way villages talk about a dragon slayer.
+Townsperson: (Placeholder: they say a hero has finished\nevery JRPG on the SNES.)
+Townsperson: (Placeholder: nobody has seen him since\nhe started on the PS1.)
+=> END
+
+# ---------------------------------------------------------------- M2: finding the lair
+
+~ JRPGWorld_Lair_p0
+do PlaySound("Open1", 80)
+do GoTo("LairSNESWing", 10, 13, "up")
+=> END
+
+~ LairSNESWing_Exit1_p0
+=> LeaveLair
+
+~ LairSNESWing_Exit2_p0
+=> LeaveLair
+
+~ LairSNESWing_Exit3_p0
+=> LeaveLair
+
+~ LeaveLair
+do PlaySound("Move", 80)
+do GoTo("JRPGWorld", 52, 36, "down")
+=> END
+
+# ---------------------------------------------------------------- M3: the SNES wing
+
+~ LairSNESWing_ChronoTrigger_p0
+(Placeholder) Chrono Trigger. "Complete."
+=> END
+
+~ LairSNESWing_FinalFantasyVI_p0
+(Placeholder) Final Fantasy VI. "Complete."
+=> END
+
+~ LairSNESWing_SecretOfMana_p0
+(Placeholder) Secret of Mana. "Complete."
+=> END
+
+~ LairSNESWing_SoulBlazer_p0
+(Placeholder) Soul Blazer. "Complete."
+=> END
+
+~ LairSNESWing_Terranigma_p0
+(Placeholder) Terranigma. "Complete."
+=> END
+
+~ LairSNESWing_LiveALive_p0
+(Placeholder) Live a Live. "Complete."
+=> END
+
+~ LairSNESWing_BahamutLagoon_p0
+(Placeholder) Bahamut Lagoon. "Complete."
+=> END
+
+~ LairSNESWing_SecretOfEvermore_p0
+(Placeholder) Secret of Evermore. "Complete."
+=> END
+
+~ LairSNESWing_EVO_p0
+(Placeholder) E.V.O.\: The Search for Eden. "Complete."
+=> END
+
+~ LairSNESWing_LufiaII_p0
+(Placeholder) Lufia II\: Rise of the Sinistrals. "Complete."
+# Placeholder (you write this): Cracen on Lufia II, #12 on the tour.
+Cracen: (Placeholder: Cracen on Lufia II.)
+=> END
+
+~ LairSNESWing_BreathOfFireII_p0
+(Placeholder) Breath of Fire II. "Complete."
+# Placeholder (you write this): Cracen on Breath of Fire II, #51 on the tour.
+Cracen: (Placeholder: Cracen on Breath of Fire II.)
+=> END
+
+~ LairSNESWing_Genealogy_p0
+(Placeholder) Fire Emblem\: Genealogy of the Holy War.\n"Complete."
+# Placeholder (you write this): MisterJRPG's own pick, #192. This sets up "I will Leif this one alone".
+Cracen: (Placeholder: Cracen decides to leave\nthis one alone.)
+=> END
+
+~ LairSNESWing_Shelf1_p0
+=> SNESShelf
+
+~ LairSNESWing_Shelf2_p0
+=> SNESShelf
+
+~ LairSNESWing_Shelf3_p0
+=> SNESShelf
+
+~ SNESShelf
+# Placeholder (you write this): shelves and shelves of cartridges. He's finished them all.
+(Placeholder) Shelves full of cartridges, all finished.
+=> END
+
+~ LairSNESWing_PS2Door_p0
+do PlaySound("Buzzer1", 80)
+# From the plan.
+A sign: "Don't. Not yet."
+=> END
+
+~ LairSNESWing_PS1Door_p0
+do PlaySound("Open1", 80)
+do GoTo("LairPS1Wing", 10, 13, "up")
+=> END
+
+# ---------------------------------------------------------------- M4: the PS1 wing
+# The door wants Disc 2 of Legend of Dragoon. Its case holds Xenogears; the Xenogears case holds Suikoden; and Suikoden,
+# which only ever had one disc, has Disc 2 in it.
+
+~ LairPS1Wing_Exit1_p0
+=> LeavePS1Wing
+
+~ LairPS1Wing_Exit2_p0
+=> LeavePS1Wing
+
+~ LairPS1Wing_Exit3_p0
+=> LeavePS1Wing
+
+~ LeavePS1Wing
+do PlaySound("Move", 80)
+do GoTo("LairSNESWing", 10, 4, "down")
+=> END
+
+~ LairPS1Wing_DiscDoor_p0
+if Flag("LairDoorOpen")
+	do PlaySound("Move", 80)
+	do GoTo("LairStreamRoom", 8, 11, "up")
+	=> END
+if HasItem("Disc 2")
+	# Placeholder (you write this): the disc goes in.
+	(Placeholder) Cracen puts in Disc 2.
+	do PlaySound("Load")
+	do Wait(0.8)
+	do TakeItem("Disc 2")
+	do PlaySound("Open1")
+	do SetFlag("LairDoorOpen")
+	=> END
+do PlaySound("Buzzer1")
+# Placeholder (you write this): the door asks for the next disc, the way the games did.
+(Placeholder) "Please insert Disc 2 of\nLegend of Dragoon."
+=> END
+
+~ LairPS1Wing_Dragoon_p0
+# Placeholder (you write this): the right case, the wrong disc.
+(Placeholder) Legend of Dragoon. Inside is a disc\nof Xenogears.
+=> END
+
+~ LairPS1Wing_Xenogears_p0
+(Placeholder) Xenogears. Inside is the disc of Suikoden.
+=> END
+
+~ LairPS1Wing_Suikoden_p0
+if Flag("LairDoorOpen") or HasItem("Disc 2")
+	(Placeholder) Suikoden. The case is empty now.
+	=> END
+# Placeholder (you write this): Suikoden only has one disc. This isn't it.
+(Placeholder) Suikoden, a game with one disc. Inside is\nLegend of Dragoon, Disc 2.
+do GiveItem("Disc 2")
+do PlaySound("Item3")
+(Placeholder) Cracen got Disc 2!
+=> END
+
+~ LairPS1Wing_SagaFrontier_p0
+(Placeholder) Saga Frontier. Inside is a pizza coupon.
+=> END
+
+~ LairPS1Wing_Granstream_p0
+(Placeholder) Granstream Saga. The right disc, for once.
+=> END
+
+~ LairPS1Wing_Empty1_p0
+if Flag("Dungeon1Cleared")
+	# Placeholder (you write this): a game he's finished since. Pick which one.
+	(Placeholder) A newly finished PS1 game. "Complete."
+	=> END
+=> EmptyPedestal
+
+~ LairPS1Wing_Empty2_p0
+if Flag("Dungeon2Cleared")
+	(Placeholder) Another newly finished PS1 game.\n"Complete."
+	=> END
+=> EmptyPedestal
+
+~ LairPS1Wing_Empty3_p0
+if Flag("Dungeon3Cleared")
+	(Placeholder) One more newly finished PS1 game.\n"Complete."
+	=> END
+=> EmptyPedestal
+
+~ EmptyPedestal
+# Placeholder (you write this): an empty pedestal, waiting.
+(Placeholder) An empty pedestal. "In progress."
+=> END
+
+~ LairPS1Wing_Shelf1_p0
+=> PS1Shelf
+
+~ LairPS1Wing_Shelf2_p0
+=> PS1Shelf
+
+~ PS1Shelf
+(Placeholder) Shelves full of disc cases.
+=> END
+
+~ LairPS1Wing_Shelf3_p0
+# Placeholder (you write this): the shelf of finished ones. It's not even half full.
+(Placeholder) The finished ones. The shelf isn't half full.
+=> END
+
+~ LairPS1Wing_Towers_p0
+(Placeholder) Towers of cases, four discs each.
+=> END
+
+# ---------------------------------------------------------------- M5: MisterJRPG
+
+~ LairStreamRoom_Exit1_p0
+=> LeaveStreamRoom
+
+~ LairStreamRoom_Exit2_p0
+=> LeaveStreamRoom
+
+~ LairStreamRoom_Exit3_p0
+=> LeaveStreamRoom
+
+~ LeaveStreamRoom
+do PlaySound("Move", 80)
+do GoTo("LairPS1Wing", 10, 4, "down")
+=> END
+
+~ LairStreamRoom_Sword_p0
+if Flag("MisterJSword")
+	(Placeholder) An empty sword stand.
+	=> END
+# Placeholder (you write this): a real sword, in a room like this one.
+(Placeholder) A real sword.
+=> END
+
+~ LairStreamRoom_Desk_p0
+# Placeholder (you write this): the desk. Later on he streams from the road.
+(Placeholder) The streaming desk.
+=> END
+
+~ LairStreamRoom_MisterJRPG_p0
+# Placeholder (you write this): Cracen says hello. MisterJRPG is live, and doesn't turn round.
+Cracen: (Placeholder: Cracen says hello.)
+MisterJRPG: (Placeholder: he's live, and can't stop\nuntil there's a save point.)
+do Balloon("player", "silence")
+# Placeholder (you write this): the absurdly long cutscene. It isn't Cracen's, so he can't skip it.
+(Placeholder) The cutscene goes on.
+do Wait(1.5)
+do Balloon("player", "cobweb")
+(Placeholder) The cutscene is still going.
+do FadeOut(1.0)
+do Place("player", 8, 7, "up")
+do Wait(1.5)
+do FadeIn(1.0)
+do Balloon("player", "zzz")
+do PlaySound("Save")
+do Wait(0.6)
+(Placeholder) A save point!
+do Balloon("player", "exclamation")
+do SetFlag("MisterJPaused")
+do Move("MisterJRPG", "right 1, face down", true, true)
+do Wait(0.5)
+# Placeholder (you write this): they compare lists. He goes console by console; Cracen plays what the viewers pick.
+MisterJRPG: (Placeholder: he introduces himself. Every\nSNES JRPG, and now every one on the PS1.)
+Cracen: (Placeholder: Cracen plays whatever the viewers\npick. There are more than 200.)
+do Balloon("MisterJRPG", "sweat")
+# Placeholder (you write this): he has never met anyone whose list is worse than his own.
+MisterJRPG: (Placeholder: he's never met anyone with a\nworse list than his.)
+# Placeholder (you write this): Cracen asks for help with the seal.
+Cracen: (Placeholder: Cracen needs someone who has\nfinished a JRPG.)
+do Move("MisterJRPG", "right 2, face right, wait 0.4", true, true)
+do FadeOut(0.3)
+do Place("MisterJRPG", 11, 6, "right")
+do FadeIn(0.3)
+do PlaySound("Sword1")
+do SetFlag("MisterJSword")
+# Placeholder (you write this): the only real weapon in the party.
+(Placeholder) MisterJRPG takes the sword. It's the only\nreal weapon in the party.
+do Move("MisterJRPG", "left 2, face left", true, true)
+# Placeholder (you write this): he joins with a pun.
+MisterJRPG: (Placeholder: he joins, with a pun.)
+do JoinParty("MisterJRPG")
+do CatchUp("MisterJRPG")
+do SetFlag("MisterJRPGJoined")
+do PlaySound("Item3")
+(Placeholder) MisterJRPG joined the party!
+=> END
+
+# ---------------------------------------------------------------- M6: the seal opens
+
+~ SealOpens
+# Placeholder (you write this): the seal asks for proof.
+(Placeholder) The seal asks for proof.
+# Placeholder (you write this): he starts to list every game he's finished, one after another.
+MisterJRPG: (Placeholder: he starts to list every game\nhe has finished.)
+do Shake(2, 5, 0.5, true)
+MisterJRPG: (Placeholder: he's still on the letter A.)
+do Shake(4, 6, 0.6, true)
+MisterJRPG: (Placeholder: he takes a breath, and\ncarries on.)
+do Shake(7, 8, 1.0, true)
+do PlaySound("Collapse1")
+do Flash("white", 0.6)
+do SetFlag("PersonaCaveOpen")
+do Wait(0.8)
+# Placeholder (you write this): it opened to make him stop.
+(Placeholder) The seal opens, to make him stop.
+=> EnterCave

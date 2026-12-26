@@ -43,9 +43,21 @@ elif Flag("WorksOpen")
 elif Flag("Dungeon1Cleared")
 	# Placeholder (you write this): Cracen translates. The clue after the Persona 5 cave: the big city, and the temple there.
 	Cracen: (Placeholder: Cracen translates the clue:\nthe big city's temple.)
-elif Flag("PersonaCaveOpen")
+elif Flag("PersonaCaveOpen") or Flag("MisterJRPGJoined")
 	# Placeholder (you write this): Cracen translates. The clue the cave to the north is open: the Persona 5 cave.
 	Cracen: (Placeholder: Cracen translates the clue:\nthe Persona 5 cave.)
+elif Flag("LairKnown")
+	# Placeholder (you write this): Cracen translates. The clue once the seal's sign is read: the hero under the grey roof.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe hero under the grey roof.)
+elif Flag("RivalMet")
+	# Placeholder (you write this): Cracen translates. The clue after the hooded figure's visit: the cave to the south-west.
+	Cracen: (Placeholder: Cracen translates the clue:\nthe cave south-west of Onett.)
+elif InDex("Suikoden")
+	# Placeholder (you write this): Cracen translates. The clue with Suikoden beaten: back to Onett, to show the professor.
+	Cracen: (Placeholder: Cracen translates the clue:\nshow the professor in Onett.)
+elif Flag("GotListDex")
+	# Placeholder (you write this): Cracen translates. The clue with the List Dex in hand: Suikoden, out on the world map.
+	Cracen: (Placeholder: Cracen translates the clue:\nfind Suikoden out here.)
 elif Flag("LostWoodsComplete")
 	# Placeholder (you write this): Cracen translates. The clue through the Lost Woods: Onett, JRPG Town #2.
 	Cracen: (Placeholder: Cracen translates the clue:\nOnett, past the Lost Woods.)

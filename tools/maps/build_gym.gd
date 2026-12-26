@@ -3,6 +3,7 @@ extends "res://tools/maps/map_builder.gd"
 ## itself: the boulder on the road to the big city, the gym's front, and a place to stand for Crono.
 ##
 ## Run: Godot --headless --path . --script res://tools/maps/build_gym.gd    (-- --force to write them again)
+## With --force, run build_lair.gd -- --force after it: the lair's events come after these in the world map's file.
 
 # Story flags, by their place in data/database/system.tres.
 const GYM_OPEN := 31

@@ -106,6 +106,7 @@ public partial class ViewersTest : Node
         {
             string name = e.EventName[7..];
             S.Dex.Clear();
+            if (S.Followers == 0) S.Followers = 1; // the first follower ever would come alone
             int before = S.Followers;
             string at = $"{name} on map {_main.Map.MapId}";
             if (!await Beside(e)) { _bad.Add($"can't get to {at}"); continue; }
@@ -125,7 +126,7 @@ public partial class ViewersTest : Node
 
     async Task Rules()
     {
-        S.Dex.Clear(); int start = S.Followers;
+        S.Dex.Clear(); S.Followers = 1; int start = S.Followers; // the first follower ever would come alone
         var picks = Viewers.Picks("Psychorider");
         Is(picks.Count == 13, $"Psychorider picked {picks.Count}");
         var api = GameApi.I;
@@ -169,10 +170,11 @@ public partial class ViewersTest : Node
         var pages = new List<string>();
         await Press(Controls.Confirm); await Wait(30);
         if (shot) await Shot();
+        void Note() { if (_main.Message.IsOpen && _main.Message.FindChildren("*", "RichTextLabel", true, false).Cast<RichTextLabel>().FirstOrDefault()?.GetParsedText() is { } t && !pages.Contains(t)) pages.Add(t); }
         for (int i = 0; i < 400 && _main.IsBusy; i++)
         {
-            if (_main.Message.IsOpen && _main.Message.FindChildren("*", "RichTextLabel", true, false).Cast<RichTextLabel>().FirstOrDefault()?.GetParsedText() is { } t && !pages.Contains(t)) pages.Add(t);
-            await Press(Controls.Confirm); await Wait(3);
+            Note(); await Press(Controls.Confirm);
+            for (int f = 0; f < 3; f++) { Note(); await Wait(1); }
         }
         await Wait(5);
         return string.Join(" / ", pages).Replace("\n", " ");

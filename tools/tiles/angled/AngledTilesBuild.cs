@@ -8,7 +8,7 @@ namespace JRPGTour.AngledTiles;
 /// <summary>
 /// Draws the objects of an area tileset from a raised angle and puts them in its sheet, each in the place it always had, so
 /// maps stay as they are. The flat pictures they replace are kept in art/tiles/flat, and lend signs, dials and the like.
-///   Godot --headless --path . res://tools/tiles/angled/build.tscn -- city [camp heist suburb island] [--out=DIR] [--only=name,name]
+///   Godot --headless --path . res://tools/tiles/angled/build.tscn -- city [camp heist suburb island lair] [--out=DIR] [--only=name,name]
 /// With --out the sheets go there instead of into the project. Needs an --import afterwards to show in the game.
 /// </summary>
 public partial class AngledTilesBuild : Node
@@ -21,7 +21,7 @@ public partial class AngledTilesBuild : Node
         string dir = args.FirstOrDefault(a => a.StartsWith("--out="))?[6..] ?? "";
         var only = args.FirstOrDefault(a => a.StartsWith("--only="))?[7..].Split(',');
         int bad = 0;
-        foreach (var area in args.Where(a => !a.StartsWith("--"))) bad += Build(area, dir, only);
+        foreach (var area in args.Where(a => !a.StartsWith("--"))) bad += area == "lair" ? Lair.Build() : Build(area, dir, only);
         GetTree().Quit(bad == 0 ? 0 : 1);
     }
 

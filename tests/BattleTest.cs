@@ -72,7 +72,7 @@ public partial class BattleTest : Node
 
     async Task RandomBattles()
     {
-        await Teleport("Persona 5 cave");
+        await Teleport("Persona 5 cave"); GameApi.I.LeaveParty("MisterJRPG");
         await Walk(Controls.Up, 2);
         Check(_main.Battle == null, "no battle at the entrance");
         P.MoveTo(13, 19);
@@ -111,7 +111,7 @@ public partial class BattleTest : Node
         GD.Print($"FOUGHT {g.Name}: {turns} rounds, party HP {string.Join(", ", S.Members.Select(a => $"{a.Name} {a.Hp}/{a.Mhp} lv{a.Level}"))}");
         Check(!_main.IsBusy, "back in control after the win");
         Check(S.Dex.SetEquals(new[] { g.Number }), "the Dex entry");
-        Check(S.Gold == BattleRules.Bits(g) && S.LoveOfJrpgs == 5 && S.Followers == 1, $"rewards: {S.Gold} Bits, {S.LoveOfJrpgs} Love, {S.Followers} followers");
+        Check(S.Gold == BattleRules.Bits(g) && S.LoveOfJrpgs == 5 && S.Followers == 0, $"rewards: {S.Gold} Bits, {S.LoveOfJrpgs} Love, {S.Followers} followers");
         var crono = S.Members.First(a => a.Name == "Crono");
         Check(S.Members.First().Level == 1 && S.Members.First().Exp == 0, "Cracen stays level 1");
         Check(crono.Level > 1 || crono.Exp == BattleRules.Exp(g), "Crono's EXP");
@@ -132,7 +132,7 @@ public partial class BattleTest : Node
     async Task EscapesBossesAndLosing()
     {
         // Skip grinding: out at once, and the one beaten game gets away.
-        await Teleport("Persona 5 cave");
+        await Teleport("Persona 5 cave"); GameApi.I.LeaveParty("MisterJRPG");
         S.Dex.Add(Game("Atelier Firis: The Alchemist and the Mysterious Journey").Number); // the longest name: two pages
         P.MoveTo(13, 19); _main.DebugBattleSoon();
         await Walk(Controls.Left, 1);
@@ -175,7 +175,7 @@ public partial class BattleTest : Node
         Check(fight.Result == BattleResult.Won && S.Dex.Contains(34), "beating Quest 64");
 
         // Persona 5 in its own room: no skipping, and with 1 HP each the party loses.
-        await Teleport("Persona 5 cave: throne room");
+        await Teleport("Persona 5 cave: throne room"); GameApi.I.LeaveParty("MisterJRPG");
         P.MoveTo(10, 8); await Face(Controls.Up);
         await Press(Controls.Confirm);
         await Until(() => _main.Battle != null, press: true); await UntilTurn(); await Shot(); // 2
@@ -199,7 +199,7 @@ public partial class BattleTest : Node
 
     async Task SkillsAndItems()
     {
-        await Teleport("Persona 5 cave");
+        await Teleport("Persona 5 cave"); GameApi.I.LeaveParty("MisterJRPG");
         foreach (var n in new[] { "Crono", "Deformed", "MisterJRPG", "ManaDryad" }) GameApi.I.JoinParty(n);
         foreach (var k in S.Items.Keys.ToList()) S.GainItem(k, -99);
         S.GainItem("potion", 1);
@@ -476,6 +476,7 @@ public partial class BattleTest : Node
     async Task Teleport(string area)
     {
         await DebugMenu.Teleport(_main, Array.IndexOf(DebugMenu.Names, area));
+        S.Dex.Clear(); S.LoveOfJrpgs = 0; S.Followers = 0; // as if nothing had been beaten yet
         await Wait(30);
     }
 

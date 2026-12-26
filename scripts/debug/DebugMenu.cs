@@ -34,9 +34,9 @@ public static class DebugMenu
         new("Onett drugstore", 15, 10, 15, 0, Onett),
         new("Onett inn", 16, 10, 13, 0, Onett),
         new("World map", 1, 35, 59, 2, World),
-        new("Persona 5 cave", 17, 13, 24, 8, Onett),
-        new("Persona 5 cave: palace hall", 18, 14, 23, 8, Onett),
-        new("Persona 5 cave: throne room", 20, 10, 19, 8, Onett),
+        new("Persona 5 cave", 17, 13, 24, 8, Cave),
+        new("Persona 5 cave: palace hall", 18, 14, 23, 8, Cave),
+        new("Persona 5 cave: throne room", 20, 10, 19, 8, Cave),
         new("Big city: South Gate", 21, 16, 24, 8, City),
         new("Big city: Market Street", 22, 27, 32, 8, City),
         new("Big city: Nakuri's shop", 23, 10, 15, 8, City),
@@ -66,6 +66,17 @@ public static class DebugMenu
         new("World map: the boulder, with Strength", 1, 23, 63, 4, Boulder),
         new("The gym", 52, 8, 12, 8, Gym),
         new("World map: the boulder, with the badge", 1, 23, 63, 4, Badge),
+        new("World map: the sealed cave", 1, 27, 82, 8, World),
+        new("World map: MisterJRPG's lair", 1, 52, 36, 8, Lair),
+        new("Lair: SNES wing", 53, 10, 13, 8, Lair),
+        new("Lair: PS1 wing", 54, 10, 13, 8, Lair),
+        new("Lair: stream room", 55, 8, 11, 8, LairStream),
+        new("World map: the seal, with MisterJRPG", 1, 27, 82, 8, Seal),
+        new("Onett: outside the lab", 14, 57, 66, 8, Onett),
+        new("Professor Yggdrasil's lab", 56, 10, 12, 8, Onett),
+        new("World map: looking for Suikoden", 1, 35, 60, 2, ListDex),
+        new("World map: Suikoden beaten, outside Onett", 1, 35, 59, 8, Suikoden),
+        new("Professor's lab: the hooded figure bursts in", 56, 10, 8, 8, FirstFollower),
     };
 
     // Fidel's pizza eaten (GotPizza goes on at the welcome and off once the slice is taken).
@@ -90,14 +101,36 @@ public static class DebugMenu
         G.SetFlag("LeftouseFirstTime");
     }
 
-    // Through the Lost Woods.
-    static void Onett() { Town(); G.SetFlag("LostWoodsComplete"); }
+    // Sent off by the professor in the bar, and through the Lost Woods.
+    static void Onett() { Town(); G.SetFlag("ProfessorLeftBar"); G.SetFlag("LostWoodsComplete"); }
 
-    // Out of Onett by the north road; the cave is open.
-    static void World() { Onett(); G.SetFlag("PersonaCaveOpen"); }
+    // The professor's List Dex in hand: Suikoden is out on the world map.
+    static void ListDex() { Onett(); G.SetFlag("GotListDex"); }
+
+    // Suikoden beaten: Audiogarden is waiting in Onett.
+    static void Suikoden() { ListDex(); G.AddToDex("Suikoden"); G.GiveLove(BattleRules.LovePerGame); }
+
+    // The first follower, on the way back to the lab.
+    static void FirstFollower() { Suikoden(); G.Follow("Audiogarden"); }
+
+    // The hooded figure has been and gone; the Persona 5 cave is sealed.
+    static void World() { FirstFollower(); G.SetFlag("RivalMet"); }
+
+
+    // The seal's sign read: the lair is on the map.
+    static void Lair() { World(); G.SetFlag("LairKnown"); }
+
+    // Disc 2 found and put in the door.
+    static void LairStream() { Lair(); G.SetFlag("LairDoorOpen"); }
+
+    // MisterJRPG along, in front of the seal.
+    static void Seal() { LairStream(); G.SetFlag("MisterJPaused"); G.SetFlag("MisterJSword"); G.SetFlag("MisterJRPGJoined"); G.JoinParty("MisterJRPG"); G.CatchUp("MisterJRPG"); }
+
+    // His list has opened it.
+    static void Cave() { Seal(); G.SetFlag("PersonaCaveOpen"); }
 
     // The Persona 5 cave beaten: Crono knows Strength, and the boulder is still in the way.
-    static void Boulder() { World(); G.SetFlag("Dungeon1Cleared"); G.SetFlag("CronoStrength"); G.GiveItem("HM04 Strength"); }
+    static void Boulder() { Cave(); G.SetFlag("Dungeon1Cleared"); G.SetFlag("CronoStrength"); G.GiveItem("HM04 Strength"); }
 
     // Crono didn't listen, and the gym has turned up.
     static void Gym() { Boulder(); G.SetFlag("StrengthNeedsBadge"); G.SetFlag("GymOpen"); }

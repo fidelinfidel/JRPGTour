@@ -276,7 +276,11 @@ do GoTo("JRPGTownBar", 20, 12)
 
 ~ JRPGTown_EV007_p0
 if InParty("Crono")
-	if Flag("LostWoodsComplete")
+	# Once Cracen has the List Dex, every way out leads to the world map.
+	if Flag("GotListDex")
+		do PlaySound("Move", 80)
+		do GoTo("JRPGWorld", 64, 83, "down")
+	elif Flag("LostWoodsComplete")
 		Would you like to fast travel to JRPGTown#2? [#cancel=3]
 		- Yes
 			do PlaySound("Move", 80)
@@ -362,4 +366,12 @@ do ErasePicture(1)
 Professor Yggdrasil: Er.  Okay enough of that.{{"  "}}
 Professor Yggdrasil: I have something that may help you\nwith your quest.{{" "}}
 Professor Yggdrasil: Please visit my lab in JRPGtown #2 \nI'm sure it will help!
+# Placeholder (you write this): where to go: through the Lost Woods to the next town, and his lab there.
+Professor Yggdrasil: (Placeholder: go through the Lost Woods\nand meet me at my lab in the next town.)
+# Placeholder (you write this): Cracen looks around the bar and asks whether this is the lab.
+Cracen: (Placeholder: isn't this your lab?)
+Professor Yggdrasil: No, this isn't my lab.
+do Move("this", "through on, right, down 4, left 3, down 3")
+do PlaySound("Open1", 80)
+do SetFlag("ProfessorLeftBar")
 => END

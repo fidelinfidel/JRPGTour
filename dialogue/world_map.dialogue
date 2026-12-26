@@ -7,9 +7,15 @@ do GoTo("JRPGWorld", 64, 83, "down")
 => END
 
 ~ Onett_World_p0
-# TEMPORARY: the Persona 5 cave opens as soon as the party leaves Onett. Evil McEvil Face is meant to point them to it:
-# move this line to that scene once it is made.
-do SetFlag("PersonaCaveOpen")
+# Not before the professor has handed over the List Dex. (The other flags are for saves from before he had a lab.)
+if not (Flag("GotListDex") or Flag("LairKnown") or Flag("PersonaCaveOpen"))
+	# Placeholder (you write this): Cracen remembers the professor is waiting at his lab.
+	Cracen: (Placeholder: I should find the professor's\nlab before I leave town.)
+	do Move("player", "back", true, true)
+	=> END
+# A save from before the cave had a seal: the lair turns up anyway, or MisterJRPG could never join.
+if Flag("PersonaCaveOpen")
+	do SetFlag("LairKnown")
 do PlaySound("Move", 80)
 do GoTo("JRPGWorld", 35, 59, "down")
 => END
@@ -37,21 +43,15 @@ do GoTo("Route1LostWoods", 33, 6, "")
 ~ JRPGWorld_Onett1_p0
 do PlaySound("Move", 80)
 do GoTo("JRPGTown#2 Onett", 31, 1, "down")
+if InDex("Suikoden") and not Following("Audiogarden")
+	=> AudiogardenGreets
 => END
 
 ~ JRPGWorld_Onett2_p0
 do PlaySound("Move", 80)
 do GoTo("JRPGTown#2 Onett", 32, 1, "down")
-=> END
-
-~ JRPGWorld_PersonaCave1_p0
-if Flag("PersonaCaveOpen")
-	do PlaySound("Move", 80)
-	do GoTo("PersonaCaveEntrance", 13, 24, "up")
-else
-	# Placeholder (you write this): the cave in the dragon's mouth, before Evil McEvil Face has pointed Cracen to it.
-	# Tone: it looks like bad news, and like the plot has not got here yet.
-	(Placeholder) There is no reason to go in here yet.
+if InDex("Suikoden") and not Following("Audiogarden")
+	=> AudiogardenGreets
 => END
 
 ~ JRPGWorld_BigCity1_p0
@@ -62,4 +62,22 @@ do GoTo("BigCityGate", 16, 24, "up")
 ~ JRPGWorld_BigCity2_p0
 do PlaySound("Move", 80)
 do GoTo("BigCityGate", 16, 24, "up")
+=> END
+
+# The first game beaten, and back in town: the first follower ever, whose pick it was.
+~ AudiogardenGreets
+do SetFlag("AudiogardenHere")
+do Wait(0.3)
+do Arrive("Audiogarden", "player")
+do Face("player", "down")
+do Balloon("Audiogarden", "exclamation")
+# Placeholder (you write this): Audiogarden, who picked Suikoden, has already heard that Cracen beat it.
+Audiogarden: (Placeholder: you beat Suikoden! I picked that!)
+# Placeholder (you write this): and will be following from now on.
+Audiogarden: (Placeholder: I'm following you from now on!)
+do Move("Audiogarden", "through on, toward player")
+do Follow("Audiogarden")
+do ClearFlag("AudiogardenHere")
+do PlaySound("Item3", 80)
+(Placeholder) Audiogarden is following you!\nFollowers +{{FollowersGained()}}
 => END

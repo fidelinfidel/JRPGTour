@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using DialogueManagerRuntime;
@@ -15,6 +16,9 @@ namespace JRPGTour;
 /// </summary>
 public partial class SceneMigrationTest : Node
 {
+    /// <summary>Scenes that go on after the original words, and by how many messages.</summary>
+    static readonly Dictionary<string, int> GoesOn = new() { ["jrpg_town~JRPGTownBar_Oak_p0"] = 3 };
+
     public override async void _Ready()
     {
         GameState.I.NewGame();
@@ -40,9 +44,10 @@ public partial class SceneMigrationTest : Node
                     .Where(id => int.TryParse(id, out int n) && n >= start && n < end
                         && lines[id].AsGodotDictionary()["type"].AsString() == "dialogue")
                     .OrderBy(int.Parse).ToList();
-                if (ids.Count != expected.Count) { Fail($"{key}: {ids.Count} lines, expected {expected.Count}"); continue; }
+                int wanted = expected.Count + GoesOn.GetValueOrDefault(key);
+                if (ids.Count != wanted) { Fail($"{key}: {ids.Count} lines, expected {wanted}"); continue; }
 
-                for (int i = 0; i < ids.Count; i++)
+                for (int i = 0; i < expected.Count; i++)
                 {
                     var e = expected[i]!.AsObject();
                     var line = await DialogueManager.GetNextDialogueLine(resource, ids[i], states);

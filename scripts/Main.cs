@@ -307,6 +307,9 @@ public partial class Main : Node
     /// <summary>The tour games this room can still throw at the party (dex_games in its map file).</summary>
     List<TourGame> EncounterPool(out int total)
     {
+        // A map can wait for a story flag before anything turns up on it (battles_flag).
+        string flag = Map!.Data.Str("battles_flag");
+        if (flag != "" && !GameApi.I.Flag(flag)) { total = 0; return new(); }
         var numbers = Map!.Data["dex_games"].Items().Select(n => n.Int()).ToList();
         total = numbers.Count;
         return BattleRules.Pool(numbers);
@@ -318,19 +321,23 @@ public partial class Main : Node
         _stepsToBattle = BattleRules.StepsToBattle(Map!.Data.Int("encounter_step"), left, total);
     }
 
-    /// <summary>Counts the player's steps on region 1, the tiles where random battles happen.</summary>
+    /// <summary>Random battles happen on region 1, or everywhere on a map with battles_everywhere.</summary>
+    bool BattleTile => Map!.Data.Bool("battles_everywhere") || Map.RegionId(_player.X, _player.Y) == 1;
+
+    /// <summary>Counts the player's steps on the tiles where random battles happen.</summary>
     internal void EncounterStep()
     {
-        if (Map != null && !GameApi.SceneRunning && Map.RegionId(_player.X, _player.Y) == 1) _stepsToBattle--;
+        if (Map != null && !GameApi.SceneRunning && BattleTile) _stepsToBattle--;
     }
 
     /// <summary>Starts a random battle once the steps have run out and nothing else is going on.</summary>
     bool TryRandomBattle()
     {
         if (_stepsToBattle > 0 || DebugNoEncounters || IsBusy || _player.IsMoving || Map!.Events.Any(e => e.Starting)
-            || Map.RegionId(_player.X, _player.Y) != 1) return false;
-        var pool = EncounterPool(out _);
-        if (pool.Count == 0) { _stepsToBattle = int.MaxValue; return false; } // this room is done
+            || !BattleTile) return false;
+        var pool = EncounterPool(out int total);
+        // This room is done, or (none at all) has nothing yet: that is worth asking again.
+        if (pool.Count == 0) { _stepsToBattle = total > 0 ? int.MaxValue : 30; return false; }
         // Once a room's games are all beaten it goes quiet, monsters and all.
         var monsters = Map!.Data["monsters"].Items().Select(n => n!.GetValue<string>()).ToList();
         if (monsters.Count > 0 && BattleRules.Rng.Next(100) < Map.Data.Int("monster_chance"))
@@ -461,8 +468,10 @@ public partial class Main : Node
         AudioManager.I.PlaySystemSe(1);
         var layer = new CanvasLayer { Layer = 35, Name = "Menu" };
         AddChild(layer);
-        var names = new List<string> { "Items", "Skills", "Equip", "Status", "JRPGRPG List Dex", "Save", "Options", "Game End" };
-        if (WorldMapScreen.Available) names.Insert(5, "World Map");
+        var names = new List<string> { "Items", "Skills", "Equip", "Status", "Save", "Options", "Game End" };
+        // The professor hands the Dex over in his lab; saves from before he did may already have games in it.
+        if (GameApi.I.Flag("GotListDex") || GameState.I.Dex.Count > 0) names.Insert(names.IndexOf("Save"), "JRPGRPG List Dex");
+        if (WorldMapScreen.Available) names.Insert(names.IndexOf("Save"), "World Map");
         if (Camp.Available(Map!)) names.Insert(names.IndexOf("Save"), "Camp");
         if (DebugMenu.Enabled) names.Add("Debug"); // DEBUG: remove with scripts/debug
         var commands = new CommandWindow(names.ToArray(), 160, names.Select(n => n != "Save" || !GameState.I.SaveDisabled).ToArray());
@@ -770,6 +779,7 @@ public partial class Main : Node
         _player.RefreshFromParty();
         foreach (var es in d.Events)
             Map!.Event(es.Id)?.Restore(es);
+        WorldMapScreen.FindTheWay(Map!);
         AudioManager.I.StopAll();
         AudioManager.I.PlayBgm(d.Bgm?.ToJson());
         AudioManager.I.PlayBgs(d.Bgs?.ToJson());

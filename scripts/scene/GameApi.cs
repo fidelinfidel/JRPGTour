@@ -248,7 +248,7 @@ public partial class GameApi : Node
 
     /// <summary>
     /// Runs a move route on "player", "this" (the event running the scene) or an event by name.
-    /// Steps are comma-separated: "up", "down 3", "forward", "face left", "face toward player",
+    /// Steps are comma-separated: "up", "down 3", "forward", "back", "face left", "face toward player",
     /// "face away from player", "toward player", "away from player", "jump 1 0", "wait 0.5", "speed 3",
     /// "through on", "through off", "hide", "show", "graphic Actor1 2", "graphic none".
     /// skippable: skip a step that's blocked instead of waiting for the way to clear.
@@ -419,6 +419,7 @@ public partial class GameApi : Node
                 case "toward": Add(10); break;
                 case "away": Add(11); break;
                 case "forward": for (int i = 0; i < Num(1, 1); i++) Add(12); break;
+                case "back": for (int i = 0; i < Num(1, 1); i++) Add(13); break;
                 case "jump": Add(14, Num(1, 0), Num(2, 0)); break;
                 case "wait":
                     float secs = w.Length > 1 && float.TryParse(w[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var s) ? s : 0.25f;

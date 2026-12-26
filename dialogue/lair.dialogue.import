@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dsulriycgug4l"
+path="res://.godot/imported/lair.dialogue-949ab000ed9e76decbda44d8bd130bad.tres"
+
+[deps]
+
+source_file="res://dialogue/lair.dialogue"
+dest_files=["res://.godot/imported/lair.dialogue-949ab000ed9e76decbda44d8bd130bad.tres"]
+
+[params]
+
+defaults=true

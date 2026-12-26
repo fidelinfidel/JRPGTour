@@ -75,7 +75,7 @@ public partial class ControlsScreenTest : Node
         await DebugMenu.Teleport(_main, 5);
         await Wait(30);
         await Tap(Key.C); await Wait(5);
-        for (int i = 0; i < 6; i++) await Tap(Key.Down);
+        for (int i = 0; i < 5; i++) await Tap(Key.Down);
         await Shot();                                                          // 4: the menu
         await Tap(Key.X); await Wait(5);
         Check("opens from menu", Screen() != null);

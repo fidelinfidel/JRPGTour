@@ -38,7 +38,7 @@ public partial class GameEndTest : Node
         await DebugMenu.Teleport(_main, 5);
         await Wait(30);
         await Press(Controls.Cancel); await Wait(5);
-        for (int i = 0; i < 7; i++) await Press(Controls.Down);
+        for (int i = 0; i < 6; i++) await Press(Controls.Down);
         await Press(Controls.Confirm); await Wait(3);                   // Game End window
         await Press(Controls.Confirm); await Wait(5); await Shot();     // 2: To Title prompt
         await Press(Controls.Confirm); await Wait(10); await Shot();    // 3: back in the menu

@@ -59,7 +59,7 @@ public partial class SewerTest : Node
         await Go(17, 9); await Through(Controls.Up); At("sewer mouth", 47, 13, 21); await Shot();
         await Go(9, 7); await Shot(); await Face(Controls.Up); await Talk(); Check(Gone("Sukamon"), "the Sukamon is beaten");
         await Go(18, 14); await Face(Controls.Up); await Talk(); Check(Gone("Numemon"), "the Numemon are beaten");
-        Check(S.Dex.Count == 0 && S.LoveOfJrpgs == 5003, $"monsters give 1 Love each and no Dex entry: {S.Dex.Count}, {S.LoveOfJrpgs}");
+        Check(S.Dex.Count == 1 && S.LoveOfJrpgs == 5003, $"monsters give 1 Love each and no Dex entry after Suikoden: {S.Dex.Count}, {S.LoveOfJrpgs}");
         await Go(13, 4); await Shot(); await Through(Controls.Up); At("outfall tunnel", 48, 15, 27); await Shot();
         await Go(9, 17); await Shot();
         await Go(2, 5); await Shot(); await Face(Controls.Up); await Talk(); Check(G.HasItem("Barrel Hoop"), "BarrelChan's hoop");
@@ -141,10 +141,10 @@ public partial class SewerTest : Node
         await Until(() => Log("steals 30"), each: Defend); await Shot();
         Check(S.Gold == 70, "30 Bits stolen");
         await Until(() => fight.IsCompleted, each: Defend);
-        Check(S.Gold == 70 && S.LoveOfJrpgs == 100, $"it got away: {S.Gold} Bits, {S.LoveOfJrpgs} Love");
+        Check(S.Gold == 70 && S.LoveOfJrpgs == 105, $"it got away: {S.Gold} Bits, {S.LoveOfJrpgs} Love");
         fight = Fight("Sewer Rat", false);
         await Until(() => fight.IsCompleted, each: Attack);
-        Check(S.Gold == 85 && S.LoveOfJrpgs == 101, $"beaten, it gives them back: {S.Gold} Bits, {S.LoveOfJrpgs} Love");
+        Check(S.Gold == 85 && S.LoveOfJrpgs == 106, $"beaten, it gives them back: {S.Gold} Bits, {S.LoveOfJrpgs} Love");
 
         // Not defending against Poop Rain finishes the party, Crono and all.
         foreach (var a in S.Members) a.RecoverAll();

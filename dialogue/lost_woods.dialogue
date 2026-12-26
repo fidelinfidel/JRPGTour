@@ -18,17 +18,26 @@ Crono: Buddy. Of course I'll still pet you before \nwe go on.
 
 ~ Route1LostWoods_EV002_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown", 10, 0)
+if Flag("GotListDex")
+	do GoTo("JRPGWorld", 61, 79, "down")
+else
+	do GoTo("JRPGTown", 10, 0)
 => END
 
 ~ Route1LostWoods_EV003_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown", 10, 0)
+if Flag("GotListDex")
+	do GoTo("JRPGWorld", 61, 79, "down")
+else
+	do GoTo("JRPGTown", 10, 0)
 => END
 
 ~ Route1LostWoods_EV004_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown", 10, 0)
+if Flag("GotListDex")
+	do GoTo("JRPGWorld", 61, 79, "down")
+else
+	do GoTo("JRPGTown", 10, 0)
 => END
 
 ~ Route1LostWoods_EV005_p0
@@ -132,7 +141,10 @@ do GoTo("Route1LostWoods", 25, 2, "down")
 
 ~ Route1LostWoods_EV019_p0
 do PlaySound("Move", 80)
-do GoTo("JRPGTown#2 Onett", 49, 69)
+if Flag("GotListDex")
+	do GoTo("JRPGWorld", 61, 79, "down")
+else
+	do GoTo("JRPGTown#2 Onett", 49, 69)
 do SetFlag("LostWoodsComplete")
 => END
 
