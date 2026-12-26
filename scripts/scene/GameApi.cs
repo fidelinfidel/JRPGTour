@@ -596,6 +596,22 @@ public partial class GameApi : Node
         if (wait) await zoom;
     }
 
+    /// <summary>Cuts straight to a close-up of a tile, at a percentage of normal size, until CutBack.</summary>
+    public void CutTo(float x, float y, int percent)
+    {
+        Cmd();
+        _ = M.PanCamera(new Vector2(x * 32 + 16, y * 32 + 16), 0);
+        _ = M.ZoomCamera(percent / 100f, 0);
+    }
+
+    /// <summary>Cuts back to the player at normal size.</summary>
+    public void CutBack()
+    {
+        Cmd();
+        _ = M.PanCamera(null, 0);
+        _ = M.ZoomCamera(1, 0);
+    }
+
     /// <summary>Dresses the map as somewhere else, at once: scenes/scenery/name.tscn covers its tiles and its events are
     /// hidden, but for the ones named in keep ("Crono, Deformed"). HideScenery() puts the map back.</summary>
     public void ShowScenery(string name, string keep = "") { Cmd(); M.Map?.ShowScenery(name, keep); }

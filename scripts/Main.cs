@@ -219,7 +219,7 @@ public partial class Main : Node
         if (Map == map) _view = to;
     }
 
-    /// <summary>Zooms the map in or out (1 is normal size). Leaving the map puts it back.</summary>
+    /// <summary>Zooms the map in or out (1 is normal size). 0 frames is a cut. Leaving the map puts it back.</summary>
     public async Task ZoomCamera(float zoom, int frames)
     {
         var map = Map;
@@ -229,10 +229,17 @@ public partial class Main : Node
             _camera.Zoom = Vector2.One * Mathf.Lerp(start, zoom, Mathf.SmoothStep(0f, 1f, i / (float)frames));
             await NextFrame();
         }
+        if (Map == map) _camera.Zoom = Vector2.One * zoom;
+        if (frames > 0 || Map != map) return;
+        UpdateCamera(); // and any cut to somewhere else, all in the same picture
+        _camera.ForceUpdateScroll();
+        _camera.ResetPhysicsInterpolation();
+        _camera.ForceUpdateScroll();
     }
 
     /// <summary>For tests: whether a scene still has hold of the camera.</summary>
     internal bool CameraIsFree => _view == null && _camera.Zoom == Vector2.One;
+    internal float CameraZoom => _camera.Zoom.X;
 
     void UpdateShake()
     {

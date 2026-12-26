@@ -45,6 +45,8 @@ do CronoReturns()
 => END
 
 ~ BoulderFalls
+# A close-up, cutting in and out: they are tiny on the world map.
+do CutTo(21.55, 62.75, 300)
 do CronoGoesBehind()
 do Wait(0.6)
 do BoulderTips()
@@ -52,6 +54,7 @@ do Balloon("player", "exclamation")
 do CronoPeeks()
 do Balloon("player", "silence")
 do PickUpBox()
+do CutBack()
 do SetFlag("BoulderMoved")
 do GiveItem("Cardboard Box")
 do PlaySound("Item3")

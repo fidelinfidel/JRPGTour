@@ -10,6 +10,7 @@ namespace JRPGTour;
 /// --part=1: no HM, then HM04, no badge, a town, the gym, the leader, the badge, the box, and the road open.
 /// --part=2: the gym battle's other answers (ITEM, RUN, CAT, STRENGTH, back out of FIGHT).
 /// --part=3: the jumps in the debug menu, saves from before the boulder and from before HM04, and Strength in Crono's skills.
+/// --part=4: Crono uses Strength at its real speed, to film: add  --write-movie DIR/f.png --fixed-fps 20  before the scene.
 /// Screenshots go to user://boulder_PART_N.png.
 /// Run with a window: Godot --path . res://tests/boulder_test.tscn -- --part=1 (the parts can run at the same time)
 /// </summary>
@@ -17,6 +18,7 @@ public partial class BoulderTest : Node
 {
     Main _main = null!;
     int _shot, _part;
+    float _closest; // how far the camera zoomed in during the last Talk
     readonly List<string> _bad = new();
     Player P => _main.Map!.Player;
     static GameState S => GameState.I;
@@ -26,14 +28,15 @@ public partial class BoulderTest : Node
     {
         _main = GD.Load<PackedScene>("res://scenes/Main.tscn").Instantiate<Main>();
         AddChild(_main);
-        Engine.PhysicsTicksPerSecond = 180; Engine.TimeScale = 3; // game logic counts frames: this plays it three times as fast
+        _part = int.Parse(OS.GetCmdlineUserArgs().First(a => a.StartsWith("--part="))[7..]);
+        if (_part != 4) { Engine.PhysicsTicksPerSecond = 180; Engine.TimeScale = 3; } // game logic counts frames: this plays it three times as fast
         BattleRules.Rng = new System.Random(7);
         _main.DebugNoEncounters = true;
         await Wait(10);
         await _main.DebugLeaveTitle();
-        _part = int.Parse(OS.GetCmdlineUserArgs().First(a => a.StartsWith("--part="))[7..]);
         if (_part == 1) await WholeGag();
         else if (_part == 2) await Answers();
+        else if (_part == 4) await Film();
         else await SavesAndJumps();
         GD.Print($"RESULT part {_part} " + (_bad.Count == 0 ? "PASS" : "FAIL " + string.Join("; ", _bad)));
         GetTree().Quit(_bad.Count);
@@ -71,12 +74,34 @@ public partial class BoulderTest : Node
         Check(!_main.IsBusy, "straight back in");
         await Go(23, 63); await Go(22, 63); await Face(Controls.Left); await Talk(film: true);
         Check(G.Flag("BoulderMoved") && Gone("Boulder") && G.ItemCount("Cardboard Box") == 1, "the box");
+        Check(_closest == 3 && _main.CameraIsFree, $"the close-up: {_closest} times, free {_main.CameraIsFree}");
         await Shot();
         G.SetFlag("CityArrivalSeen");
         await Go(14, 66); await Through(Controls.Up); At("into the big city", 21, 16, 24);
         await Through(Controls.Down); Check(GymThere && Gone("Boulder") && S.Party.Contains(BattleRules.CronoId), "back out: gym, no boulder, Crono");
         await Go(20, 63); await Wait(20); await Shot();
         Check(_main.Map!.Followers.Count > 0 && !_main.Map.Followers[0].Transparent, "Crono isn't walking along again");
+    }
+
+    /// Crono uses Strength, with time to read everything. Leaves "(Placeholder)" off the messages, for show.
+    async Task Film()
+    {
+        await Teleport("World map: the boulder, with the badge");
+        await Go(26, 63);
+        ulong first = Engine.GetProcessFrames();
+        await Go(22, 63); await Face(Controls.Left); await Wait(20);
+        for (int i = 0; i < 20 && !_main.IsBusy; i++) await Press(Controls.Confirm);
+        int open = 0;
+        for (int i = 0; i < 6000 && _main.IsBusy; i++)
+        {
+            open = _main.Message.IsOpen ? open + 1 : 0;
+            foreach (var label in _main.Message.FindChildren("*", "RichTextLabel", true, false).OfType<RichTextLabel>())
+                if (label.Text.Contains("(Placeholder) ")) label.Text = label.Text.Replace("(Placeholder) ", "");
+            if (open > 130) { await Press(Controls.Confirm); open = 60; } else await Wait(1);
+        }
+        await Wait(50);
+        Check(G.HasItem("Cardboard Box") && Gone("Boulder"), "the filmed box");
+        GD.Print($"FILM {first} {Engine.GetProcessFrames()}");
     }
 
     /// What the throne room plays after Persona 5.
@@ -149,10 +174,12 @@ public partial class BoulderTest : Node
         await Wait(20);
         Check(_main.IsBusy, $"nothing happened at {P.X},{P.Y} on map {_main.Map!.MapId}");
         bool open = false; string was = "";
+        _closest = 1;
         var crono = _main.Map!.Events.FirstOrDefault(e => e.EventName == "BoulderCrono");
         (int, int) stood = (0, 0);
         for (int i = 0; i < 6000 && _main.IsBusy; i++)
         {
+            _closest = System.Math.Max(_closest, _main.CameraZoom);
             if (crono is { CharacterName: not "" })               // Crono, out in front: always on screen and close by
             {
                 Check(System.Math.Abs(crono.X - P.X) <= 2 && System.Math.Abs(crono.Y - P.Y) <= 2, $"Crono wandered off to {crono.X},{crono.Y}");
